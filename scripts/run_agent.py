@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Run the instrumented agent over a task file and write one JSON line per task.
+
+Questions on the same database run in their given order (required for
+cross-question memory); different databases run in parallel workers.
+
+Example (vLLM serving Qwen2.5-Coder-7B-Instruct on localhost:8000):
+  python scripts/run_agent.py --tasks data/subset.json --db-dir data/duckdb \
+      --model Qwen/Qwen2.5-Coder-7B-Instruct --mechanisms none --out runs/baseline
+"""
+import argparse
+import json
+import os
+import random
+import subprocess
+import sys
+import threading
+import time
+from collections import OrderedDict
+from concurrent.futures import ThreadPoolExecutor
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
+from rr.agent import Agent  # noqa: E402
+from rr.db import db_path, open_backend  # noqa: E402
+from rr.llm import OpenAICompatLLM  # noqa: E402
+from rr.mechanisms import build_mechanisms  # noqa: E402
+from rr.tools import ToolEnv  # noqa: E402
+
+
+def parse_args(argv=None):
+    p = argparse.ArgumentParser()
+    p.add_argument("--tasks", required=True, help="JSON list of tasks (make_subset.py output)")
+    p.add_argument("--db-dir", required=True)
+    p.add_argument("--engine", default="duckdb", choices=["duckdb", "sqlite"])
+    p.add_argument("--out", required=True)
+    p.add_argument("--llm", default="openai", choices=["openai", "mock"])
+    p.add_argument("--base-url", default="http://localhost:8000/v1")
+    p.add_argument("--model", default="Qwen/Qwen2.5-Coder-7B-Instruct")
+    p.add_argument("--temperature", type=float, default=0.0)
+    p.add_argument("--max-tokens", type=int, default=768)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--max-steps", type=int, default=15)
+    p.add_argument("--use-evidence", action="store_true", help="give BIRD's evidence hint")
+    p.add_argument("--mechanisms", default="none",
+                   help="comma list: mask_obs, error_hints, db_memory, schema_upfront")
+    p.add_argument("--workers", type=int, default=4, help="databases processed in parallel")
+    p.add_argument("--order-seed", type=int, default=None,
+                   help="shuffle question order within each database (memory order studies)")
+    p.add_argument("--limit", type=int, default=None)
+    p.add_argument("--db-threads", type=int, default=None)
+    p.add_argument("--max-rows", type=int, default=20)
+    # mechanism knobs
+    p.add_argument("--mask-keep-last", type=int, default=2)
+    p.add_argument("--mask-trigger-chars", type=int, default=6000)
+    p.add_argument("--memory-budget-chars", type=int, default=1500)
+    p.add_argument("--memory-mode", default="online", choices=["online", "frozen"])
+    p.add_argument("--memory-load-dir", default=None)
+    p.add_argument("--memory-kinds", default="tables,schema,values,join,failure")
+    return p.parse_args(argv)
+
+
+def git_rev():
+    try:
+        return subprocess.check_output(["git", "rev-parse", "--short", "HEAD"],
+                                       cwd=os.path.dirname(__file__), stderr=subprocess.DEVNULL).decode().strip()
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    os.makedirs(args.out, exist_ok=True)
+    with open(args.tasks) as f:
+        tasks = json.load(f)
+    for t in tasks:
+        t.setdefault("gold_sql", t.get("SQL"))
+    if args.limit:
+        tasks = tasks[: args.limit]
+
+    traj_path = os.path.join(args.out, "trajectories.jsonl")
+    done = set()
+    if os.path.exists(traj_path):
+        with open(traj_path) as f:
+            done = {json.loads(line)["question_id"] for line in f if line.strip()}
+    if done and "db_memory" in args.mechanisms and args.memory_mode == "online":
+        print(f"resuming with {len(done)} done; memory store on disk is reused", file=sys.stderr)
+
+    config = vars(args) | {"git_rev": git_rev(), "started": time.strftime("%Y-%m-%d %H:%M:%S"),
+                           "n_tasks": len(tasks)}
+    with open(os.path.join(args.out, "config.json"), "w") as f:
+        json.dump(config, f, indent=2)
+
+    by_db = OrderedDict()
+    for t in tasks:
+        by_db.setdefault(t["db_id"], []).append(t)
+    if args.order_seed is not None:
+        rng = random.Random(args.order_seed)
+        for v in by_db.values():
+            rng.shuffle(v)
+
+    if args.llm == "mock":
+        from rr.mock import MockLLM
+        llm = MockLLM({t["question"]: t for t in tasks}, seed=args.seed)
+    else:
+        llm = OpenAICompatLLM(args.base_url, args.model, temperature=args.temperature,
+                              max_tokens=args.max_tokens, seed=args.seed)
+    mechs = build_mechanisms(args.mechanisms, args.out, args)
+    write_lock = threading.Lock()
+    counter = {"n": len(done)}
+
+    def run_db(db_id, db_tasks):
+        backend = open_backend(args.engine, db_path(args.engine, args.db_dir, db_id), threads=args.db_threads)
+        agent = Agent(llm, ToolEnv(backend, max_rows=args.max_rows), mechs,
+                      max_steps=args.max_steps, use_evidence=args.use_evidence)
+        for pos, task in enumerate(db_tasks):
+            if task["question_id"] in done:
+                continue
+            rec = agent.run(task)
+            rec["order_in_db"] = pos
+            rec["mechanisms"] = args.mechanisms
+            with write_lock:
+                with open(traj_path, "a") as f:
+                    f.write(json.dumps(rec, default=str) + "\n")
+                counter["n"] += 1
+                print(f"[{counter['n']}/{len(tasks)}] {db_id} q{task['question_id']} "
+                      f"{rec['status']} steps={len(rec['steps'])}", file=sys.stderr)
+
+    with ThreadPoolExecutor(max_workers=args.workers) as ex:
+        futs = [ex.submit(run_db, d, ts) for d, ts in by_db.items()]
+        for fu in futs:
+            fu.result()
+    print(f"wrote {traj_path}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
