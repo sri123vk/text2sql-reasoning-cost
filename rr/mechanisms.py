@@ -1,0 +1,304 @@
+"""Reuse mechanisms. Each is a set of hooks around the unmodified ReAct loop.
+
+Scope 1 (within one question):
+  mask_obs     - observation masking: older tool outputs are replaced by a stub
+  error_hints  - DB errors are returned with did-you-mean suggestions
+Scope 2 (across questions on the same database):
+  db_memory    - facts learned from earlier questions' tool results are
+                 written to a per-database store and injected into later prompts
+Reference condition:
+  schema_upfront - full schema in the prompt (no exploration needed); bounds
+                   how much exploration reasoning there is to save
+
+Prefix (KV) caching is a server setting (vLLM --enable-prefix-caching), not a
+mechanism here; the harness records cached tokens per call.
+"""
+import difflib
+import json
+import os
+import re
+import threading
+
+from . import sqlutil
+from .tools import ToolResult
+
+
+class Mechanism:
+    name = "base"
+
+    def task_context(self, task, state):
+        """Return (notes_text, list_of_fact_ids) appended to the first user message."""
+        return "", []
+
+    def transform_messages(self, messages, task, state):
+        return messages
+
+    def wrap_tool(self, action, arg, call_next, task, state) -> ToolResult:
+        return call_next(action, arg)
+
+    def observe_step(self, task, step, state):
+        pass
+
+    def task_end(self, task, record, state):
+        pass
+
+
+# --------------------------------------------------------------------------
+# Scope 1
+# --------------------------------------------------------------------------
+class ObservationMasking(Mechanism):
+    """Keep the last `keep_last` observations verbatim; replace older ones with
+    a short stub once the context passes `trigger_chars`. A masked observation
+    stays masked, so the prompt prefix only changes at masking events (this
+    limits, but does not remove, the loss of prefix-cache hits)."""
+    name = "mask_obs"
+
+    def __init__(self, keep_last=2, trigger_chars=6000, head_chars=160):
+        self.keep_last = keep_last
+        self.trigger_chars = trigger_chars
+        self.head_chars = head_chars
+
+    def transform_messages(self, messages, task, state):
+        total = sum(len(m["content"]) for m in messages)
+        obs_idx = [i for i, m in enumerate(messages)
+                   if m["role"] == "user" and m["content"].startswith("Observation:")]
+        masked = state["masked"]
+        if total > self.trigger_chars:
+            for i in obs_idx[: max(0, len(obs_idx) - self.keep_last)]:
+                masked.add(i)
+        if not masked:
+            return messages
+        out = []
+        for i, m in enumerate(messages):
+            if i in masked:
+                c = m["content"]
+                head = c[: self.head_chars].rstrip()
+                out.append({"role": "user",
+                            "content": f"{head} ... [older observation masked, {len(c)} chars]"})
+            else:
+                out.append(m)
+        return out
+
+
+_UNKNOWN_PATTERNS = [
+    re.compile(r'Referenced column "?([^"\s]+)"? not found', re.I),
+    re.compile(r'column "?([^"\s]+)"? (?:not found|does not exist)', re.I),
+    re.compile(r"no such column:\s*([\w\.\"`]+)", re.I),
+    re.compile(r'Table with name "?([^"\s]+)"? does not exist', re.I),
+    re.compile(r"no such table:\s*([\w\.\"`]+)", re.I),
+]
+
+
+class ErrorHints(Mechanism):
+    """When a query fails on an unknown table or column, append the closest
+    real names and the columns of the tables the query touches. Saves the
+    describe/retry steps an agent would otherwise spend recovering."""
+    name = "error_hints"
+
+    def wrap_tool(self, action, arg, call_next, task, state):
+        res = call_next(action, arg)
+        if not res.error or action not in ("run_sql", "submit"):
+            return res
+        db = state["backend"]
+        bad, is_table = None, False
+        for p in _UNKNOWN_PATTERNS:
+            m = p.search(res.text)
+            if m:
+                bad = sqlutil.unquote(m.group(1).split(".")[-1])
+                is_table = "table" in p.pattern.lower()
+                break
+        hints = []
+        tables = db.tables()
+        if bad is not None and is_table:
+            cand = difflib.get_close_matches(bad, tables, n=3, cutoff=0.4)
+            if cand:
+                hints.append("Did you mean table: " + ", ".join(cand) + "?")
+            hints.append("Tables: " + ", ".join(tables))
+        elif bad is not None:
+            all_cols = sorted({c for t in tables for c, _ in db.columns(t)})
+            cand = difflib.get_close_matches(bad, all_cols, n=3, cutoff=0.5)
+            cand += [c for c in all_cols if bad.lower() in c.lower() and c not in cand][:2]
+            if cand:
+                hints.append("Did you mean column: " + ", ".join(cand) + "?")
+        touched = [db.resolve_table(t) for t in sqlutil.tables_in(arg)]
+        for t in [t for t in touched if t][:3]:
+            hints.append(f"Columns of {t}: " + ", ".join(c for c, _ in db.columns(t)))
+        if hints:
+            res.text = res.text + "\nHint: " + "\n".join(hints)
+            res.served_by = "db+error_hints"
+        return res
+
+
+# --------------------------------------------------------------------------
+# Scope 2
+# --------------------------------------------------------------------------
+def _words(s: str) -> set[str]:
+    toks = re.split(r"[^A-Za-z0-9]+", re.sub(r"([a-z])([A-Z])", r"\1 \2", s))
+    out = set()
+    for t in toks:
+        t = t.lower()
+        if len(t) < 3:
+            continue
+        out.add(t[:-1] if t.endswith("s") and len(t) > 3 else t)
+    return out
+
+
+class DBMemory(Mechanism):
+    """Per-database fact store, written from the agent's own tool results
+    (never from gold SQL), injected into later questions on the same database.
+
+    Fact kinds: tables (table list), schema (table -> columns),
+    values (distinct values of a column), join (a join condition that ran and
+    returned rows), failure (an identifier that does not exist).
+
+    mode='online': store grows as questions are answered (in question order).
+    mode='frozen': load a store built elsewhere (e.g. on the design split)
+    and never update it, for held-out evaluation.
+    """
+    name = "db_memory"
+
+    def __init__(self, store_dir, budget_chars=1500, mode="online", load_dir=None,
+                 kinds=("tables", "schema", "values", "join", "failure"), max_values=12):
+        self.store_dir = store_dir
+        self.budget_chars = budget_chars
+        self.mode = mode
+        self.load_dir = load_dir
+        self.kinds = set(kinds)
+        self.max_values = max_values
+        self._stores = {}
+        self._lock = threading.Lock()
+        os.makedirs(store_dir, exist_ok=True)
+
+    # -- storage --
+    def _path(self, d, db_id):
+        return os.path.join(d, f"{db_id}.json")
+
+    def _store(self, db_id):
+        with self._lock:
+            if db_id not in self._stores:
+                src = self._path(self.load_dir or self.store_dir, db_id)
+                facts = {}
+                if os.path.exists(src):
+                    with open(src) as f:
+                        facts = json.load(f)
+                self._stores[db_id] = facts
+            return self._stores[db_id]
+
+    def _save(self, db_id):
+        if self.mode != "online":
+            return
+        with self._lock:
+            with open(self._path(self.store_dir, db_id), "w") as f:
+                json.dump(self._stores[db_id], f, indent=1)
+
+    def _put(self, store, fid, kind, text, keys, qid):
+        if kind not in self.kinds:
+            return
+        if fid in store:
+            store[fid]["hits_written"] = store[fid].get("hits_written", 1) + 1
+            return
+        store[fid] = {"kind": kind, "text": text, "keys": sorted(keys), "source_qid": qid,
+                      "hits_written": 1}
+
+    # -- hooks --
+    def task_context(self, task, state):
+        store = self._store(task["db_id"])
+        if not store:
+            return "", []
+        qwords = _words(task["question"] + " " + (task.get("evidence") or ""))
+        order = {"tables": 0, "schema": 1, "join": 2, "values": 3, "failure": 4}
+        scored = []
+        for fid, f in store.items():
+            overlap = len(qwords & set(f["keys"]))
+            if f["kind"] == "tables":
+                overlap = 10 ** 6  # always first
+            elif overlap == 0:
+                continue
+            scored.append((-overlap, order[f["kind"]], fid))
+        scored.sort()
+        lines, used, chosen = [], 0, []
+        for _, _, fid in scored:
+            t = "- " + store[fid]["text"]
+            if used + len(t) > self.budget_chars:
+                continue
+            lines.append(t)
+            used += len(t)
+            chosen.append(fid)
+        if not lines:
+            return "", []
+        notes = ("Notes about this database from earlier questions (taken from previous query "
+                 "results; may be incomplete):\n" + "\n".join(lines))
+        return notes, chosen
+
+    def observe_step(self, task, step, state):
+        if self.mode != "online":
+            return
+        store = self._store(task["db_id"])
+        qid = task["question_id"]
+        a, arg, tool, obs = step["action"], step.get("arg", ""), step["tool"], step["obs"]
+        db = state["backend"]
+        if a == "list_tables" and not tool["error"]:
+            self._put(store, "tables", "tables", obs.strip(), set(), qid)
+        elif a == "describe_table" and not tool["error"]:
+            t = db.resolve_table(arg)
+            if t:
+                cols = db.columns(t)
+                text = f"{t}(" + ", ".join(f"{c} {ty}" for c, ty in cols) + ")"
+                self._put(store, f"schema:{t}", "schema", text,
+                          _words(t) | set().union(*[_words(c) for c, _ in cols]), qid)
+        elif a in ("run_sql", "submit"):
+            if tool["error"]:
+                for p in _UNKNOWN_PATTERNS:
+                    m = p.search(obs)
+                    if m:
+                        bad = sqlutil.unquote(m.group(1))
+                        self._put(store, f"failure:{bad.lower()}", "failure",
+                                  f"'{bad}' does not exist (query error)", _words(bad), qid)
+                        break
+                return
+            if not tool["n_rows"]:
+                return
+            probe = sqlutil.distinct_probe(arg)
+            if probe:
+                t, c = probe
+                vals = [ln for ln in obs.splitlines()[1:] if ln and not ln.startswith("(")
+                        and not ln.startswith("...") and not ln.startswith("Submitted")]
+                vals = vals[: self.max_values]
+                more = " ..." if tool["truncated"] or len(vals) == self.max_values else ""
+                self._put(store, f"values:{t}.{c}".lower(), "values",
+                          f"{t}.{c} values: " + ", ".join(vals) + more,
+                          _words(t) | _words(c) | set().union(*[_words(v) for v in vals] or [set()]), qid)
+            for cond in sqlutil.join_conditions(arg):
+                self._put(store, f"join:{cond.lower()}", "join", f"join {cond}",
+                          _words(cond), qid)
+
+    def task_end(self, task, record, state):
+        self._save(task["db_id"])
+
+
+class SchemaUpfront(Mechanism):
+    """Reference condition: the full schema is given in the first message."""
+    name = "schema_upfront"
+
+    def task_context(self, task, state):
+        db = state["backend"]
+        lines = [f"{t}(" + ", ".join(f"{c} {ty}" for c, ty in db.columns(t)) + ")" for t in db.tables()]
+        return "Database schema:\n" + "\n".join(lines), ["schema_upfront"]
+
+
+def build_mechanisms(names, out_dir, args):
+    mechs = []
+    for n in [x.strip() for x in names.replace("+", ",").split(",") if x.strip() and x.strip() != "none"]:
+        if n == "mask_obs":
+            mechs.append(ObservationMasking(keep_last=args.mask_keep_last, trigger_chars=args.mask_trigger_chars))
+        elif n == "error_hints":
+            mechs.append(ErrorHints())
+        elif n == "db_memory":
+            mechs.append(DBMemory(os.path.join(out_dir, "memory"), budget_chars=args.memory_budget_chars,
+                                  mode=args.memory_mode, load_dir=args.memory_load_dir,
+                                  kinds=tuple(args.memory_kinds.split(","))))
+        elif n == "schema_upfront":
+            mechs.append(SchemaUpfront())
+        else:
+            raise ValueError(f"unknown mechanism {n}")
+    return mechs

@@ -1,0 +1,29 @@
+# HTCondor submit file for CHTC GPU Lab. Check against CHTC's current GPU and
+# container docs before first use: image tag, staging path and GPU attributes
+# change over time. Replace NETID.
+universe        = container
+container_image = docker://vllm/vllm-openai:latest
+
+executable      = run_job.sh
+arguments       = $(run_name) $(mechanisms) $(evidence)
+environment     = "PREFIX_CACHE=$(prefix_cache)"
+
+transfer_input_files    = reasonreuse.tar.gz, osdf:///chtc/staging/NETID/bird_duckdb.tar.gz
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT
+transfer_output_files   = results_$(run_name).tar.gz
+
+request_gpus    = 1
+require_gpus    = (GlobalMemoryMb >= 20000)
++WantGPULab     = true
++GPUJobLength   = "short"
+request_cpus    = 8
+request_memory  = 48GB
+request_disk    = 80GB
+
+log    = logs/$(run_name).log
+output = logs/$(run_name).out
+error  = logs/$(run_name).err
+
+# run_name, mechanisms (joined with +), prefix_cache (1/0), evidence (yes/no)
+queue run_name, mechanisms, prefix_cache, evidence from runs.txt
