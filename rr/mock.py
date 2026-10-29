@@ -28,9 +28,10 @@ class MockLLM:
 
     def chat(self, messages, stop=None, seed=None):
         first_user = messages[1]["content"]
-        q = first_user.split("\n")[0].replace("Question:", "").strip()
+        # the question block ends at the first blank line (some BIRD questions contain "\n")
+        q = first_user.split("\n\n")[0].replace("Question:", "", 1).strip()
         task = self.gold[q]
-        gold = task.get("gold_sql") or task["SQL"]
+        gold = task.get("gold_sql_target") or task.get("gold_sql") or task["SQL"]
         rng = random.Random(f"{self.seed}:{task['question_id']}")
         context = "\n".join(m["content"] for m in messages)
         done = [m["content"] for m in messages if m["role"] == "assistant"]
