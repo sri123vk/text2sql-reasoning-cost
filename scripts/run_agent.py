@@ -68,10 +68,29 @@ def git_rev():
         return None
 
 
+def git_dirty():
+    """True when the working tree has uncommitted changes (results may not match git_rev)."""
+    try:
+        return bool(subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"],
+                                            cwd=os.path.dirname(__file__), stderr=subprocess.DEVNULL).strip())
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def lib_versions():
+    out = {"python": sys.version.split()[0]}
+    try:
+        import duckdb
+        out["duckdb"] = duckdb.__version__
+    except ImportError:
+        pass
+    return out
+
+
 def main(argv=None):
     args = parse_args(argv)
     os.makedirs(args.out, exist_ok=True)
-    with open(args.tasks) as f:
+    with open(args.tasks, encoding="utf-8") as f:
         tasks = json.load(f)
     for t in tasks:
         t.setdefault("gold_sql", t.get("SQL"))
@@ -81,14 +100,15 @@ def main(argv=None):
     traj_path = os.path.join(args.out, "trajectories.jsonl")
     done = set()
     if os.path.exists(traj_path):
-        with open(traj_path) as f:
+        with open(traj_path, encoding="utf-8") as f:
             done = {json.loads(line)["question_id"] for line in f if line.strip()}
     if done and "db_memory" in args.mechanisms and args.memory_mode == "online":
         print(f"resuming with {len(done)} done; memory store on disk is reused", file=sys.stderr)
 
-    config = vars(args) | {"git_rev": git_rev(), "started": time.strftime("%Y-%m-%d %H:%M:%S"),
+    config = vars(args) | {"git_rev": git_rev(), "git_dirty": git_dirty(), "versions": lib_versions(),
+                           "started": time.strftime("%Y-%m-%d %H:%M:%S"),
                            "n_tasks": len(tasks)}
-    with open(os.path.join(args.out, "config.json"), "w") as f:
+    with open(os.path.join(args.out, "config.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(config, f, indent=2)
 
     by_db = OrderedDict()
@@ -120,7 +140,7 @@ def main(argv=None):
             rec["order_in_db"] = pos
             rec["mechanisms"] = args.mechanisms
             with write_lock:
-                with open(traj_path, "a") as f:
+                with open(traj_path, "a", encoding="utf-8", newline="\n") as f:
                     f.write(json.dumps(rec, default=str) + "\n")
                 counter["n"] += 1
                 print(f"[{counter['n']}/{len(tasks)}] {db_id} q{task['question_id']} "

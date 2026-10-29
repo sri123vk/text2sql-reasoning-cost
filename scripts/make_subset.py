@@ -23,8 +23,8 @@ def main():
     p.add_argument("--out", required=True)
     args = p.parse_args()
 
-    tasks = json.load(open(args.tasks))
-    parity = json.load(open(args.parity))
+    tasks = json.load(open(args.tasks, encoding="utf-8"))
+    parity = json.load(open(args.parity, encoding="utf-8"))
     ok = [t for t in tasks if parity.get(str(t["question_id"]), {}).get("status", "").startswith("match")]
     for t in ok:
         t["gold_sql_target"] = parity[str(t["question_id"])]["gold_sql_target"]
@@ -47,7 +47,7 @@ def main():
         design = set(t["question_id"] for t in rng.sample(ts, nd))
         for t in ts:
             t["split"] = "design" if t["question_id"] in design else "heldout"
-    json.dump(chosen, open(args.out, "w"), indent=1)
+    json.dump(chosen, open(args.out, "w", encoding="utf-8", newline="\n"), indent=1)
     print(f"{len(ok)}/{len(tasks)} pass parity; subset {len(chosen)} questions over {len(by_db)} dbs")
 
 

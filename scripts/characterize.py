@@ -34,7 +34,7 @@ def load(run):
     p = os.path.join(run, "scored.jsonl")
     if not os.path.exists(p):
         p = os.path.join(run, "trajectories.jsonl")
-    return [json.loads(line) for line in open(p)]
+    return [json.loads(line) for line in open(p, encoding="utf-8")]
 
 
 def label_step(step, prev_step, final_sql):
@@ -279,12 +279,12 @@ def main():
     summary, per_task = analyze(recs)
     out = os.path.join(args.run, "characterization")
     os.makedirs(out, exist_ok=True)
-    json.dump(summary, open(os.path.join(out, "summary.json"), "w"), indent=1)
-    with open(os.path.join(out, "per_task.jsonl"), "w") as f:
+    json.dump(summary, open(os.path.join(out, "summary.json"), "w", encoding="utf-8", newline="\n"), indent=1)
+    with open(os.path.join(out, "per_task.jsonl"), "w", encoding="utf-8", newline="\n") as f:
         for t in per_task:
             f.write(json.dumps(t, default=str) + "\n")
     md = to_markdown(summary)
-    open(os.path.join(out, "summary.md"), "w").write(md + "\n")
+    open(os.path.join(out, "summary.md"), "w", encoding="utf-8", newline="\n").write(md + "\n")
     if args.plots:
         plots(summary, per_task, out)
     print(md)

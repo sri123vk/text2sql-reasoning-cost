@@ -179,7 +179,7 @@ class DBMemory(Mechanism):
                 src = self._path(self.load_dir or self.store_dir, db_id)
                 facts = {}
                 if os.path.exists(src):
-                    with open(src) as f:
+                    with open(src, encoding="utf-8") as f:
                         facts = json.load(f)
                 self._stores[db_id] = facts
             return self._stores[db_id]
@@ -188,7 +188,7 @@ class DBMemory(Mechanism):
         if self.mode != "online":
             return
         with self._lock:
-            with open(self._path(self.store_dir, db_id), "w") as f:
+            with open(self._path(self.store_dir, db_id), "w", encoding="utf-8", newline="\n") as f:
                 json.dump(self._stores[db_id], f, indent=1)
 
     def _put(self, store, fid, kind, text, keys, qid):

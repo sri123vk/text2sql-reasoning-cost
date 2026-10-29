@@ -87,6 +87,6 @@ qs = [
 ]
 dev = [{"question_id": i, "db_id": d, "question": q, "evidence": e, "SQL": s, "difficulty": diff}
        for i, (d, q, e, s, diff) in enumerate(qs)]
-with open(os.path.join(out, "dev.json"), "w") as f:
+with open(os.path.join(out, "dev.json"), "w", encoding="utf-8", newline="\n") as f:
     json.dump(dev, f, indent=1)
 print(f"toy BIRD written to {out}: {len(dev)} questions")
