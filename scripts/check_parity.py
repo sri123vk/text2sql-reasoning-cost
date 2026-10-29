@@ -41,7 +41,7 @@ def main():
     p.add_argument("--workers", type=int, default=4)
     args = p.parse_args()
 
-    with open(args.tasks) as f:
+    with open(args.tasks, encoding="utf-8") as f:
         tasks = json.load(f)
     by_db = {}
     for t in tasks:
@@ -79,7 +79,7 @@ def main():
     with ThreadPoolExecutor(max_workers=args.workers) as ex:
         for part in ex.map(run_db, list(by_db)):
             results.update(part)
-    with open(args.out, "w") as f:
+    with open(args.out, "w", encoding="utf-8", newline="\n") as f:
         json.dump({str(k): v for k, v in results.items()}, f, indent=1)
     c = Counter(v["status"] for v in results.values())
     print(json.dumps(dict(c), indent=1))

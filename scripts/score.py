@@ -24,11 +24,11 @@ def main():
     p.add_argument("--timeout", type=float, default=120)
     args = p.parse_args()
 
-    parity = json.load(open(args.parity)) if args.parity else {}
-    recs = [json.loads(line) for line in open(os.path.join(args.run, "trajectories.jsonl"))]
+    parity = json.load(open(args.parity, encoding="utf-8")) if args.parity else {}
+    recs = [json.loads(line) for line in open(os.path.join(args.run, "trajectories.jsonl"), encoding="utf-8")]
     backends = {}
     n_ok = 0
-    with open(os.path.join(args.run, "scored.jsonl"), "w") as out:
+    with open(os.path.join(args.run, "scored.jsonl"), "w", encoding="utf-8", newline="\n") as out:
         for r in recs:
             db = r["db_id"]
             if db not in backends:

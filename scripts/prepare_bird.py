@@ -78,7 +78,7 @@ def main():
 
     import duckdb
 
-    with open(os.path.join(args.bird_dir, args.json)) as f:
+    with open(os.path.join(args.bird_dir, args.json), encoding="utf-8") as f:
         raw = json.load(f)
     tasks = []
     for i, r in enumerate(raw):
@@ -86,7 +86,7 @@ def main():
                       "question": r["question"], "evidence": r.get("evidence", ""),
                       "gold_sql": r.get("SQL") or r.get("query"), "difficulty": r.get("difficulty")})
     os.makedirs(os.path.join(args.out_dir, "duckdb"), exist_ok=True)
-    with open(os.path.join(args.out_dir, "tasks.json"), "w") as f:
+    with open(os.path.join(args.out_dir, "tasks.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(tasks, f, indent=1)
 
     have_ext = False
@@ -119,7 +119,7 @@ def main():
         log[db_id] = tl
         nv = sum(1 for x in tl if "all_varchar" in x["method"])
         print(f"{db_id}: {len(tables)} tables ({nv} as all-VARCHAR)", file=sys.stderr)
-    with open(os.path.join(args.out_dir, "prepare_log.json"), "w") as f:
+    with open(os.path.join(args.out_dir, "prepare_log.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(log, f, indent=1)
 
 

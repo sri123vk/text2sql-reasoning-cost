@@ -18,7 +18,7 @@ def per_task(run):
     if not os.path.exists(p):
         p = os.path.join(run, "trajectories.jsonl")
     out = {}
-    for line in open(p):
+    for line in open(p, encoding="utf-8"):
         r = json.loads(line)
         s = r["steps"]
         pt = sum(x["llm"]["prompt_tokens"] for x in s)
