@@ -16,6 +16,7 @@ import subprocess
 import sys
 import threading
 import time
+import traceback
 from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
 
@@ -121,13 +122,14 @@ def main(argv=None):
 
     if args.llm == "mock":
         from rr.mock import MockLLM
-        llm = MockLLM({t["question"]: t for t in tasks}, seed=args.seed)
+        llm = MockLLM({t["question"].strip(): t for t in tasks}, seed=args.seed)
     else:
         llm = OpenAICompatLLM(args.base_url, args.model, temperature=args.temperature,
                               max_tokens=args.max_tokens, seed=args.seed)
     mechs = build_mechanisms(args.mechanisms, args.out, args)
     write_lock = threading.Lock()
-    counter = {"n": len(done)}
+    counter = {"n": len(done), "errors": 0}
+    err_path = os.path.join(args.out, "errors.jsonl")
 
     def run_db(db_id, db_tasks):
         backend = open_backend(args.engine, db_path(args.engine, args.db_dir, db_id), threads=args.db_threads)
@@ -136,7 +138,17 @@ def main(argv=None):
         for pos, task in enumerate(db_tasks):
             if task["question_id"] in done:
                 continue
-            rec = agent.run(task)
+            try:
+                rec = agent.run(task)
+            except Exception as e:  # noqa: BLE001 - log and go on; not written, so a resume retries it
+                with write_lock:
+                    with open(err_path, "a", encoding="utf-8", newline="\n") as f:
+                        f.write(json.dumps({"question_id": task["question_id"], "db_id": db_id,
+                                            "order_in_db": pos, "error": repr(e),
+                                            "traceback": traceback.format_exc()}) + "\n")
+                    counter["errors"] += 1
+                print(f"HARNESS ERROR {db_id} q{task['question_id']}: {e!r}", file=sys.stderr)
+                continue
             rec["order_in_db"] = pos
             rec["mechanisms"] = args.mechanisms
             with write_lock:
@@ -151,6 +163,10 @@ def main(argv=None):
         for fu in futs:
             fu.result()
     print(f"wrote {traj_path}", file=sys.stderr)
+    if counter["errors"]:
+        print(f"WARNING: {counter['errors']} questions failed with harness errors, see {err_path}; "
+              "rerun the same command to retry them", file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":
