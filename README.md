@@ -77,6 +77,19 @@ python scripts/run_agent.py --tasks /tmp/toy/dev.json --db-dir /tmp/toy/dev_data
 python scripts/characterize.py --run /tmp/runs/mem --plots
 ```
 
+On Windows (tested with Python 3.13, duckdb 2.0.0; versions in `requirements.lock`):
+
+```bash
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.lock
+# use a real folder instead of /tmp, e.g. C:/scratch/toy; forward slashes work
+.venv\Scripts\python tests/make_toy_bird.py C:/scratch/toy
+.venv\Scripts\python scripts/prepare_bird.py --bird-dir C:/scratch/toy --out-dir C:/scratch/toydata
+```
+
+Build the `.duckdb` files with the same DuckDB version that reads them on
+CHTC; the storage format is version dependent.
+
 ## Running a condition
 
 Serve the model with vLLM, then run the harness:
