@@ -1,0 +1,758 @@
+{
+ "20": {
+  "db_id": "california_schools",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Conversion Error: Could not convert string 'K' to INT32 when casting from source column Low Grade\n\nLINE 1: ... T2 ON T1.CDSCode = T2.CDSCode WHERE T2.County = 'Amador' AND T1.`Low Grade` = 9 AND T1.`High Grade` = 12\n                                                                         ^",
+  "gold_sql": "SELECT COUNT(T1.`School Name`) FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.County = 'Amador' AND T1.`Low Grade` = 9 AND T1.`High Grade` = 12"
+ },
+ "37": {
+  "db_id": "california_schools",
+  "difficulty": "moderate",
+  "status": "mismatch",
+  "error": "",
+  "gold_sql": "SELECT T2.Street, T2.City, T2.State, T2.Zip FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode ORDER BY CAST(T1.NumGE1500 AS REAL) / T1.NumTstTakr ASC LIMIT 1"
+ },
+ "57": {
+  "db_id": "california_schools",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Parser Error: syntax error at or near \",\"\n\nLINE 1: ... ON T1.cds = T2.CDSCode ORDER BY T1.AvgScrWrite DESC LIMIT 332, 1\n                                                                         ^",
+  "gold_sql": "SELECT T2.Phone, T2.Ext FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode ORDER BY T1.AvgScrWrite DESC LIMIT 332, 1"
+ },
+ "68": {
+  "db_id": "california_schools",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT County FROM schools WHERE strftime('%Y', ClosedDate) BETWEEN '1980' AND '1989' AND StatusType = 'Closed' AND SOC = 11 GROUP BY County ORDER BY COUNT(School) DESC LIMIT 1"
+ },
+ "72": {
+  "db_id": "california_schools",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: Cannot mix values of type VARCHAR and INTEGER_LITERAL in BETWEEN clause - an explicit cast is required\n\nLINE 1: ... = 'SSS' AND T2.City = 'Fremont' AND T1.`Academic Year` BETWEEN 2014 AND 2015\n                                                                   ^^^^^^^^^^^^^^^^^^^^^",
+  "gold_sql": "SELECT T1.`Enrollment (Ages 5-17)` FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.EdOpsCode = 'SSS' AND T2.City = 'Fremont' AND T1.`Academic Year` BETWEEN 2014 AND 2015"
+ },
+ "76": {
+  "db_id": "california_schools",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Conversion Error: Could not convert string 'K' to INT32 when casting from source column Low Grade\n\nLINE 1: ... Status` = 'Lunch Provision 2' AND T2.County = 'Merced' AND T1.`Low Grade` = 9 AND T1.`High Grade` = 12 AND T2.EILCode...\n                                                                    ",
+  "gold_sql": "SELECT T2.City FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T1.`NSLP Provision Status` = 'Lunch Provision 2' AND T2.County = 'Merced' AND T1.`Low Grade` = 9 AND T1.`High Grade` = 12 AND T2.EILCode = 'HS'"
+ },
+ "163": {
+  "db_id": "financial",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: column \"A2\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"A2\") if the exact value of \"A2\" is not important.\n\nLINE 1: SELECT T1.A2 FROM District AS T1 INNER JOIN Account AS T2 ON T1...\n               ^^",
+  "gold_sql": "SELECT T1.A2 FROM District AS T1 INNER JOIN Account AS T2 ON T1.District_id = T2.District_id INNER JOIN Loan AS T3 ON T2.Account_id = T3.Account_id WHERE T3.status = 'A' GROUP BY T1.District_id ORDER BY COUNT(T2.Account_id) DESC LIMIT 1"
+ },
+ "194": {
+  "db_id": "financial",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT T1.client_id, STRFTIME('%Y', CURRENT_TIMESTAMP) - STRFTIME('%Y', T3.birth_date) FROM disp AS T1 INNER JOIN card AS T2 ON T2.disp_id = T1.disp_id INNER JOIN client AS T3 ON T1.client_id = T3.client_id WHERE T2.type = 'gold' AND T1.type = 'OWNER'"
+ },
+ "212": {
+  "db_id": "toxicology",
+  "difficulty": "challenging",
+  "status": "mismatch",
+  "error": "",
+  "gold_sql": "SELECT T.element FROM (SELECT T1.element, COUNT(DISTINCT T1.molecule_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.label = '-' GROUP BY T1.element ORDER BY COUNT(DISTINCT T1.molecule_id) ASC LIMIT 1) t"
+ },
+ "309": {
+  "db_id": "toxicology",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Binder Error: column \"molecule_id\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"molecule_id\") if the exact value of \"molecule_id\" is not important.\n\nLINE 1: SELECT T1.atom_id, COUNT(DISTINCT T2.bond_type),T1.molecu",
+  "gold_sql": "SELECT T1.atom_id, COUNT(DISTINCT T2.bond_type),T1.molecule_id FROM atom AS T1 INNER JOIN bond AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.molecule_id = 'TR000' GROUP BY T1.atom_id, T2.bond_type"
+ },
+ "317": {
+  "db_id": "toxicology",
+  "difficulty": "moderate",
+  "status": "mismatch",
+  "error": "",
+  "gold_sql": "SELECT COUNT(CASE WHEN T2.label = '+' AND T1.element = 'cl' THEN T2.molecule_id ELSE NULL END) * 100 / COUNT(T2.molecule_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id"
+ },
+ "350": {
+  "db_id": "card_games",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Conversion Error: Could not convert string 'jf59sb' to INT32 when casting from source column number\n\nLINE 1: ... AS T2 ON T1.uuid = T2.uuid WHERE T1.name = 'Annul' AND T1.number = 29\n                                                                   ^^^^^^^^^",
+  "gold_sql": "SELECT T2.language FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T1.uuid = T2.uuid WHERE T1.name = 'Annul' AND T1.number = 29"
+ },
+ "372": {
+  "db_id": "card_games",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Conversion Error: Could not convert string '*' to INT32 when casting from source column toughness\n\nLINE 1: SELECT COUNT(id) FROM cards WHERE toughness = 99\n                                          ^^^^^^^^^",
+  "gold_sql": "SELECT COUNT(id) FROM cards WHERE toughness = 99"
+ },
+ "380": {
+  "db_id": "card_games",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Conversion Error: Could not convert string 'future' to INT32 when casting from source column frameVersion\n\nLINE 1: SELECT edhrecRank FROM cards WHERE frameVersion = 2015\n                                           ^^^^^^^^^^^^",
+  "gold_sql": "SELECT edhrecRank FROM cards WHERE frameVersion = 2015"
+ },
+ "388": {
+  "db_id": "card_games",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Invalid Input Error: More than one row returned by a subquery used as an expression - scalar subqueries can only return a single row.\n\nUse \"SET scalar_subquery_error_on_multiple_rows=false\" to revert to previous behavior of returning a random row.",
+  "gold_sql": "SELECT id, language FROM set_translations WHERE id = ( SELECT id FROM cards WHERE convertedManaCost = 5 ) AND setCode = '10E'"
+ },
+ "392": {
+  "db_id": "card_games",
+  "difficulty": "simple",
+  "status": "mismatch",
+  "error": "",
+  "gold_sql": "SELECT DISTINCT T1.name FROM cards AS T1 INNER JOIN rulings AS T2 ON T1.uuid = T2.uuid WHERE T1.rarity = 'uncommon' ORDER BY T2.date ASC LIMIT 3"
+ },
+ "397": {
+  "db_id": "card_games",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Conversion Error: Could not convert string 'future' to INT32 when casting from source column frameVersion\n\nLINE 1: ... availability = 'mtgo,paper' AND borderColor = 'black' AND frameVersion = 2003 AND layout = 'normal'\n                                                                      ^^^^^^^^^^^",
+  "gold_sql": "SELECT manaCost FROM cards WHERE availability = 'mtgo,paper' AND borderColor = 'black' AND frameVersion = 2003 AND layout = 'normal'"
+ },
+ "411": {
+  "db_id": "card_games",
+  "difficulty": "simple",
+  "status": "mismatch",
+  "error": "",
+  "gold_sql": "SELECT DISTINCT T1.artist FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T1.uuid = T2.uuid WHERE T2.flavorText LIKE '%DAS perfekte Gegenmittel zu einer dichten Formation%'"
+ },
+ "432": {
+  "db_id": "card_games",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: column \"id\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"id\") if the exact value of \"id\" is not important.\n\nLINE 1: SELECT T1.id FROM sets AS T1 INNER JOIN set_translations AS T2...\n               ^^^",
+  "gold_sql": "SELECT T1.id FROM sets AS T1 INNER JOIN set_translations AS T2 ON T1.code = T2.setCode WHERE T2.language = 'Russian' GROUP BY T1.baseSetSize ORDER BY T1.baseSetSize DESC LIMIT 1"
+ },
+ "446": {
+  "db_id": "card_games",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: column \"name\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"name\") if the exact value of \"name\" is not important.\n\nLINE 1: ... = 10 THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(T1.id), T1.name FROM cards ",
+  "gold_sql": "SELECT CAST(SUM(CASE WHEN T1.convertedManaCost = 10 THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(T1.id), T1.name FROM cards AS T1 INNER JOIN sets AS T2 ON T2.code = T1.setCode WHERE T1.name = 'Abyssal Horror'"
+ },
+ "461": {
+  "db_id": "card_games",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Conversion Error: Could not convert string 'future' to INT32 when casting from source column frameVersion\n\nLINE 1: SELECT name FROM cards WHERE frameVersion = 2003 ORDER BY convertedManaCost DESC LIMIT 3\n                                     ^^^^^^^^^^^^",
+  "gold_sql": "SELECT name FROM cards WHERE frameVersion = 2003 ORDER BY convertedManaCost DESC LIMIT 3"
+ },
+ "492": {
+  "db_id": "card_games",
+  "difficulty": "simple",
+  "status": "mismatch",
+  "error": "",
+  "gold_sql": "SELECT type FROM sets WHERE name LIKE '%FROM the Vault: Lore%'"
+ },
+ "514": {
+  "db_id": "card_games",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Parser Error: syntax error at or near \",\"\n\nLINE 1: ...ties WHERE format = 'duel' ) ORDER BY manaCost DESC LIMIT 0, 10\n                                                                      ^",
+  "gold_sql": "SELECT DISTINCT name FROM cards WHERE uuid IN ( SELECT uuid FROM legalities WHERE format = 'duel' ) ORDER BY manaCost DESC LIMIT 0, 10"
+ },
+ "518": {
+  "db_id": "card_games",
+  "difficulty": "moderate",
+  "status": "sqlite_error",
+  "error": "Query timed out after 120s",
+  "gold_sql": "WITH MaxBanned AS (SELECT format, COUNT(*) AS count_banned FROM legalities WHERE status = 'Banned' GROUP BY format ORDER BY COUNT(*) DESC LIMIT 1) SELECT T2.format, T1.name FROM cards AS T1 INNER JOIN legalities AS T2 ON T2.uuid = T1.uuid INNER JOIN MaxBanned MB ON MB.format = T2.format WHERE T2.status = 'Banned'"
+ },
+ "520": {
+  "db_id": "card_games",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: column \"format\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"format\") if the exact value of \"format\" is not important.\n\nLINE 1: SELECT T1.artist, T2.format FROM cards AS T1 INNER JOIN legalities AS T2",
+  "gold_sql": "SELECT T1.artist, T2.format FROM cards AS T1 INNER JOIN legalities AS T2 ON T2.uuid = T1.uuid GROUP BY T1.artist ORDER BY COUNT(T1.id) ASC LIMIT 1"
+ },
+ "523": {
+  "db_id": "card_games",
+  "difficulty": "challenging",
+  "status": "target_error",
+  "error": "Binder Error: column \"language\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"language\") if the exact value of \"language\" is not important.\n\nLINE 1: SELECT (CAST(SUM(T1.id) AS REAL) / COUNT(T1.id)) / 4, T2.language ",
+  "gold_sql": "SELECT (CAST(SUM(T1.id) AS REAL) / COUNT(T1.id)) / 4, T2.language FROM sets AS T1 INNER JOIN set_translations AS T2 ON T1.id = T2.id WHERE T1.releaseDate BETWEEN '2012-01-01' AND '2015-12-31' GROUP BY T1.releaseDate ORDER BY COUNT(T2.language) DESC LIMIT 1"
+ },
+ "580": {
+  "db_id": "codebase_community",
+  "difficulty": "simple",
+  "status": "mismatch",
+  "error": "",
+  "gold_sql": "SELECT T1.DisplayName FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId WHERE T2.Name = 'Necromancer' LIMIT 10"
+ },
+ "585": {
+  "db_id": "codebase_community",
+  "difficulty": "simple",
+  "status": "mismatch",
+  "error": "",
+  "gold_sql": "SELECT SUM(T2.BountyAmount) FROM posts AS T1 INNER JOIN votes AS T2 ON T1.Id = T2.PostId WHERE T1.Title LIKE '%data%'"
+ },
+ "596": {
+  "db_id": "codebase_community",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Binder Error: column \"Name\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"Name\") if the exact value of \"Name\" is not important.\n\nLINE 1: SELECT Name FROM badges AS T1 INNER JOIN comments AS T2 ON T1.UserId...\n      ",
+  "gold_sql": "SELECT Name FROM badges AS T1 INNER JOIN comments AS T2 ON T1.UserId = t2.UserId GROUP BY T2.UserId ORDER BY COUNT(T2.UserId) DESC LIMIT 1"
+ },
+ "692": {
+  "db_id": "codebase_community",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: No function matches the given name and argument types '-(VARCHAR, VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\t\"-\"(x TINYINT, /) -> TINYINT\n\t\"-\"(\"left\" TINYINT, \"right\" TINYINT, /) -> TINYINT\n\t\"-\"(x SMALLINT, /) -> SMALLINT\n\t\"-\"(\"left\" SMALLINT, \"right\" ",
+  "gold_sql": "SELECT T1.Date - T2.CreationDate FROM badges AS T1 INNER JOIN users AS T2 ON T1.UserId = T2.Id WHERE T2.DisplayName = 'Zolomon'"
+ },
+ "693": {
+  "db_id": "codebase_community",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Binder Error: column \"CreationDate\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"CreationDate\") if the exact value of \"CreationDate\" is not important.\n\nLINE 1: ... INNER JOIN comments AS T3 ON T3.PostId = T2.Id ORD",
+  "gold_sql": "SELECT COUNT(T2.Id) FROM users AS T1 INNER JOIN posts AS T2 ON T1.Id = T2.OwnerUserId INNER JOIN comments AS T3 ON T3.PostId = T2.Id ORDER BY T1.CreationDate DESC LIMIT 1"
+ },
+ "701": {
+  "db_id": "codebase_community",
+  "difficulty": "challenging",
+  "status": "sqlite_error",
+  "error": "Query timed out after 120s",
+  "gold_sql": "SELECT CAST(SUM(CASE WHEN T2.Score > 50 THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(T1.Id) FROM users T1 INNER JOIN posts T2 ON T1.Id = T2.OwnerUserId INNER JOIN ( SELECT MAX(Reputation) AS max_reputation FROM users ) T3 ON T1.Reputation = T3.max_reputation"
+ },
+ "706": {
+  "db_id": "codebase_community",
+  "difficulty": "simple",
+  "status": "mismatch",
+  "error": "",
+  "gold_sql": "SELECT T1.Text FROM comments AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.Id WHERE T2.Title LIKE '%linear regression%'"
+ },
+ "847": {
+  "db_id": "formula_1",
+  "difficulty": "simple",
+  "status": "mismatch",
+  "error": "",
+  "gold_sql": "SELECT T2.surname FROM qualifying AS T1 INNER JOIN drivers AS T2 ON T2.driverId = T1.driverId WHERE T1.raceId = 19 ORDER BY T1.q2 ASC LIMIT 1"
+ },
+ "880": {
+  "db_id": "formula_1",
+  "difficulty": "challenging",
+  "status": "target_error",
+  "error": "Catalog Error: Scalar Function with name iif does not exist!\nDid you mean \"isinf\"?\n\nLINE 1: SELECT (SUM(IIF(T2.raceId = 853, T2.fastestLapSpeed, 0)) - SUM(IIF(T2...\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+  "gold_sql": "SELECT (SUM(IIF(T2.raceId = 853, T2.fastestLapSpeed, 0)) - SUM(IIF(T2.raceId = 854, T2.fastestLapSpeed, 0))) * 100 / SUM(IIF(T2.raceId = 853, T2.fastestLapSpeed, 0)) FROM drivers AS T1 INNER JOIN results AS T2 ON T2.driverId = T1.driverId WHERE T1.forename = 'Paul' AND T1.surname = 'di Resta'"
+ },
+ "898": {
+  "db_id": "formula_1",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT STRFTIME('%Y', CURRENT_TIMESTAMP) - STRFTIME('%Y', dob), forename , surname FROM drivers WHERE nationality = 'Japanese' ORDER BY dob DESC LIMIT 1"
+ },
+ "960": {
+  "db_id": "formula_1",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: No function matches the given name and argument types 'avg(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tavg(x DECIMAL) -> DECIMAL\n\tavg(x SMALLINT, /) -> DOUBLE\n\tavg(x INTEGER, /) -> DOUBLE\n\tavg(x BIGINT, /) -> DOUBLE\n\tavg(x HUGEINT, /) -> DOUBLE\n\tavg(x I",
+  "gold_sql": "SELECT AVG(T1.fastestLapSpeed) FROM results AS T1 INNER JOIN races AS T2 on T1.raceId = T2.raceId WHERE T2.year = 2009 AND T2.name = 'Spanish Grand Prix'"
+ },
+ "963": {
+  "db_id": "formula_1",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Conversion Error: Could not convert string '1:' to INT32\n\nLINE 1: ....driverId = T2.driverId WHERE T1.nationality = 'French' AND (CAST(SUBSTR(T2.time, 1, 2) AS INTEGER) * 60 + CAST(SUBSTR...\n                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+  "gold_sql": "SELECT COUNT(T1.driverId) FROM drivers AS T1 INNER JOIN lapTimes AS T2 on T1.driverId = T2.driverId WHERE T1.nationality = 'French' AND (CAST(SUBSTR(T2.time, 1, 2) AS INTEGER) * 60 + CAST(SUBSTR(T2.time, 4, 2) AS INTEGER) + CAST(SUBSTR(T2.time, 7, 2) AS REAL) / 1000) < 120"
+ },
+ "967": {
+  "db_id": "formula_1",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Catalog Error: Scalar Function with name julianday does not exist!\nDid you mean \"julian\"?\n\nLINE 1: ...(*) FROM ( SELECT T1.nationality FROM drivers AS T1 ORDER BY JULIANDAY(T1.dob) DESC LIMIT 3) AS T3 WHERE T3.nationality...\n                                                                        ^^^",
+  "gold_sql": "SELECT COUNT(*) FROM ( SELECT T1.nationality FROM drivers AS T1 ORDER BY JULIANDAY(T1.dob) DESC LIMIT 3) AS T3 WHERE T3.nationality = 'Dutch'"
+ },
+ "971": {
+  "db_id": "formula_1",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Catalog Error: Scalar Function with name julianday does not exist!\nDid you mean \"julian\"?\n\nLINE 1: ... driverRef FROM drivers WHERE nationality = 'German' ORDER BY JULIANDAY(dob) ASC LIMIT 1\n                                                                         ^^^^^^^^^^^^^^",
+  "gold_sql": "SELECT driverRef FROM drivers WHERE nationality = 'German' ORDER BY JULIANDAY(dob) ASC LIMIT 1"
+ },
+ "987": {
+  "db_id": "formula_1",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Binder Error: No function matches the given name and argument types 'avg(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tavg(x DECIMAL) -> DECIMAL\n\tavg(x SMALLINT, /) -> DOUBLE\n\tavg(x INTEGER, /) -> DOUBLE\n\tavg(x BIGINT, /) -> DOUBLE\n\tavg(x HUGEINT, /) -> DOUBLE\n\tavg(x I",
+  "gold_sql": "SELECT AVG(T1.fastestLapTime) FROM results AS T1 INNER JOIN races AS T2 on T1.raceId = T2.raceId WHERE T1.rank < 11 AND T2.year = 2006 AND T2.name = 'United States Grand Prix'"
+ },
+ "988": {
+  "db_id": "formula_1",
+  "difficulty": "challenging",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT T2.forename, T2.surname FROM pitStops AS T1 INNER JOIN drivers AS T2 on T1.driverId = T2.driverId WHERE T2.nationality = 'German' AND STRFTIME('%Y', T2.dob) BETWEEN '1980' AND '1985' GROUP BY T2.forename, T2.surname ORDER BY AVG(T1.duration) LIMIT 3"
+ },
+ "994": {
+  "db_id": "formula_1",
+  "difficulty": "challenging",
+  "status": "target_error",
+  "error": "Binder Error: column \"nationality\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"nationality\") if the exact value of \"nationality\" is not important.\n\nLINE 1: SELECT SUM(T1.points), T2.name, T2.nationality FROM const",
+  "gold_sql": "SELECT SUM(T1.points), T2.name, T2.nationality FROM constructorResults AS T1 INNER JOIN constructors AS T2 ON T1.constructorId = T2.constructorId INNER JOIN races AS T3 ON T3.raceid = T1.raceid WHERE T3.name = 'Monaco Grand Prix' AND T3.year BETWEEN 1980 AND 2010 GROUP BY T2.name ORDER BY SUM(T1.points) DESC LIMIT 1"
+ },
+ "1002": {
+  "db_id": "formula_1",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Catalog Error: Scalar Function with name julianday does not exist!\nDid you mean \"julian\"?\n\nLINE 1: ... INNER JOIN races AS T3 on T2.raceId = T3.raceId ORDER BY JULIANDAY(T1.dob) DESC LIMIT 1\n                                                                     ^^^^^^^^^^^^^^^^^",
+  "gold_sql": "SELECT T1.forename, T1.surname, T1.nationality, T3.name FROM drivers AS T1 INNER JOIN driverStandings AS T2 on T1.driverId = T2.driverId INNER JOIN races AS T3 on T2.raceId = T3.raceId ORDER BY JULIANDAY(T1.dob) DESC LIMIT 1"
+ },
+ "1004": {
+  "db_id": "formula_1",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Binder Error: column \"forename\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"forename\") if the exact value of \"forename\" is not important.\n\nLINE 1: SELECT SUM(T1.wins),T2.forename, T2.surname FROM driverStandings A",
+  "gold_sql": "SELECT SUM(T1.wins),T2.forename, T2.surname FROM driverStandings AS T1 INNER JOIN drivers AS T2 on T1.driverId = T2.driverId ORDER BY T2.dob ASC LIMIT 1"
+ },
+ "1006": {
+  "db_id": "formula_1",
+  "difficulty": "challenging",
+  "status": "target_error",
+  "error": "Binder Error: No function matches the given name and argument types '*(INTEGER_LITERAL, BOOLEAN)'. You might need to add explicit type casts.\n\tCandidate functions:\n\t\"*\"(\"left\" TINYINT, \"right\" TINYINT, /) -> TINYINT\n\t\"*\"(\"left\" SMALLINT, \"right\" SMALLINT, /) -> SMALLINT\n\t\"*\"(\"left\" INTEGER, \"right\" ",
+  "gold_sql": "SELECT time FROM lapTimes ORDER BY (CASE WHEN INSTR(time, ':') <> INSTR(SUBSTR(time, INSTR(time, ':') + 1), ':') + INSTR(time, ':') THEN CAST(SUBSTR(time, 1, INSTR(time, ':') - 1) AS REAL) * 3600 ELSE 0 END) + (CAST(SUBSTR(time, INSTR(time, ':') - 2 * (INSTR(time, ':') = INSTR(SUBSTR(time, INSTR(time, ':') + 1), ':') + INSTR(time, ':')), INSTR(time, ':') - 1) AS REAL) * 60) + (CAST(SUBSTR(time, INSTR(time, ':') + 1, INSTR(time, '.') - INSTR(time, ':') - 1) AS REAL)) + (CAST(SUBSTR(time, INSTR(time, '.') + 1) AS REAL) / 1000) ASC LIMIT 1"
+ },
+ "1011": {
+  "db_id": "formula_1",
+  "difficulty": "challenging",
+  "status": "target_error",
+  "error": "Conversion Error: Could not convert string '05:07' to FLOAT\n\nLINE 1: ... ':') + 1, INSTR(time, '.') - INSTR(time, ':') - 1) <> '' THEN CAST(SUBSTR(time, INSTR(time, ':') + 1, INSTR(time, '.'...\n                                                                          ^",
+  "gold_sql": "WITH lap_times_in_seconds AS (SELECT driverId, (CASE WHEN SUBSTR(time, 1, INSTR(time, ':') - 1) <> '' THEN CAST(SUBSTR(time, 1, INSTR(time, ':') - 1) AS REAL) * 60 ELSE 0 END + CASE WHEN SUBSTR(time, INSTR(time, ':') + 1, INSTR(time, '.') - INSTR(time, ':') - 1) <> '' THEN CAST(SUBSTR(time, INSTR(time, ':') + 1, INSTR(time, '.') - INSTR(time, ':') - 1) AS REAL) ELSE 0 END + CASE WHEN SUBSTR(time, INSTR(time, '.') + 1) <> '' THEN CAST(SUBSTR(time, INSTR(time, '.') + 1) AS REAL) / 1000 ELSE 0 END) AS time_in_seconds FROM lapTimes) SELECT T2.forename, T2.surname, T1.driverId FROM (SELECT driverId, MIN(time_in_seconds) AS min_time_in_seconds FROM lap_times_in_seconds GROUP BY driverId) AS T1 INNER JOIN drivers AS T2 ON T1.driverId = T2.driverId ORDER BY T1.min_time_in_seconds ASC LIMIT 20"
+ },
+ "1024": {
+  "db_id": "european_football_2",
+  "difficulty": "simple",
+  "status": "mismatch",
+  "error": "",
+  "gold_sql": "SELECT id FROM Player_Attributes ORDER BY crossing DESC LIMIT 5"
+ },
+ "1026": {
+  "db_id": "european_football_2",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: column \"team_long_name\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"team_long_name\") if the exact value of \"team_long_name\" is not important.\n\nLINE 1: SELECT teamDetails.team_long_name FROM Match AS ",
+  "gold_sql": "SELECT teamDetails.team_long_name FROM Match AS matchData INNER JOIN Team AS teamDetails ON matchData.home_team_api_id = teamDetails.team_api_id WHERE matchData.season = '2015/2016' AND matchData.home_team_goal - matchData.away_team_goal < 0 GROUP BY matchData.home_team_api_id ORDER BY COUNT(*) ASC LIMIT 1"
+ },
+ "1027": {
+  "db_id": "european_football_2",
+  "difficulty": "simple",
+  "status": "mismatch",
+  "error": "",
+  "gold_sql": "SELECT t2.player_name FROM Player_Attributes AS t1 INNER JOIN Player AS t2 ON t1.id = t2.id ORDER BY t1.penalties DESC LIMIT 10"
+ },
+ "1028": {
+  "db_id": "european_football_2",
+  "difficulty": "challenging",
+  "status": "target_error",
+  "error": "Binder Error: column \"team_long_name\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"team_long_name\") if the exact value of \"team_long_name\" is not important.\n\nLINE 1: SELECT teamInfo.team_long_name FROM League AS le",
+  "gold_sql": "SELECT teamInfo.team_long_name FROM League AS leagueData INNER JOIN Match AS matchData ON leagueData.id = matchData.league_id INNER JOIN Team AS teamInfo ON matchData.away_team_api_id = teamInfo.team_api_id WHERE leagueData.name = 'Scotland Premier League' AND matchData.season = '2009/2010' AND matchData.away_team_goal - matchData.home_team_goal > 0 GROUP BY matchData.away_team_api_id ORDER BY COUNT(*) DESC LIMIT 1"
+ },
+ "1031": {
+  "db_id": "european_football_2",
+  "difficulty": "challenging",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT DISTINCT DATETIME() - T2.birthday age FROM Player_Attributes AS t1 INNER JOIN Player AS t2 ON t1.player_api_id = t2.player_api_id WHERE STRFTIME('%Y',t1.`date`) >= '2013' AND STRFTIME('%Y',t1.`date`) <= '2015' AND t1.sprint_speed >= 97"
+ },
+ "1032": {
+  "db_id": "european_football_2",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: column \"league_id\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"league_id\") if the exact value of \"league_id\" is not important.\n\nLINE 1: ...ELECT t2.name, t1.max_count FROM League AS t2 JOIN (SELECT l",
+  "gold_sql": "SELECT t2.name, t1.max_count FROM League AS t2 JOIN (SELECT league_id, MAX(cnt) AS max_count FROM (SELECT league_id, COUNT(id) AS cnt FROM Match GROUP BY league_id) AS subquery) AS t1 ON t1.league_id = t2.id"
+ },
+ "1040": {
+  "db_id": "european_football_2",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: column \"player_name\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"player_name\") if the exact value of \"player_name\" is not important.\n\nLINE 1: SELECT t1.player_name FROM Player AS t1 INNER JOIN Player",
+  "gold_sql": "SELECT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.height > 180 GROUP BY t1.id ORDER BY CAST(SUM(t2.heading_accuracy) AS REAL) / COUNT(t2.`player_fifa_api_id`) DESC LIMIT 10"
+ },
+ "1093": {
+  "db_id": "european_football_2",
+  "difficulty": "moderate",
+  "status": "mismatch",
+  "error": "",
+  "gold_sql": "SELECT SUM(t2.overall_rating) / COUNT(t1.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE SUBSTR(t1.birthday, 1, 4) < '1986'"
+ },
+ "1118": {
+  "db_id": "european_football_2",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Catalog Error: Scalar Function with name julianday does not exist!\nDid you mean \"julian\"?\n\nLINE 1: SELECT player_name FROM Player WHERE CAST((JULIANDAY('now') - JULIANDAY(birthday)) AS REAL) / 365 ...\n                                                   ^^^^^^^^^^^^^^^^",
+  "gold_sql": "SELECT player_name FROM Player WHERE CAST((JULIANDAY('now') - JULIANDAY(birthday)) AS REAL) / 365 >= 35"
+ },
+ "1121": {
+  "db_id": "european_football_2",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Catalog Error: Scalar Function with name datetime does not exist!\nDid you mean \"datediff\"?\n\nLINE 1: ... JOIN match AS t2 ON t1.player_api_id = t2.away_player_1 WHERE datetime(CURRENT_TIMESTAMP, 'localtime') - datetime(T1.birt...\n                                                                       ",
+  "gold_sql": "SELECT SUM(t2.home_team_goal) FROM Player AS t1 INNER JOIN match AS t2 ON t1.player_api_id = t2.away_player_1 WHERE datetime(CURRENT_TIMESTAMP, 'localtime') - datetime(T1.birthday) < 31"
+ },
+ "1123": {
+  "db_id": "european_football_2",
+  "difficulty": "simple",
+  "status": "mismatch",
+  "error": "",
+  "gold_sql": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id ORDER BY t2.potential DESC LIMIT 1"
+ },
+ "1156": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT DISTINCT T1.ID, STRFTIME('%Y', CURRENT_TIMESTAMP) - STRFTIME('%Y', T1.Birthday) FROM Patient AS T1 INNER JOIN Examination AS T2 ON T1.ID = T2.ID WHERE T2.RVVT = '+'"
+ },
+ "1161": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "challenging",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT AVG(T2.`aCL IgG`) FROM Patient AS T1 INNER JOIN Examination AS T2 ON T1.ID = T2.ID WHERE STRFTIME('%Y', CURRENT_TIMESTAMP) - STRFTIME('%Y', T1.Birthday) >= 50 AND T1.Admission = '+'"
+ },
+ "1163": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT MIN(STRFTIME('%Y', `First Date`) - STRFTIME('%Y', Birthday)) FROM Patient"
+ },
+ "1165": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT STRFTIME('%Y', MAX(T1.Birthday)) - STRFTIME('%Y', MIN(T1.Birthday)) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.TG >= 200"
+ },
+ "1168": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "challenging",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT T1.Date, STRFTIME('%Y', T2.`First Date`) - STRFTIME('%Y', T2.Birthday),T2.Birthday FROM Laboratory AS T1 INNER JOIN Patient AS T2 ON T1.ID = T2.ID WHERE T2.Diagnosis = 'SJS' AND T2.Birthday IS NOT NULL ORDER BY T2.Birthday ASC LIMIT 1"
+ },
+ "1170": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT COUNT(DISTINCT T1.ID) FROM Patient AS T1 INNER JOIN Examination AS T2 ON T1.ID = T2.ID WHERE T1.Admission = '+' AND STRFTIME('%Y', T2.`Examination Date`) - STRFTIME('%Y', T1.`First Date`) >= 1"
+ },
+ "1171": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "challenging",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT COUNT(T1.ID) FROM Patient AS T1 INNER JOIN Examination AS T2 ON T1.ID = T2.ID WHERE STRFTIME('%Y', T2.`Examination Date`) BETWEEN '1990' AND '1993' AND STRFTIME('%Y', T2.`Examination Date`) - STRFTIME('%Y', T1.Birthday) < 18"
+ },
+ "1174": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT AVG('1999'  - STRFTIME('%Y', T2.Birthday)) FROM Laboratory AS T1 INNER JOIN Patient AS T2 ON T1.ID = T2.ID WHERE T1.Date BETWEEN '1991-10-01' AND '1991-10-30'"
+ },
+ "1175": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT STRFTIME('%Y', T2.Date) - STRFTIME('%Y', T1.Birthday), T1.Diagnosis FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID ORDER BY T2.HGB DESC LIMIT 1"
+ },
+ "1181": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT STRFTIME('%Y', T2.Date) - STRFTIME('%Y', T1.Birthday) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.UA = 8.4 AND T2.Date = '1991-10-21'"
+ },
+ "1190": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "challenging",
+  "status": "target_error",
+  "error": "Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required\n\nLINE 1: ... ELSE 0 END) AS REAL) * 100 / COUNT(ID) FROM Laboratory WHERE `U-PRO` > 0 AND `U-PRO` < 30\n                                                                         ^^^^^^^^^^^",
+  "gold_sql": "SELECT CAST(SUM(CASE WHEN UA <= 6.5 THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(ID) FROM Laboratory WHERE `U-PRO` > 0 AND `U-PRO` < 30"
+ },
+ "1204": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT STRFTIME('%d', T3.`Examination Date`) - STRFTIME('%d', T1.`First Date`) FROM Patient AS T1 INNER JOIN Examination AS T3 ON T1.ID = T3.ID WHERE T1.ID = 821298"
+ },
+ "1211": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT DISTINCT T1.ID, STRFTIME('%Y', CURRENT_TIMESTAMP) - STRFTIME('%Y', T1.Birthday) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.LDH > 600 AND T2.LDH < 800"
+ },
+ "1227": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT AVG(STRFTIME('%Y', date('NOW')) - STRFTIME('%Y', T1.Birthday)) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.`T-CHO` >= 250 AND T1.SEX = 'M'"
+ },
+ "1229": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT COUNT(DISTINCT T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.TG >= 200 AND STRFTIME('%Y', CURRENT_TIMESTAMP) - STRFTIME('%Y', T1.Birthday) > 50"
+ },
+ "1232": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "challenging",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT DISTINCT T1.ID, T1.SEX , STRFTIME('%Y', CURRENT_TIMESTAMP) - STRFTIME('%Y', T1.Birthday) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.GLU >= 180 AND T2.`T-CHO` < 250"
+ },
+ "1234": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: column \"Birthday\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"Birthday\") if the exact value of \"Birthday\" is not important.\n\nLINE 1: SELECT DISTINCT T1.ID, T1.SEX, T1.Birthday FROM Patient AS T1 INNE",
+  "gold_sql": "SELECT DISTINCT T1.ID, T1.SEX, T1.Birthday FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.WBC <= 3.5 OR T2.WBC >= 9.0 GROUP BY T1.SEX,T1.ID ORDER BY T1.Birthday ASC"
+ },
+ "1235": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT DISTINCT T1.Diagnosis, T1.ID , STRFTIME('%Y', CURRENT_TIMESTAMP) -STRFTIME('%Y', T1.Birthday) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.RBC < 3.5"
+ },
+ "1236": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "challenging",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT DISTINCT T1.ID, T1.Admission FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T1.SEX = 'F' AND (T2.RBC <= 3.5 OR T2.RBC >= 6.0) AND STRFTIME('%Y', CURRENT_TIMESTAMP) - STRFTIME('%Y', T1.Birthday) >= 50"
+ },
+ "1239": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "challenging",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT DISTINCT T1.ID, STRFTIME('%Y', CURRENT_TIMESTAMP) - STRFTIME('%Y', T1.Birthday) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T1.ID IN ( SELECT ID FROM Laboratory WHERE HCT >= 52 GROUP BY ID HAVING COUNT(ID) >= 2 )"
+ },
+ "1242": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "challenging",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT DISTINCT T1.ID FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.PLT BETWEEN 100 AND 400 AND STRFTIME('%Y', T2.Date) - STRFTIME('%Y', T1.Birthday) < 50 AND STRFTIME('%Y', T2.Date) = '1984'"
+ },
+ "1243": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "challenging",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT CAST(SUM(CASE WHEN T2.PT >= 14 AND T1.SEX = 'F' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE STRFTIME('%Y', CURRENT_TIMESTAMP) - STRFTIME('%Y', T1.Birthday) > 55"
+ },
+ "1249": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required\n\nLINE 1: ... AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.`U-PRO` >= 30\n                                                                     ^^^^^^^^^^^^^^^^",
+  "gold_sql": "SELECT T1.Diagnosis FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.`U-PRO` >= 30"
+ },
+ "1250": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required\n\nLINE 1: ... AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.`U-PRO` > 0 AND T2.`U-PRO` < 30 AND T1.Diagnosis = 'SLE'\n                                                              ",
+  "gold_sql": "SELECT DISTINCT T1.ID FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.`U-PRO` > 0 AND T2.`U-PRO` < 30 AND T1.Diagnosis = 'SLE'"
+ },
+ "1257": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "challenging",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT COUNT(DISTINCT T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.CRE >= 1.5 AND STRFTIME('%Y', Date('now')) - STRFTIME('%Y', T1.Birthday) < 70"
+ },
+ "1260": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Binder Error: Could not choose a best candidate function for the function call \"strftime(STRING_LITERAL, VARCHAR)\". In order to select one, please add explicit type casts.\n\tCandidate functions:\n\tstrftime(\"data\" TIMESTAMP, format VARCHAR) -> VARCHAR\n\tstrftime(\"data\" TIMESTAMP_NS, format VARCHAR) -> V",
+  "gold_sql": "SELECT T1.ID FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.RF < 20 AND STRFTIME('%Y', DATE('now')) - STRFTIME('%Y', T1.Birthday) > 60"
+ },
+ "1261": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required\n\nLINE 1: ... AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.RF < 20 AND T1.Thrombosis = 0\n                                                                     ^^^^^^^^^^",
+  "gold_sql": "SELECT COUNT(DISTINCT T1.ID) FROM Examination AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.RF < 20 AND T1.Thrombosis = 0"
+ },
+ "1266": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Conversion Error: Could not convert string '+-' to BOOL\n\nLINE 1: ... JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.RNP != '-' OR '+-' ORDER BY T1.Birthday DESC LIMIT 1\n                                                                          ^^^^",
+  "gold_sql": "SELECT T1.Birthday FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.RNP != '-' OR '+-' ORDER BY T1.Birthday DESC LIMIT 1"
+ },
+ "1269": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: Cannot compare values of type VARCHAR and type INTEGER - an explicit cast is required\n\nLINE 1: ... AS T2 ON T1.ID = T2.ID WHERE T2.SC170 IN ('negative','0') AND T2.Date > 1997-01-01\n                                                                          ^^^^^^^^^^^^^^^^^^^^",
+  "gold_sql": "SELECT T1.ID FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.SC170 IN ('negative','0') AND T2.Date > 1997-01-01"
+ },
+ "1276": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required\n\nLINE 1: ... AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.DNA >= 8\n                                                                     ^^^^^^^^^^^",
+  "gold_sql": "SELECT DISTINCT(T1.Diagnosis) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.DNA >= 8"
+ },
+ "1277": {
+  "db_id": "thrombosis_prediction",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required\n\nLINE 1: ... AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.DNA < 8 AND T1.Description IS NULL\n                                                                     ^^^^^^^^^^",
+  "gold_sql": "SELECT COUNT(DISTINCT T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.DNA < 8 AND T1.Description IS NULL"
+ },
+ "1318": {
+  "db_id": "student_club",
+  "difficulty": "simple",
+  "status": "mismatch",
+  "error": "",
+  "gold_sql": "SELECT T1.event_name FROM event AS T1 INNER JOIN attendance AS T2 ON T1.event_id = T2.link_to_event GROUP BY T1.event_name ORDER BY COUNT(T2.link_to_event) DESC LIMIT 1"
+ },
+ "1319": {
+  "db_id": "student_club",
+  "difficulty": "simple",
+  "status": "mismatch",
+  "error": "",
+  "gold_sql": "SELECT T2.college FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T1.position LIKE 'vice president'"
+ },
+ "1322": {
+  "db_id": "student_club",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: column \"event_name\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"event_name\") if the exact value of \"event_name\" is not important.\n\nLINE 1: SELECT T1.event_name FROM event AS T1  INNER JOIN attendance",
+  "gold_sql": "SELECT T1.event_name FROM event AS T1  INNER JOIN attendance AS T2 ON T1.event_id = T2.link_to_event GROUP BY T1.event_id  HAVING COUNT(T2.link_to_event) > 10 EXCEPT SELECT T1.event_name  FROM event AS T1  WHERE T1.type = 'Meeting'"
+ },
+ "1323": {
+  "db_id": "student_club",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: column \"event_name\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"event_name\") if the exact value of \"event_name\" is not important.\n\nLINE 1: SELECT T1.event_name FROM event AS T1 INNER JOIN attendance ",
+  "gold_sql": "SELECT T1.event_name FROM event AS T1 INNER JOIN attendance AS T2 ON T1.event_id = T2.link_to_event GROUP BY T1.event_id HAVING COUNT(T2.link_to_event) > 20 EXCEPT SELECT T1.event_name FROM event AS T1  WHERE T1.type = 'Fundraiser'"
+ },
+ "1365": {
+  "db_id": "student_club",
+  "difficulty": "simple",
+  "status": "mismatch",
+  "error": "",
+  "gold_sql": "SELECT T2.expense_description FROM budget AS T1 INNER JOIN expense AS T2 ON T1.budget_id = T2.link_to_budget ORDER BY T1.remaining LIMIT 1"
+ },
+ "1367": {
+  "db_id": "student_club",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Binder Error: column \"college\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"college\") if the exact value of \"college\" is not important.\n\nLINE 1: SELECT T2.college FROM member AS T1 INNER JOIN major AS T2 ON T1...\n ",
+  "gold_sql": "SELECT T2.college FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id GROUP BY T2.major_id ORDER BY COUNT(T2.college) DESC LIMIT 1"
+ },
+ "1381": {
+  "db_id": "student_club",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: column \"first_name\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"first_name\") if the exact value of \"first_name\" is not important.\n\nLINE 1: SELECT T1.first_name, T1.last_name FROM member AS T1 INNER J",
+  "gold_sql": "SELECT T1.first_name, T1.last_name FROM member AS T1 INNER JOIN attendance AS T2 ON T1.member_id = T2.link_to_member GROUP BY T2.link_to_member HAVING COUNT(T2.link_to_event) > 7"
+ },
+ "1389": {
+  "db_id": "student_club",
+  "difficulty": "simple",
+  "status": "mismatch",
+  "error": "",
+  "gold_sql": "SELECT T1.event_name FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event INNER JOIN expense AS T3 ON T2.budget_id = T3.link_to_budget ORDER BY T3.cost LIMIT 1"
+ },
+ "1396": {
+  "db_id": "student_club",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Binder Error: column \"major_name\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"major_name\") if the exact value of \"major_name\" is not important.\n\nLINE 1: SELECT COUNT(T3.link_to_event), T1.major_name FROM major AS ",
+  "gold_sql": "SELECT COUNT(T3.link_to_event), T1.major_name FROM major AS T1 INNER JOIN member AS T2 ON T1.major_id = T2.link_to_major INNER JOIN attendance AS T3 ON T2.member_id = T3.link_to_member WHERE T2.first_name = 'Luisa' AND T2.last_name = 'Guidi'"
+ },
+ "1404": {
+  "db_id": "student_club",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: column \"type\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"type\") if the exact value of \"type\" is not important.\n\nLINE 1: SELECT T1.type, SUM(T3.cost) FROM event AS T1 INNER JOIN budget...\n           ",
+  "gold_sql": "SELECT T1.type, SUM(T3.cost) FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event INNER JOIN expense AS T3 ON T2.budget_id = T3.link_to_budget WHERE T1.event_name = 'October Meeting'"
+ },
+ "1407": {
+  "db_id": "student_club",
+  "difficulty": "simple",
+  "status": "mismatch",
+  "error": "",
+  "gold_sql": "SELECT budget_id FROM budget WHERE category = 'Advertisement' ORDER BY amount DESC LIMIT 3"
+ },
+ "1410": {
+  "db_id": "student_club",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Binder Error: column \"first_name\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"first_name\") if the exact value of \"first_name\" is not important.\n\nLINE 1: SELECT T1.first_name, T1.last_name, SUM(T2.cost) FROM member",
+  "gold_sql": "SELECT T1.first_name, T1.last_name, SUM(T2.cost) FROM member AS T1 INNER JOIN expense AS T2 ON T1.member_id = T2.link_to_member WHERE T1.member_id = 'rec4BLdZHS2Blfp4v'"
+ },
+ "1474": {
+  "db_id": "debit_card_specializing",
+  "difficulty": "moderate",
+  "status": "target_error",
+  "error": "Binder Error: Cannot mix values of type VARCHAR and INTEGER_LITERAL in BETWEEN clause - an explicit cast is required\n\nLINE 1: ...erID = T2.CustomerID WHERE T1.Currency = 'CZK' AND T2.Date BETWEEN 201101 AND 201112 GROUP BY T1.CustomerID ORDER BY...\n                                                   ",
+  "gold_sql": "SELECT T1.CustomerID FROM customers AS T1 INNER JOIN yearmonth AS T2 ON T1.CustomerID = T2.CustomerID WHERE T1.Currency = 'CZK' AND T2.Date BETWEEN 201101 AND 201112 GROUP BY T1.CustomerID ORDER BY SUM(T2.Consumption) DESC LIMIT 1"
+ },
+ "1476": {
+  "db_id": "debit_card_specializing",
+  "difficulty": "challenging",
+  "status": "target_error",
+  "error": "Catalog Error: Scalar Function with name iif does not exist!\nDid you mean \"isinf\"?\n\nLINE 1: SELECT SUM(IIF(T1.Currency = 'CZK', T2.Consumption, 0)) - SUM(IIF(T1...\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+  "gold_sql": "SELECT SUM(IIF(T1.Currency = 'CZK', T2.Consumption, 0)) - SUM(IIF(T1.Currency = 'EUR', T2.Consumption, 0)) FROM customers AS T1 INNER JOIN yearmonth AS T2 ON T1.CustomerID = T2.CustomerID WHERE SUBSTR(T2.Date, 1, 4) = '2012'"
+ },
+ "1481": {
+  "db_id": "debit_card_specializing",
+  "difficulty": "challenging",
+  "status": "target_error",
+  "error": "Binder Error: Cannot mix values of type VARCHAR and INTEGER_LITERAL in BETWEEN clause - an explicit cast is required\n\nLINE 1: ... = ( SELECT MIN(Consumption) FROM yearmonth ) AND T2.Date BETWEEN 201301 AND 201312\n                                                                     ^^^^^^^^^^^^^^^^^^",
+  "gold_sql": "SELECT CAST(SUM(IIF(T1.Segment = 'SME', T2.Consumption, 0)) AS REAL) / COUNT(T1.CustomerID) - CAST(SUM(IIF(T1.Segment = 'LAM', T2.Consumption, 0)) AS REAL) / COUNT(T1.CustomerID) , CAST(SUM(IIF(T1.Segment = 'LAM', T2.Consumption, 0)) AS REAL) / COUNT(T1.CustomerID) - CAST(SUM(IIF(T1.Segment = 'KAM', T2.Consumption, 0)) AS REAL) / COUNT(T1.CustomerID) , CAST(SUM(IIF(T1.Segment = 'KAM', T2.Consumption, 0)) AS REAL) / COUNT(T1.CustomerID) - CAST(SUM(IIF(T1.Segment = 'SME', T2.Consumption, 0)) AS REAL) / COUNT(T1.CustomerID) FROM customers AS T1 INNER JOIN yearmonth AS T2 ON T1.CustomerID = T2.CustomerID WHERE T1.Currency = 'CZK' AND T2.Consumption = ( SELECT MIN(Consumption) FROM yearmonth ) AND T2.Date BETWEEN 201301 AND 201312"
+ },
+ "1488": {
+  "db_id": "debit_card_specializing",
+  "difficulty": "simple",
+  "status": "mismatch",
+  "error": "",
+  "gold_sql": "SELECT T2.CustomerID, SUM(T2.Consumption) FROM customers AS T1 INNER JOIN yearmonth AS T2 ON T1.CustomerID = T2.CustomerID WHERE T1.Segment = 'KAM' GROUP BY T2.CustomerID ORDER BY SUM(T2.Consumption) DESC LIMIT 1"
+ },
+ "1489": {
+  "db_id": "debit_card_specializing",
+  "difficulty": "simple",
+  "status": "mismatch",
+  "error": "",
+  "gold_sql": "SELECT SUM(T2.Consumption) FROM customers AS T1 INNER JOIN yearmonth AS T2 ON T1.CustomerID = T2.CustomerID WHERE T2.Date = '201305' AND T1.Segment = 'KAM'"
+ },
+ "1496": {
+  "db_id": "debit_card_specializing",
+  "difficulty": "simple",
+  "status": "target_error",
+  "error": "Binder Error: column \"Segment\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"Segment\") if the exact value of \"Segment\" is not important.\n\nLINE 1: SELECT T1.Segment FROM customers AS T1 INNER JOIN yearmonth AS...\n   ",
+  "gold_sql": "SELECT T1.Segment FROM customers AS T1 INNER JOIN yearmonth AS T2 ON T1.CustomerID = T2.CustomerID WHERE T2.Date = '201309' GROUP BY T1.CustomerID ORDER BY SUM(T2.Consumption) ASC LIMIT 1"
+ },
+ "1498": {
+  "db_id": "debit_card_specializing",
+  "difficulty": "simple",
+  "status": "mismatch",
+  "error": "",
+  "gold_sql": "SELECT SUM(Consumption) FROM yearmonth WHERE SUBSTR(Date, 1, 4) = '2012' GROUP BY SUBSTR(Date, 5, 2) ORDER BY SUM(Consumption) DESC LIMIT 1"
+ }
+}

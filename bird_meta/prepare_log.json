@@ -1,0 +1,7311 @@
+{
+ "california_schools": [
+  {
+   "table": "frpm",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "CDSCode",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Academic Year",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "County Code",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "District Code",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "School Code",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "County Name",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "District Name",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "School Name",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "District Type",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "School Type",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Educational Option Type",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "NSLP Provision Status",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Charter School (Y/N)",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "Charter School Number",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Charter Funding Type",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "IRC",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "Low Grade",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "High Grade",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Enrollment (K-12)",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "Free Meal Count (K-12)",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "Percent (%) Eligible Free (K-12)",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "FRPM Count (K-12)",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "Percent (%) Eligible FRPM (K-12)",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "Enrollment (Ages 5-17)",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "Free Meal Count (Ages 5-17)",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "Percent (%) Eligible Free (Ages 5-17)",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "FRPM Count (Ages 5-17)",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "Percent (%) Eligible FRPM (Ages 5-17)",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "2013-14 CALPADS Fall 1 Certification Status",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "satscores",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "cds",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "rtype",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "sname",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "dname",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "cname",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "enroll12",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "NumTstTakr",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "AvgScrRead",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "AvgScrMath",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "AvgScrWrite",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "NumGE1500",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "schools",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "CDSCode",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "NCESDist",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "NCESSchool",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "StatusType",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "County",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "District",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "School",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Street",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "StreetAbr",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "City",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Zip",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "State",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "MailStreet",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "MailStrAbr",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "MailCity",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "MailZip",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "MailState",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Phone",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Ext",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Website",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "OpenDate",
+     "declared": "DATE",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "ClosedDate",
+     "declared": "DATE",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Charter",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "CharterNum",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "FundingType",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "DOC",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "DOCType",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "SOC",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "SOCType",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "EdOpsCode",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "EdOpsName",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "EILCode",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "EILName",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "GSoffered",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "GSserved",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Virtual",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Magnet",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "Latitude",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "Longitude",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "AdmFName1",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "AdmLName1",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "AdmEmail1",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "AdmFName2",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "AdmLName2",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "AdmEmail2",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "AdmFName3",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "AdmLName3",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "AdmEmail3",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "LastUpdate",
+     "declared": "DATE",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  }
+ ],
+ "card_games": [
+  {
+   "table": "cards",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "artist",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "asciiName",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "availability",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "borderColor",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "cardKingdomFoilId",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "cardKingdomId",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "colorIdentity",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "colorIndicator",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "colors",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "convertedManaCost",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "duelDeck",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "edhrecRank",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "faceConvertedManaCost",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "faceName",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "flavorName",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "flavorText",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "frameEffects",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "frameVersion",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "hand",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "hasAlternativeDeckLimit",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "hasContentWarning",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "hasFoil",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "hasNonFoil",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "isAlternative",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "isFullArt",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "isOnlineOnly",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "isOversized",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "isPromo",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "isReprint",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "isReserved",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "isStarter",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "isStorySpotlight",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "isTextless",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "isTimeshifted",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "keywords",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "layout",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "leadershipSkills",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "life",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "loyalty",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "manaCost",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "mcmId",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "mcmMetaId",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "mtgArenaId",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "mtgjsonV4Id",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "mtgoFoilId",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "mtgoId",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "multiverseId",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "name",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "number",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "originalReleaseDate",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "originalText",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "originalType",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "otherFaceIds",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "power",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "printings",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "promoTypes",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "purchaseUrls",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "rarity",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "scryfallId",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "scryfallIllustrationId",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "scryfallOracleId",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "setCode",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "side",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "subtypes",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "supertypes",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "tcgplayerProductId",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "text",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "toughness",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "type",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "types",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "uuid",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "variations",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "watermark",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "foreign_data",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "flavorText",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "language",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "multiverseid",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "name",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "text",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "type",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "uuid",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "legalities",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "format",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "status",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "uuid",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "sets",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "baseSetSize",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "block",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "booster",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "code",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "isFoilOnly",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "isForeignOnly",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "isNonFoilOnly",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "isOnlineOnly",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "isPartialPreview",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "keyruneCode",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "mcmId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "mcmIdExtras",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "mcmName",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "mtgoCode",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "name",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "parentCode",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "releaseDate",
+     "declared": "DATE",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "tcgplayerGroupId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "totalSetSize",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "type",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "set_translations",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "language",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "setCode",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "translation",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "rulings",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "date",
+     "declared": "DATE",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "text",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "uuid",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  }
+ ],
+ "codebase_community": [
+  {
+   "table": "badges",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "Id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "UserId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "Name",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Date",
+     "declared": "DATETIME",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "comments",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "Id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "PostId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "Score",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "Text",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "CreationDate",
+     "declared": "DATETIME",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "UserId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "UserDisplayName",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "postHistory",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "Id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "PostHistoryTypeId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "PostId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "RevisionGUID",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "CreationDate",
+     "declared": "DATETIME",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "UserId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "Text",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Comment",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "UserDisplayName",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "postLinks",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "Id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "CreationDate",
+     "declared": "DATETIME",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "PostId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "RelatedPostId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "LinkTypeId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "posts",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "Id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "PostTypeId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "AcceptedAnswerId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "CreaionDate",
+     "declared": "DATETIME",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Score",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "ViewCount",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "Body",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "OwnerUserId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "LasActivityDate",
+     "declared": "DATETIME",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Title",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Tags",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "AnswerCount",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "CommentCount",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "FavoriteCount",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "LastEditorUserId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "LastEditDate",
+     "declared": "DATETIME",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "CommunityOwnedDate",
+     "declared": "DATETIME",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "ParentId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "ClosedDate",
+     "declared": "DATETIME",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "OwnerDisplayName",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "LastEditorDisplayName",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "tags",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "Id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "TagName",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Count",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "ExcerptPostId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "WikiPostId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "users",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "Id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "Reputation",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "CreationDate",
+     "declared": "DATETIME",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "DisplayName",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "LastAccessDate",
+     "declared": "DATETIME",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "WebsiteUrl",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Location",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "AboutMe",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Views",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "UpVotes",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "DownVotes",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "AccountId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "Age",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "ProfileImageUrl",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "votes",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "Id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "PostId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "VoteTypeId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "CreationDate",
+     "declared": "DATE",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "UserId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "BountyAmount",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    }
+   ],
+   "differs_from_declared": []
+  }
+ ],
+ "debit_card_specializing": [
+  {
+   "table": "customers",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "CustomerID",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "Segment",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Currency",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "gasstations",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "GasStationID",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "ChainID",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "Country",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Segment",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "products",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "ProductID",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "Description",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "transactions_1k",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "TransactionID",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "Date",
+     "declared": "DATE",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Time",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "CustomerID",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "CardID",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "GasStationID",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "ProductID",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "Amount",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "Price",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "yearmonth",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "CustomerID",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "Date",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Consumption",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    }
+   ],
+   "differs_from_declared": []
+  }
+ ],
+ "european_football_2": [
+  {
+   "table": "Player_Attributes",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "player_fifa_api_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "player_api_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "date",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "overall_rating",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "potential",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "preferred_foot",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "attacking_work_rate",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "defensive_work_rate",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "crossing",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "finishing",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "heading_accuracy",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "short_passing",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "volleys",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "dribbling",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "curve",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "free_kick_accuracy",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "long_passing",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "ball_control",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "acceleration",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "sprint_speed",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "agility",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "reactions",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "balance",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "shot_power",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "jumping",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "stamina",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "strength",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "long_shots",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "aggression",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "interceptions",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "positioning",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "vision",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "penalties",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "marking",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "standing_tackle",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "sliding_tackle",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "gk_diving",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "gk_handling",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "gk_kicking",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "gk_positioning",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "gk_reflexes",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "Player",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "player_api_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "player_name",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "player_fifa_api_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "birthday",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "height",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "weight",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    }
+   ],
+   "differs_from_declared": [
+    "height"
+   ]
+  },
+  {
+   "table": "League",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "country_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "name",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "Country",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "name",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "Team",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "team_api_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "team_fifa_api_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "team_long_name",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "team_short_name",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "Team_Attributes",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "team_fifa_api_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "team_api_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "date",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "buildUpPlaySpeed",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "buildUpPlaySpeedClass",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "buildUpPlayDribbling",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "buildUpPlayDribblingClass",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "buildUpPlayPassing",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "buildUpPlayPassingClass",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "buildUpPlayPositioningClass",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "chanceCreationPassing",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "chanceCreationPassingClass",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "chanceCreationCrossing",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "chanceCreationCrossingClass",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "chanceCreationShooting",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "chanceCreationShootingClass",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "chanceCreationPositioningClass",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "defencePressure",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "defencePressureClass",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "defenceAggression",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "defenceAggressionClass",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "defenceTeamWidth",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "defenceTeamWidthClass",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "defenceDefenderLineClass",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "Match",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "country_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "league_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "season",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "stage",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "date",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "match_api_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_team_api_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_team_api_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_team_goal",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_team_goal",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_X1",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_X2",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_X3",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_X4",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_X5",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_X6",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_X7",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_X8",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_X9",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_X10",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_X11",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_X1",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_X2",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_X3",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_X4",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_X5",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_X6",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_X7",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_X8",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_X9",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_X10",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_X11",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_Y1",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_Y2",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_Y3",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_Y4",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_Y5",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_Y6",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_Y7",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_Y8",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_Y9",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_Y10",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_Y11",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_Y1",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_Y2",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_Y3",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_Y4",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_Y5",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_Y6",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_Y7",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_Y8",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_Y9",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_Y10",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_Y11",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_1",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_2",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_3",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_4",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_5",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_6",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_7",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_8",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_9",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_10",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "home_player_11",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_1",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_2",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_3",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_4",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_5",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_6",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_7",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_8",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_9",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_10",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "away_player_11",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "goal",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "shoton",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "shotoff",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "foulcommit",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "card",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "cross",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "corner",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "possession",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "B365H",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "B365D",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "B365A",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "BWH",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "BWD",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "BWA",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "IWH",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "IWD",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "IWA",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "LBH",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "LBD",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "LBA",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "PSH",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "PSD",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "PSA",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "WHH",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "WHD",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "WHA",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "SJH",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "SJD",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "SJA",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "VCH",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "VCD",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "VCA",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "GBH",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "GBD",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "GBA",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "BSH",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "BSD",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "BSA",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    }
+   ],
+   "differs_from_declared": []
+  }
+ ],
+ "financial": [
+  {
+   "table": "account",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "account_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "district_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "frequency",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "date",
+     "declared": "DATE",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "card",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "card_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "disp_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "type",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "issued",
+     "declared": "DATE",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "client",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "client_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "gender",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "birth_date",
+     "declared": "DATE",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "district_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "disp",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "disp_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "client_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "account_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "type",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "district",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "district_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "A2",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "A3",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "A4",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "A5",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "A6",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "A7",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "A8",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "A9",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "A10",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "A11",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "A12",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "A13",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "A14",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "A15",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "A16",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "loan",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "loan_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "account_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "date",
+     "declared": "DATE",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "amount",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "duration",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "payments",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "status",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "order",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "order_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "account_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "bank_to",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "account_to",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "amount",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "k_symbol",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "trans",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "trans_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "account_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "date",
+     "declared": "DATE",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "type",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "operation",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "amount",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "balance",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "k_symbol",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "bank",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "account",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    }
+   ],
+   "differs_from_declared": []
+  }
+ ],
+ "formula_1": [
+  {
+   "table": "circuits",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "circuitId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "circuitRef",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "name",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "location",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "country",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "lat",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "lng",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "alt",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "url",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "constructors",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "constructorId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "constructorRef",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "name",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "nationality",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "url",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "drivers",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "driverId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "driverRef",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "number",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "code",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "forename",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "surname",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "dob",
+     "declared": "DATE",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "nationality",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "url",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "seasons",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "year",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "url",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "races",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "raceId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "year",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "round",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "circuitId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "name",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "date",
+     "declared": "DATE",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "time",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "url",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "constructorResults",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "constructorResultsId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "raceId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "constructorId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "points",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "status",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "constructorStandings",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "constructorStandingsId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "raceId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "constructorId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "points",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "position",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "positionText",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "wins",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "driverStandings",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "driverStandingsId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "raceId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "driverId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "points",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "position",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "positionText",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "wins",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "lapTimes",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "raceId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "driverId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "lap",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "position",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "time",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "milliseconds",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "pitStops",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "raceId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "driverId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "stop",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "lap",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "time",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "duration",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "milliseconds",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "qualifying",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "qualifyId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "raceId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "driverId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "constructorId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "number",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "position",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "q1",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "q2",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "q3",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "status",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "statusId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "status",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "results",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "resultId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "raceId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "driverId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "constructorId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "number",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "grid",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "position",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "positionText",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "positionOrder",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "points",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "laps",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "time",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "milliseconds",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "fastestLap",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "rank",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "fastestLapTime",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "fastestLapSpeed",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "statusId",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    }
+   ],
+   "differs_from_declared": []
+  }
+ ],
+ "student_club": [
+  {
+   "table": "event",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "event_id",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "event_name",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "event_date",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "type",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "notes",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "location",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "status",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "major",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "major_id",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "major_name",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "department",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "college",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "zip_code",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "zip_code",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "type",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "city",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "county",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "state",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "short_state",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "attendance",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "link_to_event",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "link_to_member",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "budget",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "budget_id",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "category",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "spent",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "remaining",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "amount",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "event_status",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "link_to_event",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "expense",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "expense_id",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "expense_description",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "expense_date",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "cost",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "approved",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "link_to_member",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "link_to_budget",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "income",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "income_id",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "date_received",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "amount",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "source",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "notes",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "link_to_member",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "member",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "member_id",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "first_name",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "last_name",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "email",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "position",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "t_shirt_size",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "phone",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "zip",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "link_to_major",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  }
+ ],
+ "superhero": [
+  {
+   "table": "alignment",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "alignment",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "attribute",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "attribute_name",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "colour",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "colour",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "gender",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "gender",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "publisher",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "publisher_name",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "race",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "race",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "superhero",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "superhero_name",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "full_name",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "gender_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "eye_colour_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "hair_colour_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "skin_colour_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "race_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "publisher_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "alignment_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "height_cm",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "weight_kg",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "hero_attribute",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "hero_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "attribute_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "attribute_value",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "superpower",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "power_name",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "hero_power",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "hero_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "power_id",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    }
+   ],
+   "differs_from_declared": []
+  }
+ ],
+ "thrombosis_prediction": [
+  {
+   "table": "Examination",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "ID",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "Examination Date",
+     "declared": "DATE",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "aCL IgG",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "aCL IgM",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "ANA",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "ANA Pattern",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "aCL IgA",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "Diagnosis",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "KCT",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "RVVT",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "LAC",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Symptoms",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Thrombosis",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "Patient",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "ID",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "SEX",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Birthday",
+     "declared": "DATE",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Description",
+     "declared": "DATE",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "First Date",
+     "declared": "DATE",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Admission",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "Diagnosis",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "Laboratory",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "ID",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "Date",
+     "declared": "DATE",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "GOT",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "GPT",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "LDH",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "ALP",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "TP",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "ALB",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "UA",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "UN",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "CRE",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "T-BIL",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "T-CHO",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "TG",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "CPK",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "GLU",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "WBC",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "RBC",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "HGB",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "HCT",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "PLT",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "PT",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "APTT",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "FG",
+     "declared": "REAL",
+     "sqlite_typeof": [
+      "null",
+      "real"
+     ],
+     "duckdb": "DOUBLE"
+    },
+    {
+     "column": "PIC",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "TAT",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "TAT2",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "U-PRO",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "IGG",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "IGA",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "IGM",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "CRP",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "RA",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "RF",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "C3",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "C4",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "integer",
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    },
+    {
+     "column": "RNP",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "SM",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "SC170",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "SSA",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "SSB",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "CENTROMEA",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "DNA",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "DNA-II",
+     "declared": "INTEGER",
+     "sqlite_typeof": [
+      "null"
+     ],
+     "duckdb": "BIGINT"
+    }
+   ],
+   "differs_from_declared": []
+  }
+ ],
+ "toxicology": [
+  {
+   "table": "atom",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "atom_id",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "molecule_id",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "element",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "bond",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "bond_id",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "molecule_id",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "bond_type",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "null",
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "connected",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "atom_id",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "atom_id2",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "bond_id",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  },
+  {
+   "table": "molecule",
+   "method": "stored_type",
+   "columns": [
+    {
+     "column": "molecule_id",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    },
+    {
+     "column": "label",
+     "declared": "TEXT",
+     "sqlite_typeof": [
+      "text"
+     ],
+     "duckdb": "VARCHAR"
+    }
+   ],
+   "differs_from_declared": []
+  }
+ ]
+}
