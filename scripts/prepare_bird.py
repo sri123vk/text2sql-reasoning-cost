@@ -45,6 +45,42 @@ def copy_with_extension(con, src, tables, log):
     con.execute("DETACH src")
 
 
+def stored_type(decl, typeofs):
+    """DuckDB type for a column from the storage classes SQLite actually holds.
+    Dates/times stay VARCHAR: SQLite stores them as text and BIRD's gold SQL
+    treats them as strings (strftime, SUBSTR, LIKE '2012%')."""
+    d = (decl or "").upper()
+    held = set(typeofs) - {"null"}
+    if not held:
+        return py_type(decl)  # all NULL: nothing to infer from, keep the declaration
+    if "DATE" in d or "TIME" in d or not held <= {"integer", "real"}:
+        return "VARCHAR"
+    return "BIGINT" if held == {"integer"} else "DOUBLE"
+
+
+def copy_by_stored_type(con, src, tables, log):
+    """Per-column types from SQLite's typeof(), read through the sqlite
+    extension as text and cast. A column holding any text (or blobs) stays
+    VARCHAR; the rest of the table keeps its types."""
+    s = sqlite3.connect(f"file:{src}?mode=ro", uri=True)
+    con.execute("SET sqlite_all_varchar=true")
+    con.execute(f"ATTACH '{src}' AS src (TYPE sqlite, READ_ONLY)")
+    for t in tables:
+        cols, sel = [], []
+        for c in s.execute(f"PRAGMA table_info({qident(t)})").fetchall():
+            name, decl = c[1], c[2]
+            typeofs = [r[0] for r in s.execute(f"SELECT DISTINCT typeof({qident(name)}) FROM {qident(t)}")]
+            ty = stored_type(decl, typeofs)
+            cols.append({"column": name, "declared": decl, "sqlite_typeof": sorted(typeofs), "duckdb": ty})
+            sel.append(f"CAST({qident(name)} AS {ty}) AS {qident(name)}" if ty != "VARCHAR" else qident(name))
+        con.execute(f"CREATE TABLE {qident(t)} AS SELECT {', '.join(sel)} FROM src.{qident(t)}")
+        changed = [x for x in cols if x["duckdb"] != py_type(x["declared"])]
+        log.append({"table": t, "method": "stored_type", "columns": cols,
+                    "differs_from_declared": [x["column"] for x in changed]})
+    con.execute("DETACH src")
+    s.close()
+
+
 def copy_with_python(con, src, tables, log):
     s = sqlite3.connect(src)
     s.text_factory = lambda b: b.decode("utf-8", errors="replace")
@@ -74,7 +110,13 @@ def main():
     p.add_argument("--json", default="dev.json")
     p.add_argument("--db-subdir", default="dev_databases")
     p.add_argument("--force-python-copy", action="store_true")
+    p.add_argument("--method", default="stored_type", choices=["sqlite_ext", "stored_type", "python"],
+                   help="sqlite_ext: DuckDB's sqlite types (DATE columns become DATE); "
+                        "stored_type: per-column types from SQLite typeof(), dates kept as text; "
+                        "python: row copy with declared types (slow)")
     args = p.parse_args()
+    if args.force_python_copy:
+        args.method = "python"
 
     import duckdb
 
@@ -90,7 +132,7 @@ def main():
         json.dump(tasks, f, indent=1)
 
     have_ext = False
-    if not args.force_python_copy:
+    if args.method != "python":
         try:
             c = duckdb.connect()
             c.execute("INSTALL sqlite; LOAD sqlite;")
@@ -110,9 +152,14 @@ def main():
         s.close()
         con = duckdb.connect(dst)
         tl = []
-        if have_ext:
+        if have_ext and args.method == "stored_type":
+            con.execute("LOAD sqlite")
+            copy_by_stored_type(con, src, tables, tl)
+        elif have_ext:
             con.execute("LOAD sqlite")
             copy_with_extension(con, src, tables, tl)
+        elif args.method == "stored_type":
+            sys.exit("stored_type needs DuckDB's sqlite extension")
         else:
             copy_with_python(con, src, tables, tl)
         con.close()

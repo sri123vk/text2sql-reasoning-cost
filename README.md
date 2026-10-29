@@ -59,7 +59,8 @@ extra packages.
 ```bash
 pip install duckdb matplotlib sqlglot
 
-# 1. BIRD dev (download from bird-bench.github.io) -> DuckDB
+# 1. BIRD dev (original dev.zip from bird-bench.github.io) -> DuckDB. Default --method stored_type:
+#    per-column types from SQLite typeof(), dates kept as text (see bird_meta/MANIFEST.md)
 python scripts/prepare_bird.py --bird-dir BIRD/dev --out-dir data
 # 2. Gold SQL parity and cached gold results
 python scripts/check_parity.py --tasks data/tasks.json --sqlite-dir BIRD/dev/dev_databases \
