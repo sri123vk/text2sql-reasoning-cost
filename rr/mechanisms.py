@@ -82,6 +82,7 @@ class ObservationMasking(Mechanism):
 
 _UNKNOWN_PATTERNS = [
     re.compile(r'Referenced column "?([^"\s]+)"? not found', re.I),
+    re.compile(r'does not have a column named "?([^"\s]+)"?', re.I),  # DuckDB, alias-qualified column
     re.compile(r'column "?([^"\s]+)"? (?:not found|does not exist)', re.I),
     re.compile(r"no such column:\s*([\w\.\"`]+)", re.I),
     re.compile(r'Table with name "?([^"\s]+)"? does not exist', re.I),
