@@ -1,0 +1,62 @@
+# Midpoint results (draft)
+
+Status 2026-10-29: data, harness and job scripts are done and tested; **no real
+model runs yet** (waiting for a GPU). Every `TBD` below comes from the runs in
+`chtc/runs.txt`; nothing in this file is filled from the mock LLM.
+
+## Setup
+
+- BIRD dev (original, md5 `04b4af22…`), 11 databases, converted to DuckDB 2.0.0
+  with per-column types from SQLite `typeof()`; all 798 columns (43.6M values)
+  verified equal to SQLite.
+- Gold-SQL parity SQLite vs DuckDB: 1426/1534 usable (1230 match as written,
+  196 after sqlglot transpiling); 108 excluded with reasons in
+  `bird_meta/excluded.json` (main causes: `strftime` on text 27, bare columns
+  outside GROUP BY 23, ties/case-sensitive LIKE/integer division 22).
+  Excluded rate grows with difficulty: simple 4.9%, moderate 8.8%, challenging 15.2%.
+- Subset: 398 questions, all 11 databases, BIRD order kept within a database;
+  98 design (tuning) / 300 heldout (reported). Difficulty 247 / 117 / 34
+  (62 / 29 / 9%, BIRD dev 60 / 30 / 10%).
+- Agent: ReAct (list_tables, describe_table, run_sql, submit), max 15 steps.
+  Model: Qwen2.5-Coder-7B-Instruct, vLLM v0.31.0, temperature 0, seed 0.
+  GPU: TBD (all conditions on the same GPU type).
+
+## Conditions
+
+| Run | Change | Scope |
+|---|---|---|
+| baseline / baseline_rep | plain ReAct, prefix caching on (run twice: noise floor) | - |
+| baseline_nopc | prefix caching off | 1 |
+| mask_obs | older observations replaced by a stub (only when shorter) | 1 |
+| error_hints | DB errors come back with did-you-mean + columns | 1 |
+| db_memory | facts from earlier questions on the same DB, from the agent's own tool results | 2 |
+| db_memory_hints | db_memory + error_hints | 1 + 2 |
+| schema_upfront | full schema in the prompt (reference) | ref |
+| baseline_noev, db_memory_noev | without BIRD evidence | - |
+
+## RQ1: where does the reasoning cost go? (baseline, heldout)
+
+| Step role | Share of steps | Share of prompt tokens | Share of LLM time |
+|---|---|---|---|
+| TBD (from `characterize.py`) | | | |
+
+- Re-read context: TBD% of prompt tokens were already in the previous call's prompt.
+- Cross-question redundancy: TBD% of exploration steps re-derive a fact an
+  earlier question on the same database already found; by position: TBD.
+- Role labels hand-checked: TBD / 30 correct.
+
+## RQ2 and RQ3: cost and accuracy vs baseline (heldout, paired bootstrap 95% CI)
+
+| Run | EX | Steps | Prompt tok | Uncached tok | Completion tok | Cache-hit share | Flips +/- |
+|---|---|---|---|---|---|---|---|
+| baseline | TBD | | | | | | - |
+| baseline_rep | TBD | | | | | | |
+| … | | | | | | | |
+
+Noise floor: differences smaller than baseline vs baseline_rep are not claimed.
+
+## Changes to the protocol so far
+
+- mask_obs never masks an observation shorter than its stub (approved 2026-10-29,
+  before any real runs): 54% of design-split observations are under 200 chars,
+  shorter than the stub.
