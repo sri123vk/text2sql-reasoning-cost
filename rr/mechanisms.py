@@ -48,7 +48,8 @@ class Mechanism:
 # --------------------------------------------------------------------------
 class ObservationMasking(Mechanism):
     """Keep the last `keep_last` observations verbatim; replace older ones with
-    a short stub once the context passes `trigger_chars`. A masked observation
+    a short stub once the context passes `trigger_chars`; an observation
+    shorter than its stub is left as it is. A masked observation
     stays masked, so the prompt prefix only changes at masking events (this
     limits, but does not remove, the loss of prefix-cache hits)."""
     name = "mask_obs"
@@ -65,19 +66,16 @@ class ObservationMasking(Mechanism):
         masked = state["masked"]
         if total > self.trigger_chars:
             for i in obs_idx[: max(0, len(obs_idx) - self.keep_last)]:
-                masked.add(i)
+                # a stub longer than the observation would add tokens: leave short ones as they are
+                if len(self._stub(messages[i]["content"])) < len(messages[i]["content"]):
+                    masked.add(i)
         if not masked:
             return messages
-        out = []
-        for i, m in enumerate(messages):
-            if i in masked:
-                c = m["content"]
-                head = c[: self.head_chars].rstrip()
-                out.append({"role": "user",
-                            "content": f"{head} ... [older observation masked, {len(c)} chars]"})
-            else:
-                out.append(m)
-        return out
+        return [{"role": "user", "content": self._stub(m["content"])} if i in masked else m
+                for i, m in enumerate(messages)]
+
+    def _stub(self, c):
+        return f"{c[: self.head_chars].rstrip()} ... [older observation masked, {len(c)} chars]"
 
 
 _UNKNOWN_PATTERNS = [
