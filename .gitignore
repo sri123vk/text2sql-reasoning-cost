@@ -4,3 +4,5 @@ data/
 runs/
 *.duckdb
 .venv/
+chtc/*.tar.gz
+chtc/logs/
