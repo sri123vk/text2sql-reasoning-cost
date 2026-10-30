@@ -3,7 +3,8 @@
 
 Reports accuracy and per-task cost (steps, LLM calls, prompt / uncached prompt
 / completion tokens, LLM time, DB time) with paired bootstrap 95% CIs on the
-difference to the first run, plus how many questions flipped correct<->wrong.
+difference to the first run, plus how many questions flipped correct<->wrong,
+and each run's prefix-cache hit share (cached / prompt tokens, all calls).
   python scripts/compare_runs.py runs/baseline runs/error_hints runs/db_memory
 """
 import argparse
@@ -24,6 +25,8 @@ def per_task(run):
         pt = sum(x["llm"]["prompt_tokens"] for x in s)
         ct = sum(x["llm"]["cached_tokens"] or 0 for x in s)
         out[r["question_id"]] = {
+            "cached_tok": ct,
+            "cache_reported": all(x["llm"]["cached_tokens"] is not None for x in s),
             "correct": 1 if r.get("correct") else 0, "scored": "correct" in r,
             "steps": len(s), "prompt_tok": pt, "uncached_prompt_tok": pt - ct,
             "completion_tok": sum(x["llm"]["completion_tokens"] for x in s),
@@ -80,6 +83,16 @@ def main():
             down = sum(1 for q in common if d[q]["correct"] < base[q]["correct"])
             flips = f"+{up}/-{down}"
         print(f"| {os.path.basename(r.rstrip('/'))} | " + " | ".join(cells) + f" | {flips} |")
+
+    print("\nPrefix-cache hit share (cached / prompt tokens, summed over common questions):")
+    for r in args.runs:
+        d = data[r]
+        pt = sum(d[q]["prompt_tok"] for q in common)
+        ct = sum(d[q]["cached_tok"] for q in common)
+        missing = sum(1 for q in common if not d[q]["cache_reported"])
+        note = (f"  WARNING: server did not report cached_tokens for {missing} questions; "
+                "their uncached_prompt_tok equals prompt_tok") if missing else ""
+        print(f"  {os.path.basename(r.rstrip('/'))}: {ct / max(1, pt):.3f}{note}")
 
 
 if __name__ == "__main__":

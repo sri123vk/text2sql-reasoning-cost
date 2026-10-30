@@ -4,6 +4,7 @@ Uses only the standard library so the harness has no client dependency.
 Records the token usage the server reports, including prefix-cache hits when
 vLLM runs with --enable-prompt-tokens-details.
 """
+import http.client
 import json
 import time
 import urllib.error
@@ -70,7 +71,14 @@ class OpenAICompatLLM:
                     latency_s=lat,
                     finish_reason=choice.get("finish_reason"),
                 )
-            except (urllib.error.URLError, TimeoutError, KeyError, json.JSONDecodeError) as e:
+            except urllib.error.HTTPError as e:
+                body = e.read().decode("utf-8", errors="replace")[:1000]
+                last_err = RuntimeError(f"HTTP {e.code}: {body}")
+                if 400 <= e.code < 500 and e.code not in (408, 429):
+                    break  # bad request (e.g. context too long): retrying gives the same answer
+                time.sleep(2 ** attempt)
+            except (OSError, http.client.HTTPException, KeyError, json.JSONDecodeError) as e:
+                # OSError covers URLError, timeouts, refused and reset connections
                 last_err = e
                 time.sleep(2 ** attempt)
-        raise RuntimeError(f"LLM request failed after {self.retries} tries: {last_err}")
+        raise RuntimeError(f"LLM request failed after {attempt + 1} tries: {last_err}")
