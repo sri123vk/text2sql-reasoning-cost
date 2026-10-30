@@ -104,10 +104,20 @@ python scripts/characterize.py --run runs/baseline --plots
 python scripts/compare_runs.py runs/baseline runs/db_memory runs/error_hints --split heldout
 ```
 
-On CHTC: pack `bird_duckdb.tar.gz` (containing `bird/duckdb`, `bird/subset.json`,
-`bird/parity.json`) into `/staging/NETID`, `tar czf reasonreuse.tar.gz reasonreuse`,
-then `condor_submit chtc/run.sub` from the `chtc/` directory. `runs.txt` holds
-one condition per line.
+`bash chtc/pack.sh ../data_st` builds the two job inputs in `chtc/`:
+`reasonreuse.tar.gz` (committed code at HEAD) and `bird_duckdb.tar.gz`
+(`bird/duckdb`, `bird/subset.json`, `bird/parity.json`). `chtc/runs.txt` holds
+one condition per line. Each job (`chtc/run_job.sh`) starts vLLM (image pinned
+to v0.31.0), checks that `cached_tokens` is reported and is > 0 with prefix
+caching on and 0 with it off, then runs, scores, characterizes and packs, even
+when some questions hit harness errors.
+
+- CHTC: copy `bird_duckdb.tar.gz` to `/staging/NETID`, `mkdir -p chtc/logs`,
+  then `condor_submit run.sub` from `chtc/`.
+- Any single GPU machine with vLLM: unpack both tarballs side by side and run
+  `HF_HOME=/persistent/hf bash reasonreuse/scripts/run_all.sh` (all conditions
+  in order; on 2xT4 add `VLLM_EXTRA="--tensor-parallel-size 2 --dtype float16"`,
+  which changes the dtype, so do not mix those runs with bf16 runs).
 
 ## Conditions
 

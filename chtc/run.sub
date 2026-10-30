@@ -1,8 +1,11 @@
 # HTCondor submit file for CHTC GPU Lab. Check against CHTC's current GPU and
 # container docs before first use: image tag, staging path and GPU attributes
-# change over time. Replace NETID.
+# change over time. Replace NETID. Before submitting, from the repo root:
+#   bash chtc/pack.sh ../data_st && cp chtc/bird_duckdb.tar.gz /staging/NETID/ && mkdir -p chtc/logs
+# then from chtc/: condor_submit run.sub
+# HF_HOME is in the scratch dir, so each job downloads the model (~15 GB) again.
 universe        = container
-container_image = docker://vllm/vllm-openai:latest
+container_image = docker://vllm/vllm-openai:v0.31.0
 
 executable      = run_job.sh
 arguments       = $(run_name) $(mechanisms) $(evidence)

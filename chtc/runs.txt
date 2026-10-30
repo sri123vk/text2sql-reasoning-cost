@@ -1,4 +1,5 @@
 baseline, none, 1, yes
+baseline_rep, none, 1, yes
 baseline_nopc, none, 0, yes
 mask_obs, mask_obs, 1, yes
 error_hints, error_hints, 1, yes
