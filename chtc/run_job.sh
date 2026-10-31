@@ -25,6 +25,9 @@ export HF_HOME=${HF_HOME:-$PWD/hf_cache}
 # FlashInfer's top-k/top-p sampler JIT-compiles with nvcc, which driver-only VMs lack.
 # Decoding is greedy (temperature 0), so the sampler kernel never chooses a token.
 export VLLM_USE_FLASHINFER_SAMPLER=${VLLM_USE_FLASHINFER_SAMPLER:-0}
+# Once the model is in HF_HOME, don't contact the Hub: a DNS blip on the GCP VM made
+# vLLM fail at startup and lost 3 runs (2026-10-31).
+if ls "$HF_HOME"/hub/models--*/snapshots/*/config.json >/dev/null 2>&1; then export HF_HUB_OFFLINE=1; fi
 if [ ! -w "$(python3 -c 'import site; print(site.getsitepackages()[0])')" ]; then
   export PYTHONUSERBASE=$PWD/pyuser PATH=$PWD/pyuser/bin:$PATH; PIPUSER=--user
 fi
