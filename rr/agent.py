@@ -32,6 +32,8 @@ _TOOL_ALT = "|".join(TOOL_NAMES)
 _ACTION = re.compile(rf"^\s*Action\s*:\s*((?:{_TOOL_ALT})\b|[A-Za-z_]+[ \t]*$)(.*)", re.I | re.M | re.S)
 _INPUT = re.compile(r"^\s*Action\s*Input\s*:\s*(.*)", re.I | re.M | re.S)
 _FENCE = re.compile(r"^```[a-zA-Z]*\s*|\s*```\s*$")
+_CODE_BLOCK = re.compile(r"```[a-zA-Z]*\s*(.*?)```", re.S)
+_SQL_LABEL = re.compile(r"^(?:final\s+)?(?:sql\s+)?(?:query|sql)\s*:\s*", re.I)
 
 
 def parse_action(text: str):
@@ -46,13 +48,21 @@ def parse_action(text: str):
     im = _INPUT.search(text, m.end(1))
     if im:
         arg = im.group(1)
-    else:  # inline argument, possibly wrapped in one pair of double quotes
+    else:  # inline argument, possibly wrapped in one pair of double or triple quotes
         arg = m.group(2).split("Observation:")[0].strip()
-        if len(arg) >= 2 and arg[0] == arg[-1] == '"':
-            arg = arg[1:-1]
+        for q in ('"""', '"'):
+            if len(arg) >= 2 * len(q) and arg.startswith(q) and arg.endswith(q):
+                arg = arg[len(q):-len(q)]
+                break
     arg = arg.split("Observation:")[0].strip()
+    if action in ("run_sql", "submit"):
+        # Pilot v2: SQL labelled 'Final SQL Query:', or only in a code block above a bare Action line.
+        arg = _SQL_LABEL.sub("", arg)
     arg = _FENCE.sub("", arg).strip()
     if action in ("run_sql", "submit"):
+        if not arg:
+            blocks = _CODE_BLOCK.findall(text[: m.start()])
+            arg = blocks[-1] if blocks else ""
         arg = arg.strip().rstrip(";").strip()
     return thought, action, arg
 
