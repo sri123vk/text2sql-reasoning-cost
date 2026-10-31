@@ -32,6 +32,8 @@ model runs yet** (waiting for a GPU). Every `TBD` below comes from the runs in
 | db_memory | facts from earlier questions on the same DB, from the agent's own tool results | 2 |
 | db_memory_hints | db_memory + error_hints | 1 + 2 |
 | schema_upfront | full schema in the prompt (reference) | ref |
+| dedup_actions | a repeated identical action returns its earlier result + "change approach" (added after baseline) | 1 |
+| db_memory_prefix | db_memory store as a fixed, append-only system-prompt block (4000 chars), so the prefix cache reuses it across questions (added after baseline) | 2 (KV) |
 | baseline_noev, db_memory_noev | without BIRD evidence | - |
 
 ## RQ1: where does the reasoning cost go? (baseline, heldout)
@@ -75,5 +77,10 @@ Noise floor: differences smaller than baseline vs baseline_rep are not claimed.
   triple quotes, and for run_sql/submit with no argument takes the last code block
   of the reply. Replay: all previously parsed steps with non-empty, unlabelled
   arguments are unchanged (173 in pilot 1, 187 in pilot 2).
+- Two conditions added on 2026-10-31 after seeing the baseline runs (all 398
+  questions), before any mechanism run: dedup_actions (baseline had 432 repeated
+  identical tool calls in 81/398 questions) and db_memory_prefix (text memory vs
+  KV-level reuse across questions). Both were checked only with the mock LLM on
+  the design split; they are reported on heldout like the others.
 - GPU VM only (no effect on outputs at temperature 0):
   VLLM_USE_FLASHINFER_SAMPLER=0, because the FlashInfer sampler needs nvcc.
