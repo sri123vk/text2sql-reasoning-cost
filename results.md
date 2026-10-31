@@ -97,6 +97,11 @@ Noise floor: differences smaller than baseline vs baseline_rep are not claimed.
     tokens, at most 2 correct answers at risk) and short_thoughts (one-sentence
     Thought instruction; decoding is ~95% of LLM time, thoughts ~73% of output).
   - Found by an independent review of the runs (parser bug, false failure facts).
+  - Decoding: runs before v3 silently used Qwen's generation_config.json
+    (repetition_penalty 1.1; temperature 0 overrode its 0.7), so decoding was not
+    plain greedy. v3 starts vLLM with `--generation-config vllm` (plain greedy at
+    temperature 0, as the protocol states); env.txt records it per run.
+    (Decided 2026-10-31; the user left the choice to us.)
   - Second independent review (code + runs + scoring), fixed before any v3 run:
     - Parser: a reply with no Action line but a `Final SQL Query:` / `Submit:` label
       and a query is a submit; an argument that is not a query ("the SQL query
