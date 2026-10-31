@@ -44,7 +44,7 @@ def parse_args(argv=None):
     p.add_argument("--max-steps", type=int, default=15)
     p.add_argument("--use-evidence", action="store_true", help="give BIRD's evidence hint")
     p.add_argument("--mechanisms", default="none",
-                   help="comma list: mask_obs, error_hints, db_memory, schema_upfront")
+                   help="comma list: mask_obs, error_hints, dedup_actions, db_memory, db_memory_prefix, schema_upfront")
     p.add_argument("--workers", type=int, default=4, help="databases processed in parallel")
     p.add_argument("--order-seed", type=int, default=None,
                    help="shuffle question order within each database (memory order studies)")
@@ -55,6 +55,8 @@ def parse_args(argv=None):
     p.add_argument("--mask-keep-last", type=int, default=2)
     p.add_argument("--mask-trigger-chars", type=int, default=6000)
     p.add_argument("--memory-budget-chars", type=int, default=1500)
+    p.add_argument("--memory-prefix-budget-chars", type=int, default=4000,
+                   help="db_memory_prefix: size of the shared system-prompt block")
     p.add_argument("--memory-mode", default="online", choices=["online", "frozen"])
     p.add_argument("--memory-load-dir", default=None)
     p.add_argument("--memory-kinds", default="tables,schema,values,join,failure")

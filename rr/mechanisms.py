@@ -6,6 +6,10 @@ Scope 1 (within one question):
 Scope 2 (across questions on the same database):
   db_memory    - facts learned from earlier questions' tool results are
                  written to a per-database store and injected into later prompts
+  db_memory_prefix - the same store as a fixed system-prompt block, so the
+                 prefix cache reuses it across questions (model-level reuse)
+Also scope 1:
+  dedup_actions - a repeated identical action returns its earlier result
 Reference condition:
   schema_upfront - full schema in the prompt (no exploration needed); bounds
                    how much exploration reasoning there is to save
@@ -76,6 +80,27 @@ class ObservationMasking(Mechanism):
 
     def _stub(self, c):
         return f"{c[: self.head_chars].rstrip()} ... [older observation masked, {len(c)} chars]"
+
+
+class DedupActions(Mechanism):
+    """An action repeated verbatim within a question (same tool, same argument up to
+    whitespace and case) is not run again: the earlier result comes back with a
+    note to change approach. Targets loops (baseline: 432 repeated tool calls in
+    81 of 398 questions)."""
+    name = "dedup_actions"
+
+    def wrap_tool(self, action, arg, call_next, task, state):
+        key = (action, " ".join(arg.split()).lower())
+        seen = state.setdefault("dedup_seen", {})
+        if key in seen:
+            first_step, prev = seen[key]
+            return ToolResult(f"You already ran this exact action at step {first_step}; the result is "
+                              f"the same:\n{prev.text}\nDo not repeat it: change the query or submit.",
+                              error=prev.error, n_rows=prev.n_rows, truncated=prev.truncated,
+                              served_by="dedup_actions")
+        res = call_next(action, arg)
+        seen[key] = (len(state["steps"]), res)
+        return res
 
 
 _UNKNOWN_PATTERNS = [
@@ -153,11 +178,21 @@ class DBMemory(Mechanism):
     mode='online': store grows as questions are answered (in question order).
     mode='frozen': load a store built elsewhere (e.g. on the design split)
     and never update it, for held-out evaluation.
+
+    placement='question': facts matching the question's words go into the first
+    user message (text reuse; the prefix differs per question from the question on).
+    placement='prefix': all facts, in the order they were learned and cut at the
+    budget, go at the end of the system message. Every question on the database
+    then shares that block as a prompt prefix, so vLLM's prefix cache computes it
+    once (model-level reuse across questions). Facts are only appended, so earlier
+    facts keep their position and stay cached as the store grows.
     """
     name = "db_memory"
 
     def __init__(self, store_dir, budget_chars=1500, mode="online", load_dir=None,
-                 kinds=("tables", "schema", "values", "join", "failure"), max_values=12):
+                 kinds=("tables", "schema", "values", "join", "failure"), max_values=12,
+                 placement="question"):
+        self.placement = placement
         self.store_dir = store_dir
         self.budget_chars = budget_chars
         self.mode = mode
@@ -204,6 +239,18 @@ class DBMemory(Mechanism):
         store = self._store(task["db_id"])
         if not store:
             return "", []
+        if self.placement == "prefix":
+            lines, used, chosen = [], 0, []
+            for fid, f in store.items():  # insertion order: learned order
+                t = "- " + f["text"]
+                if used + len(t) > self.budget_chars:
+                    break  # stop (not skip), so the block only ever grows at its end
+                lines.append(t)
+                used += len(t)
+                chosen.append(fid)
+            state["memory_prefix"] = ("\n\nNotes about this database from earlier questions (taken from "
+                                      "previous query results; may be incomplete):\n" + "\n".join(lines))
+            return "", chosen
         qwords = _words(task["question"] + " " + (task.get("evidence") or ""))
         order = {"tables": 0, "schema": 1, "join": 2, "values": 3, "failure": 4}
         scored = []
@@ -228,6 +275,12 @@ class DBMemory(Mechanism):
         notes = ("Notes about this database from earlier questions (taken from previous query "
                  "results; may be incomplete):\n" + "\n".join(lines))
         return notes, chosen
+
+    def transform_messages(self, messages, task, state):
+        block = state.get("memory_prefix")
+        if not block:
+            return messages
+        return [{"role": "system", "content": messages[0]["content"] + block}] + messages[1:]
 
     def observe_step(self, task, step, state):
         if self.mode != "online":
@@ -272,6 +325,8 @@ class DBMemory(Mechanism):
                           _words(cond), qid)
 
     def task_end(self, task, record, state):
+        if state.get("memory_prefix"):
+            record["memory_prefix"] = state["memory_prefix"]
         self._save(task["db_id"])
 
 
@@ -296,6 +351,12 @@ def build_mechanisms(names, out_dir, args):
             mechs.append(DBMemory(os.path.join(out_dir, "memory"), budget_chars=args.memory_budget_chars,
                                   mode=args.memory_mode, load_dir=args.memory_load_dir,
                                   kinds=tuple(args.memory_kinds.split(","))))
+        elif n == "db_memory_prefix":
+            mechs.append(DBMemory(os.path.join(out_dir, "memory"), budget_chars=args.memory_prefix_budget_chars,
+                                  mode=args.memory_mode, load_dir=args.memory_load_dir,
+                                  kinds=tuple(args.memory_kinds.split(",")), placement="prefix"))
+        elif n == "dedup_actions":
+            mechs.append(DedupActions())
         elif n == "schema_upfront":
             mechs.append(SchemaUpfront())
         else:
