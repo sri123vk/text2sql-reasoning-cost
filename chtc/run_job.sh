@@ -22,6 +22,9 @@ die() { echo "FATAL: $*" >&2; exit 1; }
 [ -f reasonreuse.tar.gz ] && [ ! -d "$CODE_DIR" ] && tar xzf reasonreuse.tar.gz
 [ -f bird_duckdb.tar.gz ] && [ ! -d "$BIRD_DIR" ] && tar xzf bird_duckdb.tar.gz
 export HF_HOME=${HF_HOME:-$PWD/hf_cache}
+# FlashInfer's top-k/top-p sampler JIT-compiles with nvcc, which driver-only VMs lack.
+# Decoding is greedy (temperature 0), so the sampler kernel never chooses a token.
+export VLLM_USE_FLASHINFER_SAMPLER=${VLLM_USE_FLASHINFER_SAMPLER:-0}
 if [ ! -w "$(python3 -c 'import site; print(site.getsitepackages()[0])')" ]; then
   export PYTHONUSERBASE=$PWD/pyuser PATH=$PWD/pyuser/bin:$PATH; PIPUSER=--user
 fi
@@ -67,6 +70,7 @@ sys.exit(0 if ok else 1)
 EOF
 
 { echo "vllm $(python3 -c 'import vllm; print(vllm.__version__)')"; echo "prefix_cache_flag $PC"
+  echo "VLLM_USE_FLASHINFER_SAMPLER $VLLM_USE_FLASHINFER_SAMPLER"
   nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader; } > "$OUT/env.txt" 2>&1
 
 python3 "$CODE_DIR/scripts/run_agent.py" --tasks "$BIRD_DIR/subset.json" --db-dir "$BIRD_DIR/duckdb" \
