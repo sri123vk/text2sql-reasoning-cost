@@ -26,7 +26,10 @@ Wait for the Observation before the next action. Quote table or column names tha
 
 STOP = ["\nObservation:", "Observation:"]
 
-_ACTION = re.compile(r"^\s*Action\s*:\s*([A-Za-z_]+)\s*$", re.I | re.M)
+# Qwen often writes the argument on the Action line ('Action: run_sql "SELECT ..."')
+# instead of on an 'Action Input:' line; accept both (pilot: 140 of 160 format errors).
+_TOOL_ALT = "|".join(TOOL_NAMES)
+_ACTION = re.compile(rf"^\s*Action\s*:\s*((?:{_TOOL_ALT})\b|[A-Za-z_]+[ \t]*$)(.*)", re.I | re.M | re.S)
 _INPUT = re.compile(r"^\s*Action\s*Input\s*:\s*(.*)", re.I | re.M | re.S)
 _FENCE = re.compile(r"^```[a-zA-Z]*\s*|\s*```\s*$")
 
@@ -40,8 +43,13 @@ def parse_action(text: str):
     thought = text[: m.start()].strip()
     if thought.lower().startswith("thought:"):
         thought = thought[8:].strip()
-    im = _INPUT.search(text, m.end())
-    arg = im.group(1) if im else ""
+    im = _INPUT.search(text, m.end(1))
+    if im:
+        arg = im.group(1)
+    else:  # inline argument, possibly wrapped in one pair of double quotes
+        arg = m.group(2).split("Observation:")[0].strip()
+        if len(arg) >= 2 and arg[0] == arg[-1] == '"':
+            arg = arg[1:-1]
     arg = arg.split("Observation:")[0].strip()
     arg = _FENCE.sub("", arg).strip()
     if action in ("run_sql", "submit"):
