@@ -10,3 +10,6 @@ grep -v '^\s*\(#\|$\)' "$RUNS" | while IFS=', ' read -r name mechs pc ev; do
   PREFIX_CACHE=$pc bash reasonreuse/chtc/run_job.sh "$name" "$mechs" "$ev" < /dev/null \
     || echo "=== $name finished with errors, see runs/$name" >&2
 done
+echo "=== all done ($(date '+%F %T'))"
+# POWEROFF=1: stop the VM when finished so it stops billing (the disk and results stay).
+if [ "${POWEROFF:-0}" = "1" ]; then sudo shutdown -h +2; fi

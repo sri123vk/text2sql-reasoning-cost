@@ -67,5 +67,13 @@ Noise floor: differences smaller than baseline vs baseline_rep are not claimed.
   140 of them this pattern, and 17/30 questions hit the step limit. Replaying the
   new parser on the pilot outputs: all 178 previously parsed steps parse
   identically; 142 of the 160 format errors now parse.
+- Second parser fix (approved 2026-10-31, after a second 30-question pilot,
+  before any reported run). Pilot v2 (first fix applied): EX 10/30, format errors
+  4.3% of steps, 7/30 at the step limit, 5 of those 7 from three shapes: SQL only in
+  a code block above a bare `Action: submit`; `"""`-quoted SQL; a
+  `Final SQL Query:` label before the SQL. The parser now strips such a label and
+  triple quotes, and for run_sql/submit with no argument takes the last code block
+  of the reply. Replay: all previously parsed steps with non-empty, unlabelled
+  arguments are unchanged (173 in pilot 1, 187 in pilot 2).
 - GPU VM only (no effect on outputs at temperature 0):
   VLLM_USE_FLASHINFER_SAMPLER=0, because the FlashInfer sampler needs nvcc.
