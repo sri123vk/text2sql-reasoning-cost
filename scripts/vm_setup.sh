@@ -7,6 +7,8 @@ set -euo pipefail
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader \
   || { echo "no GPU driver yet: wait a few minutes after first boot, then rerun" >&2; exit 1; }
 [ -d bird ] || tar xzf bird_duckdb.tar.gz
+# Triton compiles a small C helper at vLLM startup: needs Python.h and gcc.
+sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q python3-venv python3-dev build-essential
 python3 -m venv ~/rr-venv
 source ~/rr-venv/bin/activate
 pip install -q --upgrade pip
