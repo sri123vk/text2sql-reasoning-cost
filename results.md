@@ -60,3 +60,12 @@ Noise floor: differences smaller than baseline vs baseline_rep are not claimed.
 - mask_obs never masks an observation shorter than its stub (approved 2026-10-29,
   before any real runs): 54% of design-split observations are under 200 chars,
   shorter than the stub.
+- The action parser also accepts the argument on the Action line
+  (`Action: run_sql "SELECT ..."`), stripping one pair of wrapping double quotes
+  (approved 2026-10-31, after the 30-question pilot, before any reported run).
+  Pilot (design split, old parser): EX 3/30; 160 of 338 steps were format errors,
+  140 of them this pattern, and 17/30 questions hit the step limit. Replaying the
+  new parser on the pilot outputs: all 178 previously parsed steps parse
+  identically; 142 of the 160 format errors now parse.
+- GPU VM only (no effect on outputs at temperature 0):
+  VLLM_USE_FLASHINFER_SAMPLER=0, because the FlashInfer sampler needs nvcc.
