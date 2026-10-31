@@ -63,8 +63,23 @@ def parse_action(text: str):
         if not arg:
             blocks = _CODE_BLOCK.findall(text[: m.start()])
             arg = blocks[-1] if blocks else ""
-        arg = arg.strip().rstrip(";").strip()
+        arg = _unwrap_sql(arg)
     return thought, action, arg
+
+
+def _unwrap_sql(arg: str) -> str:
+    """Strip trailing ';' and one pair of quotes wrapping the whole query. Heldout runs
+    showed 'Action Input: "SELECT ..."' kept its quotes, which DuckDB reads as one quoted
+    identifier (db_memory: 52 questions, 47 of them at the step limit). Only unwraps when
+    the inside is a query, so a query that merely starts with a quoted name is untouched."""
+    arg = arg.strip().rstrip(";").strip()
+    for q in ('"""', "'''", '"', "'"):
+        if len(arg) > 2 * len(q) and arg.startswith(q) and arg.endswith(q):
+            inner = arg[len(q):-len(q)].strip().rstrip(";").strip()
+            if re.match(r"(SELECT|WITH)\b", inner, re.I):
+                return inner
+            break
+    return arg
 
 
 def build_first_user_message(task, use_evidence: bool, notes: str) -> str:
@@ -154,6 +169,9 @@ class Agent:
 
             if step["action"] == "run_sql" and not obs.error:
                 last_ok_sql = step["arg"]
+            if state.get("stop") and not (step["action"] == "submit" and not obs.error):
+                status = "stopped"  # a mechanism ended the question early (loop_stop)
+                break
             if step["action"] == "submit" and not obs.error:
                 pred_sql, status = step["arg"], "submitted"
                 break
@@ -161,7 +179,7 @@ class Agent:
                                    {"role": "user", "content": "Observation: " + obs_text}]
 
         if pred_sql is None and last_ok_sql is not None and not status.startswith("llm_error"):
-            pred_sql, status = last_ok_sql, "max_steps_fallback"
+            pred_sql, status = last_ok_sql, f"{status}_fallback"
 
         record = {
             "question_id": task["question_id"], "db_id": task["db_id"],

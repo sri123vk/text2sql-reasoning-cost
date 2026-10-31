@@ -24,6 +24,7 @@ import re
 import threading
 
 from . import sqlutil
+from .db import qident
 from .tools import ToolResult
 
 
@@ -103,6 +104,41 @@ class DedupActions(Mechanism):
         return res
 
 
+class LoopStop(Mechanism):
+    """End a question that is looping: after `max_errors` tool errors in a row, or when
+    the same action (tool + argument) is issued for the `max_repeats`+1-th time. The
+    agent then falls back to its last query that ran without error. Thresholds chosen
+    by replaying the baseline runs on the design split (errors>=4 or 3rd identical
+    action: 15-21% of completion tokens saved, at most 2 of ~33 correct answers at risk)."""
+    name = "loop_stop"
+
+    def __init__(self, max_errors=4, max_repeats=2):
+        self.max_errors = max_errors
+        self.max_repeats = max_repeats
+
+    def observe_step(self, task, step, state):
+        run = state["loop_errors"] = state.get("loop_errors", 0) + 1 if step["tool"]["error"] else 0
+        counts = state.setdefault("loop_counts", {})
+        key = (step["action"], " ".join((step.get("arg") or "").split()).lower())
+        if step["action"] != "format_error":
+            counts[key] = counts.get(key, 0) + 1
+        if run >= self.max_errors:
+            state["stop"] = f"{run} errors in a row"
+        elif counts.get(key, 0) > self.max_repeats:
+            state["stop"] = f"action repeated {counts[key]} times"
+
+
+class ShortThoughts(Mechanism):
+    """Ask for a one-sentence Thought. Decoding is ~95% of LLM time and thoughts are
+    ~73% of the output, so this targets the largest cost directly."""
+    name = "short_thoughts"
+    NOTE = ("\n\nKeep each Thought to one short sentence (at most about 25 words). "
+            "Do not restate the question, the schema or earlier results.")
+
+    def transform_messages(self, messages, task, state):
+        return [{"role": "system", "content": messages[0]["content"] + self.NOTE}] + messages[1:]
+
+
 _UNKNOWN_PATTERNS = [
     re.compile(r'Referenced column "?([^"\s]+)"? not found', re.I),
     re.compile(r'does not have a column named "?([^"\s]+)"?', re.I),  # DuckDB, alias-qualified column
@@ -156,6 +192,10 @@ class ErrorHints(Mechanism):
 # --------------------------------------------------------------------------
 # Scope 2
 # --------------------------------------------------------------------------
+def _sql_name(n: str) -> str:
+    return n if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", n) else qident(n)
+
+
 def _words(s: str) -> set[str]:
     toks = re.split(r"[^A-Za-z0-9]+", re.sub(r"([a-z])([A-Z])", r"\1 \2", s))
     out = set()
@@ -265,8 +305,12 @@ class DBMemory(Mechanism):
         lines, used, chosen = [], 0, []
         for _, _, fid in scored:
             t = "- " + store[fid]["text"]
-            if used + len(t) > self.budget_chars:
-                continue
+            room = self.budget_chars - used
+            if len(t) > room:
+                # a wide table's schema used to be skipped outright; give it what room is left
+                if store[fid]["kind"] != "schema" or room < 300:
+                    continue
+                t = t[: room - 4] + " ..."
             lines.append(t)
             used += len(t)
             chosen.append(fid)
@@ -295,7 +339,8 @@ class DBMemory(Mechanism):
             t = db.resolve_table(arg)
             if t:
                 cols = db.columns(t)
-                text = f"{t}(" + ", ".join(f"{c} {ty}" for c, ty in cols) + ")"
+                # quote names the agent must quote in SQL (spaces, symbols), as it would have to
+                text = f"{_sql_name(t)}(" + ", ".join(f"{_sql_name(c)} {ty}" for c, ty in cols) + ")"
                 self._put(store, f"schema:{t}", "schema", text,
                           _words(t) | set().union(*[_words(c) for c, _ in cols]), qid)
         elif a in ("run_sql", "submit"):
@@ -303,9 +348,18 @@ class DBMemory(Mechanism):
                 for p in _UNKNOWN_PATTERNS:
                     m = p.search(obs)
                     if m:
-                        bad = sqlutil.unquote(m.group(1))
-                        self._put(store, f"failure:{bad.lower()}", "failure",
-                                  f"'{bad}' does not exist (query error)", _words(bad), qid)
+                        bad = sqlutil.unquote(m.group(1).split(".")[-1])
+                        # An unknown-column error only means "not in the tables this query
+                        # used". Store it only if no table in the database has that name, so
+                        # the note is true (heldout: 44 of 75 old failure facts were false).
+                        is_table = "table" in p.pattern.lower()
+                        names = db.tables() if is_table else \
+                            {c for t in db.tables() for c, _ in db.columns(t)}
+                        if bad.lower() not in {n.lower() for n in names}:
+                            what = "table" if is_table else "column"
+                            self._put(store, f"failure:{bad.lower()}", "failure",
+                                      f"no {what} named '{bad}' exists in this database",
+                                      _words(bad), qid)
                         break
                 return
             if not tool["n_rows"]:
@@ -357,6 +411,10 @@ def build_mechanisms(names, out_dir, args):
                                   kinds=tuple(args.memory_kinds.split(",")), placement="prefix"))
         elif n == "dedup_actions":
             mechs.append(DedupActions())
+        elif n == "loop_stop":
+            mechs.append(LoopStop())
+        elif n == "short_thoughts":
+            mechs.append(ShortThoughts())
         elif n == "schema_upfront":
             mechs.append(SchemaUpfront())
         else:
