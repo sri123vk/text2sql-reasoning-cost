@@ -7,14 +7,17 @@
 # Env:  MODEL         (default Qwen/Qwen2.5-Coder-7B-Instruct)
 #       PREFIX_CACHE  1|0  (vLLM automatic prefix caching on/off; scope-1 KV condition)
 #       CODE_DIR      (default reasonreuse)   BIRD_DIR (default bird: duckdb/, subset.json, parity.json)
-#       RUNS_DIR      (default runs)          HF_HOME  (model cache; keep it on persistent disk)
+#       RUNS_DIR      (default runs_v3)       HF_HOME  (model cache; keep it on persistent disk)
 #       VLLM_EXTRA    extra vllm args, e.g. "--tensor-parallel-size 2 --dtype float16" on 2xT4
+#       GEN_CONFIG    vllm (default: neutral sampling defaults) | auto (apply the model's
+#                     generation_config.json, which for Qwen2.5-Coder adds repetition_penalty 1.1)
 set -uo pipefail   # no -e: a harness error must not skip scoring and packing
 RUN_NAME=$1; MECHS=$2; EVIDENCE=$3; shift 3; EXTRA=("$@")
 if [ "$EVIDENCE" = "yes" ]; then EXTRA+=(--use-evidence); fi
 MODEL=${MODEL:-Qwen/Qwen2.5-Coder-7B-Instruct}
 PREFIX_CACHE=${PREFIX_CACHE:-1}
-CODE_DIR=${CODE_DIR:-reasonreuse}; BIRD_DIR=${BIRD_DIR:-bird}; RUNS_DIR=${RUNS_DIR:-runs}
+CODE_DIR=${CODE_DIR:-reasonreuse}; BIRD_DIR=${BIRD_DIR:-bird}; RUNS_DIR=${RUNS_DIR:-runs_v3}
+GEN_CONFIG=${GEN_CONFIG:-vllm}
 DUCKDB_VERSION=2.0.0   # must match the version that built the .duckdb files
 OUT=$RUNS_DIR/$RUN_NAME
 die() { echo "FATAL: $*" >&2; exit 1; }
@@ -43,17 +46,21 @@ elif grep -q -- "--disable-prefix-caching" <<<"$HELP"; then PC=--disable-prefix-
 else die "this vLLM has no flag to turn prefix caching off"; fi
 grep -q -- "--enable-prompt-tokens-details" <<<"$HELP" || die "this vLLM has no --enable-prompt-tokens-details"
 
+# The previous run's server must be gone, or it would answer the readiness check below.
+for i in $(seq 1 60); do curl -sf http://localhost:8000/v1/models > /dev/null || break; sleep 2; done
+curl -sf http://localhost:8000/v1/models > /dev/null && die "port 8000 is still served by an old vLLM"
 python3 -m vllm.entrypoints.openai.api_server --model "$MODEL" --port 8000 \
-    --max-model-len 32768 --seed 0 $PC --enable-prompt-tokens-details ${VLLM_EXTRA:-} \
-    > "$OUT/vllm.log" 2>&1 &
+    --max-model-len 32768 --seed 0 $PC --enable-prompt-tokens-details \
+    --generation-config "$GEN_CONFIG" ${VLLM_EXTRA:-} > "$OUT/vllm.log" 2>&1 &
 VLLM_PID=$!
-trap 'kill $VLLM_PID 2>/dev/null' EXIT
+trap 'kill $VLLM_PID 2>/dev/null; wait $VLLM_PID 2>/dev/null' EXIT
 for i in $(seq 1 360); do
   curl -sf http://localhost:8000/v1/models > /dev/null && break
   kill -0 $VLLM_PID 2>/dev/null || break
   sleep 5
 done
-curl -sf http://localhost:8000/v1/models > /dev/null || { tail -50 "$OUT/vllm.log"; die "vLLM did not start"; }
+{ kill -0 $VLLM_PID 2>/dev/null && curl -sf http://localhost:8000/v1/models > /dev/null; } \
+  || { tail -50 "$OUT/vllm.log"; die "vLLM did not start"; }
 
 # Sanity check before spending GPU time: the same long prompt twice must give
 # cached_tokens > 0 with prefix caching on, and 0 with it off.
@@ -74,13 +81,22 @@ EOF
 
 { echo "vllm $(python3 -c 'import vllm; print(vllm.__version__)')"; echo "prefix_cache_flag $PC"
   echo "VLLM_USE_FLASHINFER_SAMPLER $VLLM_USE_FLASHINFER_SAMPLER"
+  echo "generation_config $GEN_CONFIG"; echo "HF_HUB_OFFLINE ${HF_HUB_OFFLINE:-0}"
+  echo "code $(cat "$CODE_DIR/REVISION" 2>/dev/null || echo unknown)"
+  grep -h "overridden by the model" "$OUT/vllm.log" || echo "no sampling override from generation_config.json"
   nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader; } > "$OUT/env.txt" 2>&1
 
-python3 "$CODE_DIR/scripts/run_agent.py" --tasks "$BIRD_DIR/subset.json" --db-dir "$BIRD_DIR/duckdb" \
-    --model "$MODEL" --mechanisms "$MECHS" --out "$OUT" --workers 8 --db-threads 2 ${EXTRA[@]+"${EXTRA[@]}"}
-AGENT_RC=$?
+# Retry (resume) up to twice while the server is healthy; finished questions are kept.
+for attempt in 1 2 3; do
+  python3 "$CODE_DIR/scripts/run_agent.py" --tasks "$BIRD_DIR/subset.json" --db-dir "$BIRD_DIR/duckdb" \
+      --model "$MODEL" --mechanisms "$MECHS" --out "$OUT" --workers 8 --db-threads 2 ${EXTRA[@]+"${EXTRA[@]}"}
+  AGENT_RC=$?
+  [ $AGENT_RC -eq 0 ] && break
+  { kill -0 $VLLM_PID 2>/dev/null && curl -sf http://localhost:8000/v1/models > /dev/null; } || break
+  echo "run_agent exited $AGENT_RC; resuming (attempt $((attempt + 1)))" >&2
+done
 python3 "$CODE_DIR/scripts/score.py" --run "$OUT" --db-dir "$BIRD_DIR/duckdb" --parity "$BIRD_DIR/parity.json"
 python3 "$CODE_DIR/scripts/characterize.py" --run "$OUT" --plots
-tar czf "results_${RUN_NAME}.tar.gz" "$OUT"
+tar czf "$RUNS_DIR/results_${RUN_NAME}.tar.gz" "$OUT"
 [ $AGENT_RC -eq 0 ] || echo "WARNING: run_agent exited $AGENT_RC (see $OUT/errors.jsonl); rerun to retry failed questions" >&2
 exit $AGENT_RC

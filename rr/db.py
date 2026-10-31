@@ -62,6 +62,10 @@ class DuckDBBackend(Backend):
         self.con = duckdb.connect(path, read_only=True)
         if threads:
             self.con.execute(f"SET threads={int(threads)}")
+        # no file access from agent SQL (read_csv('bird/subset.json') would expose gold),
+        # then lock the settings so a query cannot SET them back
+        self.con.execute("SET enable_external_access=false")
+        self.con.execute("SET lock_configuration=true")
         self._tables = None
         self._cols = {}
 

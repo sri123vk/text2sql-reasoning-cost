@@ -97,5 +97,33 @@ Noise floor: differences smaller than baseline vs baseline_rep are not claimed.
     tokens, at most 2 correct answers at risk) and short_thoughts (one-sentence
     Thought instruction; decoding is ~95% of LLM time, thoughts ~73% of output).
   - Found by an independent review of the runs (parser bug, false failure facts).
+  - Second independent review (code + runs + scoring), fixed before any v3 run:
+    - Parser: a reply with no Action line but a `Final SQL Query:` / `Submit:` label
+      and a query is a submit; an argument that is not a query ("the SQL query
+      provided above", empty, None) is replaced by the reply's last SQL code block;
+      a second Action line ends the argument; `\"` in SQL becomes `"`. Replay with
+      execution on all saved runs (design and heldout): no step that ran before
+      fails; 54-559 failing steps per run now run; the only other changes are
+      describe_table names losing their quotes.
+    - Empty or `None` query gets an actionable error instead of DuckDB's
+      'No open result set'.
+    - describe_table shortens or drops example values so every column name fits
+      the 4000-char observation cap (cards lost 5 columns incl. the join key uuid,
+      Match lost 32).
+    - An LLM/server failure is no longer recorded as a wrong answer: the question
+      is retried on resume; a run aborts after 5 failures in a row (db_memory runs
+      abort on the first, to keep question order). Old: db_memory_hints had 6.
+    - Without evidence, the evidence text is removed from the tasks, so db_memory
+      retrieval cannot use it (db_memory_noev used it before).
+    - Agent SQL cannot read files (`enable_external_access=false`, settings locked).
+    - Memory notes quote reserved words (`order`, `cross`); dedup/loop_stop keys
+      keep letter case; a submit preview's header is no longer stored as a value.
+    - Resume refuses a run directory made with other code or settings; the code
+      revision is recorded (REVISION file in the tarball).
+    - Scoring: a prediction that misses the stored gold key is also compared with
+      gold executed on DuckDB at 6 significant digits, only when that gold run
+      reproduces the stored key exactly (DuckDB REAL is 32-bit). `correct_strict`
+      keeps the old verdict. Re-scored old runs: strict verdicts unchanged; 4-9
+      answers per run become correct (all float cases, e.g. q117, q800).
 - GPU VM only (no effect on outputs at temperature 0):
   VLLM_USE_FLASHINFER_SAMPLER=0, because the FlashInfer sampler needs nvcc.

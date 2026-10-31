@@ -47,6 +47,7 @@ class ToolEnv:
         self.max_cell_chars = max_cell_chars
         self.sample_rows = sample_rows
         self.timeout_s = timeout_s
+        self.max_describe_chars = 3900  # under the agent's 4000-char observation cap
 
     # --- tools -----------------------------------------------------------
     def list_tables(self, _arg="") -> ToolResult:
@@ -61,17 +62,27 @@ class ToolEnv:
         cols = self.db.columns(name)
         sample = self.db.execute(f"SELECT * FROM {qident(name)} LIMIT {self.sample_rows}",
                                  max_rows=self.sample_rows, timeout_s=self.timeout_s)
-        lines = [f"Table {name} columns:"]
-        for i, (c, t) in enumerate(cols):
-            ex = ""
-            if not sample.error and sample.rows:
-                vals = [_cell(r[i], 40) for r in sample.rows if i < len(r)]
-                ex = "  e.g. " + ", ".join(vals)
-            lines.append(f"- {c} ({t}){ex}")
-        return ToolResult("\n".join(lines), n_rows=len(cols),
-                          db_latency_s=sample.latency_s, db_queries=2)
+        # Wide tables (cards: 74 columns, Match: 115) overflowed the 4000-char observation cap and
+        # lost their last columns (cards.uuid, a join key). Shrink the example values, then drop
+        # them, so every column name is always shown.
+        for n_ex, width in ((len(sample.rows or []), 40), (1, 20), (0, 0)):
+            lines = [f"Table {name} columns:"]
+            for i, (c, t) in enumerate(cols):
+                ex = ""
+                if n_ex and not sample.error and sample.rows:
+                    vals = [_cell(r[i], width) for r in sample.rows[:n_ex] if i < len(r)]
+                    ex = "  e.g. " + ", ".join(vals)
+                lines.append(f"- {c} ({t}){ex}")
+            text = "\n".join(lines)
+            if len(text) <= self.max_describe_chars:
+                break
+        return ToolResult(text, n_rows=len(cols), db_latency_s=sample.latency_s, db_queries=2)
 
     def run_sql(self, sql: str) -> ToolResult:
+        if sql.strip().lower() in ("", "none", "null"):
+            # DuckDB's own message here is 'No open result set', which the agent cannot act on
+            return ToolResult("Error: empty query. Put the full SQL query after 'Action Input:'.",
+                              error=True)
         res = self.db.execute(sql, max_rows=self.max_rows, timeout_s=self.timeout_s)
         if res.error:
             return ToolResult(f"Error: {res.error}", error=True,

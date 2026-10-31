@@ -68,7 +68,9 @@ def git_rev():
         return subprocess.check_output(["git", "rev-parse", "--short", "HEAD"],
                                        cwd=os.path.dirname(__file__), stderr=subprocess.DEVNULL).decode().strip()
     except Exception:  # noqa: BLE001
-        return None
+        # a `git archive` copy has no .git; pack.sh / the VM launcher write REVISION instead
+        p = os.path.join(os.path.dirname(__file__), "..", "REVISION")
+        return open(p, encoding="utf-8").read().strip() if os.path.exists(p) else None
 
 
 def git_dirty():
@@ -97,22 +99,51 @@ def main(argv=None):
         tasks = json.load(f)
     for t in tasks:
         t.setdefault("gold_sql", t.get("SQL"))
+        if not args.use_evidence:
+            t["evidence"] = ""  # so no mechanism (e.g. db_memory retrieval) can read it
     if args.limit:
         tasks = tasks[: args.limit]
 
     traj_path = os.path.join(args.out, "trajectories.jsonl")
     done = set()
     if os.path.exists(traj_path):
+        # keep complete records only: drop a half-written last line and old llm_error records
+        # (those are retried), and rewrite the file if anything was dropped
         with open(traj_path, encoding="utf-8") as f:
-            done = {json.loads(line)["question_id"] for line in f if line.strip()}
+            lines = [ln for ln in f if ln.strip()]
+        keep = []
+        for ln in lines:
+            try:
+                rec = json.loads(ln)
+            except json.JSONDecodeError:
+                continue
+            if not str(rec.get("status", "")).startswith("llm_error"):
+                keep.append(ln if ln.endswith("\n") else ln + "\n")
+                done.add(rec["question_id"])
+        if len(keep) != len(lines):
+            print(f"resume: dropped {len(lines) - len(keep)} incomplete/llm_error records", file=sys.stderr)
+            with open(traj_path, "w", encoding="utf-8", newline="\n") as f:
+                f.writelines(keep)
     if done and "db_memory" in args.mechanisms and args.memory_mode == "online":
         print(f"resuming with {len(done)} done; memory store on disk is reused", file=sys.stderr)
 
     config = vars(args) | {"git_rev": git_rev(), "git_dirty": git_dirty(), "versions": lib_versions(),
                            "started": time.strftime("%Y-%m-%d %H:%M:%S"),
                            "n_tasks": len(tasks)}
-    with open(os.path.join(args.out, "config.json"), "w", encoding="utf-8", newline="\n") as f:
+    cfg_path = os.path.join(args.out, "config.json")
+    if done and os.path.exists(cfg_path):
+        # never resume a run made with other code or settings: that would mix results
+        with open(cfg_path, encoding="utf-8") as f:
+            old = json.load(f)
+        for k in ("git_rev", "mechanisms", "use_evidence", "model", "tasks", "max_steps", "seed",
+                  "temperature", "memory_mode", "memory_budget_chars", "memory_prefix_budget_chars"):
+            if old.get(k) != config.get(k):
+                sys.exit(f"refusing to resume {args.out}: {k} was {old.get(k)!r}, now {config.get(k)!r}")
+        config["started"] = old["started"]
+    with open(cfg_path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(config, f, indent=2)
+    with open(os.path.join(args.out, "config_history.jsonl"), "a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(config | {"invoked": time.strftime("%Y-%m-%d %H:%M:%S")}) + "\n")
 
     by_db = OrderedDict()
     for t in tasks:
@@ -130,14 +161,17 @@ def main(argv=None):
                               max_tokens=args.max_tokens, seed=args.seed)
     mechs = build_mechanisms(args.mechanisms, args.out, args)
     write_lock = threading.Lock()
-    counter = {"n": len(done), "errors": 0}
+    counter = {"n": len(done), "errors": 0, "in_a_row": 0}
     err_path = os.path.join(args.out, "errors.jsonl")
+    abort = threading.Event()
 
     def run_db(db_id, db_tasks):
         backend = open_backend(args.engine, db_path(args.engine, args.db_dir, db_id), threads=args.db_threads)
         agent = Agent(llm, ToolEnv(backend, max_rows=args.max_rows), mechs,
                       max_steps=args.max_steps, use_evidence=args.use_evidence)
         for pos, task in enumerate(db_tasks):
+            if abort.is_set():
+                return
             if task["question_id"] in done:
                 continue
             try:
@@ -149,8 +183,15 @@ def main(argv=None):
                                             "order_in_db": pos, "error": repr(e),
                                             "traceback": traceback.format_exc()}) + "\n")
                     counter["errors"] += 1
+                    counter["in_a_row"] += 1
+                    if counter["in_a_row"] >= 5:  # e.g. the LLM server died: stop, don't burn the queue
+                        abort.set()
                 print(f"HARNESS ERROR {db_id} q{task['question_id']}: {e!r}", file=sys.stderr)
+                if "db_memory" in args.mechanisms:
+                    abort.set()  # online memory depends on question order: don't skip ahead
                 continue
+            with write_lock:
+                counter["in_a_row"] = 0
             rec["order_in_db"] = pos
             rec["mechanisms"] = args.mechanisms
             with write_lock:
@@ -165,6 +206,8 @@ def main(argv=None):
         for fu in futs:
             fu.result()
     print(f"wrote {traj_path}", file=sys.stderr)
+    if abort.is_set():
+        print("ABORTED after harness errors; rerun the same command to resume", file=sys.stderr)
     if counter["errors"]:
         print(f"WARNING: {counter['errors']} questions failed with harness errors, see {err_path}; "
               "rerun the same command to retry them", file=sys.stderr)

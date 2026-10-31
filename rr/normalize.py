@@ -11,7 +11,7 @@ import hashlib
 import math
 
 
-def norm_val(v):
+def norm_val(v, float_sig=None):
     if v is None:
         return None
     if isinstance(v, bool):
@@ -21,6 +21,10 @@ def norm_val(v):
     if isinstance(v, float):
         if math.isnan(v):
             return "nan"
+        if float_sig:
+            # DuckDB REAL is 32-bit (SQLite REAL is 64-bit): CAST(x AS REAL) agrees with
+            # gold to ~7 significant digits only
+            v = float(f"{v:.{float_sig}g}")
         if v.is_integer():
             return int(v)
         return round(v, 9)
@@ -35,8 +39,8 @@ def norm_val(v):
     return str(v)
 
 
-def result_key(rows):
+def result_key(rows, float_sig=None):
     """Return (sha1 of the normalized row set, number of distinct rows)."""
-    s = {tuple(norm_val(x) for x in r) for r in rows}
+    s = {tuple(norm_val(x, float_sig) for x in r) for r in rows}
     blob = "\n".join(sorted(repr(t) for t in s))
     return hashlib.sha1(blob.encode("utf-8")).hexdigest(), len(s)

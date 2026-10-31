@@ -33,38 +33,64 @@ _ACTION = re.compile(rf"^\s*Action\s*:\s*((?:{_TOOL_ALT})\b|[A-Za-z_]+[ \t]*$)(.
 _INPUT = re.compile(r"^\s*Action\s*Input\s*:\s*(.*)", re.I | re.M | re.S)
 _FENCE = re.compile(r"^```[a-zA-Z]*\s*|\s*```\s*$")
 _CODE_BLOCK = re.compile(r"```[a-zA-Z]*\s*(.*?)```", re.S)
-_SQL_LABEL = re.compile(r"^(?:final\s+)?(?:sql\s+)?(?:query|sql)\s*:\s*", re.I)
+_SQL_LABEL = re.compile(r"^(?:submit\s*:\s*)?(?:(?:final\s+)?(?:sql\s+)?(?:query|sql)\s*:\s*)?", re.I)
+_QUERY = re.compile(r"\(?\s*(SELECT|WITH|FROM|VALUES|DESCRIBE|SHOW|PRAGMA|EXPLAIN)\b", re.I)
+_NEXT_ACTION = re.compile(r"^\s*Action\s*:", re.I | re.M)
+# A reply with no Action line that ends in e.g. 'Final SQL Query: SELECT ...' (v3 review:
+# baseline heldout 59 steps, 7 questions, 6 at the step limit) is read as a submit.
+_FINAL_LABEL = re.compile(r"^\s*(?:submit|final\s+(?:sql\s+)?(?:query|answer|sql))\s*:\s*(.*)",
+                          re.I | re.M | re.S)
+
+
+def _strip_thought(t: str) -> str:
+    t = t.strip()
+    return t[8:].strip() if t.lower().startswith("thought:") else t
 
 
 def parse_action(text: str):
     """Return (thought, action, arg) or None if the output is malformed."""
     m = _ACTION.search(text)
     if not m:
-        return None
+        return _parse_final_label(text)
     action = m.group(1).strip().lower()
-    thought = text[: m.start()].strip()
-    if thought.lower().startswith("thought:"):
-        thought = thought[8:].strip()
+    thought = _strip_thought(text[: m.start()])
     im = _INPUT.search(text, m.end(1))
-    if im:
-        arg = im.group(1)
-    else:  # inline argument, possibly wrapped in one pair of double or triple quotes
-        arg = m.group(2).split("Observation:")[0].strip()
-        for q in ('"""', '"'):
-            if len(arg) >= 2 * len(q) and arg.startswith(q) and arg.endswith(q):
-                arg = arg[len(q):-len(q)]
-                break
-    arg = arg.split("Observation:")[0].strip()
+    arg = (im.group(1) if im else m.group(2)).split("Observation:")[0]
+    nxt = _NEXT_ACTION.search(arg)  # a second Action line ends this argument
+    if nxt:
+        arg = arg[: nxt.start()]
+    arg = arg.strip()
     if action in ("run_sql", "submit"):
         # Pilot v2: SQL labelled 'Final SQL Query:', or only in a code block above a bare Action line.
         arg = _SQL_LABEL.sub("", arg)
-    arg = _FENCE.sub("", arg).strip()
-    if action in ("run_sql", "submit"):
-        if not arg:
-            blocks = _CODE_BLOCK.findall(text[: m.start()])
-            arg = blocks[-1] if blocks else ""
+        arg = _FENCE.sub("", arg).strip().replace('\\"', '"')
+        if not _QUERY.match(_unwrap_sql(arg)):
+            # empty, 'None', or 'The SQL query provided above': take the reply's last SQL block
+            blocks = [b for b in _CODE_BLOCK.findall(text) if _QUERY.match(b.strip())]
+            if blocks:
+                arg = blocks[-1]
         arg = _unwrap_sql(arg)
+    else:
+        arg = _FENCE.sub("", arg).strip()
+        if action == "describe_table":
+            arg = arg.splitlines()[0].strip() if arg else ""
+        for q in ('"""', '"', "'", "`"):
+            if len(arg) >= 2 * len(q) and arg.startswith(q) and arg.endswith(q):
+                arg = arg[len(q):-len(q)].strip()
+                break
     return thought, action, arg
+
+
+def _parse_final_label(text: str):
+    fm = _FINAL_LABEL.search(text)
+    if not fm:
+        return None
+    rest = fm.group(1)
+    blocks = _CODE_BLOCK.findall(rest)
+    sql = _unwrap_sql(_FENCE.sub("", blocks[0] if blocks else rest.split("\n\n")[0]).strip())
+    if not _QUERY.match(sql):
+        return None  # e.g. 'Final Answer: GLA' stays a format error
+    return _strip_thought(text[: fm.start()]), "submit", sql
 
 
 def _unwrap_sql(arg: str) -> str:
@@ -76,7 +102,7 @@ def _unwrap_sql(arg: str) -> str:
     for q in ('"""', "'''", '"', "'"):
         if len(arg) > 2 * len(q) and arg.startswith(q) and arg.endswith(q):
             inner = arg[len(q):-len(q)].strip().rstrip(";").strip()
-            if re.match(r"(SELECT|WITH)\b", inner, re.I):
+            if _QUERY.match(inner):
                 return inner
             break
     return arg
@@ -132,11 +158,9 @@ class Agent:
             msgs = messages
             for mech in self.mechs:
                 msgs = mech.transform_messages(msgs, task, state)
-            try:
-                resp = self.llm.chat(msgs, stop=STOP)
-            except RuntimeError as e:
-                status = f"llm_error: {e}"
-                break
+            # An LLM failure raises: the question is not recorded, so a resume retries it
+            # (it used to be recorded as a wrong answer and never retried).
+            resp = self.llm.chat(msgs, stop=STOP)
             text = resp.text.strip()
             parsed = parse_action(text)
             step = {
@@ -178,7 +202,7 @@ class Agent:
             messages = messages + [{"role": "assistant", "content": text},
                                    {"role": "user", "content": "Observation: " + obs_text}]
 
-        if pred_sql is None and last_ok_sql is not None and not status.startswith("llm_error"):
+        if pred_sql is None and last_ok_sql is not None:
             pred_sql, status = last_ok_sql, f"{status}_fallback"
 
         record = {

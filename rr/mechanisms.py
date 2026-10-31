@@ -91,7 +91,7 @@ class DedupActions(Mechanism):
     name = "dedup_actions"
 
     def wrap_tool(self, action, arg, call_next, task, state):
-        key = (action, " ".join(arg.split()).lower())
+        key = (action, " ".join(arg.split()))  # case kept: literals differ
         seen = state.setdefault("dedup_seen", {})
         if key in seen:
             first_step, prev = seen[key]
@@ -119,7 +119,7 @@ class LoopStop(Mechanism):
     def observe_step(self, task, step, state):
         run = state["loop_errors"] = state.get("loop_errors", 0) + 1 if step["tool"]["error"] else 0
         counts = state.setdefault("loop_counts", {})
-        key = (step["action"], " ".join((step.get("arg") or "").split()).lower())
+        key = (step["action"], " ".join((step.get("arg") or "").split()))
         if step["action"] != "format_error":
             counts[key] = counts.get(key, 0) + 1
         if run >= self.max_errors:
@@ -192,8 +192,23 @@ class ErrorHints(Mechanism):
 # --------------------------------------------------------------------------
 # Scope 2
 # --------------------------------------------------------------------------
+def _reserved():
+    try:
+        import duckdb
+        return {r[0].lower() for r in duckdb.sql(
+            "SELECT keyword_name FROM duckdb_keywords() WHERE keyword_category <> 'unreserved'").fetchall()}
+    except Exception:  # noqa: BLE001
+        return set()
+
+
+_RESERVED = _reserved()
+
+
 def _sql_name(n: str) -> str:
-    return n if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", n) else qident(n)
+    """Quote a name the agent must quote in SQL: spaces/symbols, or a reserved word
+    (the financial table `order`)."""
+    ok = re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", n) and n.lower() not in _RESERVED
+    return n if ok else qident(n)
 
 
 def _words(s: str) -> set[str]:
@@ -367,7 +382,10 @@ class DBMemory(Mechanism):
             probe = sqlutil.distinct_probe(arg)
             if probe:
                 t, c = probe
-                vals = [ln for ln in obs.splitlines()[1:] if ln and not ln.startswith("(")
+                body = obs.splitlines()
+                if body and body[0].startswith("Submitted"):
+                    body = body[1:]  # submit preview: the header is the next line
+                vals = [ln for ln in body[1:] if ln and not ln.startswith("(")
                         and not ln.startswith("...") and not ln.startswith("Submitted")]
                 vals = vals[: self.max_values]
                 more = " ..." if tool["truncated"] or len(vals) == self.max_values else ""
