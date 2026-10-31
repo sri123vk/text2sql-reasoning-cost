@@ -8,7 +8,7 @@ RUNS=${1:-reasonreuse/chtc/runs.txt}
 grep -v '^\s*\(#\|$\)' "$RUNS" | while IFS=', ' read -r name mechs pc ev; do
   echo "=== $name ($(date '+%F %T'))"
   PREFIX_CACHE=$pc bash reasonreuse/chtc/run_job.sh "$name" "$mechs" "$ev" < /dev/null \
-    || echo "=== $name finished with errors, see runs/$name" >&2
+    || echo "=== $name finished with errors, see ${RUNS_DIR:-runs_v3}/$name" >&2
 done
 echo "=== all done ($(date '+%F %T'))"
 # POWEROFF=1: stop the VM when finished so it stops billing (the disk and results stay).

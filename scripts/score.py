@@ -38,14 +38,23 @@ def main():
             if gk is None:
                 g = be.execute(r["gold_sql"], timeout_s=args.timeout)
                 gk = None if g.error else result_key(g.rows)[0]
-            correct, err = False, None
+            correct, strict, err = False, False, None
             if r["pred_sql"]:
                 x = be.execute(r["pred_sql"], timeout_s=args.timeout)
                 if x.error:
                     err = x.error
                 else:
-                    correct = gk is not None and result_key(x.rows)[0] == gk
-            r["correct"], r["pred_error"] = correct, err
+                    strict = correct = gk is not None and result_key(x.rows)[0] == gk
+                    if not correct and x.rows:
+                        # float tolerance (6 significant digits) against gold run on this engine;
+                        # gold_sql_target passed the SQLite/DuckDB parity check
+                        gsql = parity.get(str(r["question_id"]), {}).get("gold_sql_target") or r["gold_sql"]
+                        g = be.execute(gsql, timeout_s=args.timeout)
+                        # only if gold on this engine reproduces the stored gold exactly (excludes
+                        # tie-order cases such as q251, where DuckDB's gold row differs)
+                        correct = not g.error and (gk is None or result_key(g.rows)[0] == gk) and \
+                            result_key(x.rows, float_sig=6)[0] == result_key(g.rows, float_sig=6)[0]
+            r["correct"], r["correct_strict"], r["pred_error"] = correct, strict, err
             n_ok += correct
             out.write(json.dumps(r, default=str) + "\n")
     print(f"EX = {n_ok}/{len(recs)} = {n_ok / max(1, len(recs)):.3f}")
