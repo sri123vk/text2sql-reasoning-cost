@@ -1,10 +1,18 @@
+# name, mechanisms, prefix_cache(1|0), evidence(yes|no)
+# v3 (2026-10-31): every condition rerun with the third parser fix and the memory
+# fixes, so all comparisons use the same code. Ordered by priority: if the GPU is
+# lost part-way, the most important comparisons are already done.
 baseline, none, 1, yes
 baseline_rep, none, 1, yes
+db_memory, db_memory, 1, yes
+db_memory_prefix, db_memory_prefix, 1, yes
+loop_stop, loop_stop, 1, yes
+short_thoughts, short_thoughts, 1, yes
 baseline_nopc, none, 0, yes
+schema_upfront, schema_upfront, 1, yes
+dedup_actions, dedup_actions, 1, yes
 mask_obs, mask_obs, 1, yes
 error_hints, error_hints, 1, yes
-db_memory, db_memory, 1, yes
 db_memory_hints, db_memory+error_hints, 1, yes
-schema_upfront, schema_upfront, 1, yes
 baseline_noev, none, 1, no
 db_memory_noev, db_memory, 1, no

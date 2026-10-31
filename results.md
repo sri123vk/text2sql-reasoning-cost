@@ -82,5 +82,20 @@ Noise floor: differences smaller than baseline vs baseline_rep are not claimed.
   identical tool calls in 81/398 questions) and db_memory_prefix (text memory vs
   KV-level reuse across questions). Both were checked only with the mock LLM on
   the design split; they are reported on heldout like the others.
+- v3 (2026-10-31, after the first 7 full runs; all conditions rerun, results
+  before v3 are superseded):
+  - Third parser fix: `Action Input: "SELECT ..."` kept its quotes and DuckDB read
+    the query as one quoted identifier. Heldout questions affected: 5-7 per run,
+    52 in db_memory (47 of them hit the step limit), 47 in db_memory_hints. Replay on
+    all saved runs: only steps whose argument was wrapped in quotes change.
+  - Memory: a "does not exist" fact is stored only if no table in the database has
+    that name (44 of 75 old failure facts were false); a schema too wide for the
+    remaining budget is truncated instead of skipped; names needing quotes are quoted.
+  - New conditions, designed on the design split: loop_stop (stop after 4 errors
+    in a row or the 3rd identical action, fall back to the last query that ran;
+    thresholds from replaying baseline/baseline_rep on design: 15-21% of completion
+    tokens, at most 2 correct answers at risk) and short_thoughts (one-sentence
+    Thought instruction; decoding is ~95% of LLM time, thoughts ~73% of output).
+  - Found by an independent review of the runs (parser bug, false failure facts).
 - GPU VM only (no effect on outputs at temperature 0):
   VLLM_USE_FLASHINFER_SAMPLER=0, because the FlashInfer sampler needs nvcc.
