@@ -1,0 +1,204 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: attendance, budget, event, expense, income, major, member, zip_code",
+  "keys": [],
+  "source_qid": 1312,
+  "hits_written": 11
+ },
+ "schema:major": {
+  "kind": "schema",
+  "text": "major(major_id VARCHAR, major_name VARCHAR, department VARCHAR, college VARCHAR)",
+  "keys": [
+   "college",
+   "department",
+   "major",
+   "name"
+  ],
+  "source_qid": 1312,
+  "hits_written": 12
+ },
+ "schema:member": {
+  "kind": "schema",
+  "text": "member(member_id VARCHAR, first_name VARCHAR, last_name VARCHAR, email VARCHAR, \"position\" VARCHAR, t_shirt_size VARCHAR, phone VARCHAR, zip BIGINT, link_to_major VARCHAR)",
+  "keys": [
+   "email",
+   "first",
+   "last",
+   "link",
+   "major",
+   "member",
+   "name",
+   "phone",
+   "position",
+   "shirt",
+   "size",
+   "zip"
+  ],
+  "source_qid": 1312,
+  "hits_written": 15
+ },
+ "join:major.major_id = member.link_to_major": {
+  "kind": "join",
+  "text": "join major.major_id = member.link_to_major",
+  "keys": [
+   "link",
+   "major",
+   "member"
+  ],
+  "source_qid": 1312,
+  "hits_written": 21
+ },
+ "schema:event": {
+  "kind": "schema",
+  "text": "event(event_id VARCHAR, event_name VARCHAR, event_date VARCHAR, type VARCHAR, notes VARCHAR, location VARCHAR, status VARCHAR)",
+  "keys": [
+   "date",
+   "event",
+   "location",
+   "name",
+   "note",
+   "statu",
+   "type"
+  ],
+  "source_qid": 1316,
+  "hits_written": 6
+ },
+ "schema:attendance": {
+  "kind": "schema",
+  "text": "attendance(link_to_event VARCHAR, link_to_member VARCHAR)",
+  "keys": [
+   "attendance",
+   "event",
+   "link",
+   "member"
+  ],
+  "source_qid": 1320,
+  "hits_written": 4
+ },
+ "join:attendance.link_to_event = event.event_id": {
+  "kind": "join",
+  "text": "join attendance.link_to_event = event.event_id",
+  "keys": [
+   "attendance",
+   "event",
+   "link"
+  ],
+  "source_qid": 1320,
+  "hits_written": 10
+ },
+ "join:attendance.link_to_member = member.member_id": {
+  "kind": "join",
+  "text": "join attendance.link_to_member = member.member_id",
+  "keys": [
+   "attendance",
+   "link",
+   "member"
+  ],
+  "source_qid": 1320,
+  "hits_written": 8
+ },
+ "schema:zip_code": {
+  "kind": "schema",
+  "text": "zip_code(zip_code BIGINT, type VARCHAR, city VARCHAR, county VARCHAR, state VARCHAR, short_state VARCHAR)",
+  "keys": [
+   "city",
+   "code",
+   "county",
+   "short",
+   "state",
+   "type",
+   "zip"
+  ],
+  "source_qid": 1329,
+  "hits_written": 4
+ },
+ "join:member.zip = zip_code.zip_code": {
+  "kind": "join",
+  "text": "join member.zip = zip_code.zip_code",
+  "keys": [
+   "code",
+   "member",
+   "zip"
+  ],
+  "source_qid": 1329,
+  "hits_written": 10
+ },
+ "schema:expense": {
+  "kind": "schema",
+  "text": "expense(expense_id VARCHAR, expense_description VARCHAR, expense_date VARCHAR, cost DOUBLE, approved VARCHAR, link_to_member VARCHAR, link_to_budget VARCHAR)",
+  "keys": [
+   "approved",
+   "budget",
+   "cost",
+   "date",
+   "description",
+   "expense",
+   "link",
+   "member"
+  ],
+  "source_qid": 1332,
+  "hits_written": 1
+ },
+ "join:attendance.link_to_member = expense.link_to_member": {
+  "kind": "join",
+  "text": "join attendance.link_to_member = expense.link_to_member",
+  "keys": [
+   "attendance",
+   "expense",
+   "link",
+   "member"
+  ],
+  "source_qid": 1332,
+  "hits_written": 4
+ },
+ "join:budget.link_to_event = event.event_id": {
+  "kind": "join",
+  "text": "join budget.link_to_event = event.event_id",
+  "keys": [
+   "budget",
+   "event",
+   "link"
+  ],
+  "source_qid": 1405,
+  "hits_written": 4
+ },
+ "join:expense.link_to_member = member.member_id": {
+  "kind": "join",
+  "text": "join expense.link_to_member = member.member_id",
+  "keys": [
+   "expense",
+   "link",
+   "member"
+  ],
+  "source_qid": 1413,
+  "hits_written": 7
+ },
+ "schema:income": {
+  "kind": "schema",
+  "text": "income(income_id VARCHAR, date_received VARCHAR, amount BIGINT, source VARCHAR, notes VARCHAR, link_to_member VARCHAR)",
+  "keys": [
+   "amount",
+   "date",
+   "income",
+   "link",
+   "member",
+   "note",
+   "received",
+   "source"
+  ],
+  "source_qid": 1450,
+  "hits_written": 1
+ },
+ "join:budget.budget_id = expense.link_to_budget": {
+  "kind": "join",
+  "text": "join budget.budget_id = expense.link_to_budget",
+  "keys": [
+   "budget",
+   "expense",
+   "link"
+  ],
+  "source_qid": 1465,
+  "hits_written": 2
+ }
+}
