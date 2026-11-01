@@ -49,13 +49,24 @@ model runs yet** (waiting for a GPU). Every `TBD` below comes from the runs in
 
 ## RQ2 and RQ3: cost and accuracy vs baseline (heldout, paired bootstrap 95% CI)
 
-| Run | EX | Steps | Prompt tok | Uncached tok | Completion tok | Cache-hit share | Flips +/- |
+**Interim (v3, code 8375c48, 6 of 14 conditions done, 2026-11-01 01:00 UTC).**
+Heldout 300 questions; change vs baseline with 95% CI. Full table:
+`results/v3/compare_heldout_interim.md`; per-run files in `results/v3/<run>/`.
+
+| Run | EX | Steps | Uncached prompt tok | Completion tok | LLM s / question | Cache-hit share | Flips +/- |
 |---|---|---|---|---|---|---|---|
-| baseline | TBD | | | | | | - |
-| baseline_rep | TBD | | | | | | |
-| … | | | | | | | |
+| baseline | 43.3% | 6.7 | 1268 | 587 | 38.3 | 0.864 | - |
+| baseline_rep | 43.7% (+0.0 [-3, +4]) | 6.8 (+0.14 [-0.20, +0.46]) | 1340 (+73 [-60, +215]) | 588 (+1 [-36, +35]) | 38.6 (+0.3 [-2.1, +2.5]) | 0.865 | +14/-13 |
+| short_thoughts | 43.0% (-0.3 [-5, +5]) | 6.9 (+0.19 [-0.26, +0.65]) | 1265 (-3 [-169, +138]) | 421 (-166 [-214, -122]) | 28.3 (-10.0 [-13.1, -7.2]) | 0.859 | +31/-32 |
+| loop_stop | 42.7% (-0.7 [-4, +2]) | 5.8 (-0.84 [-1.18, -0.53]) | 1097 (-171 [-306, -56]) | 493 (-94 [-134, -60]) | 32.0 (-6.4 [-9.0, -4.1]) | 0.824 | +11/-13 |
+| db_memory | 43.3% (+0.0 [-6, +6]) | 4.8 (-1.87 [-2.36, -1.40]) | 1042 (-226 [-406, -78]) | 480 (-107 [-166, -45]) | 31.5 (-6.8 [-10.6, -2.7]) | 0.840 | +35/-35 |
+| db_memory_prefix | 48.3% (+5.0 [-1, +11]) | 4.4 (-2.23 [-2.73, -1.75]) | 629 (-639 [-817, -478]) | 495 (-93 [-170, -1]) | 31.6 (-6.7 [-11.6, -0.8]) | 0.910 | +47/-32 |
 
 Noise floor: differences smaller than baseline vs baseline_rep are not claimed.
+Reading so far: short_thoughts (-26% LLM time), loop_stop (-17%), db_memory (-18%)
+and db_memory_prefix (-17%) all cut cost with no detectable accuracy change; the
+db_memory_prefix +5.0 EX is not significant (CI includes 0). Not yet run: the
+combination of these mechanisms.
 
 ## Changes to the protocol so far
 
