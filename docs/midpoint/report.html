@@ -1,0 +1,762 @@
+<title>Reasoning Reuse Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+/* One reading column (~70ch) for prose; figures and tables use the full 880px measure and scroll sideways on phones. */
+:root{
+  color-scheme:light;
+  --paper:#F7F8FA; --surface:#FFFFFF; --ink:#14213D; --muted:#4A5568; --rule:#D9DEE6; --grid:#E8EBF0;
+  --blue:#2F6DB5; --blue-soft:#DCE8F5; --orange:#C46F1C; --orange-soft:#FBEBD9; --grey:#8A94A6;
+  --serif:'Source Serif 4', Georgia, 'Times New Roman', serif; --sans:'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; --mono:'IBM Plex Mono', Consolas, 'Courier New', monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){color-scheme:dark;
+    --paper:#11182A; --surface:#18213A; --ink:#E8ECF3; --muted:#AAB4C5; --rule:#2C3854; --grid:#232D47;
+    --blue:#6FA3E0; --blue-soft:#1E3352; --orange:#E6A25A; --orange-soft:#3A2A18; --grey:#7C879B;}
+}
+:root[data-theme="dark"]{color-scheme:dark;
+  --paper:#11182A; --surface:#18213A; --ink:#E8ECF3; --muted:#AAB4C5; --rule:#2C3854; --grid:#232D47;
+  --blue:#6FA3E0; --blue-soft:#1E3352; --orange:#E6A25A; --orange-soft:#3A2A18; --grey:#7C879B;}
+html{background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:40px 96px}
+main{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,5vw,42px)}
+h2{font-size:clamp(23px,3.4vw,28px);padding-top:26px;border-top:1px solid var(--rule);margin-top:22px;scroll-margin-top:16px}
+h3{font-size:20px;margin-top:6px;scroll-margin-top:16px}
+h2 .num,h3 .num{color:var(--blue);margin-right:.4em;font-variant-numeric:tabular-nums}
+p,li{max-width:70ch;margin:0}
+ul,ol{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:6px}
+.eyebrow{font-family:var(--sans);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-weight:600}
+.byline{font-family:var(--sans);color:var(--muted);font-size:15px}
+.abstract{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:20px 24px;display:flex;flex-direction:column;gap:10px}
+.abstract h2{border:none;padding:0;margin:0;font-size:15px;font-family:var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.abstract p{font-size:17px}
+nav.toc{font-family:var(--sans);font-size:15px;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:14px 20px}
+nav.toc p{font-weight:600;margin-bottom:6px;color:var(--muted);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+nav.toc ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 20px}
+nav.toc a{text-decoration:none;color:var(--ink)}
+nav.toc a:hover{color:var(--blue);text-decoration:underline}
+nav.toc span{color:var(--blue);display:inline-block;min-width:1.8em;font-variant-numeric:tabular-nums}
+figure{margin:6px 0;display:flex;flex-direction:column;gap:8px}
+figure .frame{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:16px;overflow-x:auto}
+figure .frame svg{min-width:560px}
+figcaption{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--muted);max-width:80ch}
+figcaption b{color:var(--ink)}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--sans);fill:var(--ink)}
+svg .muted{fill:var(--muted)}
+svg .ax{stroke:var(--muted);stroke-width:1}
+svg .gridl{stroke:var(--grid);stroke-width:1}
+svg .zero{stroke:var(--ink);stroke-width:1.5}
+svg .ci{stroke:var(--blue);stroke-width:2}
+svg .ci.o{stroke:var(--orange)}
+svg .ci.g{stroke:var(--grey)}
+svg .pt{fill:var(--blue);stroke:var(--surface);stroke-width:2}
+svg .pt.o{fill:var(--orange)}
+svg .pt.g{fill:var(--grey)}
+svg .ci.r{stroke:var(--ink);stroke-dasharray:4 3}
+svg .pt.r{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+svg .pt.h{fill:var(--surface);stroke:var(--blue);stroke-width:2}
+.bd{color:var(--orange);font-weight:600}
+tr.grp td{background:var(--paper);font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding-block:5px}
+svg .hit:hover + .pt, svg g.row:hover .pt{stroke:var(--ink)}
+svg g.row:hover text.lab{font-weight:600}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 11px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;background:var(--blue-soft)}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+caption{caption-side:top;text-align:left;font-size:14px;color:var(--muted);padding:10px 11px}
+caption b{color:var(--ink)}
+.sig{color:var(--blue);font-weight:600}
+.ns{color:var(--muted)}
+.pill{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--orange-soft);color:var(--orange)}
+.pill.done{background:var(--blue-soft);color:var(--blue)}
+code{font-family:var(--mono);font-size:.82em;background:var(--blue-soft);padding:1px 5px;border-radius:4px}
+.note{border-left:3px solid var(--orange);padding:4px 0 4px 16px;color:var(--muted);font-size:16px}
+.contrib li::marker{color:var(--blue);font-weight:600}
+.refs{font-size:15px}
+.refs li{max-width:80ch}
+a{color:var(--blue)}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (max-width:520px){body{font-size:17px} .abstract{padding:16px} figure .frame{padding:10px}}
+</style>
+
+<main>
+<p class="eyebrow">CS 839, UW–Madison · Midpoint progress report · 1 November 2026</p>
+<h1>Reusing Reasoning in LLM Data Agents: Where the Cost Goes and What Cuts It</h1>
+<p class="byline">Srimathi Ravisankar · Soumyadeep Datta · University of Wisconsin–Madison</p>
+
+<section class="abstract" aria-labelledby="abs">
+<h2 id="abs">Abstract</h2>
+<p>LLM agents that answer questions over databases spend almost all of their time reasoning, not querying. In our ReAct text-to-SQL agent on BIRD, the LLM accounts for 99.9% of LLM + database time. Much of that reasoning is redundant: 85.1% of prompt tokens re-read earlier context, and 41.0% of all steps re-derive a schema or value fact that an earlier question on the same database had already found. We study reuse at three scopes (within a question, across questions on one database, across agents) and evaluate 14 conditions on 300 held-out questions with a 7B model, using paired bootstrap CIs and a measured noise floor. The largest saving is KV prefix caching (−30% LLM time, −87% computed prompt tokens). Next come one-sentence thoughts (−26%), verified text memory across questions (−18%, −1.87 steps), the same memory in a cached prompt prefix (−17%, −2.23 steps, −50% computed prompt tokens) and loop stopping (−17%). None of these changes accuracy detectably when BIRD's evidence hints are given. Without the hints, cross-question memory raises accuracy by +7.3 points [+2, +13]: facts learned from earlier questions partly substitute for the missing hints. Two mechanisms are negative results. Masking old observations breaks the prefix cache (hit share 0.864 → 0.748) and saves no time, and did-you-mean error hints lower accuracy by 3.7 points (borderline). Before these runs, two independent code reviews found seven harness bugs, one of which had made memory look harmful. We report them as a validity lesson.</p>
+</section>
+
+<nav class="toc" aria-label="Contents">
+<p>Contents</p>
+<ol>
+<li><a href="#s1"><span>1</span>Introduction</a></li>
+<li><a href="#s2"><span>2</span>Problem and scopes</a></li>
+<li><a href="#s3"><span>3</span>Related work</a></li>
+<li><a href="#s4"><span>4</span>System and mechanisms</a></li>
+<li><a href="#s5"><span>5</span>Methodology</a></li>
+<li><a href="#s6"><span>6</span>Characterization</a></li>
+<li><a href="#s7"><span>7</span>Results</a></li>
+<li><a href="#s8"><span>8</span>Discussion</a></li>
+<li><a href="#s9"><span>9</span>Harness validity</a></li>
+<li><a href="#s10"><span>10</span>Limitations</a></li>
+<li><a href="#s11"><span>11</span>Ongoing and future work</a></li>
+<li><a href="#app"><span>A</span>Appendix</a></li>
+</ol>
+</nav>
+
+<!-- 1 -->
+<h2 id="s1"><span class="num">1</span>Introduction</h2>
+<p>An LLM data agent answers a natural-language question by working in a loop: it writes a thought, calls a tool (list tables, describe a table, run SQL), reads the result, and repeats until it submits a query. Every step is a model call whose prompt contains everything so far. Liu et al. (CIDR 2026) characterized such agent workloads from the database side. We look at the same kind of workload from the model side, and find that the database is almost free. The cost is the reasoning.</p>
+<p>That reasoning is repetitive in three ways. Within one question, each step re-reads the whole earlier context and sometimes repeats the same action. Across questions on the same database, the agent rediscovers the same tables, columns and values. Across agents working on the same database, the same rediscovery happens in parallel. Our question is <b>which forms of reuse reduce an agent's reasoning cost without hurting accuracy</b>.</p>
+<p>Contributions so far:</p>
+<ol class="contrib">
+<li>A <b>characterization</b> of where a ReAct text-to-SQL agent's cost goes on BIRD over DuckDB: 99.9% LLM time, 85.1% of prompt tokens re-read context, 41.0% of steps re-derive facts already found on the same database (§6).</li>
+<li>A <b>harness of single-change conditions</b> (14 in total) covering within-question and cross-question reuse, at both text and KV-cache level (§4).</li>
+<li><b>Paired results for all 14 conditions</b> with bootstrap CIs and a measured noise floor. Prefix caching and four mechanisms cut LLM time by 17–30% with no detectable accuracy change. Memory raises accuracy when evidence hints are absent. Two negative results carry design lessons (§7).</li>
+<li>A <b>validity account</b>: seven harness bugs, the evidence for each, and how one of them reversed an earlier conclusion about memory (§9).</li>
+</ol>
+
+<!-- 2 -->
+<h2 id="s2"><span class="num">2</span>Problem and the three scopes</h2>
+<p>The goal is to reduce, optimize or share reasoning cost while keeping execution accuracy. We separate reuse by how far the reused work travels.</p>
+<figure>
+<div class="frame">
+<svg viewBox="0 0 760 270" role="img" aria-label="Three panels. Scope 1, within a question: a chain of steps that re-read earlier context and can repeat actions. Scope 2, across questions on one database: questions 1 to 3 write verified facts to a per-database memory and read from it. Scope 3, across agents: agents A, B and C share a verified knowledge board and one cached prompt prefix; deferred until after the midpoint.">
+<defs>
+<marker id="sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"/></marker>
+<marker id="sb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--orange)"/></marker>
+</defs>
+<!-- panel 1 -->
+<rect x="8" y="8" width="236" height="254" rx="10" fill="none" style="stroke:var(--rule)"/>
+<text x="22" y="34" font-size="15" font-weight="600">Scope 1 · within a question</text>
+<text x="22" y="52" font-size="12" class="muted">one question, many steps</text>
+<g font-size="12">
+<rect x="22" y="76" width="44" height="30" rx="6" style="fill:var(--blue-soft);stroke:var(--blue)"/><text x="44" y="96" text-anchor="middle">s1</text>
+<rect x="80" y="76" width="44" height="30" rx="6" style="fill:var(--blue-soft);stroke:var(--blue)"/><text x="102" y="96" text-anchor="middle">s2</text>
+<rect x="138" y="76" width="44" height="30" rx="6" style="fill:var(--blue-soft);stroke:var(--blue)"/><text x="160" y="96" text-anchor="middle">s3</text>
+<text x="200" y="96" text-anchor="middle">…</text>
+<line x1="66" y1="91" x2="78" y2="91" style="stroke:var(--ink)" stroke-width="1.5" marker-end="url(#sa)"/>
+<line x1="124" y1="91" x2="136" y2="91" style="stroke:var(--ink)" stroke-width="1.5" marker-end="url(#sa)"/>
+<rect x="22" y="122" width="160" height="18" rx="3" style="fill:var(--grid)"/><text x="30" y="135" class="muted">prompt at s3 = s1 + s2 + new</text>
+</g>
+<text x="22" y="172" font-size="12">Waste: re-reading context,</text>
+<text x="22" y="188" font-size="12">repeated actions, long thoughts,</text>
+<text x="22" y="204" font-size="12">error loops</text>
+<text x="22" y="238" font-size="12" class="muted">Reuse: KV prefix cache, shorter</text>
+<text x="22" y="254" font-size="12" class="muted">thoughts, loop stop, dedup</text>
+<!-- panel 2 -->
+<rect x="262" y="8" width="236" height="254" rx="10" fill="none" style="stroke:var(--rule)"/>
+<text x="276" y="34" font-size="15" font-weight="600">Scope 2 · across questions</text>
+<text x="276" y="52" font-size="12" class="muted">same database, in sequence</text>
+<g font-size="12">
+<rect x="276" y="70" width="60" height="26" rx="6" style="fill:var(--surface);stroke:var(--ink)"/><text x="306" y="88" text-anchor="middle">Q1</text>
+<rect x="276" y="108" width="60" height="26" rx="6" style="fill:var(--surface);stroke:var(--ink)"/><text x="306" y="126" text-anchor="middle">Q2</text>
+<rect x="276" y="146" width="60" height="26" rx="6" style="fill:var(--surface);stroke:var(--ink)"/><text x="306" y="164" text-anchor="middle">Q3</text>
+<rect x="384" y="96" width="100" height="54" rx="8" style="fill:var(--orange-soft);stroke:var(--orange)"/>
+<text x="434" y="118" text-anchor="middle" font-weight="600">Per-DB</text><text x="434" y="136" text-anchor="middle" font-weight="600">memory</text>
+<line x1="336" y1="83" x2="384" y2="108" style="stroke:var(--orange)" stroke-width="1.5" marker-end="url(#sb)"/>
+<line x1="384" y1="130" x2="340" y2="157" style="stroke:var(--orange)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#sb)"/>
+<line x1="384" y1="121" x2="340" y2="121" style="stroke:var(--orange)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#sb)"/>
+</g>
+<text x="276" y="204" font-size="12">Waste: re-exploring the same</text>
+<text x="276" y="220" font-size="12">schema and values</text>
+<text x="276" y="246" font-size="12" class="muted">Reuse: verified facts, as text or KV</text>
+<!-- panel 3 -->
+<rect x="516" y="8" width="236" height="254" rx="10" fill="none" style="stroke:var(--rule)" stroke-dasharray="6 4"/>
+<text x="530" y="34" font-size="15" font-weight="600">Scope 3 · across agents</text>
+<text x="530" y="52" font-size="12" class="muted">after the midpoint</text>
+<g font-size="12">
+<circle cx="552" cy="88" r="16" style="fill:var(--surface);stroke:var(--grey)"/><text x="552" y="92" text-anchor="middle">A</text>
+<circle cx="552" cy="128" r="16" style="fill:var(--surface);stroke:var(--grey)"/><text x="552" y="132" text-anchor="middle">B</text>
+<circle cx="552" cy="168" r="16" style="fill:var(--surface);stroke:var(--grey)"/><text x="552" y="172" text-anchor="middle">C</text>
+<rect x="618" y="94" width="120" height="68" rx="8" fill="none" style="stroke:var(--grey)" stroke-dasharray="5 4"/>
+<text x="678" y="116" text-anchor="middle" font-weight="600">Shared verified</text><text x="678" y="132" text-anchor="middle" font-weight="600">board + one</text><text x="678" y="148" text-anchor="middle" font-weight="600">cached prefix</text>
+<line x1="568" y1="92" x2="616" y2="112" style="stroke:var(--grey)" stroke-width="1.5"/>
+<line x1="568" y1="128" x2="616" y2="128" style="stroke:var(--grey)" stroke-width="1.5"/>
+<line x1="568" y1="164" x2="616" y2="146" style="stroke:var(--grey)" stroke-width="1.5"/>
+</g>
+<text x="530" y="214" font-size="12">Waste: concurrent agents</text>
+<text x="530" y="230" font-size="12">rediscover the same facts</text>
+<text x="530" y="254" font-size="12" class="muted">Not yet built</text>
+</svg>
+</div>
+<figcaption><b>Figure 1: The three scopes of reuse.</b> This report covers scopes 1 and 2; scope 3 (dashed) is planned after the midpoint and depends on the memory-verification lesson from scope 2.</figcaption>
+</figure>
+
+<!-- 3 -->
+<h2 id="s3"><span class="num">3</span>Related work</h2>
+<p><b>Agent workloads on databases.</b> Liu et al. (CIDR 2026) characterize LLM agents as a database workload. Our setup mirrors theirs (a ReAct-style agent over SQL tools), and we focus on the model-side cost and how much of it is reusable.</p>
+<p><b>KV-cache reuse in serving.</b> vLLM's PagedAttention (Kwon et al., SOSP 2023) manages the KV cache in blocks, and its automatic prefix caching reuses the cached state of a shared prompt prefix across requests. SGLang's RadixAttention (Zheng et al., NeurIPS 2024) generalizes prefix sharing with a radix tree. We use vLLM prefix caching as the model-level form of scope 1 reuse. <code>db_memory_prefix</code> deliberately lays out cross-question memory so that this cache can reuse it.</p>
+<p><b>Agent loops.</b> ReAct (Yao et al., ICLR 2023) interleaves free-text reasoning with tool actions. It is the loop we instrument, and its "Thought" text turns out to be a main cost.</p>
+<p><b>Text-to-SQL benchmark.</b> BIRD (Li et al., NeurIPS 2023 Datasets and Benchmarks) provides large, realistic databases with execution-based evaluation and optional "evidence" hints. We use its dev split.</p>
+<p><b>Agent memory and reflection.</b> Reflexion (Shinn et al., NeurIPS 2023) stores verbal self-feedback across attempts, Generative Agents (Park et al., UIST 2023) keep a retrievable memory stream, and MemGPT (Packer et al., 2023) pages context in and out of a bounded window. Our scope 2 memory is narrower: it stores only database facts that the agent's own tool results confirmed, and our results suggest that this verification step matters (§8.2).</p>
+
+<!-- 4 -->
+<h2 id="s4"><span class="num">4</span>System and mechanisms</h2>
+<p>The agent is ReAct with four tools (<code>list_tables</code>, <code>describe_table</code>, <code>run_sql</code>, <code>submit</code>) and at most 15 steps. Each mechanism is a hook around the unchanged loop, so each condition differs from the baseline in exactly one way.</p>
+<figure>
+<div class="frame">
+<svg viewBox="0 0 840 360" role="img" aria-label="Agent loop: question goes to the model, the model sends actions to DuckDB tools, observations return to the model, the answer is scored. A prefix cache sits on the model (scope 1). Tool results feed a per-database memory that returns notes to the model for later questions (scope 2).">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--blue)"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--orange)"/></marker>
+</defs>
+<rect x="250" y="20" width="200" height="46" rx="8" style="fill:var(--blue-soft);stroke:var(--blue)" stroke-dasharray="5 4"/>
+<text x="350" y="49" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--blue)">Prefix (KV) cache · scope 1</text>
+<line x1="350" y1="66" x2="350" y2="110" style="stroke:var(--blue)" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="20" y="110" width="160" height="80" rx="8" style="fill:var(--surface);stroke:var(--ink)" stroke-width="1.5"/>
+<text x="100" y="145" text-anchor="middle" font-size="15" font-weight="600">Question</text>
+<text x="100" y="167" text-anchor="middle" font-size="13" class="muted">+ BIRD evidence</text>
+<rect x="250" y="110" width="200" height="80" rx="8" style="fill:var(--ink)"/>
+<text x="350" y="145" text-anchor="middle" font-size="15" font-weight="600" style="fill:var(--paper)">Qwen2.5-Coder-7B</text>
+<text x="350" y="167" text-anchor="middle" font-size="13" style="fill:var(--paper)">Thought + Action</text>
+<rect x="530" y="110" width="170" height="80" rx="8" style="fill:var(--surface);stroke:var(--ink)" stroke-width="1.5"/>
+<text x="615" y="140" text-anchor="middle" font-size="15" font-weight="600">Tools on DuckDB</text>
+<text x="615" y="160" text-anchor="middle" font-size="12" class="muted">list · describe</text>
+<text x="615" y="176" text-anchor="middle" font-size="12" class="muted">run_sql · submit</text>
+<rect x="740" y="110" width="84" height="80" rx="8" style="fill:var(--surface);stroke:var(--ink)" stroke-width="1.5"/>
+<text x="782" y="146" text-anchor="middle" font-size="14" font-weight="600">Answer</text>
+<text x="782" y="166" text-anchor="middle" font-size="12" class="muted">scored (EX)</text>
+<rect x="530" y="270" width="170" height="64" rx="8" style="fill:var(--orange-soft);stroke:var(--orange)" stroke-width="1.5"/>
+<text x="615" y="298" text-anchor="middle" font-size="14" font-weight="600">Per-DB memory</text>
+<text x="615" y="317" text-anchor="middle" font-size="12" class="muted">scope 2 · verified facts</text>
+<line x1="180" y1="150" x2="246" y2="150" style="stroke:var(--ink)" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="450" y1="132" x2="526" y2="132" style="stroke:var(--ink)" stroke-width="2" marker-end="url(#ah)"/>
+<text x="488" y="124" text-anchor="middle" font-size="12">action</text>
+<line x1="530" y1="170" x2="454" y2="170" style="stroke:var(--blue)" stroke-width="2" marker-end="url(#ab)"/>
+<text x="490" y="188" text-anchor="middle" font-size="12" style="fill:var(--blue)">observation</text>
+<line x1="700" y1="150" x2="736" y2="150" style="stroke:var(--ink)" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="615" y1="190" x2="615" y2="266" style="stroke:var(--orange)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ao)"/>
+<text x="625" y="234" font-size="12" style="fill:var(--orange)">facts from its own tool results</text>
+<polyline points="530,302 350,302 350,194" fill="none" style="stroke:var(--orange)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ao)"/>
+<text x="440" y="296" text-anchor="middle" font-size="12" style="fill:var(--orange)">text notes or prefix block</text>
+<text x="20" y="232" font-size="12" class="muted">In the loop (scope 1): short thoughts, loop stop,</text>
+<text x="20" y="250" font-size="12" class="muted">dedup actions, mask old observations, error hints</text>
+</svg>
+</div>
+<figcaption><b>Figure 2: The agent loop and where each mechanism plugs in.</b> Memory is written only from the agent's own tool results, never from gold SQL or BIRD evidence, so it cannot leak answers.</figcaption>
+</figure>
+<p>Reuse can act on <b>text</b> (what goes into the prompt) or on <b>model state</b> (the KV cache of a prompt prefix already processed). Table 1 lists all 14 conditions.</p>
+<div class="tablewrap"><table>
+<caption><b>Table 1: Conditions.</b> Each changes one thing relative to <code>baseline</code>.</caption>
+<tr><th>Condition</th><th>Scope</th><th>Level</th><th>What it does</th></tr>
+<tr><td><code>baseline</code>, <code>baseline_rep</code></td><td>–</td><td>–</td><td>Plain ReAct, vLLM prefix caching on. Run twice to measure noise.</td></tr>
+<tr><td><code>short_thoughts</code></td><td>1</td><td>text</td><td>System prompt asks for one-sentence Thoughts (about 25 words at most), with no restating</td></tr>
+<tr><td><code>loop_stop</code></td><td>1</td><td>text</td><td>Stop after 4 errors or the same action repeated twice. Submit a best-effort answer.</td></tr>
+<tr><td><code>db_memory</code></td><td>2</td><td>text</td><td>Verified facts from earlier questions on the same DB (tables, columns, values) injected as text with the question</td></tr>
+<tr><td><code>db_memory_prefix</code></td><td>2</td><td>KV</td><td>Same facts as a fixed, append-only block in the system prompt (≤4000 chars), so the prefix cache reuses it across questions</td></tr>
+<tr><td><code>baseline_nopc</code></td><td>1</td><td>KV</td><td>Prefix caching off</td></tr>
+<tr><td><code>dedup_actions</code></td><td>1</td><td>text</td><td>A repeated identical action returns its earlier result plus "change approach"</td></tr>
+<tr><td><code>mask_obs</code></td><td>1</td><td>text</td><td>Older observations replaced by a short stub</td></tr>
+<tr><td><code>error_hints</code></td><td>1</td><td>text</td><td>DB errors come back with did-you-mean suggestions and column lists</td></tr>
+<tr><td><code>db_memory_hints</code></td><td>1+2</td><td>text</td><td><code>db_memory</code> + <code>error_hints</code></td></tr>
+<tr><td><code>schema_upfront</code></td><td>ref</td><td>text</td><td>Full schema in the prompt (reference point for how much exploration there is to save)</td></tr>
+<tr><td><code>baseline_noev</code>, <code>db_memory_noev</code></td><td>–</td><td>–</td><td>Without BIRD evidence hints</td></tr>
+</table></div>
+
+<!-- 5 -->
+<h2 id="s5"><span class="num">5</span>Experimental methodology</h2>
+<h3><span class="num">5.1</span>Data</h3>
+<p>We use the BIRD dev benchmark (all 11 databases), converted from SQLite to DuckDB 2.0.0. All 798 columns (43.6M values) were verified equal after conversion. Gold SQL gives the same result on both engines for 1,426 of 1,534 questions. The other 108 are excluded with documented reasons. From the usable set we draw 398 questions over all 11 databases: 98 <b>design</b> questions used only for tuning, and 300 <b>held-out</b> questions behind every reported number. The difficulty mix is 62% simple, 29% moderate and 9% challenging (BIRD dev: 60/30/10).</p>
+<h3><span class="num">5.2</span>Model and serving</h3>
+<p>We serve Qwen2.5-Coder-7B-Instruct with vLLM 0.31.0 on one NVIDIA L4 GPU (Google Cloud g2-standard-4), using plain greedy decoding: temperature 0, seed 0, and no repetition penalty. All 14 v3 conditions ran from 2026-10-31 20:21 to 2026-11-01 07:23 UTC on that one GPU.</p>
+<h3><span class="num">5.3</span>Metrics</h3>
+<ul>
+<li><b>Accuracy:</b> execution accuracy (EX), where the agent's result set must equal the gold result set. Floats are compared to 6 significant digits. A strict verdict is also kept.</li>
+<li><b>Cost:</b> steps per question, prompt tokens, <b>computed (uncached) prompt tokens</b>, completion (output) tokens, and LLM seconds per question.</li>
+</ul>
+<h3><span class="num">5.4</span>Statistics and noise floor</h3>
+<p>Every condition is compared with <code>baseline</code> on the same 300 held-out questions, with paired bootstrap 95% confidence intervals of the difference. We also count <b>flips</b>: questions that go wrong→right (+) or right→wrong (−). Greedy decoding on a GPU is not fully deterministic, so we ran the baseline twice. The two identical runs differ on <b>27 of 300</b> questions (+14/−13). We do not claim differences smaller than that, and we call a difference significant only when its CI excludes zero.</p>
+<h3><span class="num">5.5</span>Protocol</h3>
+<ul>
+<li><b>Design/held-out split.</b> Mechanisms and thresholds are designed and tuned on the 98 design questions only.</li>
+<li><b>Memory integrity.</b> Memory is built only from the agent's own tool results, never from gold SQL or BIRD evidence. A "does not exist" fact is stored only if no table or column in the database has that name (§9).</li>
+<li><b>Change log.</b> Each protocol change is recorded with its evidence before reported runs (Appendix A.2).</li>
+</ul>
+
+<!-- 6 -->
+<h2 id="s6"><span class="num">6</span>Characterization: where the cost goes</h2>
+<p>The v3 baseline over all 398 questions averages 6.78 steps per question (median 5), with 9,494 prompt tokens and 610 completion tokens per question. The LLM's share of LLM + database time is <b>99.9%</b>, so database time is not a lever here.</p>
+<p><b>Within a question</b>, 85.1% of prompt tokens re-read earlier context, and 86.8% are already served from the prefix cache. The agent also repeated an identical action 543 times within questions. <b>Across questions</b>, 42.3% of steps are exploration (schema lookups and value probes), and 91.5% of those re-derive facts that an earlier question on the same database had already found. That is 41.0% of all steps.</p>
+<figure>
+<div class="frame">
+<svg viewBox="0 0 760 360" role="img" aria-label="Grouped horizontal bars: share of steps and share of LLM time by step role in the v3 baseline. Schema lookup 41.1% of steps, 30.4% of time. Error recovery 17.7, 21.3. Partial query 13.4, 16.9. Submit 14.2, 15.2. Final draft 11.9, 14.5. Value probe 1.2, 1.3. Format error 0.4, 0.3.">
+<!-- legend -->
+<rect x="210" y="8" width="14" height="10" rx="2" style="fill:var(--grey)"/><text x="230" y="17" font-size="12">share of steps</text>
+<rect x="340" y="8" width="14" height="10" rx="2" style="fill:var(--blue)"/><text x="360" y="17" font-size="12">share of LLM time</text>
+<!-- grid -->
+<line class="gridl" x1="314.4" y1="34" x2="314.4" y2="314"/><line class="gridl" x1="418.9" y1="34" x2="418.9" y2="314"/><line class="gridl" x1="523.3" y1="34" x2="523.3" y2="314"/><line class="gridl" x1="627.8" y1="34" x2="627.8" y2="314"/>
+<g font-size="13">
+<g class="row"><title>Schema lookup: 41.1% of steps, 30.2% of completion tokens, 30.4% of LLM time</title>
+<text class="lab" x="200" y="56" text-anchor="end">Schema lookup</text>
+<rect x="210" y="40" width="429.3" height="12" rx="2" style="fill:var(--grey)"/><text x="645" y="51" font-size="11" class="muted">41.1</text>
+<rect x="210" y="54" width="317.5" height="12" rx="2" style="fill:var(--blue)"/><text x="533" y="65" font-size="11">30.4</text></g>
+<g class="row"><title>Error recovery: 17.7% of steps, 21.6% of completion tokens, 21.3% of LLM time</title>
+<text class="lab" x="200" y="96" text-anchor="end">Error recovery</text>
+<rect x="210" y="80" width="184.9" height="12" rx="2" style="fill:var(--grey)"/><text x="401" y="91" font-size="11" class="muted">17.7</text>
+<rect x="210" y="94" width="222.5" height="12" rx="2" style="fill:var(--blue)"/><text x="438" y="105" font-size="11">21.3</text></g>
+<g class="row"><title>Partial query: 13.4% of steps, 16.9% of completion tokens, 16.9% of LLM time</title>
+<text class="lab" x="200" y="136" text-anchor="end">Partial query</text>
+<rect x="210" y="120" width="140.0" height="12" rx="2" style="fill:var(--grey)"/><text x="356" y="131" font-size="11" class="muted">13.4</text>
+<rect x="210" y="134" width="176.5" height="12" rx="2" style="fill:var(--blue)"/><text x="392" y="145" font-size="11">16.9</text></g>
+<g class="row"><title>Submit: 14.2% of steps, 15.3% of completion tokens, 15.2% of LLM time</title>
+<text class="lab" x="200" y="176" text-anchor="end">Submit</text>
+<rect x="210" y="160" width="148.3" height="12" rx="2" style="fill:var(--grey)"/><text x="364" y="171" font-size="11" class="muted">14.2</text>
+<rect x="210" y="174" width="158.8" height="12" rx="2" style="fill:var(--blue)"/><text x="375" y="185" font-size="11">15.2</text></g>
+<g class="row"><title>Final draft: 11.9% of steps, 14.4% of completion tokens, 14.5% of LLM time</title>
+<text class="lab" x="200" y="216" text-anchor="end">Final draft</text>
+<rect x="210" y="200" width="124.3" height="12" rx="2" style="fill:var(--grey)"/><text x="340" y="211" font-size="11" class="muted">11.9</text>
+<rect x="210" y="214" width="151.4" height="12" rx="2" style="fill:var(--blue)"/><text x="367" y="225" font-size="11">14.5</text></g>
+<g class="row"><title>Value probe: 1.2% of steps, 1.3% of completion tokens, 1.3% of LLM time</title>
+<text class="lab" x="200" y="256" text-anchor="end">Value probe</text>
+<rect x="210" y="240" width="12.5" height="12" rx="2" style="fill:var(--grey)"/><text x="228" y="251" font-size="11" class="muted">1.2</text>
+<rect x="210" y="254" width="13.6" height="12" rx="2" style="fill:var(--blue)"/><text x="229" y="265" font-size="11">1.3</text></g>
+<g class="row"><title>Format error: 0.4% of steps, 0.4% of completion tokens, 0.3% of LLM time</title>
+<text class="lab" x="200" y="296" text-anchor="end">Format error</text>
+<rect x="210" y="280" width="4.2" height="12" rx="1" style="fill:var(--grey)"/><text x="220" y="291" font-size="11" class="muted">0.4</text>
+<rect x="210" y="294" width="3.1" height="12" rx="1" style="fill:var(--blue)"/><text x="219" y="305" font-size="11">0.3</text></g>
+</g>
+<line class="ax" x1="210" y1="34" x2="210" y2="314"/>
+<line class="ax" x1="210" y1="314" x2="680" y2="314"/>
+<g font-size="11" class="muted" text-anchor="middle">
+<text x="210" y="330">0%</text><text x="314.4" y="330">10%</text><text x="418.9" y="330">20%</text><text x="523.3" y="330">30%</text><text x="627.8" y="330">40%</text>
+</g>
+<text x="445" y="352" font-size="12" text-anchor="middle" class="muted">share of all steps / of LLM time (v3 baseline, 398 questions)</text>
+</svg>
+</div>
+<figcaption><b>Figure 3: Schema lookup is the largest role, but it is cheap per step.</b> It takes 41.1% of steps and 30.4% of LLM time. Error recovery, partial queries and final drafts write longer outputs and take more time than their share of steps. Completion-token shares closely track LLM-time shares for every role (Table A1). Descriptive shares, so no CIs.</figcaption>
+</figure>
+<p>An earlier analysis on the v2 harness found that about 95% of model time is decoding (writing output), and about 73% of output tokens are "Thought" text. Together with Figure 3, this suggests two levers: write less per step, and take fewer exploration steps by remembering what was already found. Shortening prompts should matter less, because prefill is already mostly cached.</p>
+
+<!-- 7 -->
+<h2 id="s7"><span class="num">7</span>Results</h2>
+<p>All 14 conditions were run on the v3 harness and evaluated on the 300 held-out questions. Differences are relative to <code>baseline</code> (or to <code>baseline_noev</code> for the no-evidence pair), with paired bootstrap 95% CIs in brackets. Changes shown without brackets are point differences with no CI reported.</p>
+<div class="tablewrap"><table>
+<caption><b>Table 2: Main results, with evidence hints (paired vs <code>baseline</code>).</b> <span class="sig">Blue</span>: CI excludes zero. <span class="ns">Grey</span>: CI includes zero. <span class="bd">Orange</span>: CI bound touches zero (borderline).</caption>
+<tr><th>Run</th><th class="n">EX</th><th class="n">Steps</th><th class="n">Computed prompt tok</th><th class="n">Completion tok</th><th class="n">LLM s / question</th><th class="n">Cache hit</th><th class="n">Flips +/−</th></tr>
+<tr class="grp"><td colspan="8">Controls</td></tr>
+<tr><td><code>baseline</code></td><td class="n">43.3%</td><td class="n">6.7</td><td class="n">1268</td><td class="n">587</td><td class="n">38.3</td><td class="n">0.864</td><td class="n">–</td></tr>
+<tr><td><code>baseline_rep</code></td><td class="n">43.7%<br><span class="ns">+0.0 [−3, +4]</span></td><td class="n">6.8<br><span class="ns">+0.14 [−0.20, +0.46]</span></td><td class="n">1340</td><td class="n">588</td><td class="n">38.6<br><span class="ns">+0.3 [−2.1, +2.5]</span></td><td class="n">0.865</td><td class="n">+14/−13</td></tr>
+<tr class="grp"><td colspan="8">Scope 1: within a question</td></tr>
+<tr><td><code>baseline_nopc</code><br><span class="ns">prefix cache off</span></td><td class="n">44.7%<br><span class="ns">+1.3 [−2, +4]</span></td><td class="n">6.9<br><span class="ns">+0.17 [−0.13, +0.49]</span></td><td class="n">9696<br><span class="sig">+8428 [+7179, +9927]</span></td><td class="n">599</td><td class="n">55.1<br><span class="sig">+16.8 [+13.7, +20.0]</span></td><td class="n">0.000</td><td class="n">+15/−11</td></tr>
+<tr><td><code>short_thoughts</code></td><td class="n">43.0%<br><span class="ns">−0.3 [−5, +5]</span></td><td class="n">6.9<br><span class="ns">+0.19 [−0.26, +0.65]</span></td><td class="n">1265</td><td class="n">421<br><span class="sig">−166 [−214, −122]</span></td><td class="n">28.3<br><span class="sig">−10.0 [−13.1, −7.2]</span><br>−26%</td><td class="n">0.859</td><td class="n">+31/−32</td></tr>
+<tr><td><code>loop_stop</code></td><td class="n">42.7%<br><span class="ns">−0.7 [−4, +2]</span></td><td class="n">5.8<br><span class="sig">−0.84 [−1.18, −0.53]</span></td><td class="n">1097</td><td class="n">493<br>−94</td><td class="n">32.0<br><span class="sig">−6.4 [−9.0, −4.1]</span><br>−17%</td><td class="n">0.824</td><td class="n">+11/−13</td></tr>
+<tr><td><code>dedup_actions</code></td><td class="n">44.7%<br><span class="ns">+1.3 [−2, +5]</span></td><td class="n">6.4<br><span class="sig">−0.32 [−0.63, −0.02]</span></td><td class="n">1327</td><td class="n">548<br><span class="sig">−39 [−73, −5]</span></td><td class="n">36.1<br><span class="ns">−2.2 [−4.4, +0.05]</span><br>−6%</td><td class="n">0.851</td><td class="n">+16/−12</td></tr>
+<tr><td><code>mask_obs</code></td><td class="n">44.3%<br><span class="ns">+1.0 [−2, +4]</span></td><td class="n">6.7<br>+0.01</td><td class="n">1872<br><span class="sig">+604 [+392, +824]</span><br>+48%</td><td class="n">589</td><td class="n">39.5<br><span class="ns">+1.2 [−1.3, +3.8]</span></td><td class="n">0.748</td><td class="n">+14/−11</td></tr>
+<tr><td><code>error_hints</code></td><td class="n">39.7%<br><span class="bd">−3.7 [−7, −0.0]</span></td><td class="n">6.4<br><span class="ns">−0.27 [−0.62, +0.08]</span></td><td class="n">1276</td><td class="n">572</td><td class="n">37.6<br><span class="ns">−0.7 [−3.2, +1.7]</span></td><td class="n">0.857</td><td class="n">+8/−19</td></tr>
+<tr class="grp"><td colspan="8">Scope 2: across questions</td></tr>
+<tr><td><code>db_memory</code></td><td class="n">43.3%<br><span class="ns">+0.0 [−6, +6]</span></td><td class="n">4.8<br><span class="sig">−1.87 [−2.36, −1.40]</span></td><td class="n">1042<br><span class="sig">−226 [−406, −78]</span></td><td class="n">480<br>−107</td><td class="n">31.5<br><span class="sig">−6.8 [−10.6, −2.7]</span><br>−18%</td><td class="n">0.840</td><td class="n">+35/−35</td></tr>
+<tr><td><code>db_memory_prefix</code></td><td class="n">48.3%<br><span class="ns">+5.0 [−1, +11]</span></td><td class="n">4.4<br><span class="sig">−2.23 [−2.73, −1.75]</span></td><td class="n">629<br><span class="sig">−639 [−817, −478]</span><br>−50%</td><td class="n">495<br>−93</td><td class="n">31.6<br><span class="sig">−6.7 [−11.6, −0.8]</span><br>−17%</td><td class="n">0.910</td><td class="n">+47/−32</td></tr>
+<tr><td><code>db_memory_hints</code></td><td class="n">45.0%<br><span class="ns">+1.7 [−4, +7]</span></td><td class="n">5.0<br><span class="sig">−1.72 [−2.22, −1.21]</span></td><td class="n">1231</td><td class="n">500<br>−87</td><td class="n">33.4<br><span class="sig">−5.0 [−9.0, −0.7]</span><br>−13%</td><td class="n">0.845</td><td class="n">+34/−29</td></tr>
+<tr class="grp"><td colspan="8">Reference (not a reuse mechanism)</td></tr>
+<tr><td><code>schema_upfront</code><br><span class="ns">full schema given</span></td><td class="n">49.0%<br><span class="bd">+5.7 [+0.0, +11]</span></td><td class="n">5.2<br><span class="sig">−1.48 [−1.90, −1.05]</span></td><td class="n">1328</td><td class="n">468<br>−120</td><td class="n">31.2<br><span class="sig">−7.1 [−10.3, −3.9]</span><br>−19%</td><td class="n">0.831</td><td class="n">+45/−28</td></tr>
+</table></div>
+
+<h3><span class="num">7.1</span>Prefix caching</h3>
+<p>Turning vLLM prefix caching off (<code>baseline_nopc</code>) raises LLM time from 38.3 to 55.1 s per question (+16.8 s [+13.7, +20.0]), and computed prompt tokens from 1,268 to 9,696. Read the other way, caching cuts LLM time by <b>30%</b> and computed prompt tokens by <b>87%</b>, and accuracy does not change (+1.3 [−2, +4]). This is the largest single saving we measured, and it confirms the earlier v2 estimate on the fixed harness (Appendix A.2).</p>
+
+<h3><span class="num">7.2</span>LLM time</h3>
+<figure>
+<div class="frame">
+<svg viewBox="0 0 780 508" role="img" aria-label="Forest plot of change in LLM seconds per question versus baseline, 95% CIs. baseline_rep: +0.3 s [−2.1, +2.5] (noise check); baseline_nopc, prefix cache off: +16.8 s [+13.7, +20.0]; 55.1 vs 38.3 s, so caching saves 30%; short_thoughts: −10.0 s [−13.1, −7.2], −26%; loop_stop: −6.4 s [−9.0, −4.1], −17%; dedup_actions: −2.2 s [−4.4, +0.05], −6%, not significant; mask_obs: +1.2 s [−1.3, +3.8], +3%, not significant; error_hints: −0.7 s [−3.2, +1.7], −2%, not significant; db_memory: −6.8 s [−10.6, −2.7], −18%; db_memory_prefix: −6.7 s [−11.6, −0.8], −17%; db_memory_hints: −5.0 s [−9.0, −0.7], −13%; schema_upfront (reference): −7.1 s [−10.3, −3.9], −19%.">
+<g font-size="11"><circle class="pt g" cx="236" cy="12" r="5"/><text x="246" y="16">noise check</text><circle class="pt" cx="336" cy="12" r="5"/><text x="346" y="16">scope 1</text><circle class="pt o" cx="416" cy="12" r="5"/><text x="426" y="16">scope 2</text><circle class="pt r" cx="496" cy="12" r="5"/><text x="506" y="16">reference (full schema given)</text></g>
+<g class="gridl"><line x1="258.9" y1="32" x2="258.9" y2="448"/><line x1="345.6" y1="32" x2="345.6" y2="448"/><line x1="518.9" y1="32" x2="518.9" y2="448"/><line x1="605.6" y1="32" x2="605.6" y2="448"/><line x1="692.2" y1="32" x2="692.2" y2="448"/></g>
+<line class="zero" x1="432.2" y1="32" x2="432.2" y2="448"/>
+<text x="436.2" y="42" font-size="10" class="muted">no change</text>
+<g font-size="13">
+<g class="row"><title>baseline_rep: +0.3 s [−2.1, +2.5] (noise check)</title>
+<text class="lab" x="216" y="54" text-anchor="end">baseline_rep</text><text x="216" y="69" font-size="11" text-anchor="end" class="muted">+0.3 [−2.1, +2.5] · n.s.</text>
+<line class="ci g" x1="401.9" y1="58" x2="468.3" y2="58"/><line class="ci g" x1="401.9" y1="52" x2="401.9" y2="64"/><line class="ci g" x1="468.3" y1="52" x2="468.3" y2="64"/>
+<circle class="pt g" cx="436.6" cy="58" r="6"/></g>
+<g class="row"><title>baseline_nopc, prefix cache off: +16.8 s [+13.7, +20.0]; 55.1 vs 38.3 s, so caching saves 30%</title>
+<text class="lab" x="216" y="92" text-anchor="end">baseline_nopc (cache off)</text><text x="216" y="107" font-size="11" text-anchor="end" class="muted">+16.8 [+13.7, +20.0]</text>
+<line class="ci" x1="630.1" y1="96" x2="721.1" y2="96"/><line class="ci" x1="630.1" y1="90" x2="630.1" y2="102"/><line class="ci" x1="721.1" y1="90" x2="721.1" y2="102"/>
+<circle class="pt " cx="674.9" cy="96" r="6"/></g>
+<g class="row"><title>short_thoughts: −10.0 s [−13.1, −7.2], −26%</title>
+<text class="lab" x="216" y="130" text-anchor="end">short_thoughts</text><text x="216" y="145" font-size="11" text-anchor="end" class="muted">−10.0 [−13.1, −7.2] · −26%</text>
+<line class="ci" x1="243.0" y1="134" x2="328.2" y2="134"/><line class="ci" x1="243.0" y1="128" x2="243.0" y2="140"/><line class="ci" x1="328.2" y1="128" x2="328.2" y2="140"/>
+<circle class="pt " cx="287.8" cy="134" r="6"/></g>
+<g class="row"><title>loop_stop: −6.4 s [−9.0, −4.1], −17%</title>
+<text class="lab" x="216" y="168" text-anchor="end">loop_stop</text><text x="216" y="183" font-size="11" text-anchor="end" class="muted">−6.4 [−9.0, −4.1] · −17%</text>
+<line class="ci" x1="302.2" y1="172" x2="373.0" y2="172"/><line class="ci" x1="302.2" y1="166" x2="302.2" y2="178"/><line class="ci" x1="373.0" y1="166" x2="373.0" y2="178"/>
+<circle class="pt " cx="339.8" cy="172" r="6"/></g>
+<g class="row"><title>dedup_actions: −2.2 s [−4.4, +0.05], −6%, not significant</title>
+<text class="lab" x="216" y="206" text-anchor="end">dedup_actions</text><text x="216" y="221" font-size="11" text-anchor="end" class="muted">−2.2 [−4.4, +0.05] · n.s.</text>
+<line class="ci" x1="368.7" y1="210" x2="432.9" y2="210"/><line class="ci" x1="368.7" y1="204" x2="368.7" y2="216"/><line class="ci" x1="432.9" y1="204" x2="432.9" y2="216"/>
+<circle class="pt " cx="400.4" cy="210" r="6"/></g>
+<g class="row"><title>mask_obs: +1.2 s [−1.3, +3.8], +3%, not significant</title>
+<text class="lab" x="216" y="244" text-anchor="end">mask_obs</text><text x="216" y="259" font-size="11" text-anchor="end" class="muted">+1.2 [−1.3, +3.8] · n.s.</text>
+<line class="ci" x1="413.4" y1="248" x2="487.1" y2="248"/><line class="ci" x1="413.4" y1="242" x2="413.4" y2="254"/><line class="ci" x1="487.1" y1="242" x2="487.1" y2="254"/>
+<circle class="pt " cx="449.6" cy="248" r="6"/></g>
+<g class="row"><title>error_hints: −0.7 s [−3.2, +1.7], −2%, not significant</title>
+<text class="lab" x="216" y="282" text-anchor="end">error_hints</text><text x="216" y="297" font-size="11" text-anchor="end" class="muted">−0.7 [−3.2, +1.7] · n.s.</text>
+<line class="ci" x1="386.0" y1="286" x2="456.8" y2="286"/><line class="ci" x1="386.0" y1="280" x2="386.0" y2="292"/><line class="ci" x1="456.8" y1="280" x2="456.8" y2="292"/>
+<circle class="pt " cx="422.1" cy="286" r="6"/></g>
+<g class="row"><title>db_memory: −6.8 s [−10.6, −2.7], −18%</title>
+<text class="lab" x="216" y="320" text-anchor="end">db_memory</text><text x="216" y="335" font-size="11" text-anchor="end" class="muted">−6.8 [−10.6, −2.7] · −18%</text>
+<line class="ci o" x1="279.1" y1="324" x2="393.2" y2="324"/><line class="ci o" x1="279.1" y1="318" x2="279.1" y2="330"/><line class="ci o" x1="393.2" y1="318" x2="393.2" y2="330"/>
+<circle class="pt o" cx="334.0" cy="324" r="6"/></g>
+<g class="row"><title>db_memory_prefix: −6.7 s [−11.6, −0.8], −17%</title>
+<text class="lab" x="216" y="358" text-anchor="end">db_memory_prefix</text><text x="216" y="373" font-size="11" text-anchor="end" class="muted">−6.7 [−11.6, −0.8] · −17%</text>
+<line class="ci o" x1="264.7" y1="362" x2="420.7" y2="362"/><line class="ci o" x1="264.7" y1="356" x2="264.7" y2="368"/><line class="ci o" x1="420.7" y1="356" x2="420.7" y2="368"/>
+<circle class="pt o" cx="335.4" cy="362" r="6"/></g>
+<g class="row"><title>db_memory_hints: −5.0 s [−9.0, −0.7], −13%</title>
+<text class="lab" x="216" y="396" text-anchor="end">db_memory_hints</text><text x="216" y="411" font-size="11" text-anchor="end" class="muted">−5.0 [−9.0, −0.7] · −13%</text>
+<line class="ci o" x1="302.2" y1="400" x2="422.1" y2="400"/><line class="ci o" x1="302.2" y1="394" x2="302.2" y2="406"/><line class="ci o" x1="422.1" y1="394" x2="422.1" y2="406"/>
+<circle class="pt o" cx="360.0" cy="400" r="6"/></g>
+<g class="row"><title>schema_upfront (reference): −7.1 s [−10.3, −3.9], −19%</title>
+<text class="lab" x="216" y="434" text-anchor="end">schema_upfront</text><text x="216" y="449" font-size="11" text-anchor="end" class="muted">−7.1 [−10.3, −3.9] · −19%</text>
+<line class="ci r" x1="283.4" y1="438" x2="375.9" y2="438"/><line class="ci r" x1="283.4" y1="432" x2="283.4" y2="444"/><line class="ci r" x1="375.9" y1="432" x2="375.9" y2="444"/>
+<circle class="pt r" cx="329.7" cy="438" r="6"/></g>
+</g>
+<line class="ax" x1="230" y1="452" x2="750" y2="452"/>
+<g font-size="11" class="muted" text-anchor="middle"><text x="258.9" y="468">−12</text><text x="345.6" y="468">−6</text><text x="432.2" y="468">0</text><text x="518.9" y="468">+6</text><text x="605.6" y="468">+12</text><text x="692.2" y="468">+18</text></g>
+<text x="490.0" y="492" font-size="12" text-anchor="middle" class="muted">change in LLM seconds per question vs baseline (38.3 s), 95% CI</text>
+</svg>
+</div>
+<figcaption><b>Figure 4: Prefix caching saves the most, then one-sentence thoughts, verified memory and loop stopping.</b> The cache-off row sits far to the right because it removes the cache. Every other effective mechanism lies entirely below zero. <code>dedup_actions</code>, <code>mask_obs</code> and <code>error_hints</code> do not save significant time. <code>schema_upfront</code> (dashed) is a reference that gets the full schema for free, and <code>db_memory_prefix</code> comes close to it (31.6 vs 31.2 s).</figcaption>
+</figure>
+
+<h3><span class="num">7.3</span>Accuracy</h3>
+<figure>
+<div class="frame">
+<svg viewBox="0 0 780 508" role="img" aria-label="Forest plot of change in execution accuracy versus baseline 43.3%, 95% CIs. baseline_rep: 43.7%, +0.0 [−3, +4], flips +14/−13; baseline_nopc: 44.7%, +1.3 [−2, +4], flips +15/−11; short_thoughts: 43.0%, −0.3 [−5, +5], flips +31/−32; loop_stop: 42.7%, −0.7 [−4, +2], flips +11/−13; dedup_actions: 44.7%, +1.3 [−2, +5], flips +16/−12; mask_obs: 44.3%, +1.0 [−2, +4], flips +14/−11; error_hints: 39.7%, −3.7 [−7, −0.0], borderline harm, flips +8/−19; db_memory: 43.3%, +0.0 [−6, +6], flips +35/−35; db_memory_prefix: 48.3%, +5.0 [−1, +11], not significant, flips +47/−32; db_memory_hints: 45.0%, +1.7 [−4, +7], flips +34/−29; schema_upfront (reference): 49.0%, +5.7 [+0.0, +11], borderline, flips +45/−28.">
+<g font-size="11"><circle class="pt g" cx="236" cy="12" r="5"/><text x="246" y="16">noise check</text><circle class="pt" cx="336" cy="12" r="5"/><text x="346" y="16">scope 1</text><circle class="pt o" cx="416" cy="12" r="5"/><text x="426" y="16">scope 2</text><circle class="pt r" cx="496" cy="12" r="5"/><text x="506" y="16">reference (full schema given)</text></g>
+<g class="gridl"><line x1="230.0" y1="32" x2="230.0" y2="448"/><line x1="334.0" y1="32" x2="334.0" y2="448"/><line x1="542.0" y1="32" x2="542.0" y2="448"/><line x1="646.0" y1="32" x2="646.0" y2="448"/><line x1="750.0" y1="32" x2="750.0" y2="448"/></g>
+<line class="zero" x1="438.0" y1="32" x2="438.0" y2="448"/>
+<text x="442.0" y="42" font-size="10" class="muted">no change</text>
+<g font-size="13">
+<g class="row"><title>baseline_rep: 43.7%, +0.0 [−3, +4], flips +14/−13</title>
+<text class="lab" x="216" y="54" text-anchor="end">baseline_rep</text><text x="216" y="69" font-size="11" text-anchor="end" class="muted">43.7% · +0.0 [−3, +4]</text>
+<line class="ci g" x1="360.0" y1="58" x2="542.0" y2="58"/><line class="ci g" x1="360.0" y1="52" x2="360.0" y2="64"/><line class="ci g" x1="542.0" y1="52" x2="542.0" y2="64"/>
+<circle class="pt g" cx="438.0" cy="58" r="6"/></g>
+<g class="row"><title>baseline_nopc: 44.7%, +1.3 [−2, +4], flips +15/−11</title>
+<text class="lab" x="216" y="92" text-anchor="end">baseline_nopc (cache off)</text><text x="216" y="107" font-size="11" text-anchor="end" class="muted">44.7% · +1.3 [−2, +4]</text>
+<line class="ci" x1="386.0" y1="96" x2="542.0" y2="96"/><line class="ci" x1="386.0" y1="90" x2="386.0" y2="102"/><line class="ci" x1="542.0" y1="90" x2="542.0" y2="102"/>
+<circle class="pt " cx="471.8" cy="96" r="6"/></g>
+<g class="row"><title>short_thoughts: 43.0%, −0.3 [−5, +5], flips +31/−32</title>
+<text class="lab" x="216" y="130" text-anchor="end">short_thoughts</text><text x="216" y="145" font-size="11" text-anchor="end" class="muted">43.0% · −0.3 [−5, +5]</text>
+<line class="ci" x1="308.0" y1="134" x2="568.0" y2="134"/><line class="ci" x1="308.0" y1="128" x2="308.0" y2="140"/><line class="ci" x1="568.0" y1="128" x2="568.0" y2="140"/>
+<circle class="pt " cx="430.2" cy="134" r="6"/></g>
+<g class="row"><title>loop_stop: 42.7%, −0.7 [−4, +2], flips +11/−13</title>
+<text class="lab" x="216" y="168" text-anchor="end">loop_stop</text><text x="216" y="183" font-size="11" text-anchor="end" class="muted">42.7% · −0.7 [−4, +2]</text>
+<line class="ci" x1="334.0" y1="172" x2="490.0" y2="172"/><line class="ci" x1="334.0" y1="166" x2="334.0" y2="178"/><line class="ci" x1="490.0" y1="166" x2="490.0" y2="178"/>
+<circle class="pt " cx="419.8" cy="172" r="6"/></g>
+<g class="row"><title>dedup_actions: 44.7%, +1.3 [−2, +5], flips +16/−12</title>
+<text class="lab" x="216" y="206" text-anchor="end">dedup_actions</text><text x="216" y="221" font-size="11" text-anchor="end" class="muted">44.7% · +1.3 [−2, +5]</text>
+<line class="ci" x1="386.0" y1="210" x2="568.0" y2="210"/><line class="ci" x1="386.0" y1="204" x2="386.0" y2="216"/><line class="ci" x1="568.0" y1="204" x2="568.0" y2="216"/>
+<circle class="pt " cx="471.8" cy="210" r="6"/></g>
+<g class="row"><title>mask_obs: 44.3%, +1.0 [−2, +4], flips +14/−11</title>
+<text class="lab" x="216" y="244" text-anchor="end">mask_obs</text><text x="216" y="259" font-size="11" text-anchor="end" class="muted">44.3% · +1.0 [−2, +4]</text>
+<line class="ci" x1="386.0" y1="248" x2="542.0" y2="248"/><line class="ci" x1="386.0" y1="242" x2="386.0" y2="254"/><line class="ci" x1="542.0" y1="242" x2="542.0" y2="254"/>
+<circle class="pt " cx="464.0" cy="248" r="6"/></g>
+<g class="row"><title>error_hints: 39.7%, −3.7 [−7, −0.0], borderline harm, flips +8/−19</title>
+<text class="lab" x="216" y="282" text-anchor="end">error_hints</text><text x="216" y="297" font-size="11" text-anchor="end" class="muted">39.7% · −3.7 [−7, −0.0]</text>
+<line class="ci" x1="256.0" y1="286" x2="438.0" y2="286"/><line class="ci" x1="256.0" y1="280" x2="256.0" y2="292"/><line class="ci" x1="438.0" y1="280" x2="438.0" y2="292"/>
+<circle class="pt " cx="341.8" cy="286" r="6"/></g>
+<g class="row"><title>db_memory: 43.3%, +0.0 [−6, +6], flips +35/−35</title>
+<text class="lab" x="216" y="320" text-anchor="end">db_memory</text><text x="216" y="335" font-size="11" text-anchor="end" class="muted">43.3% · +0.0 [−6, +6]</text>
+<line class="ci o" x1="282.0" y1="324" x2="594.0" y2="324"/><line class="ci o" x1="282.0" y1="318" x2="282.0" y2="330"/><line class="ci o" x1="594.0" y1="318" x2="594.0" y2="330"/>
+<circle class="pt o" cx="438.0" cy="324" r="6"/></g>
+<g class="row"><title>db_memory_prefix: 48.3%, +5.0 [−1, +11], not significant, flips +47/−32</title>
+<text class="lab" x="216" y="358" text-anchor="end">db_memory_prefix</text><text x="216" y="373" font-size="11" text-anchor="end" class="muted">48.3% · +5.0 [−1, +11] n.s.</text>
+<line class="ci o" x1="412.0" y1="362" x2="724.0" y2="362"/><line class="ci o" x1="412.0" y1="356" x2="412.0" y2="368"/><line class="ci o" x1="724.0" y1="356" x2="724.0" y2="368"/>
+<circle class="pt o" cx="568.0" cy="362" r="6"/></g>
+<g class="row"><title>db_memory_hints: 45.0%, +1.7 [−4, +7], flips +34/−29</title>
+<text class="lab" x="216" y="396" text-anchor="end">db_memory_hints</text><text x="216" y="411" font-size="11" text-anchor="end" class="muted">45.0% · +1.7 [−4, +7]</text>
+<line class="ci o" x1="334.0" y1="400" x2="620.0" y2="400"/><line class="ci o" x1="334.0" y1="394" x2="334.0" y2="406"/><line class="ci o" x1="620.0" y1="394" x2="620.0" y2="406"/>
+<circle class="pt o" cx="482.2" cy="400" r="6"/></g>
+<g class="row"><title>schema_upfront (reference): 49.0%, +5.7 [+0.0, +11], borderline, flips +45/−28</title>
+<text class="lab" x="216" y="434" text-anchor="end">schema_upfront</text><text x="216" y="449" font-size="11" text-anchor="end" class="muted">49.0% · +5.7 [+0.0, +11]</text>
+<line class="ci r" x1="438.0" y1="438" x2="724.0" y2="438"/><line class="ci r" x1="438.0" y1="432" x2="438.0" y2="444"/><line class="ci r" x1="724.0" y1="432" x2="724.0" y2="444"/>
+<circle class="pt r" cx="586.2" cy="438" r="6"/></g>
+</g>
+<line class="ax" x1="230" y1="452" x2="750" y2="452"/>
+<g font-size="11" class="muted" text-anchor="middle"><text x="230.0" y="468">−8</text><text x="334.0" y="468">−4</text><text x="438.0" y="468">0</text><text x="542.0" y="468">+4</text><text x="646.0" y="468">+8</text><text x="750.0" y="468">+12</text></g>
+<text x="490.0" y="492" font-size="12" text-anchor="middle" class="muted">change in execution accuracy vs baseline (43.3%), percentage points, 95% CI</text>
+</svg>
+</div>
+<figcaption><b>Figure 5: With evidence hints, no reuse mechanism changes accuracy detectably. One mechanism may hurt.</b> <code>error_hints</code> (−3.7 [−7, −0.0]) has a CI that just touches zero: borderline harm. <code>db_memory_prefix</code>&#39;s +5.0 [−1, +11] includes zero and is not claimed. The full-schema reference <code>schema_upfront</code> reaches +5.7 [+0.0, +11], also borderline.</figcaption>
+</figure>
+<p>Flip counts show more than the net change. <code>loop_stop</code> (+11/−13), <code>dedup_actions</code> (+16/−12), <code>mask_obs</code> (+14/−11) and cache-off (+15/−11) churn about as much as the noise floor (+14/−13). <code>short_thoughts</code> (+31/−32) and the memory conditions (+35/−35, +47/−32, +34/−29) change the outcome of many more questions. They send the agent down different paths, and with hints the gains and losses roughly cancel. <code>error_hints</code> is lopsided (+8/−19).</p>
+
+<h3><span class="num">7.4</span>Steps</h3>
+<figure>
+<div class="frame">
+<svg viewBox="0 0 780 508" role="img" aria-label="Forest plot of change in steps per question versus baseline 6.7, 95% CIs. baseline_rep: +0.14 steps [−0.20, +0.46]; baseline_nopc: +0.17 steps [−0.13, +0.49]; short_thoughts: +0.19 steps [−0.26, +0.65]; loop_stop: −0.84 steps [−1.18, −0.53]; dedup_actions: −0.32 steps [−0.63, −0.02]; mask_obs: +0.01 steps; CI not reported; error_hints: −0.27 steps [−0.62, +0.08]; db_memory: −1.87 steps [−2.36, −1.40]; db_memory_prefix: −2.23 steps [−2.73, −1.75]; db_memory_hints: −1.72 steps [−2.22, −1.21]; schema_upfront (reference): −1.48 steps [−1.90, −1.05].">
+<g font-size="11"><circle class="pt g" cx="236" cy="12" r="5"/><text x="246" y="16">noise check</text><circle class="pt" cx="336" cy="12" r="5"/><text x="346" y="16">scope 1</text><circle class="pt o" cx="416" cy="12" r="5"/><text x="426" y="16">scope 2</text><circle class="pt r" cx="496" cy="12" r="5"/><text x="506" y="16">reference (full schema given)</text></g>
+<g class="gridl"><line x1="230.0" y1="32" x2="230.0" y2="448"/><line x1="360.0" y1="32" x2="360.0" y2="448"/><line x1="490.0" y1="32" x2="490.0" y2="448"/><line x1="750.0" y1="32" x2="750.0" y2="448"/></g>
+<line class="zero" x1="620.0" y1="32" x2="620.0" y2="448"/>
+<text x="624.0" y="42" font-size="10" class="muted">no change</text>
+<g font-size="13">
+<g class="row"><title>baseline_rep: +0.14 steps [−0.20, +0.46]</title>
+<text class="lab" x="216" y="54" text-anchor="end">baseline_rep</text><text x="216" y="69" font-size="11" text-anchor="end" class="muted">6.8 · +0.14 [−0.20, +0.46]</text>
+<line class="ci g" x1="594.0" y1="58" x2="679.8" y2="58"/><line class="ci g" x1="594.0" y1="52" x2="594.0" y2="64"/><line class="ci g" x1="679.8" y1="52" x2="679.8" y2="64"/>
+<circle class="pt g" cx="638.2" cy="58" r="6"/></g>
+<g class="row"><title>baseline_nopc: +0.17 steps [−0.13, +0.49]</title>
+<text class="lab" x="216" y="92" text-anchor="end">baseline_nopc (cache off)</text><text x="216" y="107" font-size="11" text-anchor="end" class="muted">6.9 · +0.17 [−0.13, +0.49]</text>
+<line class="ci" x1="603.1" y1="96" x2="683.7" y2="96"/><line class="ci" x1="603.1" y1="90" x2="603.1" y2="102"/><line class="ci" x1="683.7" y1="90" x2="683.7" y2="102"/>
+<circle class="pt " cx="642.1" cy="96" r="6"/></g>
+<g class="row"><title>short_thoughts: +0.19 steps [−0.26, +0.65]</title>
+<text class="lab" x="216" y="130" text-anchor="end">short_thoughts</text><text x="216" y="145" font-size="11" text-anchor="end" class="muted">6.9 · +0.19 [−0.26, +0.65]</text>
+<line class="ci" x1="586.2" y1="134" x2="704.5" y2="134"/><line class="ci" x1="586.2" y1="128" x2="586.2" y2="140"/><line class="ci" x1="704.5" y1="128" x2="704.5" y2="140"/>
+<circle class="pt " cx="644.7" cy="134" r="6"/></g>
+<g class="row"><title>loop_stop: −0.84 steps [−1.18, −0.53]</title>
+<text class="lab" x="216" y="168" text-anchor="end">loop_stop</text><text x="216" y="183" font-size="11" text-anchor="end" class="muted">5.8 · −0.84 [−1.18, −0.53]</text>
+<line class="ci" x1="466.6" y1="172" x2="551.1" y2="172"/><line class="ci" x1="466.6" y1="166" x2="466.6" y2="178"/><line class="ci" x1="551.1" y1="166" x2="551.1" y2="178"/>
+<circle class="pt " cx="510.8" cy="172" r="6"/></g>
+<g class="row"><title>dedup_actions: −0.32 steps [−0.63, −0.02]</title>
+<text class="lab" x="216" y="206" text-anchor="end">dedup_actions</text><text x="216" y="221" font-size="11" text-anchor="end" class="muted">6.4 · −0.32 [−0.63, −0.02]</text>
+<line class="ci" x1="538.1" y1="210" x2="617.4" y2="210"/><line class="ci" x1="538.1" y1="204" x2="538.1" y2="216"/><line class="ci" x1="617.4" y1="204" x2="617.4" y2="216"/>
+<circle class="pt " cx="578.4" cy="210" r="6"/></g>
+<g class="row"><title>mask_obs: +0.01 steps [−0.32, +0.34]</title>
+<text class="lab" x="216" y="244" text-anchor="end">mask_obs</text><text x="216" y="259" font-size="11" text-anchor="end" class="muted">6.7 · +0.01 [−0.32, +0.34]</text>
+<circle class="pt h" cx="621.3" cy="248" r="6"/></g>
+<g class="row"><title>error_hints: −0.27 steps [−0.62, +0.08]</title>
+<text class="lab" x="216" y="282" text-anchor="end">error_hints</text><text x="216" y="297" font-size="11" text-anchor="end" class="muted">6.4 · −0.27 [−0.62, +0.08]</text>
+<line class="ci" x1="539.4" y1="286" x2="630.4" y2="286"/><line class="ci" x1="539.4" y1="280" x2="539.4" y2="292"/><line class="ci" x1="630.4" y1="280" x2="630.4" y2="292"/>
+<circle class="pt " cx="584.9" cy="286" r="6"/></g>
+<g class="row"><title>db_memory: −1.87 steps [−2.36, −1.40]</title>
+<text class="lab" x="216" y="320" text-anchor="end">db_memory</text><text x="216" y="335" font-size="11" text-anchor="end" class="muted">4.8 · −1.87 [−2.36, −1.40]</text>
+<line class="ci o" x1="313.2" y1="324" x2="438.0" y2="324"/><line class="ci o" x1="313.2" y1="318" x2="313.2" y2="330"/><line class="ci o" x1="438.0" y1="318" x2="438.0" y2="330"/>
+<circle class="pt o" cx="376.9" cy="324" r="6"/></g>
+<g class="row"><title>db_memory_prefix: −2.23 steps [−2.73, −1.75]</title>
+<text class="lab" x="216" y="358" text-anchor="end">db_memory_prefix</text><text x="216" y="373" font-size="11" text-anchor="end" class="muted">4.4 · −2.23 [−2.73, −1.75]</text>
+<line class="ci o" x1="265.1" y1="362" x2="392.5" y2="362"/><line class="ci o" x1="265.1" y1="356" x2="265.1" y2="368"/><line class="ci o" x1="392.5" y1="356" x2="392.5" y2="368"/>
+<circle class="pt o" cx="330.1" cy="362" r="6"/></g>
+<g class="row"><title>db_memory_hints: −1.72 steps [−2.22, −1.21]</title>
+<text class="lab" x="216" y="396" text-anchor="end">db_memory_hints</text><text x="216" y="411" font-size="11" text-anchor="end" class="muted">5.0 · −1.72 [−2.22, −1.21]</text>
+<line class="ci o" x1="331.4" y1="400" x2="462.7" y2="400"/><line class="ci o" x1="331.4" y1="394" x2="331.4" y2="406"/><line class="ci o" x1="462.7" y1="394" x2="462.7" y2="406"/>
+<circle class="pt o" cx="396.4" cy="400" r="6"/></g>
+<g class="row"><title>schema_upfront (reference): −1.48 steps [−1.90, −1.05]</title>
+<text class="lab" x="216" y="434" text-anchor="end">schema_upfront</text><text x="216" y="449" font-size="11" text-anchor="end" class="muted">5.2 · −1.48 [−1.90, −1.05]</text>
+<line class="ci r" x1="373.0" y1="438" x2="483.5" y2="438"/><line class="ci r" x1="373.0" y1="432" x2="373.0" y2="444"/><line class="ci r" x1="483.5" y1="432" x2="483.5" y2="444"/>
+<circle class="pt r" cx="427.6" cy="438" r="6"/></g>
+</g>
+<line class="ax" x1="230" y1="452" x2="750" y2="452"/>
+<g font-size="11" class="muted" text-anchor="middle"><text x="230.0" y="468">−3</text><text x="360.0" y="468">−2</text><text x="490.0" y="468">−1</text><text x="620.0" y="468">0</text><text x="750.0" y="468">+1</text></g>
+<text x="490.0" y="492" font-size="12" text-anchor="middle" class="muted">change in steps per question vs baseline (6.7), 95% CI</text>
+</svg>
+</div>
+<figcaption><b>Figure 6: Memory removes about two steps per question, more than the full schema saves.</b> All three memory variants cut 1.72–2.23 steps, more than the full-schema reference (−1.48). <code>loop_stop</code> (−0.84) and <code>dedup_actions</code> (−0.32) cut less. <code>short_thoughts</code> does not reduce steps: it saves time by writing less per step. The hollow <code>mask_obs</code> point has no reported CI.</figcaption>
+</figure>
+
+<h3><span class="num">7.5</span>Text memory vs KV-level memory</h3>
+<figure>
+<div class="frame">
+<svg viewBox="0 0 760 230" role="img" aria-label="Bars of computed (uncached) prompt tokens per question: baseline 1268, db_memory 1042, db_memory_prefix 629. db_memory_prefix difference −639 with 95% CI [−817, −478], and db_memory −226 [−406, −78], both shown as error bars placed relative to the baseline. Cache-hit share 0.864, 0.840, 0.910.">
+<g class="gridl"><line x1="344.3" y1="24" x2="344.3" y2="160"/><line x1="478.6" y1="24" x2="478.6" y2="160"/><line x1="612.9" y1="24" x2="612.9" y2="160"/></g>
+<g font-size="13">
+<g class="row"><title>baseline: 1268 computed prompt tokens per question; cache-hit share 0.864</title>
+<text class="lab" x="196" y="50" text-anchor="end">baseline</text><text x="196" y="65" font-size="11" text-anchor="end" class="muted">cache hit 0.864</text>
+<rect x="210" y="38" width="425.7" height="24" rx="3" style="fill:var(--grey)"/><text x="642" y="55" font-size="12">1268</text></g>
+<g class="row"><title>db_memory (text): 1042 computed prompt tokens per question (−226 [−406, −78]); cache-hit share 0.840</title>
+<text class="lab" x="196" y="90" text-anchor="end">db_memory (text)</text><text x="196" y="105" font-size="11" text-anchor="end" class="muted">cache hit 0.840</text>
+<rect x="210" y="78" width="349.8" height="24" rx="3" style="fill:var(--orange-soft);stroke:var(--orange)"/>
+<line style="stroke:var(--ink)" stroke-width="2" x1="499.4" y1="90" x2="609.5" y2="90"/><line style="stroke:var(--ink)" stroke-width="2" x1="499.4" y1="83" x2="499.4" y2="97"/><line style="stroke:var(--ink)" stroke-width="2" x1="609.5" y1="83" x2="609.5" y2="97"/>
+<text x="618" y="95" font-size="12">1042 (−226 [−406, −78])</text></g>
+<g class="row"><title>db_memory_prefix (KV): 629 computed prompt tokens per question, −639 [−817, −478], −50%; cache-hit share 0.910</title>
+<text class="lab" x="196" y="130" text-anchor="end">db_memory_prefix (KV)</text><text x="196" y="145" font-size="11" text-anchor="end" class="muted">cache hit 0.910</text>
+<rect x="210" y="118" width="211.2" height="24" rx="3" style="fill:var(--orange)"/>
+<line class="ci" style="stroke:var(--ink)" x1="361.4" y1="130" x2="475.2" y2="130"/><line style="stroke:var(--ink)" stroke-width="2" x1="361.4" y1="123" x2="361.4" y2="137"/><line style="stroke:var(--ink)" stroke-width="2" x1="475.2" y1="123" x2="475.2" y2="137"/>
+<text x="484" y="135" font-size="12">629 (−639 [−817, −478], −50%)</text></g>
+</g>
+<line class="ax" x1="210" y1="24" x2="210" y2="160"/>
+<line class="ax" x1="210" y1="160" x2="680" y2="160"/>
+<g font-size="11" class="muted" text-anchor="middle">
+<text x="210" y="176">0</text><text x="344.3" y="176">400</text><text x="478.6" y="176">800</text><text x="612.9" y="176">1200</text>
+</g>
+<text x="445" y="200" font-size="12" text-anchor="middle" class="muted">computed (uncached) prompt tokens per question, held-out 300</text>
+<text x="445" y="218" font-size="11" text-anchor="middle" class="muted">error bars: 95% CI of the paired difference, drawn relative to the baseline mean</text>
+</svg>
+</div>
+<figcaption><b>Figure 7: Memory in the KV-cached prefix halves the prompt tokens the GPU must compute.</b> Text memory saves 226 tokens per question [−406, −78] (−18%), and the prefix layout saves 639 [−817, −478], or 50%. Its cache-hit share rises to 0.910. LLM time falls by about the same amount for both (−6.8 s vs −6.7 s, Figure 4), so this extra prefill saving is not visible in time at this scale.</figcaption>
+</figure>
+
+<h3><span class="num">7.6</span>Memory substitutes for missing hints</h3>
+<p>BIRD supplies an "evidence" hint with each question. Without it, the baseline drops to 27.0% (Table 3). In this setting cross-question memory makes a significant difference: <code>db_memory_noev</code> reaches 34.3%, <b>+7.3 points [+2, +13]</b> (flips +49/−27), while also cutting 1.86 steps [−2.32, −1.39] and 6.0 s [−10.5, −0.2] (−16%) per question. With hints, the same memory leaves accuracy unchanged (+0.0 [−6, +6]). Our reading is that facts learned from earlier questions (which tables, columns and values exist) partly substitute for the missing hints. Memory is built only from the agent's own tool results, so this gain cannot come from leaked evidence or gold SQL.</p>
+<div class="tablewrap"><table>
+<caption><b>Table 3: Without BIRD evidence hints (paired vs <code>baseline_noev</code>).</b></caption>
+<tr><th>Run</th><th class="n">EX</th><th class="n">Steps</th><th class="n">Computed prompt tok</th><th class="n">Completion tok</th><th class="n">LLM s / question</th><th class="n">Cache hit</th><th class="n">Flips +/−</th></tr>
+<tr><td><code>baseline_noev</code></td><td class="n">27.0%</td><td class="n">6.8</td><td class="n">1215</td><td class="n">589</td><td class="n">38.7</td><td class="n">0.867</td><td class="n">–</td></tr>
+<tr><td><code>db_memory_noev</code></td><td class="n">34.3%<br><span class="sig">+7.3 [+2, +13]</span></td><td class="n">5.0<br><span class="sig">−1.86 [−2.32, −1.39]</span></td><td class="n">1069<br>−146</td><td class="n">496<br>−93</td><td class="n">32.7<br><span class="sig">−6.0 [−10.5, −0.2]</span><br>−16%</td><td class="n">0.845</td><td class="n">+49/−27</td></tr>
+</table></div>
+<figure>
+<div class="frame">
+<svg viewBox="0 0 780 156" role="img" aria-label="Forest plot: accuracy change from cross-question memory. With evidence hints +0.0 [−6, +6]; without evidence hints +7.3 [+2, +13], from 27.0% to 34.3%.">
+<g class="gridl"><line x1="230.0" y1="22" x2="230.0" y2="96"/><line x1="316.7" y1="22" x2="316.7" y2="96"/><line x1="490.0" y1="22" x2="490.0" y2="96"/><line x1="576.7" y1="22" x2="576.7" y2="96"/><line x1="663.3" y1="22" x2="663.3" y2="96"/><line x1="750.0" y1="22" x2="750.0" y2="96"/></g>
+<line class="zero" x1="403.3" y1="22" x2="403.3" y2="96"/>
+<text x="407.3" y="32" font-size="10" class="muted">no change</text>
+<g font-size="13">
+<g class="row"><title>db_memory with evidence hints: 43.3% vs baseline 43.3%, +0.0 [−6, +6]</title>
+<text class="lab" x="216" y="44" text-anchor="end">db_memory (with hints)</text><text x="216" y="59" font-size="11" text-anchor="end" class="muted">43.3% → 43.3% · +0.0 [−6, +6]</text>
+<line class="ci o" x1="273.3" y1="48" x2="533.3" y2="48"/><line class="ci o" x1="273.3" y1="42" x2="273.3" y2="54"/><line class="ci o" x1="533.3" y1="42" x2="533.3" y2="54"/>
+<circle class="pt o" cx="403.3" cy="48" r="6"/></g>
+<g class="row"><title>db_memory_noev without evidence hints: 34.3% vs baseline_noev 27.0%, +7.3 [+2, +13], flips +49/−27</title>
+<text class="lab" x="216" y="82" text-anchor="end">db_memory_noev (no hints)</text><text x="216" y="97" font-size="11" text-anchor="end" class="muted">27.0% → 34.3% · +7.3 [+2, +13]</text>
+<line class="ci o" x1="446.7" y1="86" x2="685.0" y2="86"/><line class="ci o" x1="446.7" y1="80" x2="446.7" y2="92"/><line class="ci o" x1="685.0" y1="80" x2="685.0" y2="92"/>
+<circle class="pt o" cx="561.5" cy="86" r="6"/></g>
+</g>
+<line class="ax" x1="230" y1="100" x2="750" y2="100"/>
+<g font-size="11" class="muted" text-anchor="middle"><text x="230.0" y="116">−8</text><text x="316.7" y="116">−4</text><text x="403.3" y="116">0</text><text x="490.0" y="116">+4</text><text x="576.7" y="116">+8</text><text x="663.3" y="116">+12</text><text x="750.0" y="116">+16</text></g>
+<text x="490.0" y="140" font-size="12" text-anchor="middle" class="muted">accuracy change from adding memory, percentage points, 95% CI</text>
+</svg>
+</div>
+<figcaption><b>Figure 8: Cross-question memory raises accuracy only when evidence hints are missing.</b> Without hints, memory adds +7.3 points [+2, +13] over <code>baseline_noev</code> (27.0% → 34.3%), and the CI excludes zero. With hints, the effect is +0.0 [−6, +6].</figcaption>
+</figure>
+
+<h3><span class="num">7.7</span>Negative results</h3>
+<p><b><code>mask_obs</code> breaks the prefix cache.</b> Replacing older observations with stubs makes each prompt shorter, but it rewrites earlier parts of the context that the cache had already stored, so everything after the first edit has to be recomputed. The cache-hit share falls from 0.864 to 0.748, and computed prompt tokens <i>rise</i> by 604 [+392, +824] (+48%). LLM time does not improve (+1.2 s [−1.3, +3.8]). The design lesson is that context edits must preserve the prefix: anything that changes earlier tokens throws away cached work.</p>
+<p><b><code>error_hints</code> lowers accuracy.</b> Did-you-mean suggestions and column lists on DB errors lower EX by 3.7 points [−7, −0.0], with lopsided flips (+8/−19), and save no time (−0.7 s [−3.2, +1.7]). The CI only just reaches zero, so we call this borderline harm, not a firm result. A plausible explanation, which we have not tested, is that a suggested name pulls the agent toward a nearby but wrong column. Combined with memory (<code>db_memory_hints</code>), the hints do not hurt accuracy detectably (+1.7 [−4, +7]), but the time saving (−13%) is smaller than memory alone (−18%).</p>
+<p><b><code>dedup_actions</code> saves a little, not significantly.</b> It removes 0.32 steps [−0.63, −0.02] and 39 completion tokens [−73, −5], but its time saving (−2.2 s [−4.4, +0.05], −6%) is not significant.</p>
+
+<!-- 8 -->
+<h2 id="s8"><span class="num">8</span>Discussion</h2>
+<h3><span class="num">8.1</span>Ranking the savings</h3>
+<div class="tablewrap"><table>
+<caption><b>Table 4: Change in LLM time per question vs baseline, ranked.</b></caption>
+<tr><th class="n">#</th><th>Mechanism</th><th>Scope</th><th class="n">LLM time</th><th>CI excludes 0?</th></tr>
+<tr><td class="n">1</td><td>prefix (KV) caching</td><td>1, KV</td><td class="n">−30%</td><td class="sig">yes</td></tr>
+<tr><td class="n">2</td><td><code>short_thoughts</code></td><td>1</td><td class="n">−26%</td><td class="sig">yes</td></tr>
+<tr><td class="n">–</td><td><code>schema_upfront</code> (reference)</td><td>ref</td><td class="n">−19%</td><td class="sig">yes</td></tr>
+<tr><td class="n">3</td><td><code>db_memory</code></td><td>2</td><td class="n">−18%</td><td class="sig">yes</td></tr>
+<tr><td class="n">4</td><td><code>db_memory_prefix</code></td><td>2, KV</td><td class="n">−17%</td><td class="sig">yes</td></tr>
+<tr><td class="n">5</td><td><code>loop_stop</code></td><td>1</td><td class="n">−17%</td><td class="sig">yes</td></tr>
+<tr><td class="n">6</td><td><code>db_memory_hints</code></td><td>1+2</td><td class="n">−13%</td><td class="sig">yes</td></tr>
+<tr><td class="n">7</td><td><code>dedup_actions</code></td><td>1</td><td class="n">−6%</td><td class="ns">no</td></tr>
+<tr><td class="n">8</td><td><code>mask_obs</code></td><td>1</td><td class="n">+3%</td><td class="ns">no</td></tr>
+<tr><td class="n">9</td><td><code>error_hints</code></td><td>1</td><td class="n">−2%</td><td class="ns">no</td></tr>
+</table></div>
+<p>The mechanisms that work remove computation the model would otherwise redo or write out: cached prefill, shorter thoughts, fewer exploration steps, and early stops. The ones that do not work either add text to the prompt (<code>error_hints</code>) or rewrite it (<code>mask_obs</code>).</p>
+<h3><span class="num">8.2</span>Why output-side savings dominate once caching is on</h3>
+<p>Without the prefix cache, prefill is a large cost: the agent recomputes 9,696 prompt tokens per question, and caching removes 87% of them. Once caching is on, what remains is mostly decoding. <code>short_thoughts</code> cuts completion tokens by 166 [−214, −122] per question and LLM time by 26%, while computed prompt tokens stay where they were (1265 vs 1268) and steps do not fall. This agrees with the v2 finding that about 95% of model time is decoding. Figure 7 points the same way from the other side: <code>db_memory_prefix</code> computes 639 fewer prompt tokens than baseline (text memory: 226 fewer), yet its LLM time saving is the same as <code>db_memory</code>&#39;s. With caching on, further reuse helps most when it removes output, through fewer words per step or fewer steps, and it must not break the cache, as <code>mask_obs</code> does.</p>
+<h3><span class="num">8.3</span>Why verified memory matters</h3>
+<p>On the v2 harness, text memory appeared to make the agent slower (+18% time). That came from a parser bug (§9), but the audit also found that 44 of 75 stored "X does not exist" notes were false: a column missing from one table had been recorded as missing from the whole database. On v3, memory stores such a fact only if no table or column has that name. All memory conditions now cut 1.72–2.23 steps per question. With hints they show no accuracy loss, and without hints memory gains +7.3 points. <code>db_memory_prefix</code> also matches the full-schema reference on time (31.6 vs 31.2 s) with fewer steps (4.4 vs 5.2), while learning only from its own past tool results. We cannot separate the parser fix from the verification rule with the runs we have, but false facts are a plausible way for shared memory to hurt, and they matter more in scope 3, where many agents write to one board.</p>
+<h3><span class="num">8.4</span>Do the mechanisms stack?</h3>
+<p>The effective mechanisms attack different factors of cost. Caching removes recomputed prefill, <code>short_thoughts</code> shortens each step, <code>loop_stop</code> ends unproductive questions early, and memory removes exploration steps. If those factors are roughly independent, the savings should combine. This is a hypothesis: we have not yet run the combination, and interactions are possible. For example, terse thoughts might make the agent rely more on memory, or memory might leave fewer loops for <code>loop_stop</code> to cut. The combined run (§11) tests this directly.</p>
+
+<!-- 9 -->
+<h2 id="s9"><span class="num">9</span>Harness validity: bugs found and fixed</h2>
+<p>Before the v3 runs, we reviewed the harness: we diagnosed the anomalous v2 memory result from the trajectories and audited the whole code base. We found the seven problems in Table 5, all fixed before any v3 condition ran. Because of them, the v2 numbers are superseded and are not compared with v3.</p>
+<div class="tablewrap"><table>
+<caption><b>Table 5: Harness problems found and fixed in v3.</b></caption>
+<tr><th>Problem</th><th>Evidence</th><th>Fix</th></tr>
+<tr><td>Quoted SQL kept its quotes</td><td>52 memory questions affected, 47 of them hit the step limit</td><td>Unwrap quotes around a whole query</td></tr>
+<tr><td>Memory stored false facts</td><td>44 of 75 "does not exist" notes were wrong</td><td>Store only if no table/column has that name</td></tr>
+<tr><td>Hidden repetition penalty</td><td>vLLM applied Qwen's default 1.1</td><td>Plain greedy decoding</td></tr>
+<tr><td>Wide tables cut off</td><td><code>cards</code> lost <code>uuid</code>; <code>Match</code> lost 32 columns</td><td>Every column always shown</td></tr>
+<tr><td>Other reply formats</td><td>"Final SQL Query:", SQL in a code block</td><td>Parsed</td></tr>
+<tr><td>Server failure counted as wrong</td><td>6 questions in one run</td><td>Retried; run aborts safely</td></tr>
+<tr><td>Float precision in scoring</td><td>4–9 right answers per run marked wrong</td><td>6-digit tolerance; strict verdict kept</td></tr>
+</table></div>
+<figure>
+<div class="frame">
+<svg viewBox="0 0 760 200" role="img" aria-label="Same 30 design questions, three harness versions. Baseline accuracy: 10% first harness, 33% after parser fix 1, 53% v3. Format-error share of steps: 47%, 4.3%, 0%.">
+<text x="20" y="22" font-size="14" font-weight="600">Baseline accuracy</text>
+<text x="400" y="22" font-size="14" font-weight="600">Steps that were format errors</text>
+<g font-size="13">
+<text x="120" y="54" text-anchor="end">First harness</text><rect x="130" y="40" width="33.3" height="22" rx="3" style="fill:var(--grey)"/><text x="170" y="56">10%</text>
+<text x="120" y="88" text-anchor="end">Parser fix 1</text><rect x="130" y="74" width="110" height="22" rx="3" style="fill:var(--grey)"/><text x="247" y="90">33%</text>
+<text x="120" y="122" text-anchor="end">v3</text><rect x="130" y="108" width="176.7" height="22" rx="3" style="fill:var(--blue)"/><text x="313" y="124">53%</text>
+<text x="500" y="54" text-anchor="end">First harness</text><rect x="510" y="40" width="156.7" height="22" rx="3" style="fill:var(--grey)"/><text x="673" y="56">47%</text>
+<text x="500" y="88" text-anchor="end">Parser fix 1</text><rect x="510" y="74" width="14.3" height="22" rx="3" style="fill:var(--grey)"/><text x="531" y="90">4.3%</text>
+<text x="500" y="122" text-anchor="end">v3</text><line x1="510" y1="108" x2="510" y2="130" style="stroke:var(--blue)" stroke-width="2"/><text x="517" y="124">0%</text>
+</g>
+<line class="ax" x1="130" y1="34" x2="130" y2="140"/><line class="ax" x1="130" y1="140" x2="330" y2="140"/>
+<line class="ax" x1="510" y1="34" x2="510" y2="140"/><line class="ax" x1="510" y1="140" x2="710" y2="140"/>
+<g font-size="11" class="muted" text-anchor="middle">
+<text x="130" y="156">0%</text><text x="230" y="156">30%</text><text x="330" y="156">60%</text>
+<text x="510" y="156">0%</text><text x="610" y="156">30%</text><text x="710" y="156">60%</text>
+</g>
+<text x="20" y="186" font-size="12" class="muted">30 design questions: a harness check, not a reported result (no CIs).</text>
+</svg>
+</div>
+<figcaption><b>Figure 9: Harness fixes changed the baseline more than any mechanism did.</b> On the same 30 pilot questions, baseline accuracy rose from 10% to 53% across harness versions, and format-error steps fell from 47% to 0%. Output tokens per question fell from 835 to 594 over the same fixes.</figcaption>
+</figure>
+<p>Lessons:</p>
+<ul>
+<li><b>A harness bug can interact with a mechanism.</b> The quoted-SQL bug hit memory questions in particular and made v2 <code>db_memory</code> look +18% slower. Without the audit we would have reported "memory hurts".</li>
+<li><b>Serving defaults are part of the experiment.</b> A model's shipped generation config can quietly change decoding. We now log decoding parameters with every run.</li>
+<li><b>Measure the noise floor before claiming effects.</b> Two identical greedy runs differ on 27/300 questions. Without that number, a 5-point accuracy difference would have been easy to over-read.</li>
+</ul>
+
+<!-- 10 -->
+<h2 id="s10"><span class="num">10</span>Limitations</h2>
+<ul>
+<li><b>One model, one benchmark subset, one GPU type.</b> The 7B model on an L4 is decode-dominated once caching is on. Larger models or other hardware may shift the balance between prefill and decoding, and with it the ranking of mechanisms.</li>
+<li><b>Single-mechanism ablations only.</b> Each condition changes one thing. Whether the effective mechanisms combine (§8.4) is untested.</li>
+<li><b>Borderline effects.</b> The <code>error_hints</code> accuracy drop and the <code>schema_upfront</code> accuracy gain have CIs that touch zero. One run each on 300 questions cannot settle them.</li>
+<li><b>Memory order effects.</b> Questions are processed in BIRD order within each database, and memory is built online, so a held-out question's memory can depend on which questions came earlier. A memory built from the design split only is planned.</li>
+<li><b>Time depends on serving conditions.</b> LLM seconds depend on concurrency and the server. Token counts are the more portable measure, and a token-based cost model is planned.</li>
+<li><b>Evidence hints.</b> The +7.3-point memory gain is measured without hints, which is a harder setting than standard BIRD. With hints, memory's accuracy effect is not detectable.</li>
+</ul>
+
+<!-- 11 -->
+<h2 id="s11"><span class="num">11</span>Ongoing and future work</h2>
+<ol>
+<li><b>Combined run (next experiment):</b> <code>short_thoughts</code> + <code>loop_stop</code> + <code>db_memory_prefix</code> + dedup, with caching on, to test the stacking hypothesis (§8.4). It has not been run yet.</li>
+<li><b>Design-only memory:</b> build memory from the design split only and freeze it, to remove order effects and any held-out dependence.</li>
+<li><b>Cost model</b> from token counts, so that results transfer across hardware and concurrency.</li>
+<li><b>Scope 3:</b> concurrent agents on the same database sharing a verified knowledge board and one cached prompt prefix. Two findings carry over directly: shared facts must be verified (§8.3), and shared context must be append-only so the prefix cache keeps working (§7.7).</li>
+</ol>
+
+<h2 id="refs"><span class="num"></span>References</h2>
+<ul class="refs">
+<li>Liu et al. CIDR 2026. Characterizes LLM-agent workloads on database systems; our setup mirrors theirs.</li>
+<li>Kwon et al. Efficient Memory Management for Large Language Model Serving with PagedAttention. SOSP 2023.</li>
+<li>Zheng et al. SGLang: Efficient Execution of Structured Language Model Programs. NeurIPS 2024.</li>
+<li>Yao et al. ReAct: Synergizing Reasoning and Acting in Language Models. ICLR 2023.</li>
+<li>Li et al. Can LLM Already Serve as a Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs (BIRD). NeurIPS 2023 Datasets and Benchmarks.</li>
+<li>Shinn et al. Reflexion: Language Agents with Verbal Reinforcement Learning. NeurIPS 2023.</li>
+<li>Park et al. Generative Agents: Interactive Simulacra of Human Behavior. UIST 2023.</li>
+<li>Packer et al. MemGPT: Towards LLMs as Operating Systems. arXiv 2023.</li>
+</ul>
+
+<!-- Appendix -->
+<h2 id="app"><span class="num">A</span>Appendix</h2>
+<h3><span class="num">A.1</span>Full tables</h3>
+<div class="tablewrap"><table>
+<caption><b>Table A1: Role breakdown, v3 baseline, all 398 questions</b> (% of steps / completion tokens / LLM time).</caption>
+<tr><th>Role</th><th class="n">Steps</th><th class="n">Completion tokens</th><th class="n">LLM time</th></tr>
+<tr><td>schema_lookup</td><td class="n">41.1</td><td class="n">30.2</td><td class="n">30.4</td></tr>
+<tr><td>value_probe</td><td class="n">1.2</td><td class="n">1.3</td><td class="n">1.3</td></tr>
+<tr><td>partial_query</td><td class="n">13.4</td><td class="n">16.9</td><td class="n">16.9</td></tr>
+<tr><td>final_draft</td><td class="n">11.9</td><td class="n">14.4</td><td class="n">14.5</td></tr>
+<tr><td>error_recovery</td><td class="n">17.7</td><td class="n">21.6</td><td class="n">21.3</td></tr>
+<tr><td>submit</td><td class="n">14.2</td><td class="n">15.3</td><td class="n">15.2</td></tr>
+<tr><td>format_error</td><td class="n">0.4</td><td class="n">0.4</td><td class="n">0.3</td></tr>
+</table></div>
+<div class="tablewrap"><table>
+<caption><b>Table A2: Characterization summary, v3 baseline, all 398 questions.</b></caption>
+<tr><th>Quantity</th><th class="n">Value</th></tr>
+<tr><td>LLM share of (LLM + DB) time</td><td class="n">99.9%</td></tr>
+<tr><td>Steps per question, mean (median)</td><td class="n">6.78 (5)</td></tr>
+<tr><td>Prompt / completion tokens per question</td><td class="n">9,494 / 610</td></tr>
+<tr><td>Prompt tokens that re-read earlier context</td><td class="n">85.1%</td></tr>
+<tr><td>Prompt tokens served from prefix cache</td><td class="n">86.8%</td></tr>
+<tr><td>Steps that are exploration</td><td class="n">42.3%</td></tr>
+<tr><td>Exploration steps re-deriving a fact already found on the same DB</td><td class="n">91.5% (= 41.0% of all steps)</td></tr>
+<tr><td>Repeated identical actions within questions</td><td class="n">543</td></tr>
+</table></div>
+<p>The main results are in Table 2 and the no-evidence pair in Table 3. The characterization uses all 398 questions, while results use the 300 held-out questions, so baseline means differ slightly (e.g. 6.78 vs 6.7 steps).</p>
+
+<h3><span class="num">A.2</span>Protocol-change notes</h3>
+<ul>
+<li><b>v2 → v3 harness.</b> The fixes in Table 5 were applied before any v3 run. v2 and v3 differ in decoding (repetition penalty) and parsing, so their numbers are never compared directly.</li>
+<li><b>Superseded v2 findings.</b> On v2, prefix caching on vs off gave 59.9 → 43.4 s per question (−28%, CI of difference [−21.4, −11.8] s), −88% computed prompt tokens, and unchanged accuracy. v3 replaces these numbers (§7.1: −30%, −87%). <code>mask_obs</code> and <code>error_hints</code>: no gain. <code>db_memory</code>: +18% time, later traced to the quoted-SQL parser bug, not to memory.</li>
+<li><b>Pilot.</b> The 30-question pilot (Figure 9) uses design questions only and checks the harness. It is not a reported result.</li>
+<li><b>Decoding.</b> v3 uses plain greedy decoding (temperature 0, seed 0, no repetition penalty), logged per run.</li>
+<li><b>Scoring.</b> 6-significant-digit float tolerance for EX. The strict verdict is kept alongside.</li>
+</ul>
+<p class="byline">Code: github.com/sri123vk/reasonreuse (private).</p>
+</main>
