@@ -37,7 +37,7 @@ LIGHTGREEN = "#E2F0EA"
 WHITE = "#FFFFFF"
 FONT = "Lato"
 
-FOOTER = "Reducing LLM Reasoning Cost in Text-to-SQL Agents  ·  CS 839 midpoint  ·  v3 results, 14 conditions, 300 held-out questions"
+FOOTER = "Reducing LLM Reasoning Cost in Text-to-SQL Agents  ·  CS 839 midpoint  ·  v3: 14 conditions + combination, 300 held-out questions"
 
 
 def rgb(h):
@@ -64,7 +64,18 @@ LLM_TIME = [
     ("db_memory", -6.8, -10.6, -2.7, "−6.8 s (−18%)", ORANGE, True),
     ("db_memory_prefix", -6.7, -11.6, -0.8, "−6.7 s (−17%)", ORANGE, True),
     ("db_memory_hints", -5.0, -9.0, -0.7, "−5.0 s (−13%)", ORANGE, True),
-    ("schema_upfront", -7.1, -10.3, -3.9, "−7.1 s (−19%)", REFC, False),
+    ("combo (post-hoc, one run)", -20.0, -22.8, -17.4, "−20.0 s (−52%)", NAVY, True),
+    ("schema_upfront (reference)", -7.1, -10.3, -3.9, "−7.1 s (−19%)", REFC, False),
+]
+# The last TWO rows above/below are drawn in their own bands: post-hoc combo, then the reference.
+TAIL_BANDS = (("post-hoc combination (one run)", "#E6EAF3"),
+              ("reference: full schema given", "#F4F1EA"))
+# combo = short_thoughts + loop_stop + db_memory_prefix, prefix caching on (facts.md COMBO RESULT)
+COMBO = [  # metric, baseline, combo, delta, lo, hi, delta label
+    ("LLM s / question", 38.3, 18.4, -20.0, -22.8, -17.4, "−20.0 s [−22.8, −17.4]\n−52%"),
+    ("Steps / question", 6.7, 3.7, -3.02, -3.44, -2.64, "−3.02 [−3.44, −2.64]"),
+    ("Output tokens / question", 587, 286, -301, -344, -261, "−301 [−344, −261]\n−51%"),
+    ("Computed prompt tokens", 1268, 542, -726, -906, -569, "−726 [−906, −569]\n−57%"),
 ]
 ACC = [
     ("noise run (baseline repeat)", 0.0, -3, 4, "+0.0", GREY, False),
@@ -77,7 +88,8 @@ ACC = [
     ("db_memory", 0.0, -6, 6, "+0.0", ORANGE, False),
     ("db_memory_prefix", 5.0, -1, 11, "+5.0 (n.s.)", ORANGE, False),
     ("db_memory_hints", 1.7, -4, 7, "+1.7", ORANGE, False),
-    ("schema_upfront", 5.7, 0.0, 11, "+5.7 (borderline)", REFC, False),
+    ("combo (post-hoc, one run)", 5.7, 0.0, 11, "+5.7 (borderline)", NAVY, False),
+    ("schema_upfront (reference)", 5.7, 0.0, 11, "+5.7 (borderline)", REFC, False),
 ]
 STEPS = [
     ("loop_stop", -0.84, -1.18, -0.53, "−0.84", BLUE),
@@ -108,18 +120,25 @@ plt.rcParams.update({
 })
 
 
-def ci_chart(path, rows, xlabel, xlim, noise_band, size, label_pad, highlight=None):
-    """Dot + 95% CI per row. Last row is the reference condition, drawn in its own band."""
+def ci_chart(path, rows, xlabel, xlim, noise_band, size, label_pad, highlight=None,
+             tail_bands=(("reference: full schema given", "#F4F1EA"),)):
+    """Dot + 95% CI per row. The last len(tail_bands) rows are drawn below the main rows,
+    each in its own labelled band (bottom row = last band)."""
     fig, ax = plt.subplots(figsize=size)
     n = len(rows)
-    # y positions: main rows top-down, then a gap, then the reference row
-    ys = [n - i for i in range(n - 1)] + [0.0]
+    k = len(tail_bands)
+    m = n - k
+    step = 1.15                      # spacing between tail bands
+    tail_ys = [step * (k - 1 - i) for i in range(k)]
+    top_tail = tail_ys[0] if k else -1.0
+    main_ys = [top_tail + 1.35 + (m - 1 - i) for i in range(m)]
+    ys = main_ys + tail_ys
     lo_n, hi_n = noise_band
-    ax.axvspan(lo_n, hi_n, color="#E9ECF1", zorder=0)
-    ax.axhspan(-0.5, 0.5, color="#F4F1EA", zorder=0)
-    ax.axhline(0.75, color="#B8C0CE", lw=1.0, ls="--", zorder=1)
-    ax.text(xlim[1], 0.52, "reference: full schema given ", ha="right", va="bottom",
-            fontsize=11, color=INK2, style="italic")
+    ax.axvspan(lo_n, hi_n, ymin=0, ymax=1, color="#E9ECF1", zorder=0)
+    for (lab, colr), ty in zip(tail_bands, tail_ys):
+        ax.axhspan(ty - 0.5, ty + 0.5, color=colr, zorder=0)
+    if k:
+        ax.axhline(top_tail + 0.68, color="#B8C0CE", lw=1.0, ls="--", zorder=1)
     ax.axvline(0, color=NAVY, lw=1.2, zorder=1)
     if highlight is not None:
         hy = ys[highlight]
@@ -128,22 +147,22 @@ def ci_chart(path, rows, xlabel, xlim, noise_band, size, label_pad, highlight=No
         ax.plot([lo, hi], [y, y], color=col, lw=3.0, solid_capstyle="round", zorder=2)
         for e in (lo, hi):
             ax.plot([e, e], [y - 0.16, y + 0.16], color=col, lw=2.0, zorder=2)
-        ax.scatter([d], [y], s=95, color=col, edgecolor="white", linewidth=1.8, zorder=3)
-        ax.text(max(hi, hi_n) + label_pad, y, lab, va="center", ha="left", fontsize=12.5,
+        ax.scatter([d], [y], s=85, color=col, edgecolor="white", linewidth=1.8, zorder=3)
+        ax.text(max(hi, hi_n) + label_pad, y, lab, va="center", ha="left", fontsize=12,
                 color=RED if col == RED else NAVY, fontweight="bold" if bold else "normal")
     ax.set_yticks(ys)
-    ax.set_yticklabels([r[0] for r in rows], fontsize=12.5)
+    ax.set_yticklabels([r[0] for r in rows], fontsize=12)
     for t, r in zip(ax.get_yticklabels(), rows):
         t.set_color(RED if r[5] == RED else NAVY)
     ax.set_xlim(*xlim)
-    ax.set_ylim(-0.6, n + 0.6)
+    ax.set_ylim(-0.6, main_ys[0] + 0.85)
     ax.set_xlabel(xlabel, fontsize=13)
     ax.tick_params(axis="y", length=0)
     ax.tick_params(axis="x", labelsize=12)
     ax.spines["left"].set_visible(False)
     ax.grid(axis="x", color="#E3E6EC", lw=0.8, zorder=0)
     ax.set_axisbelow(True)
-    ax.text(lo_n + (hi_n - lo_n) / 2, n + 0.3, "noise-run CI", ha="center", va="bottom",
+    ax.text(lo_n + (hi_n - lo_n) / 2, main_ys[0] + 0.45, "noise-run CI", ha="center", va="bottom",
             fontsize=10.5, color=INK2, zorder=4,
             bbox=dict(boxstyle="square,pad=0.15", fc="#E9ECF1", ec="none"))
     fig.tight_layout()
@@ -155,11 +174,33 @@ def make_charts():
     # 1. LLM time change
     ci_chart(os.path.join(CHARTS, "llm_time_delta.png"), LLM_TIME,
              "Δ LLM time (s per question) vs baseline 38.3 s; caching row vs cache-off 55.1 s",
-             (-21.5, 13), (-2.1, 2.5), (8.6, 4.75), 0.4)
+             (-24.5, 13), (-2.1, 2.5), (8.6, 4.8), 0.4, tail_bands=TAIL_BANDS)
     # 2. accuracy change
     ci_chart(os.path.join(CHARTS, "accuracy_delta.png"), ACC,
              "Δ execution accuracy vs baseline (percentage points; baseline = 43.3%)",
-             (-9, 21), (-3, 4), (8.6, 4.75), 0.5, highlight=6)
+             (-9, 21), (-3, 4), (8.6, 4.8), 0.5, highlight=6, tail_bands=TAIL_BANDS)
+
+    # 2b. combination: baseline vs combo, error bar = 95% CI of the paired difference,
+    #     drawn at baseline + [lo, hi]
+    fig, axes = plt.subplots(1, 4, figsize=(12.1, 3.35))
+    for ax, (metric, b, c, d, lo, hi, lab) in zip(axes, COMBO):
+        bars = ax.bar(["baseline", "combo"], [b, c], color=[GREY, NAVY], width=0.6)
+        ax.errorbar([1], [b + d], yerr=[[d - lo], [hi - d]], fmt="none", ecolor=ORANGE,
+                    elinewidth=2.2, capsize=7, capthick=2.2, zorder=4)
+        fmt = (lambda v: f"{v:,.1f}") if b < 100 else (lambda v: f"{v:,.0f}")
+        for bb, v in zip(bars, [b, c]):
+            ax.text(bb.get_x() + bb.get_width() / 2, v / 2, fmt(v), ha="center",
+                    va="center", fontsize=14, color=WHITE, fontweight="bold")
+        ax.text(0.5, b * 1.08, lab, ha="center", va="bottom", fontsize=12.5, color=NAVY,
+                fontweight="bold")
+        ax.set_ylim(0, b * 1.45)
+        ax.set_title(metric, fontsize=14, color=NAVY, pad=6)
+        ax.set_yticks([])
+        ax.spines["left"].set_visible(False)
+        ax.tick_params(axis="x", length=0, labelsize=13)
+    fig.tight_layout(w_pad=2.0)
+    fig.savefig(os.path.join(CHARTS, "combo.png"))
+    plt.close(fig)
 
     # 3. steps change (scope 2)
     fig, ax = plt.subplots(figsize=(5.9, 3.7))
@@ -479,8 +520,8 @@ def build():
          bold=True)
     text(s, 0.8, 5.5, 11, 0.45, "University of Wisconsin–Madison  ·  November 2026", size=18,
          color="#B9C6DD")
-    box(s, 0.8, 6.3, 6.4, 0.5, fill="#22335A",
-        content="v3 results: all 14 conditions · 300 held-out questions", size=16,
+    box(s, 0.8, 6.3, 7.4, 0.5, fill="#22335A",
+        content="v3 results: 14 conditions + combination · 300 held-out questions", size=16,
         color="#F3C89A", bold=True, radius=0.3)
     s.notes_slide.notes_text_frame.text = (
         "Hi everyone, I'm Srimathi, and this is joint work with Soumyadeep. Our project is "
@@ -490,10 +531,11 @@ def build():
         "compute re-deriving things they, or another question, already worked out. Can we "
         "reuse that reasoning instead of paying for it again, without losing accuracy? "
         "In the next fifteen minutes I'll show where the time actually goes, the mechanisms we "
-        "built, how we evaluate them, and the results. All fourteen experimental conditions of "
-        "our v3 run are now complete, on 300 held-out questions. I'll be explicit about which "
-        "differences are statistically clear, which are borderline, and which are just noise — "
-        "including two mechanisms that did not work.")
+        "built, how we evaluate them, and the results: all fourteen v3 conditions on 300 "
+        "held-out questions, plus a follow-up run that combines the best mechanisms. I'll be "
+        "explicit about which differences are statistically clear, which are borderline, and "
+        "which are noise — including two mechanisms that did not work, and the fact that the "
+        "combination was chosen after we saw the results.")
 
     # 2 ---------------------------------------------------------------- motivation
     s = new_slide("For a database agent, almost all cost is LLM reasoning", kicker="Motivation", notes=(
@@ -911,19 +953,23 @@ def build():
         "on versus off, saves 30 percent; short thoughts 26; the two memory variants 17 and 18; "
         "loop stop 17; and memory plus error hints 13. Three do not: dedup's interval just "
         "touches zero, so its 6 percent is not significant, and masking and error hints are "
-        "flat. The bottom band is schema upfront, a reference that is handed the full schema; "
-        "it saves 19 percent. If asked about db_memory_prefix's wide interval: its upper end "
-        "is −0.8 seconds, so it is significant but less precisely estimated."))
-    image(s, os.path.join(CHARTS, "llm_time_delta.png"), 0.35, 1.78, w=8.6)
+        "flat. The two bands at the bottom are set apart on purpose. The first is the "
+        "post-hoc combination — short thoughts, loop stop and KV-level memory together — at "
+        "minus 20 seconds, 52 percent; it gets its own slide shortly. The last is schema "
+        "upfront, a reference that is handed the full schema; it saves 19 percent. "
+        "db_memory_prefix's upper end is −0.8 seconds: significant, but less precise."))
+    image(s, os.path.join(CHARTS, "llm_time_delta.png"), 0.35, 1.76, w=8.6)
     bullets(s, 9.15, 1.95, 3.6, 4.6, [
-        "**6 of 9** levers save time significantly",
+        "**6 of 9** levers save time",
         "Caching **−30%**, short_thoughts **−26%**",
         "Memory −13 to −18%; loop_stop −17%",
-        "dedup, mask_obs, error_hints: **no significant saving**",
-    ], size=18, gap=10)
+        "dedup, mask_obs, error_hints: n.s.",
+        "**Combo −52%** (post-hoc)",
+    ], size=18, gap=9)
     text(s, 0.6, 6.58, 12.1, 0.36,
          "Held-out 300 · paired bootstrap 95% CIs · caching row = cache on vs off (55.1 s); "
          "all others vs baseline (38.3 s)", size=13, color=GREY, italic=True)
+    # (combo row: post-hoc, one run — see the combination slide)
 
     # 13 --------------------------------------------------------------- accuracy
     s = new_slide("Accuracy holds — except error_hints, borderline harm",
@@ -934,19 +980,21 @@ def build():
         "error hints lose 3.7 points, with an interval from minus 7 to minus 0.0 — right at "
         "the edge, so we call it borderline harm, and its flips are lopsided, 8 gained versus "
         "19 lost. db_memory_prefix is again plus five, but its interval includes zero, so it is "
-        "not significant. Schema upfront, our reference, gains 5.7 with a lower bound of "
-        "exactly zero — also borderline. Remember that 'no detectable change' is not 'no "
+        "not significant. The post-hoc combination and schema upfront, our reference, both "
+        "gain 5.7 points with a lower bound that rounds to zero — borderline, so we do not "
+        "claim either as an accuracy gain. Remember that 'no detectable change' is not 'no "
         "change': intervals of plus or minus five or six points cannot rule out small effects. "
         "The no-cache row is shown as cache off versus the baseline."))
-    image(s, os.path.join(CHARTS, "accuracy_delta.png"), 0.35, 1.78, w=8.6)
+    image(s, os.path.join(CHARTS, "accuracy_delta.png"), 0.35, 1.76, w=8.6)
     bullets(s, 9.15, 1.95, 3.6, 4.6, [
         "Baseline EX: **43.3%**",
-        "Most CIs include 0 → **no detectable change**",
-        "**error_hints −3.7 [−7, −0.0]**: borderline harm (flips +8/−19)",
-        "db_memory_prefix +5.0 [−1, +11]: **not significant**",
-    ], size=18, bcolor=ORANGE, gap=10)
+        "Most CIs include 0: **no detectable change**",
+        "**error_hints −3.7 [−7, −0.0]**: borderline harm",
+        "db_memory_prefix +5.0: **n.s.**",
+        "combo +5.7 [+0.0, +11]: borderline, **not claimed**",
+    ], size=18, bcolor=ORANGE, gap=9)
     text(s, 0.6, 6.58, 12.1, 0.36,
-         "schema_upfront is a reference (given the full schema) · CIs of ±5–6 pp cannot rule out small effects",
+         "combo = post-hoc · schema_upfront = reference (full schema) · CIs of ±5–6 pp cannot rule out small effects",
          size=13, color=GREY, italic=True)
 
     # 14 --------------------------------------------------------------- scope 2
@@ -1050,37 +1098,65 @@ def build():
     box(s, 6.98, 6.12, 5.55, 0.52, fill="#F6E1E1", content="Lesson: hints must be measured for accuracy",
         size=17, color=NAVY, bold=True, radius=0.2)
 
-    # 17 --------------------------------------------------------------- takeaways
+    # 17 --------------------------------------------------------------- combination
+    s = new_slide("Combined, the savings stack: −52% LLM time",
+                  kicker="Post-hoc combination", notes=(
+        "After the fourteen conditions finished, we ran one more condition: the three "
+        "mechanisms that worked and attack different costs — short thoughts, loop stop and "
+        "KV-level memory — together, with prefix caching on as in every run. The savings "
+        "stack. LLM time falls from 38.3 to 18.4 seconds per question, minus 52 percent, with "
+        "an interval of minus 22.8 to minus 17.4 seconds — twice the best single mechanism. "
+        "Steps drop from 6.7 to 3.7, output tokens roughly halve, and computed prompt tokens "
+        "fall 57 percent; repeated identical actions drop from 543 to 79. Against the "
+        "no-caching run, that is about minus 67 percent end to end, but that chains two "
+        "comparisons, so there is no interval for it. Accuracy does not drop: 49.0 versus "
+        "43.3 percent, but the lower bound rounds to zero, so we do not claim a gain. Big "
+        "caveats: we chose this condition after seeing the results, it is one run, and it ran "
+        "on a different VM of the same type."))
+    image(s, os.path.join(CHARTS, "combo.png"), 0.6, 1.8, w=12.1)
+    box(s, 0.6, 5.2, 5.95, 1.0, fill=LIGHT, align="l", radius=0.08, content=[
+        ("Accuracy 43.3% → 49.0%", 18, NAVY, True),
+        ("+5.7 [+0.0, +11]: borderline, not claimed", 16, INK2, False)])
+    box(s, 6.78, 5.2, 5.95, 1.0, fill=LIGHTBLUE, align="l", radius=0.08, content=[
+        ("≈ −67% vs no prefix caching (55.1 s)", 18, NAVY, True),
+        ("chains two comparisons: no CI, so “about”", 16, INK2, False)])
+    text(s, 0.6, 6.3, 12.1, 0.62, [
+        "combo = short_thoughts + loop_stop + db_memory_prefix, prefix caching on · error bars: 95% CI of the paired difference",
+        "Post-hoc: chosen after seeing v3 results · one run · different L4 VM of the same type (g2-standard-4)"],
+        size=12.5, color=GREY, italic=True)
+
+    # 18 --------------------------------------------------------------- takeaways
     s = new_slide("Takeaways", kicker="Discussion", notes=(
         "Let me pull this together. First, reuse the KV cache: plain prefix caching was the "
-        "largest single saving, 30 percent. Second, make the model write less: decoding "
-        "dominates, so one-sentence thoughts cut 26 percent with no detectable accuracy cost. "
-        "Third, verified per-database memory pays twice — about two fewer steps per question, "
-        "and when evidence hints are missing, plus 7.3 points of accuracy. It only works because "
-        "the memory is verified; unverified notes were wrong more than half the time in our "
-        "earlier harness. Fourth, any context edit has to preserve the prefix, or it destroys "
-        "the cache savings — that is what sank masking. Fifth, not every hint helps: error "
-        "hints were borderline harmful, and dedup's saving was not significant. And a "
-        "methodological point from earlier: harness bugs moved pilot accuracy more than any "
-        "mechanism, so check the plumbing first."))
+        "largest single-mechanism saving, 30 percent. Second, make the model write less: "
+        "one-sentence thoughts cut 26 percent with no detectable accuracy cost. Third, verified "
+        "per-database memory pays twice — about two fewer steps per question, and plus 7.3 "
+        "points of accuracy when evidence hints are missing. Fourth, the savings stack: the "
+        "post-hoc combination halved LLM time, with the caveat that it is one run chosen after "
+        "the fact. Fifth, any context edit has to preserve the prefix, or it destroys the cache "
+        "savings — that is what sank masking. Sixth, not every hint helps: error hints were "
+        "borderline harmful, and dedup's saving was not significant. And a methodological "
+        "point from earlier: harness bugs moved pilot accuracy more than any mechanism did."))
     items = [
-        (BLUE, "Reuse the KV cache", "Prefix caching −30% LLM time — the largest single saving"),
+        (BLUE, "Reuse the KV cache", "Prefix caching −30% LLM time — largest single mechanism"),
         (BLUE, "Make the model write less", "short_thoughts −26%; decoding dominates cost"),
         (ORANGE, "Verified memory pays twice", "−1.7 to −2.2 steps; +7.3 pts accuracy without evidence hints"),
+        (NAVY, "The savings stack", "Combination −52% LLM time (post-hoc, one run)"),
         (RED, "Edits must preserve the prefix", "mask_obs broke caching (0.864 → 0.748): no saving"),
-        (NAVY, "Not every hint helps", "error_hints −3.7 pts (borderline); dedup −6% (n.s.)"),
+        (GREY, "Not every hint helps", "error_hints −3.7 pts (borderline); dedup −6% (n.s.)"),
     ]
     for i, (c, h, d) in enumerate(items):
-        y = 1.95 + i * 0.97
-        rect(s, 0.6, y, 0.12, 0.8, c)
-        text(s, 0.95, y - 0.03, 4.4, 0.85, h, size=20, color=NAVY, bold=True, anchor="m")
-        text(s, 5.4, y - 0.03, 7.3, 0.85, d, size=18, color=INK2, anchor="m")
+        y = 1.92 + i * 0.8
+        rect(s, 0.6, y, 0.12, 0.66, c)
+        text(s, 0.95, y - 0.04, 4.4, 0.74, h, size=20, color=NAVY, bold=True, anchor="m")
+        text(s, 5.4, y - 0.04, 7.3, 0.74, d, size=18, color=INK2, anchor="m")
 
-    # 18 --------------------------------------------------------------- limitations
+    # 19 --------------------------------------------------------------- limitations
     s = new_slide("Limitations and threats to validity", kicker="Caveats", notes=(
-        "Some honest limitations. Most importantly, we have not yet run the effective "
-        "mechanisms together, so we cannot say whether their savings stack; they attack "
-        "different costs, which is encouraging, but it is untested. External validity is "
+        "Some honest limitations. Most importantly, the combination result is post-hoc: we "
+        "chose those three mechanisms after seeing the v3 results, it is a single run, and it "
+        "ran on a different L4 VM of the same machine type, from the same disk image and code. "
+        "So minus 52 percent should be confirmed by a repeat run. External validity is "
         "limited: one 7B model, one subset of one benchmark, one GPU type. A larger model, or "
         "a different GPU, could shift the balance between decoding and prefill. Our accuracy "
         "intervals are wide, about plus or minus five or six points, so the borderline results "
@@ -1090,7 +1166,7 @@ def build():
         "build a different memory, and building memory from the design split only is on our "
         "list."))
     lims = [
-        ("Not yet combined", "Effective mechanisms not run together — savings may not stack"),
+        ("Post-hoc combo", "Chosen after v3 results; one run; different L4 VM (same type)"),
         ("External validity", "One model (7B), one benchmark subset, one GPU type (L4)"),
         ("Statistical power", "Accuracy CIs ±5–6 pp; borderline results need replication"),
         ("Many comparisons", "Several paired tests — a borderline result could be chance"),
@@ -1102,28 +1178,25 @@ def build():
             align="l", radius=0.15)
         text(s, 4.45, y, 8.3, 0.8, d, size=19, color=INK2, anchor="m")
 
-    # 19 --------------------------------------------------------------- next
-    s = new_slide("Next: combine the winners, then share across agents",
+    # 20 --------------------------------------------------------------- next
+    s = new_slide("Next: harden memory and cost, then share across agents",
                   kicker="Status & plan", notes=(
-        "Where we are and what's next. The v3 study is complete: all fourteen conditions on "
-        "300 held-out questions, about eleven hours on a single L4. The next experiment is the "
-        "combination run: the mechanisms that worked — shorter thoughts, loop stop and "
-        "KV-level memory, on top of prefix caching — together, to see whether their savings "
-        "stack, since they attack different costs: shorter steps versus fewer steps. We'll "
-        "also build memory from the design split only, to remove the online-order effect, and "
-        "turn token counts into a cost model. Then scope three: several agents running "
-        "concurrently on the same database, sharing a verified knowledge board and one cached "
-        "prompt prefix. That is where we hope the prefill savings of KV-level memory pay off, "
-        "because many agents would share one prefix."))
+        "Where we are and what's next. Done: all fourteen v3 conditions on 300 held-out "
+        "questions, about eleven hours on a single L4, plus the combination run, which took "
+        "25 minutes for all 398 questions and showed that the savings stack. Next, we'll build "
+        "memory from the design split only, to remove the online-order effect, and turn token "
+        "counts into a cost model. Then scope three: several agents running concurrently on "
+        "the same database, sharing verified memory through a knowledge board and one cached "
+        "prompt prefix. That is where we hope the prefill savings of KV-level memory pay off "
+        "most, because many agents would share one prefix. If asked whether we will repeat the "
+        "combination: it is post-hoc and a single run, so a repeat would strengthen it."))
     phases = [
-        ("Done", NAVY, LIGHT, ["**All 14 v3 conditions** on 300 held-out questions",
-                               "~11 h on one L4 (Oct 31 20:21 → Nov 1 07:23 UTC)"]),
-        ("Next", BLUE, LIGHTBLUE, ["**Combination run:** short_thoughts + loop_stop + "
-                                   "db_memory_prefix — do savings stack?",
-                                   "Memory from design split only",
+        ("Done", NAVY, LIGHT, ["**All 14 v3 conditions** on 300 held-out questions (~11 h, one L4)",
+                               "**Combination run:** −52% LLM time (post-hoc, 25 min)"]),
+        ("Next", BLUE, LIGHTBLUE, ["Memory built from design split only",
                                    "Cost model from token counts"]),
-        ("Second half", GREEN, LIGHTGREEN, ["**Scope 3:** concurrent agents share a verified "
-                                            "knowledge board and one cached prompt prefix"]),
+        ("Second half", GREEN, LIGHTGREEN, ["**Scope 3:** concurrent agents share verified "
+                                            "memory (a knowledge board) and one cached prompt prefix"]),
     ]
     for i, (h, c, lc, pts) in enumerate(phases):
         x = 0.6 + i * 4.13
@@ -1134,7 +1207,7 @@ def build():
         if i < 2:
             arrow(s, x + 3.89, 2.3, x + 4.11, 2.3, color=GREY, w=2.5)
 
-    # 20 --------------------------------------------------------------- thanks
+    # 21 --------------------------------------------------------------- thanks
     s = prs.slides.add_slide(BLANK)
     SLIDE_NO[0] += 1
     rect(s, 0, 0, 13.333, 7.5, NAVY)
@@ -1142,8 +1215,8 @@ def build():
     rect(s, 2.2, 1.72, 0.7, 0.09, ORANGE)
     rect(s, 2.9, 1.72, 0.35, 0.09, GREEN)
     text(s, 0.8, 0.75, 11, 0.8, "Thank you — questions?", size=44, color=WHITE, bold=True)
-    recap = [("−30%", "LLM time from prefix (KV) caching", "#8FB4E3"),
-             ("−26%", "LLM time from shorter thoughts", "#8FB4E3"),
+    recap = [("−52%", "LLM time with the combination (post-hoc, one run)", WHITE),
+             ("−30%", "LLM time from prefix (KV) caching alone", "#8FB4E3"),
              ("−2.2", "steps / question with KV-level memory", "#F0B47A"),
              ("+7.3", "accuracy points from memory without evidence hints", "#F0B47A")]
     for i, (big, small, c) in enumerate(recap):
@@ -1156,15 +1229,16 @@ def build():
     text(s, 12.0, 6.95, 0.8, 0.4, str(SLIDE_NO[0]), size=12, color="#B9C6DD", align="r")
     s.notes_slide.notes_text_frame.text = (
         "To wrap up: in a database agent, essentially all the cost is LLM reasoning, and much "
-        "of it is repeated. Prefix caching cut LLM time by 30 percent and shorter thoughts by "
-        "26. A verified per-database memory removes about two steps per question, halves the "
-        "computed prompt tokens when laid out as a cacheable prefix, and adds 7.3 points of "
-        "accuracy when evidence hints are missing. Masking and error hints did not work, and "
-        "taught us to keep context edits prefix-preserving. Thank you — happy to take "
-        "questions. Likely questions: Why a 7B model? It fits one L4 and let us run fourteen "
-        "conditions; larger models are future work. Is the +5 with hints real? No — its "
-        "interval includes zero; the +7.3 without hints is the significant one. Do the "
-        "mechanisms stack? That's exactly the combination run we're launching next.")
+        "of it is repeated. Prefix caching alone cut LLM time by 30 percent and shorter "
+        "thoughts by 26. A verified per-database memory removes about two steps per question "
+        "and adds 7.3 points of accuracy when evidence hints are missing. Combined, the "
+        "savings stack to minus 52 percent — post-hoc and one run. Masking and error hints did "
+        "not work. Thank you — happy to take questions. Likely questions: Why a 7B model? It "
+        "fits one L4 and let us run all conditions; larger models are future work. Does the "
+        "combination improve accuracy? No claim — plus 5.7 with a lower bound that rounds to "
+        "zero. Is minus 52 percent robust? It needs a repeat run, since we chose it after "
+        "seeing the results. Where does the minus 67 come from? Chaining two comparisons "
+        "against the no-cache run, so it has no interval.")
 
     # 21-22 ------------------------------------------------------------ backup tables
     hdr = ("Run", "EX", "Steps", "Uncached\nprompt tok", "Completion\ntok", "LLM s /\nquestion",
@@ -1172,7 +1246,7 @@ def build():
     run_colour = {"short_thoughts": BLUE, "loop_stop": BLUE, "baseline_nopc": BLUE,
                   "dedup_actions": BLUE, "mask_obs": BLUE, "error_hints": RED,
                   "db_memory": ORANGE, "db_memory_prefix": ORANGE, "db_memory_hints": ORANGE,
-                  "db_memory_noev*": ORANGE}
+                  "db_memory_noev*": ORANGE, "combo†": NAVY}
 
     def results_table(s, data, rowh, size):
         widths = [1.9, 1.95, 1.7, 1.8, 1.5, 1.85, 0.72, 0.9]
@@ -1213,8 +1287,11 @@ def build():
         "flips. Things to point to if asked: the noise run's flips, plus 14 minus 13, set our "
         "noise floor; short thoughts cuts completion tokens by 166, which is where its time "
         "saving comes from; and db_memory_prefix has the highest cache-hit share, 0.910, and "
-        "the lowest uncached prompt tokens, 629. None of the accuracy changes on this slide is "
-        "significant."))
+        "the lowest uncached prompt tokens among the v3 conditions, 629. The last row is the "
+        "post-hoc combination, marked with a dagger: 18.4 seconds, 3.7 steps, 286 output "
+        "tokens and 542 computed prompt tokens, from one run on a different VM of the same "
+        "type. None of the accuracy changes on this slide is significant; the combination's "
+        "plus 5.7 is borderline."))
     results_table(s, [
         ("baseline", "43.3%", "6.7", "1268", "587", "38.3", "0.864", "–"),
         ("baseline_rep", "43.7% (+0.0 [−3,+4])", "6.8", "1340", "588", "38.6 (+0.3 [−2.1,+2.5])", "0.865", "+14/−13"),
@@ -1222,9 +1299,10 @@ def build():
         ("loop_stop", "42.7% (−0.7 [−4,+2])", "5.8 (−0.84 [−1.18,−0.53])", "1097", "493 (−94)", "32.0 (−6.4 [−9.0,−4.1]) −17%", "0.824", "+11/−13"),
         ("db_memory", "43.3% (+0.0 [−6,+6])", "4.8 (−1.87 [−2.36,−1.40])", "1042 (−226)", "480 (−107)", "31.5 (−6.8 [−10.6,−2.7]) −18%", "0.840", "+35/−35"),
         ("db_memory_prefix", "48.3% (+5.0 [−1,+11])", "4.4 (−2.23 [−2.73,−1.75])", "629 (−639 [−817,−478]) −50%", "495 (−93)", "31.6 (−6.7 [−11.6,−0.8]) −17%", "0.910", "+47/−32"),
-    ], 0.62, 13)
-    text(s, 0.6, 6.6, 12.1, 0.35, "Change vs baseline in parentheses; [95% paired bootstrap CI] where available.",
-         size=13, color=GREY, italic=True)
+        ("combo†", "49.0% (+5.7 [+0.0,+11])", "3.7 (−3.02 [−3.44,−2.64])", "542 (−726 [−906,−569]) −57%", "286 (−301 [−344,−261]) −51%", "18.4 (−20.0 [−22.8,−17.4]) −52%", "0.868", "+47/−30"),
+    ], 0.55, 12.5)
+    text(s, 0.6, 6.62, 12.1, 0.33, "Change vs baseline in parentheses; [95% paired bootstrap CI]. "
+         "† post-hoc, one run, different L4 VM of the same type.", size=12, color=GREY, italic=True)
 
     s = new_slide("Backup: v3 results (2/2)", kicker="Backup", notes=(
         "The second half of the table. baseline_nopc is the run with prefix caching off: 55.1 "
@@ -1235,7 +1313,8 @@ def build():
         "flips of plus 8 and minus 19. schema_upfront is the reference that is handed the full "
         "schema. The last two rows are the no-evidence pair: the starred db_memory_noev row is "
         "compared with baseline_noev, not with the main baseline, and its plus 7.3 points of "
-        "accuracy is the one significant accuracy gain in the study."))
+        "accuracy is the one significant accuracy gain in the study. The post-hoc combination "
+        "is on the previous backup slide."))
     results_table(s, [
         ("baseline_nopc", "44.7% (+1.3 [−2,+4])", "6.9 (+0.17 [−0.13,+0.49])", "9696 (+8428 [+7179,+9927])", "599", "55.1 (+16.8 [+13.7,+20.0])", "0.000", "+15/−11"),
         ("dedup_actions", "44.7% (+1.3 [−2,+5])", "6.4 (−0.32 [−0.63,−0.02])", "1327", "548 (−39 [−73,−5])", "36.1 (−2.2 [−4.4,+0.05]) −6% n.s.", "0.851", "+16/−12"),
