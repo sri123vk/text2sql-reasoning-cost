@@ -1,0 +1,5 @@
+# name, mechanisms, prefix_cache(1|0), evidence(yes|no)
+# Added 2026-11-01 after the v3 single-mechanism results: the combination of the
+# mechanisms that cut LLM time significantly (prefix caching is on in every run).
+# Same code (8375c48) as the v3 runs; compared against v3 baseline.
+combo, short_thoughts+loop_stop+db_memory_prefix, 1, yes
