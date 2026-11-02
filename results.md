@@ -171,5 +171,11 @@ Reading:
       reproduces the stored key exactly (DuckDB REAL is 32-bit). `correct_strict`
       keeps the old verdict. Re-scored old runs: strict verdicts unchanged; 4-9
       answers per run become correct (all float cases, e.g. q117, q800).
+- `combo` condition added on 2026-11-01, AFTER seeing all v3 heldout results
+  (so it is a post-hoc, confirmatory-style follow-up, reported as such):
+  short_thoughts + loop_stop + db_memory_prefix, i.e. the mechanisms with a
+  significant LLM-time saving, with prefix caching on as in every run. Same code
+  as v3 (8375c48), compared against the v3 baseline. Mock-LLM smoke test only
+  (20 design questions: all submitted, memory block present from question 2).
 - GPU VM only (no effect on outputs at temperature 0):
   VLLM_USE_FLASHINFER_SAMPLER=0, because the FlashInfer sampler needs nvcc.
