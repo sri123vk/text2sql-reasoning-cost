@@ -1,0 +1,26 @@
+{
+ "prefix_cache": false,
+ "first": {
+  "prompt_tokens": 1085,
+  "total_tokens": 1086,
+  "completion_tokens": 1,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "created_cache_tokens": 0,
+   "multimodal_tokens": null
+  },
+  "completion_tokens_details": null
+ },
+ "second": {
+  "prompt_tokens": 1085,
+  "total_tokens": 1086,
+  "completion_tokens": 1,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "created_cache_tokens": 0,
+   "multimodal_tokens": null
+  },
+  "completion_tokens_details": null
+ },
+ "ok": true
+}

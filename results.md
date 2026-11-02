@@ -49,9 +49,10 @@ model runs yet** (waiting for a GPU). Every `TBD` below comes from the runs in
 
 ## RQ2 and RQ3: cost and accuracy vs baseline (heldout, paired bootstrap 95% CI)
 
-**Interim (v3, code 8375c48, 6 of 14 conditions done, 2026-11-01 01:00 UTC).**
-Heldout 300 questions; change vs baseline with 95% CI. Full table:
-`results/v3/compare_heldout_interim.md`; per-run files in `results/v3/<run>/`.
+**Final v3 (code 8375c48, all 14 conditions, run 2026-10-31 20:21 to 2026-11-01 07:23 UTC, one L4).**
+Heldout 300 questions; change vs baseline with 95% CI. Full tables:
+`results/v3/compare_heldout.md` and `results/v3/compare_heldout_noev.md`; run log
+`results/v3/runall_v3.log`; per-run files in `results/v3/<run>/`.
 
 | Run | EX | Steps | Uncached prompt tok | Completion tok | LLM s / question | Cache-hit share | Flips +/- |
 |---|---|---|---|---|---|---|---|
@@ -61,12 +62,41 @@ Heldout 300 questions; change vs baseline with 95% CI. Full table:
 | loop_stop | 42.7% (-0.7 [-4, +2]) | 5.8 (-0.84 [-1.18, -0.53]) | 1097 (-171 [-306, -56]) | 493 (-94 [-134, -60]) | 32.0 (-6.4 [-9.0, -4.1]) | 0.824 | +11/-13 |
 | db_memory | 43.3% (+0.0 [-6, +6]) | 4.8 (-1.87 [-2.36, -1.40]) | 1042 (-226 [-406, -78]) | 480 (-107 [-166, -45]) | 31.5 (-6.8 [-10.6, -2.7]) | 0.840 | +35/-35 |
 | db_memory_prefix | 48.3% (+5.0 [-1, +11]) | 4.4 (-2.23 [-2.73, -1.75]) | 629 (-639 [-817, -478]) | 495 (-93 [-170, -1]) | 31.6 (-6.7 [-11.6, -0.8]) | 0.910 | +47/-32 |
+| baseline_nopc | 44.7% (+1.3 [-2, +4]) | 6.9 (+0.17 [-0.13, +0.49]) | 9696 (+8428 [+7179, +9927]) | 599 (+11 [-25, +46]) | 55.1 (+16.8 [+13.7, +20.0]) | 0.000 | +15/-11 |
+| dedup_actions | 44.7% (+1.3 [-2, +5]) | 6.4 (-0.32 [-0.63, -0.02]) | 1327 (+60 [-71, +192]) | 548 (-39 [-73, -5]) | 36.1 (-2.2 [-4.4, +0.05]) | 0.851 | +16/-12 |
+| mask_obs | 44.3% (+1.0 [-2, +4]) | 6.7 (+0.01 [-0.32, +0.34]) | 1872 (+604 [+392, +824]) | 589 (+2 [-36, +40]) | 39.5 (+1.2 [-1.3, +3.8]) | 0.748 | +14/-11 |
+| error_hints | 39.7% (-3.7 [-7, -0.0]) | 6.4 (-0.27 [-0.62, +0.08]) | 1276 (+8 [-126, +132]) | 572 (-15 [-54, +22]) | 37.6 (-0.7 [-3.2, +1.7]) | 0.857 | +8/-19 |
+| db_memory_hints | 45.0% (+1.7 [-4, +7]) | 5.0 (-1.72 [-2.22, -1.21]) | 1231 (-37 [-229, +129]) | 500 (-87 [-147, -23]) | 33.4 (-5.0 [-9.0, -0.7]) | 0.845 | +34/-29 |
+| schema_upfront (reference) | 49.0% (+5.7 [+0.0, +11]) | 5.2 (-1.48 [-1.90, -1.05]) | 1328 (+60 [-120, +226]) | 468 (-120 [-168, -70]) | 31.2 (-7.1 [-10.3, -3.9]) | 0.831 | +45/-28 |
 
-Noise floor: differences smaller than baseline vs baseline_rep are not claimed.
-Reading so far: short_thoughts (-26% LLM time), loop_stop (-17%), db_memory (-18%)
-and db_memory_prefix (-17%) all cut cost with no detectable accuracy change; the
-db_memory_prefix +5.0 EX is not significant (CI includes 0). Not yet run: the
-combination of these mechanisms.
+Without BIRD evidence (db_memory_noev vs baseline_noev, heldout 300):
+
+| Run | EX | Steps | Uncached prompt tok | Completion tok | LLM s / question | Flips +/- |
+|---|---|---|---|---|---|---|
+| baseline_noev | 27.0% | 6.8 | 1215 | 589 | 38.7 | - |
+| db_memory_noev | 34.3% (+7.3 [+2, +13]) | 5.0 (-1.86 [-2.32, -1.39]) | 1069 (-146 [-275, -28]) | 496 (-93 [-162, -5]) | 32.7 (-6.0 [-10.5, -0.2]) | +49/-27 |
+
+Noise floor: differences smaller than baseline vs baseline_rep are not claimed
+(two decimals in the source table; "-0.0" / "+0.0" CI ends mean the bound rounds to 0).
+
+Reading:
+- Prefix (KV) caching saves 16.8 s of 55.1 s per question (-30%) with no accuracy
+  change: the largest single saving, confirming the v2 result (-28%) on the fixed harness.
+- short_thoughts (-26% LLM time), loop_stop (-17%), db_memory (-18%),
+  db_memory_prefix (-17%) and db_memory_hints (-13%) cut cost significantly with no
+  detectable accuracy change. dedup_actions (-6%) is not significant.
+- KV-level memory (db_memory_prefix) halves computed prompt tokens (-50%) vs text
+  memory (-18%); its +5.0 EX is not significant.
+- Without BIRD evidence, memory raises EX by +7.3 points (CI excludes 0) and cuts
+  time 16%: when the question carries no hints, facts learned from earlier
+  questions on the same database substitute for part of them.
+- mask_obs does not save time: masking rewrites earlier context, which breaks the
+  prefix cache (hit share 0.864 -> 0.748; computed prompt tokens +48%).
+- error_hints lowers EX by 3.7 points (+8/-19 flips; CI upper bound ~0, borderline)
+  and saves no time.
+- schema_upfront is a reference (it gives the full schema, which memory must learn);
+  db_memory_prefix reaches similar time (31.6 vs 31.2 s) with fewer steps (4.4 vs 5.2).
+- Not yet run: the combination of the effective mechanisms.
 
 ## Changes to the protocol so far
 
