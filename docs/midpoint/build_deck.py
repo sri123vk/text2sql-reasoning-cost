@@ -1,4 +1,4 @@
-"""Build the Reasoning Reuse midpoint deck (16:9 .pptx, Google-Slides friendly).
+"""Build the Reducing LLM Reasoning Cost midpoint deck (16:9 .pptx, Google-Slides friendly).
 
 Re-run after new results arrive: update the numbers in the DATA section (they must
 come from facts.md), then `.venv\\Scripts\\python.exe build_deck.py`.
@@ -19,7 +19,7 @@ from pptx.util import Emu, Inches, Pt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHARTS = os.path.join(HERE, "charts")
-OUT = os.path.join(HERE, "Reasoning_Reuse_Midpoint.pptx")
+OUT = os.path.join(HERE, "Reducing_LLM_Reasoning_Cost_Midpoint.pptx")
 REDUNDANCY_PNG = r"C:\Users\srima\cs839\reasonreuse\results\v3\baseline\characterization\cross_question_redundancy.png"
 os.makedirs(CHARTS, exist_ok=True)
 
@@ -37,7 +37,7 @@ LIGHTGREEN = "#E2F0EA"
 WHITE = "#FFFFFF"
 FONT = "Lato"
 
-FOOTER = "Reasoning Reuse  ·  CS 839 midpoint  ·  v3 results, 14 conditions, 300 held-out questions"
+FOOTER = "Reducing LLM Reasoning Cost in Text-to-SQL Agents  ·  CS 839 midpoint  ·  v3 results, 14 conditions, 300 held-out questions"
 
 
 def rgb(h):
@@ -471,10 +471,10 @@ def build():
     rect(s, 2.2, 2.05, 0.7, 0.09, ORANGE)
     rect(s, 2.9, 2.05, 0.35, 0.09, GREEN)
     text(s, 0.8, 1.35, 9, 0.6, "CS 839  ·  MIDPOINT REPORT", size=16, color="#9FB7DA", bold=True)
-    text(s, 0.8, 2.35, 11.5, 1.1, "Reasoning Reuse", size=54, color=WHITE, bold=True)
-    text(s, 0.8, 3.45, 11.5, 1.1,
-         "Cutting the LLM reasoning cost of database agents — within a query, "
-         "across queries, and across agents", size=24, color="#DCE4F2")
+    text(s, 0.8, 2.25, 11.8, 1.5, "Reducing LLM Reasoning Cost in Text-to-SQL Agents", size=38, color=WHITE, bold=True)
+    text(s, 0.8, 3.85, 11.5, 0.9,
+         "Within-Query and Cross-Query Reuse — "
+         "cutting LLM cost without losing accuracy", size=24, color="#DCE4F2")
     text(s, 0.8, 5.0, 11, 0.5, "Srimathi Ravisankar  ·  Soumyadeep Datta", size=22, color=WHITE,
          bold=True)
     text(s, 0.8, 5.5, 11, 0.45, "University of Wisconsin–Madison  ·  November 2026", size=18,
@@ -484,7 +484,7 @@ def build():
         color="#F3C89A", bold=True, radius=0.3)
     s.notes_slide.notes_text_frame.text = (
         "Hi everyone, I'm Srimathi, and this is joint work with Soumyadeep. Our project is "
-        "called Reasoning Reuse. The setting is LLM agents that answer natural-language "
+        "Reducing LLM Reasoning Cost in Text-to-SQL Agents. The setting is LLM agents that answer natural-language "
         "questions over a database: they look at the schema, try queries, recover from "
         "errors, and finally submit SQL. Our question is simple: these agents spend a lot of "
         "compute re-deriving things they, or another question, already worked out. Can we "
