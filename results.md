@@ -68,6 +68,7 @@ Heldout 300 questions; change vs baseline with 95% CI. Full tables:
 | error_hints | 39.7% (-3.7 [-7, -0.0]) | 6.4 (-0.27 [-0.62, +0.08]) | 1276 (+8 [-126, +132]) | 572 (-15 [-54, +22]) | 37.6 (-0.7 [-3.2, +1.7]) | 0.857 | +8/-19 |
 | db_memory_hints | 45.0% (+1.7 [-4, +7]) | 5.0 (-1.72 [-2.22, -1.21]) | 1231 (-37 [-229, +129]) | 500 (-87 [-147, -23]) | 33.4 (-5.0 [-9.0, -0.7]) | 0.845 | +34/-29 |
 | schema_upfront (reference) | 49.0% (+5.7 [+0.0, +11]) | 5.2 (-1.48 [-1.90, -1.05]) | 1328 (+60 [-120, +226]) | 468 (-120 [-168, -70]) | 31.2 (-7.1 [-10.3, -3.9]) | 0.831 | +45/-28 |
+| **combo** (short_thoughts + loop_stop + db_memory_prefix; post-hoc, run 2026-11-02 on an L4 in us-west1-a) | 49.0% (+5.7 [+0.0, +11]) | 3.7 (-3.02 [-3.44, -2.64]) | 542 (-726 [-906, -569]) | 286 (-301 [-344, -261]) | 18.4 (-20.0 [-22.8, -17.4]) | 0.868 | +47/-30 |
 
 Without BIRD evidence (db_memory_noev vs baseline_noev, heldout 300):
 
@@ -96,7 +97,15 @@ Reading:
   and saves no time.
 - schema_upfront is a reference (it gives the full schema, which memory must learn);
   db_memory_prefix reaches similar time (31.6 vs 31.2 s) with fewer steps (4.4 vs 5.2).
-- Not yet run: the combination of the effective mechanisms.
+- combo (short_thoughts + loop_stop + db_memory_prefix, prefix caching on) cuts LLM time
+  from 38.3 to 18.4 s per question (-52%, CI of the difference [-22.8, -17.4] s): the
+  savings stack. Output tokens -51%, computed prompt tokens -57%, 3.7 steps instead of 6.7.
+  Accuracy 49.0% vs 43.3% (+5.7, CI lower bound rounds to 0: borderline, not claimed).
+  Against the run without prefix caching (55.1 s) that is 18.4 s, about -67%; this pairs two
+  separate comparisons with baseline, so no CI is given for it.
+  combo was added after seeing the v3 results (see protocol changes) and ran on a
+  different L4 VM (same machine type, image and code), so it is a follow-up, not a
+  pre-registered condition.
 
 ## Changes to the protocol so far
 
