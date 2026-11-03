@@ -1,0 +1,13 @@
+# Scope 3 pilot. One condition per line:  name | run_concurrent.py arguments
+# All: held-out questions of 3 databases, users workload, plain agent, BIRD evidence on.
+# Order = priority. ~10 min of GPU each at N=8 plus a vLLM restart (cold cache per condition).
+s3_none_n8      | --agents 8 --memory none
+s3_private_n8   | --agents 8 --memory private --placement prefix
+s3_shared_n8    | --agents 8 --memory shared  --placement prefix --publish question --verify on
+s3_shared_n8_noverify  | --agents 8 --memory shared --placement prefix --publish question --verify off
+s3_shared_n8_epoch5    | --agents 8 --memory shared --placement prefix --publish epoch:5 --verify on
+s3_shared_n8_immediate | --agents 8 --memory shared --placement prefix --publish immediate --verify on
+s3_none_n16     | --agents 16 --memory none
+s3_shared_n16   | --agents 16 --memory shared --placement prefix --publish question --verify on
+s3_none_n4      | --agents 4 --memory none
+s3_shared_n4    | --agents 4 --memory shared --placement prefix --publish question --verify on
