@@ -41,6 +41,7 @@ grep -v '^\s*\(#\|$\)' "$RUNS" | while IFS='|' read -r name rest; do
   python3 "$CODE_DIR/scripts/score.py" --run "$OUT" --db-dir "$BIRD_DIR/duckdb" --parity "$BIRD_DIR/parity.json"
   [ $RC -eq 0 ] || echo "=== $name exited $RC, see $OUT/run.log and $OUT/errors.jsonl" >&2
 done
-python3 "$CODE_DIR/scripts/summarize_concurrent.py" "$RUNS_DIR"/s3_* --out "$RUNS_DIR/summary.md"
+RUN_DIRS=$(for d in "$RUNS_DIR"/*/; do [ -f "$d/run_summary.json" ] && echo "${d%/}"; done)
+python3 "$CODE_DIR/scripts/summarize_concurrent.py" $RUN_DIRS --out "$RUNS_DIR/summary.md"
 echo "=== all done ($(date '+%F %T')); table in $RUNS_DIR/summary.md"
 if [ "${POWEROFF:-0}" = "1" ]; then sudo shutdown -h +2; fi
