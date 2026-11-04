@@ -412,6 +412,27 @@ class SchemaUpfront(Mechanism):
         return "Database schema:\n" + "\n".join(lines), ["schema_upfront"]
 
 
+class SchemaPrefix(Mechanism):
+    """Reference condition: the full schema as a fixed block at the end of the system
+    prompt. The block is identical for every question on a database, so vLLM's prefix
+    cache computes it once per database (unlike schema_upfront, whose schema sits after
+    the question in the first user message and is recomputed for every question).
+    This is the fair cache-aware baseline for db_memory_prefix and the shared board."""
+    name = "schema_prefix"
+
+    def task_context(self, task, state):
+        db = state["backend"]
+        lines = [f"{t}(" + ", ".join(f"{c} {ty}" for c, ty in db.columns(t)) + ")" for t in db.tables()]
+        state["schema_prefix"] = "\n\nDatabase schema:\n" + "\n".join(lines)
+        return "", ["schema_prefix"]
+
+    def transform_messages(self, messages, task, state):
+        block = state.get("schema_prefix")
+        if not block:
+            return messages
+        return [{"role": "system", "content": messages[0]["content"] + block}] + messages[1:]
+
+
 def build_mechanisms(names, out_dir, args):
     mechs = []
     for n in [x.strip() for x in names.replace("+", ",").split(",") if x.strip() and x.strip() != "none"]:
@@ -435,6 +456,8 @@ def build_mechanisms(names, out_dir, args):
             mechs.append(ShortThoughts())
         elif n == "schema_upfront":
             mechs.append(SchemaUpfront())
+        elif n == "schema_prefix":
+            mechs.append(SchemaPrefix())
         else:
             raise ValueError(f"unknown mechanism {n}")
     return mechs
