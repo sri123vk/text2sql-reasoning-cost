@@ -1,0 +1,20 @@
+{
+  "wall_s": 1884.642,
+  "per_db_wall_s": {
+    "california_schools": 173.27,
+    "card_games": 200.732,
+    "codebase_community": 171.247,
+    "debit_card_specializing": 123.882,
+    "european_football_2": 121.647,
+    "financial": 195.236,
+    "formula_1": 207.673,
+    "student_club": 173.792,
+    "superhero": 106.576,
+    "thrombosis_prediction": 186.187,
+    "toxicology": 224.301
+  },
+  "records": 300,
+  "harness_errors": 0,
+  "board_stats": {},
+  "metrics_available": true
+}

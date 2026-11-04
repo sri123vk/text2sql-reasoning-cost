@@ -1,0 +1,12 @@
+{
+  "wall_s": 513.241,
+  "per_db_wall_s": {
+    "codebase_community": 171.747,
+    "card_games": 170.256,
+    "formula_1": 171.202
+  },
+  "records": 109,
+  "harness_errors": 0,
+  "board_stats": {},
+  "metrics_available": true
+}
