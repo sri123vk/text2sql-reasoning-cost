@@ -20,6 +20,8 @@ class LLMResponse:
     cached_tokens: int | None
     latency_s: float
     finish_reason: str | None = None
+    top_logprobs: list | None = None  # per generated token: [(token, logprob), ...]
+    raw: dict | None = None           # the server's full JSON response
 
 
 class OpenAICompatLLM:
@@ -35,7 +37,8 @@ class OpenAICompatLLM:
         self.retries = retries
         self.top_p = top_p
 
-    def chat(self, messages, stop=None, seed=None, prefill=None, temperature=None) -> LLMResponse:
+    def chat(self, messages, stop=None, seed=None, prefill=None, temperature=None,
+             max_tokens=None, top_logprobs=None, stop_override=None, extra=None) -> LLMResponse:
         """prefill: the assistant turn starts with this text and the model continues it
         (vLLM continue_final_message); the returned text is the continuation only."""
         if prefill:
@@ -44,13 +47,19 @@ class OpenAICompatLLM:
             "model": self.model,
             "messages": messages,
             "temperature": self.temperature if temperature is None else temperature,
-            "max_tokens": self.max_tokens,
+            "max_tokens": self.max_tokens if max_tokens is None else max_tokens,
         }
+        if top_logprobs:
+            body["logprobs"] = True
+            body["top_logprobs"] = int(top_logprobs)
         if prefill:
             body["continue_final_message"] = True
             body["add_generation_prompt"] = False
+        stop = stop_override if stop_override is not None else stop
         if stop:
             body["stop"] = stop
+        if extra:
+            body.update(extra)
         s = self.seed if seed is None else seed
         if s is not None:
             body["seed"] = s
@@ -77,6 +86,9 @@ class OpenAICompatLLM:
                     cached_tokens=details.get("cached_tokens"),
                     latency_s=lat,
                     finish_reason=choice.get("finish_reason"),
+                    raw=out,
+                    top_logprobs=[[(t["token"], t["logprob"]) for t in (c.get("top_logprobs") or [])]
+                                  for c in ((choice.get("logprobs") or {}).get("content") or [])] or None,
                 )
             except urllib.error.HTTPError as e:
                 body = e.read().decode("utf-8", errors="replace")[:1000]

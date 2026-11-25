@@ -26,7 +26,8 @@ class MockLLM:
         self.mistake_rate = mistake_rate
         self._prev_prompt = {}
 
-    def chat(self, messages, stop=None, seed=None, prefill=None, temperature=None):
+    def chat(self, messages, stop=None, seed=None, prefill=None, temperature=None,
+             max_tokens=None, top_logprobs=None, stop_override=None, extra=None):
         first_user = messages[1]["content"]
         # the question block ends at the first blank line (some BIRD questions contain "\n")
         q = first_user.split("\n\n")[0].replace("Question:", "", 1).strip()
@@ -72,6 +73,13 @@ class MockLLM:
         if text is None:
             text = f"Thought: The result looks right.\nAction: submit\nAction Input: {gold}"
 
+        if stop_override:  # honour extra stop strings (kept in the text if asked to)
+            for st in stop_override:
+                j = text.find(st)
+                if j >= 0 and not (prefill and j < len(prefill.strip())):
+                    keep = (extra or {}).get("include_stop_str_in_output")
+                    text = text[: j + (len(st) if keep else 0)]
+                    break
         if prefill:  # return only the continuation after the prefill, as the server does
             i = text.find(prefill.strip())
             text = text[i + len(prefill.strip()):] if i >= 0 else text
@@ -86,5 +94,11 @@ class MockLLM:
         self._prev_prompt[key] = prompt
         pt, ct = _ntok(prompt), _ntok(text)
         cached = _ntok(prev[:common]) if common else 0
+        tl = None
+        if top_logprobs:  # mock: the next word of its own scripted turn, with certainty
+            first = text.split()[0] if text.split() else ""
+            tl = [[(" " + first, 0.0)]]
+        if max_tokens is not None and max_tokens < ct:
+            text, ct = (text.split()[0] if text.split() else ""), max_tokens
         latency = 0.012 * ct + 0.00005 * (pt - cached)  # synthetic, for plumbing only
-        return LLMResponse(text, pt, ct, cached, latency, "stop")
+        return LLMResponse(text, pt, ct, cached, latency, "stop", top_logprobs=tl)
