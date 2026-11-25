@@ -137,6 +137,20 @@ class Agent:
             call = (lambda m, nxt: (lambda a, x: m.wrap_tool(a, x, nxt, task, state)))(mech, call)
         return call(action, arg)
 
+    def _chat(self, msgs, task, state, prefill):
+        """One LLM step. Mechanisms may wrap the call (e.g. to branch); a prefill
+        (assistant-turn prefix the model continues from) comes back joined to the text."""
+        def base(m, **kw):
+            return self.llm.chat(m, stop=STOP, prefill=prefill, **kw)
+
+        call = base
+        for mech in reversed(self.mechs):
+            call = (lambda mm, nxt: (lambda m, **kw: mm.wrap_llm(m, nxt, task, state, **kw)))(mech, call)
+        resp = call(msgs)
+        if prefill:
+            resp.text = prefill + resp.text
+        return resp
+
     def run(self, task) -> dict:
         t_start = time.perf_counter()
         state = {"steps": [], "masked": set(), "backend": self.tools.db}
@@ -160,7 +174,10 @@ class Agent:
                 msgs = mech.transform_messages(msgs, task, state)
             # An LLM failure raises: the question is not recorded, so a resume retries it
             # (it used to be recorded as a wrong answer and never retried).
-            resp = self.llm.chat(msgs, stop=STOP)
+            prefill = None
+            for mech in self.mechs:
+                prefill = mech.prefill(task, state) or prefill
+            resp = self._chat(msgs, task, state, prefill)
             text = resp.text.strip()
             parsed = parse_action(text)
             step = {
@@ -171,6 +188,10 @@ class Agent:
                         "context_chars": sum(len(m["content"]) for m in msgs)},
                 "raw": text,
             }
+            if prefill:
+                step["prefill"] = prefill
+            if state.get("branch_info"):
+                step["branches"] = state.pop("branch_info")
             if parsed is None or parsed[1] not in TOOL_NAMES:
                 obs = ToolResult("Format error: reply with 'Thought:', then 'Action:' (one of "
                                  f"{', '.join(TOOL_NAMES)}), then 'Action Input:'.", error=True,

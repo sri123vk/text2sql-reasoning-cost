@@ -35,13 +35,20 @@ class OpenAICompatLLM:
         self.retries = retries
         self.top_p = top_p
 
-    def chat(self, messages, stop=None, seed=None) -> LLMResponse:
+    def chat(self, messages, stop=None, seed=None, prefill=None, temperature=None) -> LLMResponse:
+        """prefill: the assistant turn starts with this text and the model continues it
+        (vLLM continue_final_message); the returned text is the continuation only."""
+        if prefill:
+            messages = list(messages) + [{"role": "assistant", "content": prefill}]
         body = {
             "model": self.model,
             "messages": messages,
-            "temperature": self.temperature,
+            "temperature": self.temperature if temperature is None else temperature,
             "max_tokens": self.max_tokens,
         }
+        if prefill:
+            body["continue_final_message"] = True
+            body["add_generation_prompt"] = False
         if stop:
             body["stop"] = stop
         s = self.seed if seed is None else seed

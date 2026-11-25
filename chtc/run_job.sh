@@ -9,6 +9,8 @@
 #       CODE_DIR      (default reasonreuse)   BIRD_DIR (default bird: duckdb/, subset.json, parity.json)
 #       RUNS_DIR      (default runs_v3)       HF_HOME  (model cache; keep it on persistent disk)
 #       VLLM_EXTRA    extra vllm args, e.g. "--tensor-parallel-size 2 --dtype float16" on 2xT4
+#       SPEC          none (default) | ngram | suffix: speculative decoding (lossless at
+#                     temperature 0 up to floating-point effects); suffix needs arctic-inference
 #       GEN_CONFIG    vllm (default: neutral sampling defaults) | auto (apply the model's
 #                     generation_config.json, which for Qwen2.5-Coder adds repetition_penalty 1.1)
 set -uo pipefail   # no -e: a harness error must not skip scoring and packing
@@ -46,12 +48,22 @@ elif grep -q -- "--disable-prefix-caching" <<<"$HELP"; then PC=--disable-prefix-
 else die "this vLLM has no flag to turn prefix caching off"; fi
 grep -q -- "--enable-prompt-tokens-details" <<<"$HELP" || die "this vLLM has no --enable-prompt-tokens-details"
 
+SPEC=${SPEC:-none}
+case "$SPEC" in
+  none) SPEC_ARGS=() ;;
+  ngram) SPEC_ARGS=(--speculative-config '{"method": "ngram", "num_speculative_tokens": 5, "prompt_lookup_max": 5, "prompt_lookup_min": 2}') ;;
+  suffix) python3 -c "import arctic_inference" 2>/dev/null || pip install ${PIPUSER:-} -q arctic-inference \
+            || die "cannot install arctic-inference for suffix decoding"
+          SPEC_ARGS=(--speculative-config '{"method": "suffix", "num_speculative_tokens": 16}') ;;
+  *) die "unknown SPEC=$SPEC" ;;
+esac
+
 # The previous run's server must be gone, or it would answer the readiness check below.
 for i in $(seq 1 60); do curl -sf http://localhost:8000/v1/models > /dev/null || break; sleep 2; done
 curl -sf http://localhost:8000/v1/models > /dev/null && die "port 8000 is still served by an old vLLM"
 python3 -m vllm.entrypoints.openai.api_server --model "$MODEL" --port 8000 \
     --max-model-len 32768 --seed 0 $PC --enable-prompt-tokens-details \
-    --generation-config "$GEN_CONFIG" ${VLLM_EXTRA:-} > "$OUT/vllm.log" 2>&1 &
+    --generation-config "$GEN_CONFIG" ${SPEC_ARGS[@]+"${SPEC_ARGS[@]}"} ${VLLM_EXTRA:-} > "$OUT/vllm.log" 2>&1 &
 VLLM_PID=$!
 trap 'kill $VLLM_PID 2>/dev/null; wait $VLLM_PID 2>/dev/null' EXIT
 for i in $(seq 1 360); do
@@ -81,7 +93,7 @@ EOF
 
 { echo "vllm $(python3 -c 'import vllm; print(vllm.__version__)')"; echo "prefix_cache_flag $PC"
   echo "VLLM_USE_FLASHINFER_SAMPLER $VLLM_USE_FLASHINFER_SAMPLER"
-  echo "generation_config $GEN_CONFIG"; echo "HF_HUB_OFFLINE ${HF_HUB_OFFLINE:-0}"
+  echo "generation_config $GEN_CONFIG"; echo "spec $SPEC ${SPEC_ARGS[*]:-}"; echo "HF_HUB_OFFLINE ${HF_HUB_OFFLINE:-0}"
   echo "code $(cat "$CODE_DIR/REVISION" 2>/dev/null || echo unknown)"
   grep -h "overridden by the model" "$OUT/vllm.log" || echo "no sampling override from generation_config.json"
   nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader; } > "$OUT/env.txt" 2>&1

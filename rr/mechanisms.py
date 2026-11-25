@@ -47,6 +47,13 @@ class Mechanism:
     def task_end(self, task, record, state):
         pass
 
+    def prefill(self, task, state):
+        """Text the next assistant turn starts with (the model continues it), or None."""
+        return None
+
+    def wrap_llm(self, messages, call_next, task, state, **kw):
+        return call_next(messages, **kw)
+
     def on_change(self, db_id, change, backend):
         """The harness changed the database between questions (evolving-database runs)."""
         pass
@@ -462,6 +469,15 @@ def build_mechanisms(names, out_dir, args):
             mechs.append(SchemaUpfront())
         elif n == "schema_prefix":
             mechs.append(SchemaPrefix())
+        elif n in ("adaptive_thoughts", "no_thoughts"):
+            from .reasoning_mechs import AdaptiveThoughts
+            mechs.append(AdaptiveThoughts(always=(n == "no_thoughts")))
+        elif n in ("branch_on_error", "branch_always"):
+            from .reasoning_mechs import BranchOnError
+            mechs.append(BranchOnError(k=getattr(args, "branch_k", 4), always=(n == "branch_always")))
+        elif n == "plan_cache":
+            from .reasoning_mechs import PlanCache
+            mechs.append(PlanCache(os.path.join(out_dir, "plans")))
         elif n == "maintained_memory":
             from .maintained_memory import build as build_maintained
             mechs.append(build_maintained(out_dir, args))
