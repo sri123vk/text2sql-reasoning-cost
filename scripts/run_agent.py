@@ -12,6 +12,7 @@ import argparse
 import json
 import os
 import random
+import shutil
 import subprocess
 import sys
 import threading
@@ -26,6 +27,7 @@ from rr.agent import Agent  # noqa: E402
 from rr.db import db_path, open_backend  # noqa: E402
 from rr.llm import OpenAICompatLLM  # noqa: E402
 from rr.mechanisms import build_mechanisms  # noqa: E402
+from rr.normalize import result_key  # noqa: E402
 from rr.tools import ToolEnv  # noqa: E402
 
 
@@ -60,7 +62,41 @@ def parse_args(argv=None):
     p.add_argument("--memory-mode", default="online", choices=["online", "frozen"])
     p.add_argument("--memory-load-dir", default=None)
     p.add_argument("--memory-kinds", default="tables,schema,values,join,failure")
+    # evolving-database runs (maintained_memory)
+    p.add_argument("--maintain-policy", default="refresh", choices=["none", "flush", "invalidate", "refresh"])
+    p.add_argument("--memory-layout", default="append", choices=["append", "grouped"])
+    p.add_argument("--change-stream", default=None,
+                   help="JSON list of database changes applied between questions "
+                        "(see rr/maintained_memory.py); each database is then run on a fresh "
+                        "writable copy and every answer is scored when it is given")
     return p.parse_args(argv)
+
+
+def load_changes(path):
+    """{db_id: {question_id: [change, ...]}}: changes applied just before that question."""
+    with open(path, encoding="utf-8") as f:
+        changes = json.load(f)
+    out = {}
+    for ch in changes:
+        out.setdefault(ch["db_id"], {}).setdefault(int(ch["before_qid"]), []).append(ch)
+    return out
+
+
+def score_now(backend, gold_sql, pred_sql, timeout=120):
+    """Execution accuracy against the database as it is now (same rule as score.py
+    without parity keys: set equality, then a 6-significant-digit float tolerance)."""
+    g = backend.execute(gold_sql, timeout_s=timeout)
+    if g.error:
+        return {"correct": False, "correct_strict": False, "gold_error": g.error, "pred_error": None}
+    gk = result_key(g.rows)[0]
+    if not pred_sql:
+        return {"correct": False, "correct_strict": False, "gold_error": None, "pred_error": None}
+    x = backend.execute(pred_sql, timeout_s=timeout)
+    if x.error:
+        return {"correct": False, "correct_strict": False, "gold_error": None, "pred_error": x.error}
+    strict = result_key(x.rows)[0] == gk
+    loose = strict or (bool(x.rows) and result_key(x.rows, float_sig=6)[0] == result_key(g.rows, float_sig=6)[0])
+    return {"correct": loose, "correct_strict": strict, "gold_error": None, "pred_error": None}
 
 
 def git_rev():
@@ -124,7 +160,11 @@ def main(argv=None):
             print(f"resume: dropped {len(lines) - len(keep)} incomplete/llm_error records", file=sys.stderr)
             with open(traj_path, "w", encoding="utf-8", newline="\n") as f:
                 f.writelines(keep)
-    if done and "db_memory" in args.mechanisms and args.memory_mode == "online":
+    changes = load_changes(args.change_stream) if args.change_stream else {}
+    if done and args.change_stream:
+        # the database copies have been changed by the earlier part of the run
+        sys.exit(f"refusing to resume {args.out}: evolving-database runs must start from scratch")
+    if done and "memory" in args.mechanisms and args.memory_mode == "online":
         print(f"resuming with {len(done)} done; memory store on disk is reused", file=sys.stderr)
 
     config = vars(args) | {"git_rev": git_rev(), "git_dirty": git_dirty(), "versions": lib_versions(),
@@ -136,7 +176,8 @@ def main(argv=None):
         with open(cfg_path, encoding="utf-8") as f:
             old = json.load(f)
         for k in ("git_rev", "mechanisms", "use_evidence", "model", "tasks", "max_steps", "seed",
-                  "temperature", "memory_mode", "memory_budget_chars", "memory_prefix_budget_chars"):
+                  "temperature", "memory_mode", "memory_budget_chars", "memory_prefix_budget_chars",
+                  "maintain_policy", "memory_layout", "change_stream"):
             if old.get(k) != config.get(k):
                 sys.exit(f"refusing to resume {args.out}: {k} was {old.get(k)!r}, now {config.get(k)!r}")
         config["started"] = old["started"]
@@ -166,7 +207,17 @@ def main(argv=None):
     abort = threading.Event()
 
     def run_db(db_id, db_tasks):
-        backend = open_backend(args.engine, db_path(args.engine, args.db_dir, db_id), threads=args.db_threads)
+        src = db_path(args.engine, args.db_dir, db_id)
+        db_changes = changes.get(db_id, {})
+        if args.change_stream:
+            # a fresh copy per run: the original database file is never written
+            work = os.path.join(args.out, "dbs", os.path.basename(src))
+            os.makedirs(os.path.dirname(work), exist_ok=True)
+            shutil.copyfile(src, work)
+            backend = open_backend(args.engine, work, threads=args.db_threads, writable=True)
+        else:
+            backend = open_backend(args.engine, src, threads=args.db_threads)
+        db_version, gold_override = 0, {}
         agent = Agent(llm, ToolEnv(backend, max_rows=args.max_rows), mechs,
                       max_steps=args.max_steps, use_evidence=args.use_evidence)
         for pos, task in enumerate(db_tasks):
@@ -174,6 +225,16 @@ def main(argv=None):
                 return
             if task["question_id"] in done:
                 continue
+            applied = []
+            for ch in db_changes.get(int(task["question_id"]), []):
+                sqls = ch["sql"] if isinstance(ch["sql"], list) else [ch["sql"]]
+                for q in sqls:
+                    backend.apply_change(q)
+                db_version += 1
+                gold_override.update({int(k): v for k, v in ch.get("gold_overrides", {}).items()})
+                for m in mechs:
+                    m.on_change(db_id, ch, backend)
+                applied.append(ch.get("id"))
             try:
                 rec = agent.run(task)
             except Exception as e:  # noqa: BLE001 - log and go on; not written, so a resume retries it
@@ -187,13 +248,17 @@ def main(argv=None):
                     if counter["in_a_row"] >= 5:  # e.g. the LLM server died: stop, don't burn the queue
                         abort.set()
                 print(f"HARNESS ERROR {db_id} q{task['question_id']}: {e!r}", file=sys.stderr)
-                if "db_memory" in args.mechanisms:
+                if "memory" in args.mechanisms or args.change_stream:
                     abort.set()  # online memory depends on question order: don't skip ahead
                 continue
             with write_lock:
                 counter["in_a_row"] = 0
             rec["order_in_db"] = pos
             rec["mechanisms"] = args.mechanisms
+            if args.change_stream:
+                gold_now = gold_override.get(int(task["question_id"]), rec["gold_sql"])
+                rec.update(db_version=db_version, changes_applied=applied, gold_sql_now=gold_now,
+                           online_score=score_now(backend, gold_now, rec["pred_sql"]))
             with write_lock:
                 with open(traj_path, "a", encoding="utf-8", newline="\n") as f:
                     f.write(json.dumps(rec, default=str) + "\n")

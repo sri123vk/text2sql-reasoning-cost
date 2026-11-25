@@ -56,16 +56,42 @@ class DuckDBBackend(Backend):
     engine = "duckdb"
     dialect = "DuckDB"
 
-    def __init__(self, path: str, threads: int | None = None):
+    def __init__(self, path: str, threads: int | None = None, writable: bool = False):
         import duckdb  # imported lazily so the rest of the package works without it
 
-        self.con = duckdb.connect(path, read_only=True)
+        # writable=True is only for the evolving-database experiments: the harness applies
+        # changes through apply_change(); agent SQL still goes through execute(), which then
+        # admits read-only statements only (the file must be a per-run copy, never the original)
+        self.writable = writable
+        self.con = duckdb.connect(path, read_only=not writable)
         if threads:
             self.con.execute(f"SET threads={int(threads)}")
         # no file access from agent SQL (read_csv('bird/subset.json') would expose gold),
         # then lock the settings so a query cannot SET them back
         self.con.execute("SET enable_external_access=false")
         self.con.execute("SET lock_configuration=true")
+        self._tables = None
+        self._cols = {}
+
+    _READ_ONLY_TYPES = ("SELECT", "EXPLAIN")
+
+    def _read_only_violation(self, sql):
+        """On a writable connection, refuse any statement that is not a query."""
+        try:
+            stmts = self.con.extract_statements(sql)
+        except Exception:  # noqa: BLE001 - a parse error is reported by execute() itself
+            return None
+        for s in stmts:
+            kind = str(s.type).rsplit(".", 1)[-1]
+            if kind not in self._READ_ONLY_TYPES:
+                return f"Only read-only queries are allowed (got a {kind} statement)."
+        return None
+
+    def apply_change(self, sql: str):
+        """Harness-only: apply a data or schema change, then drop the catalog caches."""
+        if not self.writable:
+            raise RuntimeError("apply_change needs a writable backend")
+        self.con.execute(sql)
         self._tables = None
         self._cols = {}
 
@@ -85,6 +111,10 @@ class DuckDBBackend(Backend):
         return self._cols[table]
 
     def execute(self, sql, max_rows=None, timeout_s=30.0):
+        if self.writable:
+            bad = self._read_only_violation(sql)
+            if bad:
+                return ExecResult(error=bad)
         cur = self.con.cursor()
         timer = threading.Timer(timeout_s, cur.interrupt)
         t0 = time.perf_counter()
@@ -143,9 +173,11 @@ class SQLiteBackend(Backend):
             self.con.set_progress_handler(None, 0)
 
 
-def open_backend(engine: str, path: str, threads: int | None = None) -> Backend:
+def open_backend(engine: str, path: str, threads: int | None = None, writable: bool = False) -> Backend:
     if engine == "duckdb":
-        return DuckDBBackend(path, threads=threads)
+        return DuckDBBackend(path, threads=threads, writable=writable)
+    if writable:
+        raise ValueError("writable backends are DuckDB only")
     if engine == "sqlite":
         return SQLiteBackend(path)
     raise ValueError(f"unknown engine {engine}")
