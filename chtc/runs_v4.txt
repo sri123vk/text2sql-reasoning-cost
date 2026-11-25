@@ -12,6 +12,16 @@ v4_baseline_suffix, none, 1, yes, suffix
 v4_combo_suffix, short_thoughts+loop_stop+db_memory_prefix, 1, yes, suffix
 v4_baseline_ngram, none, 1, yes, ngram
 v4_combo_ngram, short_thoughts+loop_stop+db_memory_prefix, 1, yes, ngram
+# Group 1b (added 2026-11-25 after offline mining of the v3 combo trajectories):
+# mechanisms aimed at the measured remaining waste (rr/submit_mechs.py)
+v4_combo_submit_draft, short_thoughts+loop_stop+db_memory_prefix+submit_draft, 1, yes
+v4_combo_gate, short_thoughts+loop_stop+db_memory_prefix+submit_gate, 1, yes
+v4_combo_think_sql, short_thoughts+loop_stop+db_memory_prefix+think_before_sql, 1, yes
+v4_combo_trust, short_thoughts+loop_stop+db_memory_prefix+trust_memory, 1, yes
+v4_combo_strict, short_thoughts+loop_stop_strict+db_memory_prefix, 1, yes
+v4_all, short_thoughts+loop_stop_strict+db_memory_prefix+trust_memory+think_before_sql+submit_draft, 1, yes
+v4_all_suffix, short_thoughts+loop_stop_strict+db_memory_prefix+trust_memory+think_before_sql+submit_draft, 1, yes, suffix
+v4_baseline_submit_draft, submit_draft, 1, yes
 # Group 2: reasoning-side mechanisms (rr/reasoning_mechs.py)
 v4_adaptive_thoughts, adaptive_thoughts, 1, yes
 v4_no_thoughts, no_thoughts, 1, yes
