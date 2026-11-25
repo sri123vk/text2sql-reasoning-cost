@@ -1,0 +1,30 @@
+# name, mechanisms, prefix_cache(1|0), evidence(yes|no)[, spec(none|ngram|suffix)[, extra agent args]]
+# v4 (planned 2026-11-24): reasoning-side mechanisms, speculative decoding, and memory
+# maintained under database changes. Same 398 questions; comparisons on the 300 held-out.
+# Ordered by priority: if the GPU is lost part-way, the earlier groups are complete.
+#
+# Group 0: same-VM references (the v3 runs were on other machines)
+v4_baseline, none, 1, yes
+v4_combo, short_thoughts+loop_stop+db_memory_prefix, 1, yes
+# Group 1: speculative decoding (model-free drafting; lossless at temperature 0 up to
+# floating-point effects). Offline replay: 1.7 (ngram) to 2.5 (suffix) tokens per pass.
+v4_baseline_suffix, none, 1, yes, suffix
+v4_combo_suffix, short_thoughts+loop_stop+db_memory_prefix, 1, yes, suffix
+v4_baseline_ngram, none, 1, yes, ngram
+v4_combo_ngram, short_thoughts+loop_stop+db_memory_prefix, 1, yes, ngram
+# Group 2: reasoning-side mechanisms (rr/reasoning_mechs.py)
+v4_adaptive_thoughts, adaptive_thoughts, 1, yes
+v4_no_thoughts, no_thoughts, 1, yes
+v4_branch_on_error, branch_on_error, 1, yes
+v4_plan_cache, plan_cache, 1, yes
+v4_combo_adaptive, short_thoughts+loop_stop+db_memory_prefix+adaptive_thoughts, 1, yes
+v4_combo_plan, short_thoughts+loop_stop+db_memory_prefix+plan_cache, 1, yes
+v4_combo_branch, short_thoughts+loop_stop+db_memory_prefix+branch_on_error, 1, yes
+# Group 3: evolving databases (bird/changes_v1.json: 96 changes, recode/rename/delete),
+# no evidence (BIRD hints name the old columns and values). Answers scored online.
+evo_nomem, none, 1, no, none, --change-stream bird/changes_v1.json
+evo_stale, maintained_memory, 1, no, none, --change-stream bird/changes_v1.json --maintain-policy none
+evo_flush, maintained_memory, 1, no, none, --change-stream bird/changes_v1.json --maintain-policy flush
+evo_invalidate, maintained_memory, 1, no, none, --change-stream bird/changes_v1.json --maintain-policy invalidate
+evo_refresh, maintained_memory, 1, no, none, --change-stream bird/changes_v1.json --maintain-policy refresh
+evo_refresh_grouped, maintained_memory, 1, no, none, --change-stream bird/changes_v1.json --maintain-policy refresh --memory-layout grouped
