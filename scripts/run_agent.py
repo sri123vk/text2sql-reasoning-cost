@@ -62,6 +62,7 @@ def parse_args(argv=None):
     p.add_argument("--memory-mode", default="online", choices=["online", "frozen"])
     p.add_argument("--memory-load-dir", default=None)
     p.add_argument("--memory-kinds", default="tables,schema,values,join,failure")
+    p.add_argument("--branch-k", type=int, default=4, help="candidates per branched step")
     # evolving-database runs (maintained_memory)
     p.add_argument("--maintain-policy", default="refresh", choices=["none", "flush", "invalidate", "refresh"])
     p.add_argument("--memory-layout", default="append", choices=["append", "grouped"])
@@ -256,7 +257,7 @@ def main(argv=None):
             rec["order_in_db"] = pos
             rec["mechanisms"] = args.mechanisms
             if args.change_stream:
-                gold_now = gold_override.get(int(task["question_id"]), rec["gold_sql"])
+                gold_now = gold_override.get(int(task["question_id"]), task.get("gold_sql_target") or rec["gold_sql"])
                 rec.update(db_version=db_version, changes_applied=applied, gold_sql_now=gold_now,
                            online_score=score_now(backend, gold_now, rec["pred_sql"]))
             with write_lock:

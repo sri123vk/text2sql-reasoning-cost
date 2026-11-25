@@ -26,7 +26,7 @@ class MockLLM:
         self.mistake_rate = mistake_rate
         self._prev_prompt = {}
 
-    def chat(self, messages, stop=None, seed=None):
+    def chat(self, messages, stop=None, seed=None, prefill=None, temperature=None):
         first_user = messages[1]["content"]
         # the question block ends at the first blank line (some BIRD questions contain "\n")
         q = first_user.split("\n\n")[0].replace("Question:", "", 1).strip()
@@ -72,6 +72,9 @@ class MockLLM:
         if text is None:
             text = f"Thought: The result looks right.\nAction: submit\nAction Input: {gold}"
 
+        if prefill:  # return only the continuation after the prefill, as the server does
+            i = text.find(prefill.strip())
+            text = text[i + len(prefill.strip()):] if i >= 0 else text
         prompt = "".join(m["content"] for m in messages)
         key = task["question_id"]
         prev = self._prev_prompt.get(key, "")
