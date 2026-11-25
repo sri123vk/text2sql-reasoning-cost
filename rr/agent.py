@@ -141,12 +141,13 @@ class Agent:
         """One LLM step. Mechanisms may wrap the call (e.g. to branch); a prefill
         (assistant-turn prefix the model continues from) comes back joined to the text."""
         def base(m, **kw):
-            return self.llm.chat(m, stop=STOP, prefill=prefill, **kw)
+            return self.llm.chat(m, stop=STOP, **kw)
 
         call = base
         for mech in reversed(self.mechs):
             call = (lambda mm, nxt: (lambda m, **kw: mm.wrap_llm(m, nxt, task, state, **kw)))(mech, call)
-        resp = call(msgs)
+        # mechanisms see the prefill in kw; whatever they return is the continuation after it
+        resp = call(msgs, prefill=prefill)
         if prefill:
             resp.text = prefill + resp.text
         return resp

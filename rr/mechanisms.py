@@ -478,6 +478,11 @@ def build_mechanisms(names, out_dir, args):
         elif n == "plan_cache":
             from .reasoning_mechs import PlanCache
             mechs.append(PlanCache(os.path.join(out_dir, "plans")))
+        elif n in ("submit_draft", "submit_gate", "think_before_sql", "trust_memory", "loop_stop_strict"):
+            from . import submit_mechs as sm
+            mechs.append({"submit_draft": sm.SubmitDraft, "submit_gate": sm.SubmitGate,
+                          "think_before_sql": sm.ThinkBeforeSQL, "trust_memory": sm.TrustMemory,
+                          "loop_stop_strict": sm.LoopStopStrict}[n]())
         elif n == "maintained_memory":
             from .maintained_memory import build as build_maintained
             mechs.append(build_maintained(out_dir, args))
