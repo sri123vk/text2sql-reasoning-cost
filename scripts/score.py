@@ -30,6 +30,14 @@ def main():
     n_ok = 0
     with open(os.path.join(args.run, "scored.jsonl"), "w", encoding="utf-8", newline="\n") as out:
         for r in recs:
+            if "online_score" in r:
+                # evolving-database run: the answer was scored against the database as it was
+                # when the question was asked; the original file is the wrong state now
+                o = r["online_score"]
+                r["correct"], r["correct_strict"], r["pred_error"] = o["correct"], o["correct_strict"], o["pred_error"]
+                n_ok += r["correct"]
+                out.write(json.dumps(r, default=str) + "\n")
+                continue
             db = r["db_id"]
             if db not in backends:
                 backends[db] = open_backend(args.engine, db_path(args.engine, args.db_dir, db))

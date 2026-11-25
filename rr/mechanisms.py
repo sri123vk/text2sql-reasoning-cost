@@ -47,6 +47,10 @@ class Mechanism:
     def task_end(self, task, record, state):
         pass
 
+    def on_change(self, db_id, change, backend):
+        """The harness changed the database between questions (evolving-database runs)."""
+        pass
+
 
 # --------------------------------------------------------------------------
 # Scope 1
@@ -458,6 +462,9 @@ def build_mechanisms(names, out_dir, args):
             mechs.append(SchemaUpfront())
         elif n == "schema_prefix":
             mechs.append(SchemaPrefix())
+        elif n == "maintained_memory":
+            from .maintained_memory import build as build_maintained
+            mechs.append(build_maintained(out_dir, args))
         else:
             raise ValueError(f"unknown mechanism {n}")
     return mechs

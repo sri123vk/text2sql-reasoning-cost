@@ -34,6 +34,53 @@ from .db import qident
 from .mechanisms import DBMemory, _UNKNOWN_PATTERNS
 
 
+def check_fact(kind, text, db):
+    """Return (ok, new_text). new_text may drop unconfirmed values."""
+    try:
+        if kind in ("tables", "schema"):
+            return True, text
+        if kind == "failure":
+            # text: "no column named 'x' exists in this database"
+            bad = text.split("'")[1] if "'" in text else ""
+            is_table = " table " in f" {text} "
+            names = db.tables() if is_table else {c for t in db.tables() for c, _ in db.columns(t)}
+            return bad.lower() not in {n.lower() for n in names}, text
+        if kind == "values":
+            head, _, rest = text.partition(" values: ")
+            t, _, c = head.rpartition(".")
+            more = rest.endswith(" ...")
+            vals = [v.strip() for v in (rest[:-4] if more else rest).split(", ") if v.strip()]
+            real = db.resolve_table(t)
+            if not real:
+                return False, text
+            ok = []
+            for v in vals:
+                if v in ("NULL", "None") or v.endswith("..."):
+                    continue  # truncated cells and NULL cannot be checked by equality
+                lit = "'" + v.replace("'", "''") + "'"
+                r = db.execute(f"SELECT 1 FROM {qident(real)} WHERE CAST({qident(c)} AS VARCHAR) = {lit} LIMIT 1",
+                               max_rows=1, timeout_s=10)
+                if not r.error and r.rows:
+                    ok.append(v)
+            if not ok:
+                return False, text
+            return True, f"{head} values: " + ", ".join(ok) + (" ..." if more or len(ok) < len(vals) else "")
+        if kind == "join":
+            cond = text[5:] if text.startswith("join ") else text
+            left, _, right = cond.partition(" = ")
+            ta, _, ca = left.rpartition(".")
+            tb, _, cb = right.rpartition(".")
+            ra, rb = db.resolve_table(ta), db.resolve_table(tb)
+            if not (ra and rb and ca and cb):
+                return False, text
+            r = db.execute(f"SELECT 1 FROM {qident(ra)} AS a JOIN {qident(rb)} AS b "
+                           f"ON a.{qident(ca)} = b.{qident(cb)} LIMIT 1", max_rows=1, timeout_s=10)
+            return (not r.error and bool(r.rows)), text
+    except Exception:  # noqa: BLE001 - a failed check counts as not verified
+        return False, text
+    return True, text
+
+
 class SharedBoard(DBMemory):
     name = "shared_board"
 
@@ -68,50 +115,7 @@ class SharedBoard(DBMemory):
 
     # -- verification ------------------------------------------------------------
     def _check(self, kind, text, keys, db):
-        """Return (ok, new_text). new_text may drop unconfirmed values."""
-        try:
-            if kind in ("tables", "schema"):
-                return True, text
-            if kind == "failure":
-                # text: "no column named 'x' exists in this database"
-                bad = text.split("'")[1] if "'" in text else ""
-                is_table = " table " in f" {text} "
-                names = db.tables() if is_table else {c for t in db.tables() for c, _ in db.columns(t)}
-                return bad.lower() not in {n.lower() for n in names}, text
-            if kind == "values":
-                head, _, rest = text.partition(" values: ")
-                t, _, c = head.rpartition(".")
-                more = rest.endswith(" ...")
-                vals = [v.strip() for v in (rest[:-4] if more else rest).split(", ") if v.strip()]
-                real = db.resolve_table(t)
-                if not real:
-                    return False, text
-                ok = []
-                for v in vals:
-                    if v in ("NULL", "None") or v.endswith("..."):
-                        continue  # truncated cells and NULL cannot be checked by equality
-                    lit = "'" + v.replace("'", "''") + "'"
-                    r = db.execute(f"SELECT 1 FROM {qident(real)} WHERE CAST({qident(c)} AS VARCHAR) = {lit} LIMIT 1",
-                                   max_rows=1, timeout_s=10)
-                    if not r.error and r.rows:
-                        ok.append(v)
-                if not ok:
-                    return False, text
-                return True, f"{head} values: " + ", ".join(ok) + (" ..." if more or len(ok) < len(vals) else "")
-            if kind == "join":
-                cond = text[5:] if text.startswith("join ") else text
-                left, _, right = cond.partition(" = ")
-                ta, _, ca = left.rpartition(".")
-                tb, _, cb = right.rpartition(".")
-                ra, rb = db.resolve_table(ta), db.resolve_table(tb)
-                if not (ra and rb and ca and cb):
-                    return False, text
-                r = db.execute(f"SELECT 1 FROM {qident(ra)} AS a JOIN {qident(rb)} AS b "
-                               f"ON a.{qident(ca)} = b.{qident(cb)} LIMIT 1", max_rows=1, timeout_s=10)
-                return (not r.error and bool(r.rows)), text
-        except Exception:  # noqa: BLE001 - a failed check counts as not verified
-            return False, text
-        return True, text
+        return check_fact(kind, text, db)
 
     # -- writes ------------------------------------------------------------------
     def _put(self, store, fid, kind, text, keys, qid):
