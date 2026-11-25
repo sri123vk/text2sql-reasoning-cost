@@ -1,0 +1,55 @@
+{
+ "per_db": {
+  "california_schools": {
+   "questions": 23,
+   "changes": 5
+  },
+  "card_games": {
+   "questions": 49,
+   "changes": 12
+  },
+  "codebase_community": {
+   "questions": 50,
+   "changes": 12
+  },
+  "debit_card_specializing": {
+   "questions": 16,
+   "changes": 4
+  },
+  "european_football_2": {
+   "questions": 33,
+   "changes": 8
+  },
+  "financial": {
+   "questions": 29,
+   "changes": 7
+  },
+  "formula_1": {
+   "questions": 45,
+   "changes": 11
+  },
+  "student_club": {
+   "questions": 41,
+   "changes": 10
+  },
+  "superhero": {
+   "questions": 36,
+   "changes": 9
+  },
+  "thrombosis_prediction": {
+   "questions": 37,
+   "changes": 9
+  },
+  "toxicology": {
+   "questions": 39,
+   "changes": 9
+  }
+ },
+ "skipped": [],
+ "n_changes": 96,
+ "by_kind": {
+  "recode": 21,
+  "rename": 30,
+  "delete": 45
+ }
+}

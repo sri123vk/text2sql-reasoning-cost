@@ -1,0 +1,2642 @@
+[
+ {
+  "id": "california_schools:3:recode:schools.statustype",
+  "db_id": "california_schools",
+  "before_qid": 11,
+  "kind": "recode",
+  "table": "schools",
+  "column": "StatusType",
+  "sql": "UPDATE \"schools\" SET \"StatusType\" = CASE WHEN \"StatusType\" = 'Active' THEN 'ACTIVE' WHEN \"StatusType\" = 'Closed' THEN 'CLOSED' WHEN \"StatusType\" = 'Merged' THEN 'MERGED' WHEN \"StatusType\" = 'Pending' THEN 'PENDING' ELSE \"StatusType\" END",
+  "touched": [
+   "col:schools.statustype"
+  ],
+  "affected_qids": [
+   16,
+   56
+  ],
+  "gold_overrides": {
+   "16": "SELECT COUNT(T1.CDSCode) FROM schools AS T1 INNER JOIN satscores AS T2 ON T1.CDSCode = T2.cds WHERE T1.StatusType = 'MERGED' AND T2.NumTstTakr < 100 AND T1.County = 'Lake'",
+   "56": "SELECT COUNT(CDSCode) FROM schools WHERE City = 'San Joaquin' AND MailState = 'CA' AND StatusType = 'ACTIVE'"
+  }
+ },
+ {
+  "id": "california_schools:7:recode:frpm.low grade",
+  "db_id": "california_schools",
+  "before_qid": 29,
+  "kind": "recode",
+  "table": "frpm",
+  "column": "Low Grade",
+  "sql": "UPDATE \"frpm\" SET \"Low Grade\" = CASE WHEN \"Low Grade\" = 'K' THEN 'k' WHEN \"Low Grade\" = 'P' THEN 'p' WHEN \"Low Grade\" = 'Adult' THEN 'ADULT' ELSE \"Low Grade\" END",
+  "touched": [
+   "col:frpm.low grade"
+  ],
+  "affected_qids": [
+   81
+  ],
+  "gold_overrides": {
+   "81": "SELECT T2.City, T1.\"Low Grade\", T1.\"School Name\" FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.State = 'CA' ORDER BY T2.Latitude ASC NULLS FIRST LIMIT 1"
+  }
+ },
+ {
+  "id": "california_schools:11:delete:schools.cdscode",
+  "db_id": "california_schools",
+  "before_qid": 40,
+  "kind": "delete",
+  "table": "schools",
+  "column": "CDSCode",
+  "sql": "DELETE FROM \"schools\" WHERE rowid % 20 = 11",
+  "touched": [
+   "rows:schools"
+  ],
+  "affected_qids": [
+   40,
+   45,
+   47,
+   53,
+   56,
+   59,
+   63,
+   66,
+   73,
+   81,
+   83,
+   86
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "california_schools:15:rename:schools.city",
+  "db_id": "california_schools",
+  "before_qid": 56,
+  "kind": "rename",
+  "table": "schools",
+  "column": "City",
+  "sql": "ALTER TABLE \"schools\" RENAME COLUMN \"City\" TO \"schools_City\"",
+  "touched": [
+   "catalog",
+   "table:schools",
+   "col:schools.city"
+  ],
+  "affected_qids": [
+   56,
+   63,
+   81,
+   83
+  ],
+  "gold_overrides": {
+   "56": "SELECT COUNT(CDSCode) FROM schools WHERE \"schools_City\" = 'San Joaquin' AND MailState = 'CA' AND StatusType = 'ACTIVE'",
+   "63": "SELECT AdmFName1, AdmLName1, School, \"schools_City\" FROM schools WHERE Charter = 1 AND CharterNum = '00D2'",
+   "81": "SELECT T2.\"schools_City\", T1.\"Low Grade\", T1.\"School Name\" FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.State = 'CA' ORDER BY T2.Latitude ASC NULLS FIRST LIMIT 1",
+   "83": "SELECT T2.\"schools_City\", COUNT(T2.CDSCode) FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.Magnet = 1 AND T2.GSoffered = 'K-8' AND T1.\"NSLP Provision Status\" = 'Multiple Provision Types' GROUP BY T2.\"schools_City\""
+  }
+ },
+ {
+  "id": "california_schools:19:delete:frpm.cdscode",
+  "db_id": "california_schools",
+  "before_qid": 73,
+  "kind": "delete",
+  "table": "frpm",
+  "column": "CDSCode",
+  "sql": "DELETE FROM \"frpm\" WHERE rowid % 20 = 19",
+  "touched": [
+   "rows:frpm"
+  ],
+  "affected_qids": [
+   73,
+   81,
+   83
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "card_games:3:rename:cards.name",
+  "db_id": "card_games",
+  "before_qid": 355,
+  "kind": "rename",
+  "table": "cards",
+  "column": "name",
+  "sql": "ALTER TABLE \"cards\" RENAME COLUMN \"name\" TO \"cards_name\"",
+  "touched": [
+   "catalog",
+   "table:cards",
+   "col:cards.name"
+  ],
+  "affected_qids": [
+   355,
+   357,
+   358,
+   360,
+   366,
+   382,
+   453,
+   459,
+   462,
+   465,
+   470,
+   473,
+   476,
+   480,
+   495,
+   517,
+   522
+  ],
+  "gold_overrides": {
+   "355": "SELECT DISTINCT keywords FROM cards WHERE \"cards_name\" = 'Angel of Mercy'",
+   "357": "SELECT promoTypes FROM cards WHERE \"cards_name\" = 'Duress' AND NOT promoTypes IS NULL",
+   "358": "SELECT DISTINCT borderColor FROM cards WHERE \"cards_name\" = 'Ancestor''s Chosen'",
+   "360": "SELECT language FROM set_translations WHERE id IN (SELECT id FROM cards WHERE \"cards_name\" = 'Angel of Mercy')",
+   "366": "SELECT T2.format FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid WHERE T1.\"cards_name\" = 'Benalish Knight'",
+   "382": "SELECT T1.\"cards_name\" FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T1.uuid = T2.uuid WHERE T1.availability = 'paper' AND T2.language = 'Japanese'",
+   "453": "SELECT DISTINCT manaCost FROM cards WHERE \"cards_name\" = 'Ancestor''s Chosen'",
+   "459": "SELECT \"cards_name\" FROM cards WHERE \"cards_name\" IN ('Serra Angel', 'Shrine Keeper') ORDER BY convertedManaCost DESC LIMIT 1",
+   "462": "SELECT translation FROM set_translations WHERE setCode IN (SELECT setCode FROM cards WHERE \"cards_name\" = 'Ancestor''s Chosen') AND language = 'Italian'",
+   "465": "SELECT CASE WHEN SUM(CASE WHEN T2.language = 'Korean' AND NOT T2.translation IS NULL THEN 1 ELSE 0 END) > 0 THEN 'YES' ELSE 'NO' END FROM cards AS T1 INNER JOIN set_translations AS T2 ON T2.setCode = T1.setCode WHERE T1.\"cards_name\" = 'Ancestor''s Chosen'",
+   "470": "SELECT DISTINCT T2.releaseDate FROM cards AS T1 INNER JOIN sets AS T2 ON T2.code = T1.setCode WHERE T1.\"cards_name\" = 'Ancestor''s Chosen'",
+   "473": "SELECT CASE WHEN isForeignOnly = 1 THEN 'YES' ELSE 'NO' END FROM cards AS T1 INNER JOIN sets AS T2 ON T2.code = T1.setCode WHERE T1.\"cards_name\" = 'Adarkar Valkyrie'",
+   "476": "SELECT T1.\"cards_name\" FROM cards AS T1 INNER JOIN sets AS T2 ON T2.code = T1.setCode WHERE T2.name = 'Coldsnap' ORDER BY T1.convertedManaCost DESC LIMIT 1",
+   "480": "SELECT T2.flavorText FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T2.uuid = T1.uuid WHERE T1.\"cards_name\" = 'Ancestor''s Chosen' AND T2.language = 'Italian'",
+   "495": "SELECT T2.releaseDate FROM cards AS T1 INNER JOIN sets AS T2 ON T2.code = T1.setCode WHERE T1.\"cards_name\" = 'Evacuation'",
+   "517": "SELECT COUNT(T1.id) FROM cards AS T1 INNER JOIN legalities AS T2 ON T2.uuid = T1.uuid WHERE T1.rarity = 'rare' AND T1.types = 'Enchantment' AND T1.\"cards_name\" = 'Abundance' AND T2.status = 'Legal'",
+   "522": "SELECT T1.\"cards_name\", T2.format FROM cards AS T1 INNER JOIN legalities AS T2 ON T2.uuid = T1.uuid WHERE T1.edhrecRank = 1 AND T2.status = 'Banned' GROUP BY T1.\"cards_name\", T2.format"
+  }
+ },
+ {
+  "id": "card_games:7:delete:sets.code",
+  "db_id": "card_games",
+  "before_qid": 366,
+  "kind": "delete",
+  "table": "sets",
+  "column": "code",
+  "sql": "DELETE FROM \"sets\" WHERE rowid % 20 = 7",
+  "touched": [
+   "rows:sets"
+  ],
+  "affected_qids": [
+   414,
+   430,
+   441,
+   443,
+   470,
+   473,
+   474,
+   475,
+   476,
+   477,
+   490,
+   495,
+   497,
+   499,
+   504
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "card_games:11:delete:cards.cards_name",
+  "db_id": "card_games",
+  "before_qid": 382,
+  "kind": "delete",
+  "table": "cards",
+  "column": "cards_name",
+  "sql": "DELETE FROM \"cards\" WHERE rowid % 20 = 11",
+  "touched": [
+   "rows:cards"
+  ],
+  "affected_qids": [
+   382,
+   384,
+   394,
+   395,
+   396,
+   409,
+   415,
+   423,
+   437,
+   451,
+   453,
+   458,
+   459,
+   462,
+   465,
+   470,
+   473,
+   475,
+   476,
+   477,
+   480,
+   495,
+   504,
+   508,
+   510,
+   517,
+   521,
+   522,
+   527
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "card_games:15:delete:set_translations.setcode",
+  "db_id": "card_games",
+  "before_qid": 396,
+  "kind": "delete",
+  "table": "set_translations",
+  "column": "setCode",
+  "sql": "DELETE FROM \"set_translations\" WHERE rowid % 20 = 15",
+  "touched": [
+   "rows:set_translations"
+  ],
+  "affected_qids": [
+   414,
+   430,
+   441,
+   443,
+   462,
+   465,
+   474,
+   497,
+   499
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "card_games:19:delete:cards.setcode",
+  "db_id": "card_games",
+  "before_qid": 423,
+  "kind": "delete",
+  "table": "cards",
+  "column": "setCode",
+  "sql": "DELETE FROM \"cards\" WHERE rowid % 20 = 19",
+  "touched": [
+   "rows:cards"
+  ],
+  "affected_qids": [
+   423,
+   437,
+   451,
+   453,
+   458,
+   459,
+   462,
+   465,
+   470,
+   473,
+   475,
+   476,
+   477,
+   480,
+   495,
+   504,
+   508,
+   510,
+   517,
+   521,
+   522,
+   527
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "card_games:23:delete:set_translations.translation",
+  "db_id": "card_games",
+  "before_qid": 441,
+  "kind": "delete",
+  "table": "set_translations",
+  "column": "translation",
+  "sql": "DELETE FROM \"set_translations\" WHERE rowid % 20 = 3",
+  "touched": [
+   "rows:set_translations"
+  ],
+  "affected_qids": [
+   441,
+   443,
+   462,
+   465,
+   474,
+   497,
+   499
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "card_games:27:recode:legalities.status",
+  "db_id": "card_games",
+  "before_qid": 458,
+  "kind": "recode",
+  "table": "legalities",
+  "column": "status",
+  "sql": "UPDATE \"legalities\" SET \"status\" = CASE WHEN \"status\" = 'Legal' THEN 'LEGAL' WHEN \"status\" = 'Banned' THEN 'BANNED' WHEN \"status\" = 'Restricted' THEN 'RESTRICTED' ELSE \"status\" END",
+  "touched": [
+   "col:legalities.status"
+  ],
+  "affected_qids": [
+   517,
+   521,
+   522
+  ],
+  "gold_overrides": {
+   "517": "SELECT COUNT(T1.id) FROM cards AS T1 INNER JOIN legalities AS T2 ON T2.uuid = T1.uuid WHERE T1.rarity = 'rare' AND T1.types = 'Enchantment' AND T1.\"cards_name\" = 'Abundance' AND T2.status = 'LEGAL'",
+   "521": "SELECT DISTINCT T2.status FROM cards AS T1 INNER JOIN legalities AS T2 ON T2.uuid = T1.uuid WHERE T1.frameVersion = 1997 AND T1.hasContentWarning = 1 AND T1.artist = 'D. Alexander Gregory' AND T2.format = 'legacy'",
+   "522": "SELECT T1.\"cards_name\", T2.format FROM cards AS T1 INNER JOIN legalities AS T2 ON T2.uuid = T1.uuid WHERE T1.edhrecRank = 1 AND T2.status = 'BANNED' GROUP BY T1.\"cards_name\", T2.format"
+  }
+ },
+ {
+  "id": "card_games:31:rename:sets.code",
+  "db_id": "card_games",
+  "before_qid": 470,
+  "kind": "rename",
+  "table": "sets",
+  "column": "code",
+  "sql": "ALTER TABLE \"sets\" RENAME COLUMN \"code\" TO \"sets_code\"",
+  "touched": [
+   "catalog",
+   "table:sets",
+   "col:sets.code"
+  ],
+  "affected_qids": [
+   470,
+   473,
+   474,
+   475,
+   476,
+   477,
+   490,
+   495,
+   497,
+   499,
+   504
+  ],
+  "gold_overrides": {
+   "470": "SELECT DISTINCT T2.releaseDate FROM cards AS T1 INNER JOIN sets AS T2 ON T2.\"sets_code\" = T1.setCode WHERE T1.\"cards_name\" = 'Ancestor''s Chosen'",
+   "473": "SELECT CASE WHEN isForeignOnly = 1 THEN 'YES' ELSE 'NO' END FROM cards AS T1 INNER JOIN sets AS T2 ON T2.\"sets_code\" = T1.setCode WHERE T1.\"cards_name\" = 'Adarkar Valkyrie'",
+   "474": "SELECT COUNT(T1.id) FROM sets AS T1 INNER JOIN set_translations AS T2 ON T2.setCode = T1.\"sets_code\" WHERE NOT T2.translation IS NULL AND T1.baseSetSize < 100 AND T2.language = 'Italian'",
+   "475": "SELECT SUM(CASE WHEN T1.borderColor = 'black' THEN 1 ELSE 0 END) FROM cards AS T1 INNER JOIN sets AS T2 ON T2.\"sets_code\" = T1.setCode WHERE T2.name = 'Coldsnap'",
+   "476": "SELECT T1.\"cards_name\" FROM cards AS T1 INNER JOIN sets AS T2 ON T2.\"sets_code\" = T1.setCode WHERE T2.name = 'Coldsnap' ORDER BY T1.convertedManaCost DESC LIMIT 1",
+   "477": "SELECT T1.artist FROM cards AS T1 INNER JOIN sets AS T2 ON T2.\"sets_code\" = T1.setCode WHERE (T2.name = 'Coldsnap' AND T1.artist = 'Chippy') OR (T2.name = 'Coldsnap' AND T1.artist = 'Aaron Miller') OR (T2.name = 'Coldsnap' AND T1.artist = 'Jeremy Jarvis') GROUP BY T1.artist",
+   "490": "SELECT mcmId FROM sets WHERE \"sets_code\" = 'SS2'",
+   "495": "SELECT T2.releaseDate FROM cards AS T1 INNER JOIN sets AS T2 ON T2.\"sets_code\" = T1.setCode WHERE T1.\"cards_name\" = 'Evacuation'",
+   "497": "SELECT type FROM sets WHERE \"sets_code\" IN (SELECT setCode FROM set_translations WHERE translation = 'Huiti\u00e8me \u00e9dition')",
+   "499": "SELECT COUNT(DISTINCT T2.translation) FROM sets AS T1 INNER JOIN set_translations AS T2 ON T2.setCode = T1.\"sets_code\" WHERE T1.name = 'Tenth Edition' AND NOT T2.translation IS NULL",
+   "504": "SELECT COUNT(id) FROM cards WHERE setCode IN (SELECT \"sets_code\" FROM sets WHERE name = 'World Championship Decks 2004') AND convertedManaCost = 3"
+  }
+ },
+ {
+  "id": "card_games:35:recode:legalities.format",
+  "db_id": "card_games",
+  "before_qid": 476,
+  "kind": "recode",
+  "table": "legalities",
+  "column": "format",
+  "sql": "UPDATE \"legalities\" SET \"format\" = CASE WHEN \"format\" = 'vintage' THEN 'VINTAGE' WHEN \"format\" = 'commander' THEN 'COMMANDER' WHEN \"format\" = 'duel' THEN 'DUEL' WHEN \"format\" = 'legacy' THEN 'LEGACY' WHEN \"format\" = 'modern' THEN 'MODERN' WHEN \"format\" = 'penny' THEN 'PENNY' WHEN \"format\" = 'pioneer' THEN 'PIONEER' WHEN \"format\" = 'pauper' THEN 'PAUPER' WHEN \"format\" = 'gladiator' THEN 'GLADIATOR' WHEN \"format\" = 'historic' THEN 'HISTORIC' WHEN \"format\" = 'brawl' THEN 'BRAWL' WHEN \"format\" = 'future' THEN 'FUTURE' WHEN \"format\" = 'standard' THEN 'STANDARD' WHEN \"format\" = 'premodern' THEN 'PREMODERN' WHEN \"format\" = 'oldschool' THEN 'OLDSCHOOL' ELSE \"format\" END",
+  "touched": [
+   "col:legalities.format"
+  ],
+  "affected_qids": [
+   521,
+   522
+  ],
+  "gold_overrides": {
+   "521": "SELECT DISTINCT T2.status FROM cards AS T1 INNER JOIN legalities AS T2 ON T2.uuid = T1.uuid WHERE T1.frameVersion = 1997 AND T1.hasContentWarning = 1 AND T1.artist = 'D. Alexander Gregory' AND T2.format = 'LEGACY'",
+   "522": "SELECT T1.\"cards_name\", T2.format FROM cards AS T1 INNER JOIN legalities AS T2 ON T2.uuid = T1.uuid WHERE T1.edhrecRank = 1 AND T2.status = 'BANNED' GROUP BY T1.\"cards_name\", T2.format"
+  }
+ },
+ {
+  "id": "card_games:39:recode:cards.side",
+  "db_id": "card_games",
+  "before_qid": 495,
+  "kind": "recode",
+  "table": "cards",
+  "column": "side",
+  "sql": "UPDATE \"cards\" SET \"side\" = CASE WHEN \"side\" = 'a' THEN 'A' WHEN \"side\" = 'b' THEN 'B' WHEN \"side\" = 'c' THEN 'C' WHEN \"side\" = 'd' THEN 'D' WHEN \"side\" = 'e' THEN 'E' ELSE \"side\" END",
+  "touched": [
+   "col:cards.side"
+  ],
+  "affected_qids": [
+   510
+  ],
+  "gold_overrides": {
+   "510": "SELECT artist FROM cards WHERE side IS NULL ORDER BY convertedManaCost DESC LIMIT 1"
+  }
+ },
+ {
+  "id": "card_games:43:recode:cards.availability",
+  "db_id": "card_games",
+  "before_qid": 508,
+  "kind": "recode",
+  "table": "cards",
+  "column": "availability",
+  "sql": "UPDATE \"cards\" SET \"availability\" = CASE WHEN \"availability\" = 'mtgo,paper' THEN 'MTGO,PAPER' WHEN \"availability\" = 'paper' THEN 'PAPER' WHEN \"availability\" = 'arena' THEN 'ARENA' WHEN \"availability\" = 'arena,mtgo,paper' THEN 'ARENA,MTGO,PAPER' WHEN \"availability\" = 'arena,paper' THEN 'ARENA,PAPER' WHEN \"availability\" = 'mtgo' THEN 'MTGO' WHEN \"availability\" = 'arena,mtgo' THEN 'ARENA,MTGO' WHEN \"availability\" = 'shandalar' THEN 'SHANDALAR' WHEN \"availability\" = 'dreamcast' THEN 'DREAMCAST' ELSE \"availability\" END",
+  "touched": [
+   "col:cards.availability"
+  ],
+  "affected_qids": [
+   508
+  ],
+  "gold_overrides": {
+   "508": "SELECT DISTINCT availability FROM cards WHERE artist = 'Aleksi Briclot' AND isTextless = 1"
+  }
+ },
+ {
+  "id": "card_games:47:delete:cards.uuid",
+  "db_id": "card_games",
+  "before_qid": 522,
+  "kind": "delete",
+  "table": "cards",
+  "column": "uuid",
+  "sql": "DELETE FROM \"cards\" WHERE rowid % 20 = 7",
+  "touched": [
+   "rows:cards"
+  ],
+  "affected_qids": [
+   522,
+   527
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "codebase_community:3:delete:users.id",
+  "db_id": "codebase_community",
+  "before_qid": 549,
+  "kind": "delete",
+  "table": "users",
+  "column": "Id",
+  "sql": "DELETE FROM \"users\" WHERE rowid % 20 = 3",
+  "touched": [
+   "rows:users"
+  ],
+  "affected_qids": [
+   551,
+   554,
+   555,
+   568,
+   570,
+   594,
+   595,
+   614,
+   618,
+   622,
+   623,
+   630,
+   639,
+   661,
+   671,
+   673,
+   674,
+   678,
+   681,
+   682,
+   684,
+   697,
+   705,
+   708,
+   716
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "codebase_community:7:rename:posts.id",
+  "db_id": "codebase_community",
+  "before_qid": 560,
+  "kind": "rename",
+  "table": "posts",
+  "column": "Id",
+  "sql": "ALTER TABLE \"posts\" RENAME COLUMN \"Id\" TO \"posts_Id\"",
+  "touched": [
+   "catalog",
+   "table:posts",
+   "col:posts.id"
+  ],
+  "affected_qids": [
+   564,
+   565,
+   587,
+   595,
+   609,
+   616,
+   630,
+   655,
+   666,
+   678,
+   687,
+   702,
+   707,
+   710
+  ],
+  "gold_overrides": {
+   "564": "SELECT T2.Text FROM posts AS T1 INNER JOIN comments AS T2 ON T1.\"posts_Id\" = T2.PostId WHERE T1.ParentId = 107829 AND T1.CommentCount = 1",
+   "565": "SELECT CASE WHEN T2.ClosedDate IS NULL THEN 'NOT well-finished' ELSE 'well-finished' END AS resylt FROM comments AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.\"posts_Id\" WHERE T1.UserId = 23853 AND T1.CreationDate = '2013-07-12 09:08:18.0'",
+   "587": "SELECT AVG(T2.ViewCount), T2.Title, T1.Text FROM comments AS T1 INNER JOIN posts AS T2 ON T2.\"posts_Id\" = T1.PostId WHERE T2.Tags = '<humor>' GROUP BY T2.Title, T1.Text",
+   "595": "SELECT T2.UserId FROM users AS T1 INNER JOIN postHistory AS T2 ON T1.Id = T2.UserId INNER JOIN posts AS T3 ON T2.PostId = T3.\"posts_Id\" WHERE T3.ViewCount >= 1000 GROUP BY T2.UserId HAVING COUNT(DISTINCT T2.PostHistoryTypeId) = 1",
+   "609": "SELECT COUNT(\"posts_Id\") FROM posts WHERE Score = 10",
+   "616": "SELECT T1.Score FROM comments AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.\"posts_Id\" WHERE T1.CreationDate = '2010-07-19 19:19:56.0'",
+   "630": "SELECT T3.Tags FROM users AS T1 INNER JOIN postHistory AS T2 ON T1.Id = T2.UserId INNER JOIN posts AS T3 ON T2.PostId = T3.\"posts_Id\" WHERE T1.DisplayName = 'John Salvatier'",
+   "655": "SELECT T3.Title, T2.LinkTypeId FROM posts AS T1 INNER JOIN postLinks AS T2 ON T1.\"posts_Id\" = T2.PostId INNER JOIN posts AS T3 ON T2.RelatedPostId = T3.\"posts_Id\" WHERE T1.Title = 'What are principal component scores?'",
+   "666": "SELECT T2.\"posts_Id\" FROM votes AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.\"posts_Id\" WHERE T1.UserId = 1465 ORDER BY T2.FavoriteCount DESC LIMIT 1",
+   "678": "SELECT T2.\"posts_Id\", T2.Title FROM users AS T1 INNER JOIN posts AS T2 ON T1.Id = T2.OwnerUserId WHERE T1.DisplayName = 'Harvey Motulsky' ORDER BY T2.ViewCount DESC LIMIT 1",
+   "687": "SELECT COUNT(T2.Id) FROM posts AS T1 INNER JOIN comments AS T2 ON T1.\"posts_Id\" = T2.PostId GROUP BY T1.\"posts_Id\" ORDER BY SUM(T1.Score) DESC LIMIT 1",
+   "702": "SELECT COUNT(\"posts_Id\") FROM posts WHERE Score < 20",
+   "707": "SELECT Text FROM comments WHERE PostId IN (SELECT \"posts_Id\" FROM posts WHERE ViewCount BETWEEN 100 AND 150) ORDER BY Score DESC LIMIT 1",
+   "710": "SELECT COUNT(T1.id) FROM comments AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.\"posts_Id\" WHERE T2.CommentCount = 1 AND T2.Score = 0"
+  }
+ },
+ {
+  "id": "codebase_community:11:delete:posts.posts_id",
+  "db_id": "codebase_community",
+  "before_qid": 570,
+  "kind": "delete",
+  "table": "posts",
+  "column": "posts_Id",
+  "sql": "DELETE FROM \"posts\" WHERE rowid % 20 = 11",
+  "touched": [
+   "rows:posts"
+  ],
+  "affected_qids": [
+   587,
+   595,
+   609,
+   616,
+   630,
+   644,
+   655,
+   664,
+   666,
+   678,
+   681,
+   682,
+   687,
+   702,
+   707,
+   710
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "codebase_community:15:delete:users.displayname",
+  "db_id": "codebase_community",
+  "before_qid": 594,
+  "kind": "delete",
+  "table": "users",
+  "column": "DisplayName",
+  "sql": "DELETE FROM \"users\" WHERE rowid % 20 = 15",
+  "touched": [
+   "rows:users"
+  ],
+  "affected_qids": [
+   594,
+   595,
+   614,
+   618,
+   622,
+   623,
+   630,
+   639,
+   661,
+   671,
+   673,
+   674,
+   678,
+   681,
+   682,
+   684,
+   697,
+   705,
+   708,
+   716
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "codebase_community:19:delete:users.age",
+  "db_id": "codebase_community",
+  "before_qid": 614,
+  "kind": "delete",
+  "table": "users",
+  "column": "Age",
+  "sql": "DELETE FROM \"users\" WHERE rowid % 20 = 19",
+  "touched": [
+   "rows:users"
+  ],
+  "affected_qids": [
+   614,
+   618,
+   622,
+   623,
+   630,
+   639,
+   661,
+   671,
+   673,
+   674,
+   678,
+   681,
+   682,
+   684,
+   697,
+   705,
+   708,
+   716
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "codebase_community:23:rename:posts.posts_id",
+  "db_id": "codebase_community",
+  "before_qid": 623,
+  "kind": "rename",
+  "table": "posts",
+  "column": "posts_Id",
+  "sql": "ALTER TABLE \"posts\" RENAME COLUMN \"posts_Id\" TO \"posts_posts_Id\"",
+  "touched": [
+   "catalog",
+   "table:posts",
+   "col:posts.posts_id"
+  ],
+  "affected_qids": [
+   630,
+   655,
+   666,
+   678,
+   687,
+   702,
+   707,
+   710
+  ],
+  "gold_overrides": {
+   "630": "SELECT T3.Tags FROM users AS T1 INNER JOIN postHistory AS T2 ON T1.Id = T2.UserId INNER JOIN posts AS T3 ON T2.PostId = T3.\"posts_posts_Id\" WHERE T1.DisplayName = 'John Salvatier'",
+   "655": "SELECT T3.Title, T2.LinkTypeId FROM posts AS T1 INNER JOIN postLinks AS T2 ON T1.\"posts_posts_Id\" = T2.PostId INNER JOIN posts AS T3 ON T2.RelatedPostId = T3.\"posts_posts_Id\" WHERE T1.Title = 'What are principal component scores?'",
+   "666": "SELECT T2.\"posts_posts_Id\" FROM votes AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.\"posts_posts_Id\" WHERE T1.UserId = 1465 ORDER BY T2.FavoriteCount DESC LIMIT 1",
+   "678": "SELECT T2.\"posts_posts_Id\", T2.Title FROM users AS T1 INNER JOIN posts AS T2 ON T1.Id = T2.OwnerUserId WHERE T1.DisplayName = 'Harvey Motulsky' ORDER BY T2.ViewCount DESC LIMIT 1",
+   "687": "SELECT COUNT(T2.Id) FROM posts AS T1 INNER JOIN comments AS T2 ON T1.\"posts_posts_Id\" = T2.PostId GROUP BY T1.\"posts_posts_Id\" ORDER BY SUM(T1.Score) DESC LIMIT 1",
+   "702": "SELECT COUNT(\"posts_posts_Id\") FROM posts WHERE Score < 20",
+   "707": "SELECT Text FROM comments WHERE PostId IN (SELECT \"posts_posts_Id\" FROM posts WHERE ViewCount BETWEEN 100 AND 150) ORDER BY Score DESC LIMIT 1",
+   "710": "SELECT COUNT(T1.id) FROM comments AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.\"posts_posts_Id\" WHERE T2.CommentCount = 1 AND T2.Score = 0"
+  }
+ },
+ {
+  "id": "codebase_community:27:delete:posts.posts_posts_id",
+  "db_id": "codebase_community",
+  "before_qid": 642,
+  "kind": "delete",
+  "table": "posts",
+  "column": "posts_posts_Id",
+  "sql": "DELETE FROM \"posts\" WHERE rowid % 20 = 7",
+  "touched": [
+   "rows:posts"
+  ],
+  "affected_qids": [
+   644,
+   655,
+   664,
+   666,
+   678,
+   681,
+   682,
+   687,
+   702,
+   707,
+   710
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "codebase_community:31:delete:users.reputation",
+  "db_id": "codebase_community",
+  "before_qid": 655,
+  "kind": "delete",
+  "table": "users",
+  "column": "Reputation",
+  "sql": "DELETE FROM \"users\" WHERE rowid % 20 = 11",
+  "touched": [
+   "rows:users"
+  ],
+  "affected_qids": [
+   661,
+   671,
+   673,
+   674,
+   678,
+   681,
+   682,
+   684,
+   697,
+   705,
+   708,
+   716
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "codebase_community:35:rename:posts.posts_posts_id",
+  "db_id": "codebase_community",
+  "before_qid": 671,
+  "kind": "rename",
+  "table": "posts",
+  "column": "posts_posts_Id",
+  "sql": "ALTER TABLE \"posts\" RENAME COLUMN \"posts_posts_Id\" TO \"posts_posts_posts_Id\"",
+  "touched": [
+   "catalog",
+   "table:posts",
+   "col:posts.posts_posts_id"
+  ],
+  "affected_qids": [
+   678,
+   687,
+   702,
+   707,
+   710
+  ],
+  "gold_overrides": {
+   "678": "SELECT T2.\"posts_posts_posts_Id\", T2.Title FROM users AS T1 INNER JOIN posts AS T2 ON T1.Id = T2.OwnerUserId WHERE T1.DisplayName = 'Harvey Motulsky' ORDER BY T2.ViewCount DESC LIMIT 1",
+   "687": "SELECT COUNT(T2.Id) FROM posts AS T1 INNER JOIN comments AS T2 ON T1.\"posts_posts_posts_Id\" = T2.PostId GROUP BY T1.\"posts_posts_posts_Id\" ORDER BY SUM(T1.Score) DESC LIMIT 1",
+   "702": "SELECT COUNT(\"posts_posts_posts_Id\") FROM posts WHERE Score < 20",
+   "707": "SELECT Text FROM comments WHERE PostId IN (SELECT \"posts_posts_posts_Id\" FROM posts WHERE ViewCount BETWEEN 100 AND 150) ORDER BY Score DESC LIMIT 1",
+   "710": "SELECT COUNT(T1.id) FROM comments AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.\"posts_posts_posts_Id\" WHERE T2.CommentCount = 1 AND T2.Score = 0"
+  }
+ },
+ {
+  "id": "codebase_community:39:rename:posts.posts_posts_posts_id",
+  "db_id": "codebase_community",
+  "before_qid": 681,
+  "kind": "rename",
+  "table": "posts",
+  "column": "posts_posts_posts_Id",
+  "sql": "ALTER TABLE \"posts\" RENAME COLUMN \"posts_posts_posts_Id\" TO \"posts_posts_posts_posts_Id\"",
+  "touched": [
+   "catalog",
+   "table:posts",
+   "col:posts.posts_posts_posts_id"
+  ],
+  "affected_qids": [
+   687,
+   702,
+   707,
+   710
+  ],
+  "gold_overrides": {
+   "687": "SELECT COUNT(T2.Id) FROM posts AS T1 INNER JOIN comments AS T2 ON T1.\"posts_posts_posts_posts_Id\" = T2.PostId GROUP BY T1.\"posts_posts_posts_posts_Id\" ORDER BY SUM(T1.Score) DESC LIMIT 1",
+   "702": "SELECT COUNT(\"posts_posts_posts_posts_Id\") FROM posts WHERE Score < 20",
+   "707": "SELECT Text FROM comments WHERE PostId IN (SELECT \"posts_posts_posts_posts_Id\" FROM posts WHERE ViewCount BETWEEN 100 AND 150) ORDER BY Score DESC LIMIT 1",
+   "710": "SELECT COUNT(T1.id) FROM comments AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.\"posts_posts_posts_posts_Id\" WHERE T2.CommentCount = 1 AND T2.Score = 0"
+  }
+ },
+ {
+  "id": "codebase_community:43:delete:comments.text",
+  "db_id": "codebase_community",
+  "before_qid": 697,
+  "kind": "delete",
+  "table": "comments",
+  "column": "Text",
+  "sql": "DELETE FROM \"comments\" WHERE rowid % 20 = 3",
+  "touched": [
+   "rows:comments"
+  ],
+  "affected_qids": [
+   705,
+   707,
+   708,
+   710,
+   716
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "codebase_community:47:delete:comments.userid",
+  "db_id": "codebase_community",
+  "before_qid": 708,
+  "kind": "delete",
+  "table": "comments",
+  "column": "UserId",
+  "sql": "DELETE FROM \"comments\" WHERE rowid % 20 = 7",
+  "touched": [
+   "rows:comments"
+  ],
+  "affected_qids": [
+   708,
+   710,
+   716
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "debit_card_specializing:3:delete:gasstations.gasstationid",
+  "db_id": "debit_card_specializing",
+  "before_qid": 1491,
+  "kind": "delete",
+  "table": "gasstations",
+  "column": "GasStationID",
+  "sql": "DELETE FROM \"gasstations\" WHERE rowid % 20 = 3",
+  "touched": [
+   "rows:gasstations"
+  ],
+  "affected_qids": [
+   1491,
+   1501,
+   1506,
+   1507,
+   1508,
+   1510,
+   1511,
+   1526
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "debit_card_specializing:7:delete:transactions_1k.gasstationid",
+  "db_id": "debit_card_specializing",
+  "before_qid": 1506,
+  "kind": "delete",
+  "table": "transactions_1k",
+  "column": "GasStationID",
+  "sql": "DELETE FROM \"transactions_1k\" WHERE rowid % 20 = 7",
+  "touched": [
+   "rows:transactions_1k"
+  ],
+  "affected_qids": [
+   1506,
+   1507,
+   1508,
+   1510,
+   1511,
+   1516,
+   1526,
+   1531
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "debit_card_specializing:11:rename:transactions_1k.customerid",
+  "db_id": "debit_card_specializing",
+  "before_qid": 1511,
+  "kind": "rename",
+  "table": "transactions_1k",
+  "column": "CustomerID",
+  "sql": "ALTER TABLE \"transactions_1k\" RENAME COLUMN \"CustomerID\" TO \"transactions_1k_CustomerID\"",
+  "touched": [
+   "catalog",
+   "table:transactions_1k",
+   "col:transactions_1k.customerid"
+  ],
+  "affected_qids": [
+   1511,
+   1516,
+   1526,
+   1531
+  ],
+  "gold_overrides": {
+   "1511": "SELECT AVG(T1.Price) FROM transactions_1k AS T1 INNER JOIN gasstations AS T2 ON T1.GasStationID = T2.GasStationID INNER JOIN customers AS T3 ON T1.\"transactions_1k_CustomerID\" = T3.CustomerID WHERE T3.Currency = 'EUR'",
+   "1516": "SELECT COUNT(T1.TransactionID) FROM transactions_1k AS T1 INNER JOIN customers AS T2 ON T1.\"transactions_1k_CustomerID\" = T2.CustomerID WHERE T1.Date = '2012-08-26' AND T1.Time < '13:00:00' AND T2.Currency = 'CZK'",
+   "1526": "SELECT CAST(SUM(CASE WHEN SUBSTRING(Date, 1, 4) = '2012' THEN Consumption ELSE 0 END) - SUM(CASE WHEN SUBSTRING(Date, 1, 4) = '2013' THEN Consumption ELSE 0 END) AS DOUBLE) / NULLIF(NULLIF(SUM(CASE WHEN SUBSTRING(Date, 1, 4) = '2012' THEN Consumption ELSE 0 END), 0), 0) FROM yearmonth WHERE CustomerID = (SELECT T1.\"transactions_1k_CustomerID\" FROM transactions_1k AS T1 INNER JOIN gasstations AS T2 ON T1.GasStationID = T2.GasStationID WHERE T1.Date = '2012-08-25' AND T1.Price = 634.8)",
+   "1531": "SELECT T2.\"transactions_1k_CustomerID\", SUM(T2.Price / NULLIF(NULLIF(T2.Amount, 0), 0)), T1.Currency FROM customers AS T1 INNER JOIN transactions_1k AS T2 ON T1.CustomerID = T2.\"transactions_1k_CustomerID\" WHERE T2.\"transactions_1k_CustomerID\" = (SELECT CustomerID FROM yearmonth ORDER BY Consumption DESC LIMIT 1) GROUP BY T2.\"transactions_1k_CustomerID\", T1.Currency"
+  }
+ },
+ {
+  "id": "debit_card_specializing:15:delete:yearmonth.customerid",
+  "db_id": "debit_card_specializing",
+  "before_qid": 1531,
+  "kind": "delete",
+  "table": "yearmonth",
+  "column": "CustomerID",
+  "sql": "DELETE FROM \"yearmonth\" WHERE rowid % 20 = 15",
+  "touched": [
+   "rows:yearmonth"
+  ],
+  "affected_qids": [
+   1531
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "european_football_2:3:delete:player_attributes.player_api_id",
+  "db_id": "european_football_2",
+  "before_qid": 1029,
+  "kind": "delete",
+  "table": "Player_Attributes",
+  "column": "player_api_id",
+  "sql": "DELETE FROM \"Player_Attributes\" WHERE rowid % 20 = 3",
+  "touched": [
+   "rows:player_attributes"
+  ],
+  "affected_qids": [
+   1037,
+   1047,
+   1050,
+   1052,
+   1062,
+   1075,
+   1099,
+   1106,
+   1122,
+   1124,
+   1137,
+   1140,
+   1144
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "european_football_2:7:rename:player.player_api_id",
+  "db_id": "european_football_2",
+  "before_qid": 1038,
+  "kind": "rename",
+  "table": "Player",
+  "column": "player_api_id",
+  "sql": "ALTER TABLE \"Player\" RENAME COLUMN \"player_api_id\" TO \"Player_player_api_id\"",
+  "touched": [
+   "catalog",
+   "table:player",
+   "col:player.player_api_id"
+  ],
+  "affected_qids": [
+   1047,
+   1050,
+   1052,
+   1062,
+   1075,
+   1099,
+   1122,
+   1124,
+   1140,
+   1144
+  ],
+  "gold_overrides": {
+   "1047": "SELECT t2.heading_accuracy FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.\"Player_player_api_id\" = t2.player_api_id WHERE t1.player_name = 'Francois Affolter' AND SUBSTRING(t2.\"date\", 1, 10) = '2014-09-18'",
+   "1050": "SELECT t2.preferred_foot FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.\"Player_player_api_id\" = t2.player_api_id ORDER BY t1.birthday DESC LIMIT 1",
+   "1052": "SELECT COUNT(DISTINCT t1.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.\"Player_player_api_id\" = t2.player_api_id WHERE t1.weight < 130 AND t2.preferred_foot = 'left'",
+   "1062": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.\"Player_player_api_id\" = t2.player_api_id WHERE t2.overall_rating > 80 AND SUBSTRING(t2.\"date\", 1, 4) BETWEEN '2008' AND '2010'",
+   "1075": "SELECT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.\"Player_player_api_id\" = t2.player_api_id WHERE t2.potential = '61' ORDER BY t2.balance DESC LIMIT 1",
+   "1099": "SELECT DISTINCT t2.preferred_foot FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.\"Player_player_api_id\" = t2.player_api_id WHERE t1.player_name = 'Abdou Diallo'",
+   "1122": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.\"Player_player_api_id\" = t2.player_api_id WHERE t2.overall_rating = (SELECT MAX(overall_rating) FROM Player_Attributes)",
+   "1124": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.\"Player_player_api_id\" = t2.player_api_id WHERE t2.attacking_work_rate = 'high'",
+   "1140": "SELECT sprint_speed, agility, acceleration FROM Player_Attributes WHERE player_api_id IN (SELECT \"Player_player_api_id\" FROM Player WHERE player_name = 'Alexis Blin')",
+   "1144": "SELECT id, finishing, curve FROM Player_Attributes WHERE player_api_id = (SELECT \"Player_player_api_id\" FROM Player ORDER BY weight DESC LIMIT 1) LIMIT 1"
+  }
+ },
+ {
+  "id": "european_football_2:11:rename:player_attributes.player_api_id",
+  "db_id": "european_football_2",
+  "before_qid": 1049,
+  "kind": "rename",
+  "table": "Player_Attributes",
+  "column": "player_api_id",
+  "sql": "ALTER TABLE \"Player_Attributes\" RENAME COLUMN \"player_api_id\" TO \"Player_Attributes_player_api_id\"",
+  "touched": [
+   "catalog",
+   "table:player_attributes",
+   "col:player_attributes.player_api_id"
+  ],
+  "affected_qids": [
+   1050,
+   1052,
+   1062,
+   1075,
+   1099,
+   1122,
+   1124,
+   1140,
+   1144
+  ],
+  "gold_overrides": {
+   "1050": "SELECT t2.preferred_foot FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.\"Player_player_api_id\" = t2.\"Player_Attributes_player_api_id\" ORDER BY t1.birthday DESC LIMIT 1",
+   "1052": "SELECT COUNT(DISTINCT t1.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.\"Player_player_api_id\" = t2.\"Player_Attributes_player_api_id\" WHERE t1.weight < 130 AND t2.preferred_foot = 'left'",
+   "1062": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.\"Player_player_api_id\" = t2.\"Player_Attributes_player_api_id\" WHERE t2.overall_rating > 80 AND SUBSTRING(t2.\"date\", 1, 4) BETWEEN '2008' AND '2010'",
+   "1075": "SELECT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.\"Player_player_api_id\" = t2.\"Player_Attributes_player_api_id\" WHERE t2.potential = '61' ORDER BY t2.balance DESC LIMIT 1",
+   "1099": "SELECT DISTINCT t2.preferred_foot FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.\"Player_player_api_id\" = t2.\"Player_Attributes_player_api_id\" WHERE t1.player_name = 'Abdou Diallo'",
+   "1122": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.\"Player_player_api_id\" = t2.\"Player_Attributes_player_api_id\" WHERE t2.overall_rating = (SELECT MAX(overall_rating) FROM Player_Attributes)",
+   "1124": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.\"Player_player_api_id\" = t2.\"Player_Attributes_player_api_id\" WHERE t2.attacking_work_rate = 'high'",
+   "1140": "SELECT sprint_speed, agility, acceleration FROM Player_Attributes WHERE \"Player_Attributes_player_api_id\" IN (SELECT \"Player_player_api_id\" FROM Player WHERE player_name = 'Alexis Blin')",
+   "1144": "SELECT id, finishing, curve FROM Player_Attributes WHERE \"Player_Attributes_player_api_id\" = (SELECT \"Player_player_api_id\" FROM Player ORDER BY weight DESC LIMIT 1) LIMIT 1"
+  }
+ },
+ {
+  "id": "european_football_2:15:recode:league.name",
+  "db_id": "european_football_2",
+  "before_qid": 1062,
+  "kind": "recode",
+  "table": "League",
+  "column": "name",
+  "sql": "UPDATE \"League\" SET \"name\" = CASE WHEN \"name\" = 'Belgium Jupiler League' THEN 'BELGIUM JUPILER LEAGUE' WHEN \"name\" = 'England Premier League' THEN 'ENGLAND PREMIER LEAGUE' WHEN \"name\" = 'France Ligue 1' THEN 'FRANCE LIGUE 1' WHEN \"name\" = 'Germany 1. Bundesliga' THEN 'GERMANY 1. BUNDESLIGA' WHEN \"name\" = 'Italy Serie A' THEN 'ITALY SERIE A' WHEN \"name\" = 'Netherlands Eredivisie' THEN 'NETHERLANDS EREDIVISIE' WHEN \"name\" = 'Poland Ekstraklasa' THEN 'POLAND EKSTRAKLASA' WHEN \"name\" = 'Portugal Liga ZON Sagres' THEN 'PORTUGAL LIGA ZON SAGRES' WHEN \"name\" = 'Scotland Premier League' THEN 'SCOTLAND PREMIER LEAGUE' WHEN \"name\" = 'Spain LIGA BBVA' THEN 'SPAIN LIGA BBVA' WHEN \"name\" = 'Switzerland Super League' THEN 'SWITZERLAND SUPER LEAGUE' ELSE \"name\" END",
+  "touched": [
+   "col:league.name"
+  ],
+  "affected_qids": [
+   1070,
+   1092,
+   1145
+  ],
+  "gold_overrides": {
+   "1070": "SELECT t1.name FROM Country AS t1 INNER JOIN League AS t2 ON t1.id = t2.country_id WHERE t2.name = 'ITALY SERIE A'",
+   "1092": "SELECT t1.name FROM League AS t1 JOIN Match AS t2 ON t1.id = t2.league_id WHERE t2.season = '2008/2009' GROUP BY t1.name HAVING COUNT(t2.id) = (SELECT MAX(match_count) FROM (SELECT COUNT(t2.id) AS match_count FROM Match AS t2 WHERE t2.season = '2008/2009' GROUP BY t2.league_id))",
+   "1145": "SELECT t1.name FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id WHERE t2.season = '2015/2016' GROUP BY t1.name ORDER BY COUNT(t2.id) DESC LIMIT 4"
+  }
+ },
+ {
+  "id": "european_football_2:19:recode:team_attributes.chancecreationpassingclass",
+  "db_id": "european_football_2",
+  "before_qid": 1075,
+  "kind": "recode",
+  "table": "Team_Attributes",
+  "column": "chanceCreationPassingClass",
+  "sql": "UPDATE \"Team_Attributes\" SET \"chanceCreationPassingClass\" = CASE WHEN \"chanceCreationPassingClass\" = 'Normal' THEN 'NORMAL' WHEN \"chanceCreationPassingClass\" = 'Risky' THEN 'RISKY' WHEN \"chanceCreationPassingClass\" = 'Safe' THEN 'SAFE' ELSE \"chanceCreationPassingClass\" END",
+  "touched": [
+   "col:team_attributes.chancecreationpassingclass"
+  ],
+  "affected_qids": [
+   1098
+  ],
+  "gold_overrides": {
+   "1098": "SELECT t2.chanceCreationPassing, t2.chanceCreationPassingClass FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_long_name = 'Ajax' ORDER BY t2.chanceCreationPassing DESC LIMIT 1"
+  }
+ },
+ {
+  "id": "european_football_2:23:recode:player_attributes.preferred_foot",
+  "db_id": "european_football_2",
+  "before_qid": 1099,
+  "kind": "recode",
+  "table": "Player_Attributes",
+  "column": "preferred_foot",
+  "sql": "UPDATE \"Player_Attributes\" SET \"preferred_foot\" = CASE WHEN \"preferred_foot\" = 'right' THEN 'RIGHT' WHEN \"preferred_foot\" = 'left' THEN 'LEFT' ELSE \"preferred_foot\" END",
+  "touched": [
+   "col:player_attributes.preferred_foot"
+  ],
+  "affected_qids": [
+   1099
+  ],
+  "gold_overrides": {
+   "1099": "SELECT DISTINCT t2.preferred_foot FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.\"Player_player_api_id\" = t2.\"Player_Attributes_player_api_id\" WHERE t1.player_name = 'Abdou Diallo'"
+  }
+ },
+ {
+  "id": "european_football_2:27:delete:player.player_player_api_id",
+  "db_id": "european_football_2",
+  "before_qid": 1124,
+  "kind": "delete",
+  "table": "Player",
+  "column": "Player_player_api_id",
+  "sql": "DELETE FROM \"Player\" WHERE rowid % 20 = 7",
+  "touched": [
+   "rows:player"
+  ],
+  "affected_qids": [
+   1124,
+   1133,
+   1140,
+   1144
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "european_football_2:31:rename:player_attributes.curve",
+  "db_id": "european_football_2",
+  "before_qid": 1144,
+  "kind": "rename",
+  "table": "Player_Attributes",
+  "column": "curve",
+  "sql": "ALTER TABLE \"Player_Attributes\" RENAME COLUMN \"curve\" TO \"Player_Attributes_curve\"",
+  "touched": [
+   "catalog",
+   "table:player_attributes",
+   "col:player_attributes.curve"
+  ],
+  "affected_qids": [
+   1144
+  ],
+  "gold_overrides": {
+   "1144": "SELECT id, finishing, \"Player_Attributes_curve\" FROM Player_Attributes WHERE \"Player_Attributes_player_api_id\" = (SELECT \"Player_player_api_id\" FROM Player ORDER BY weight DESC LIMIT 1) LIMIT 1"
+  }
+ },
+ {
+  "id": "financial:3:delete:account.account_id",
+  "db_id": "financial",
+  "before_qid": 96,
+  "kind": "delete",
+  "table": "account",
+  "column": "account_id",
+  "sql": "DELETE FROM \"account\" WHERE rowid % 20 = 3",
+  "touched": [
+   "rows:account"
+  ],
+  "affected_qids": [
+   96,
+   98,
+   102,
+   108,
+   119,
+   121,
+   124,
+   125,
+   132,
+   134,
+   140,
+   141,
+   148,
+   156,
+   165,
+   175,
+   180,
+   182
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "financial:7:rename:loan.account_id",
+  "db_id": "financial",
+  "before_qid": 108,
+  "kind": "rename",
+  "table": "loan",
+  "column": "account_id",
+  "sql": "ALTER TABLE \"loan\" RENAME COLUMN \"account_id\" TO \"loan_account_id\"",
+  "touched": [
+   "catalog",
+   "table:loan",
+   "col:loan.account_id"
+  ],
+  "affected_qids": [
+   108,
+   118,
+   124,
+   125,
+   132,
+   156
+  ],
+  "gold_overrides": {
+   "108": "SELECT T3.amount FROM loan AS T1 INNER JOIN account AS T2 ON T1.\"loan_account_id\" = T2.account_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id ORDER BY T1.amount DESC, T3.date ASC NULLS FIRST LIMIT 1",
+   "118": "SELECT CAST(SUM(status = 'C') AS DOUBLE) * 100 / NULLIF(NULLIF(COUNT(\"loan_account_id\"), 0), 0) FROM loan WHERE amount < 100000",
+   "124": "SELECT T3.loan_id, T2.A2, T2.A11 FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN loan AS T3 ON T1.account_id = T3.\"loan_account_id\" WHERE T3.duration = 60",
+   "125": "SELECT CAST((T3.A13 - T3.A12) AS DOUBLE) * 100 / NULLIF(NULLIF(T3.A12, 0), 0) FROM loan AS T1 INNER JOIN account AS T2 ON T1.\"loan_account_id\" = T2.account_id INNER JOIN district AS T3 ON T2.district_id = T3.district_id WHERE T1.status = 'D'",
+   "132": "SELECT AVG(T4.amount) FROM client AS T1 INNER JOIN disp AS T2 ON T1.client_id = T2.client_id INNER JOIN account AS T3 ON T2.account_id = T3.account_id INNER JOIN loan AS T4 ON T3.account_id = T4.\"loan_account_id\" WHERE T1.gender = 'M'",
+   "156": "SELECT T1.client_id FROM disp AS T1 INNER JOIN account AS T3 ON T1.account_id = T3.account_id INNER JOIN loan AS T2 ON T3.account_id = T2.\"loan_account_id\" WHERE T1.type = 'OWNER' ORDER BY T2.amount DESC LIMIT 1"
+  }
+ },
+ {
+  "id": "financial:11:delete:district.district_id",
+  "db_id": "financial",
+  "before_qid": 118,
+  "kind": "delete",
+  "table": "district",
+  "column": "district_id",
+  "sql": "DELETE FROM \"district\" WHERE rowid % 20 = 11",
+  "touched": [
+   "rows:district"
+  ],
+  "affected_qids": [
+   119,
+   121,
+   124,
+   125,
+   134,
+   140,
+   141,
+   148,
+   162,
+   165,
+   180,
+   190
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "financial:15:recode:disp.type",
+  "db_id": "financial",
+  "before_qid": 125,
+  "kind": "recode",
+  "table": "disp",
+  "column": "type",
+  "sql": "UPDATE \"disp\" SET \"type\" = CASE WHEN \"type\" = 'OWNER' THEN 'owner' WHEN \"type\" = 'DISPONENT' THEN 'disponent' ELSE \"type\" END",
+  "touched": [
+   "col:disp.type"
+  ],
+  "affected_qids": [
+   148,
+   156,
+   175
+  ],
+  "gold_overrides": {
+   "148": "SELECT T2.account_id FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN disp AS T3 ON T2.account_id = T3.account_id WHERE T3.type = 'owner' AND T1.A2 = 'Tabor'",
+   "156": "SELECT T1.client_id FROM disp AS T1 INNER JOIN account AS T3 ON T1.account_id = T3.account_id INNER JOIN loan AS T2 ON T3.account_id = T2.\"loan_account_id\" WHERE T1.type = 'owner' ORDER BY T2.amount DESC LIMIT 1",
+   "175": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T2.type = 'owner' AND T1.frequency = 'POPLATEK PO OBRATU'"
+  }
+ },
+ {
+  "id": "financial:19:recode:account.frequency",
+  "db_id": "financial",
+  "before_qid": 141,
+  "kind": "recode",
+  "table": "account",
+  "column": "frequency",
+  "sql": "UPDATE \"account\" SET \"frequency\" = CASE WHEN \"frequency\" = 'POPLATEK MESICNE' THEN 'poplatek mesicne' WHEN \"frequency\" = 'POPLATEK TYDNE' THEN 'poplatek tydne' WHEN \"frequency\" = 'POPLATEK PO OBRATU' THEN 'poplatek po obratu' ELSE \"frequency\" END",
+  "touched": [
+   "col:account.frequency"
+  ],
+  "affected_qids": [
+   175
+  ],
+  "gold_overrides": {
+   "175": "SELECT COUNT(T1.account_id) FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T2.type = 'owner' AND T1.frequency = 'poplatek po obratu'"
+  }
+ },
+ {
+  "id": "financial:23:delete:client.client_id",
+  "db_id": "financial",
+  "before_qid": 162,
+  "kind": "delete",
+  "table": "client",
+  "column": "client_id",
+  "sql": "DELETE FROM \"client\" WHERE rowid % 20 = 3",
+  "touched": [
+   "rows:client"
+  ],
+  "affected_qids": [
+   162,
+   180,
+   182,
+   190
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "financial:27:delete:client.birth_date",
+  "db_id": "financial",
+  "before_qid": 182,
+  "kind": "delete",
+  "table": "client",
+  "column": "birth_date",
+  "sql": "DELETE FROM \"client\" WHERE rowid % 20 = 7",
+  "touched": [
+   "rows:client"
+  ],
+  "affected_qids": [
+   182,
+   190
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "formula_1:3:recode:circuits.country",
+  "db_id": "formula_1",
+  "before_qid": 859,
+  "kind": "recode",
+  "table": "circuits",
+  "column": "country",
+  "sql": "UPDATE \"circuits\" SET \"country\" = CASE WHEN \"country\" = 'Malaysia' THEN 'MALAYSIA' WHEN \"country\" = 'Bahrain' THEN 'BAHRAIN' WHEN \"country\" = 'Spain' THEN 'SPAIN' WHEN \"country\" = 'Turkey' THEN 'TURKEY' WHEN \"country\" = 'Monaco' THEN 'MONACO' WHEN \"country\" = 'Canada' THEN 'CANADA' WHEN \"country\" = 'France' THEN 'FRANCE' WHEN \"country\" = 'UK' THEN 'uk' WHEN \"country\" = 'Germany' THEN 'GERMANY' WHEN \"country\" = 'Hungary' THEN 'HUNGARY' WHEN \"country\" = 'Belgium' THEN 'BELGIUM' WHEN \"country\" = 'Italy' THEN 'ITALY' WHEN \"country\" = 'Singapore' THEN 'SINGAPORE' WHEN \"country\" = 'Japan' THEN 'JAPAN' WHEN \"country\" = 'China' THEN 'CHINA' WHEN \"country\" = 'Brazil' THEN 'BRAZIL' WHEN \"country\" = 'USA' THEN 'usa' WHEN \"country\" = 'Austria' THEN 'AUSTRIA' WHEN \"country\" = 'UAE' THEN 'uae' WHEN \"country\" = 'Argentina' THEN 'ARGENTINA' WHEN \"country\" = 'Portugal' THEN 'PORTUGAL' WHEN \"country\" = 'Australia' THEN 'AUSTRALIA' WHEN \"country\" = 'South Africa' THEN 'SOUTH AFRICA' WHEN \"country\" = 'Mexico' THEN 'MEXICO' WHEN \"country\" = 'Korea' THEN 'KOREA' WHEN \"country\" = 'Netherlands' THEN 'NETHERLANDS' WHEN \"country\" = 'Sweden' THEN 'SWEDEN' WHEN \"country\" = 'Morocco' THEN 'MOROCCO' WHEN \"country\" = 'Switzerland' THEN 'SWITZERLAND' WHEN \"country\" = 'India' THEN 'INDIA' WHEN \"country\" = 'Russia' THEN 'RUSSIA' WHEN \"country\" = 'Azerbaijan' THEN 'AZERBAIJAN' ELSE \"country\" END",
+  "touched": [
+   "col:circuits.country"
+  ],
+  "affected_qids": [
+   900,
+   913
+  ],
+  "gold_overrides": {
+   "900": "SELECT T1.name, T1.location, T2.name FROM circuits AS T1 INNER JOIN races AS T2 ON T2.circuitID = T1.circuitId WHERE T1.country = 'usa' AND T2.year = 2006",
+   "913": "SELECT country FROM circuits ORDER BY alt DESC LIMIT 1"
+  }
+ },
+ {
+  "id": "formula_1:7:delete:races.raceid",
+  "db_id": "formula_1",
+  "before_qid": 881,
+  "kind": "delete",
+  "table": "races",
+  "column": "raceId",
+  "sql": "DELETE FROM \"races\" WHERE rowid % 20 = 7",
+  "touched": [
+   "rows:races"
+  ],
+  "affected_qids": [
+   881,
+   887,
+   889,
+   893,
+   894,
+   895,
+   900,
+   904,
+   905,
+   906,
+   920,
+   930,
+   934,
+   937,
+   954,
+   955,
+   959,
+   961,
+   965,
+   975,
+   985,
+   989,
+   1001,
+   1017
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "formula_1:11:delete:races.year",
+  "db_id": "formula_1",
+  "before_qid": 894,
+  "kind": "delete",
+  "table": "races",
+  "column": "year",
+  "sql": "DELETE FROM \"races\" WHERE rowid % 20 = 11",
+  "touched": [
+   "rows:races"
+  ],
+  "affected_qids": [
+   894,
+   895,
+   900,
+   904,
+   905,
+   906,
+   920,
+   930,
+   934,
+   937,
+   954,
+   955,
+   959,
+   961,
+   965,
+   975,
+   985,
+   989,
+   1001,
+   1017
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "formula_1:15:delete:drivers.driverid",
+  "db_id": "formula_1",
+  "before_qid": 905,
+  "kind": "delete",
+  "table": "drivers",
+  "column": "driverId",
+  "sql": "DELETE FROM \"drivers\" WHERE rowid % 20 = 15",
+  "touched": [
+   "rows:drivers"
+  ],
+  "affected_qids": [
+   905,
+   906,
+   917,
+   926,
+   930,
+   934,
+   947,
+   954,
+   968,
+   969,
+   970,
+   1001,
+   1007
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "formula_1:19:recode:constructors.nationality",
+  "db_id": "formula_1",
+  "before_qid": 917,
+  "kind": "recode",
+  "table": "constructors",
+  "column": "nationality",
+  "sql": "UPDATE \"constructors\" SET \"nationality\" = CASE WHEN \"nationality\" = 'British' THEN 'BRITISH' WHEN \"nationality\" = 'German' THEN 'GERMAN' WHEN \"nationality\" = 'French' THEN 'FRENCH' WHEN \"nationality\" = 'Italian' THEN 'ITALIAN' WHEN \"nationality\" = 'Japanese' THEN 'JAPANESE' WHEN \"nationality\" = 'Austrian' THEN 'AUSTRIAN' WHEN \"nationality\" = 'Indian' THEN 'INDIAN' WHEN \"nationality\" = 'Dutch' THEN 'DUTCH' WHEN \"nationality\" = 'Russian' THEN 'RUSSIAN' WHEN \"nationality\" = 'Swiss' THEN 'SWISS' WHEN \"nationality\" = 'Irish' THEN 'IRISH' WHEN \"nationality\" = 'Hong Kong' THEN 'HONG KONG' WHEN \"nationality\" = 'Brazilian' THEN 'BRAZILIAN' WHEN \"nationality\" = 'Canadian' THEN 'CANADIAN' WHEN \"nationality\" = 'Mexican' THEN 'MEXICAN' WHEN \"nationality\" = 'American' THEN 'AMERICAN' WHEN \"nationality\" = 'Australian' THEN 'AUSTRALIAN' WHEN \"nationality\" = 'New Zealand' THEN 'NEW ZEALAND' WHEN \"nationality\" = 'South African' THEN 'SOUTH AFRICAN' WHEN \"nationality\" = 'Rhodesian' THEN 'RHODESIAN' WHEN \"nationality\" = 'Belgium' THEN 'BELGIUM' WHEN \"nationality\" = 'East German' THEN 'EAST GERMAN' WHEN \"nationality\" = 'Spanish' THEN 'SPANISH' WHEN \"nationality\" = 'Malaysian' THEN 'MALAYSIAN' ELSE \"nationality\" END",
+  "touched": [
+   "col:constructors.nationality"
+  ],
+  "affected_qids": [
+   953
+  ],
+  "gold_overrides": {
+   "953": "SELECT COUNT(DISTINCT T2.constructorId) FROM results AS T1 INNER JOIN constructors AS T2 ON T1.constructorId = T2.constructorId WHERE T1.laps > 50 AND T2.nationality = 'FRENCH'"
+  }
+ },
+ {
+  "id": "formula_1:23:rename:results.raceid",
+  "db_id": "formula_1",
+  "before_qid": 934,
+  "kind": "rename",
+  "table": "results",
+  "column": "raceId",
+  "sql": "ALTER TABLE \"results\" RENAME COLUMN \"raceId\" TO \"results_raceId\"",
+  "touched": [
+   "catalog",
+   "table:results",
+   "col:results.raceid"
+  ],
+  "affected_qids": [
+   934,
+   937,
+   954,
+   955,
+   959,
+   961,
+   977,
+   989
+  ],
+  "gold_overrides": {
+   "934": "SELECT T3.forename, T3.surname FROM races AS T1 INNER JOIN results AS T2 ON T2.\"results_raceId\" = T1.raceId INNER JOIN drivers AS T3 ON T3.driverId = T2.driverId WHERE T2.grid = 4 AND T1.name = 'Australian Grand Prix' AND T1.year = 1989",
+   "937": "SELECT T1.time FROM results AS T1 INNER JOIN races AS T2 ON T1.\"results_raceId\" = T2.raceId WHERE T1.rank = 2 AND T2.name = 'Chinese Grand Prix' AND T2.year = 2008",
+   "954": "SELECT CAST(SUM(CASE WHEN NOT T1.time IS NULL THEN 1 ELSE 0 END) AS DOUBLE) * 100 / NULLIF(NULLIF(COUNT(T1.\"results_raceId\"), 0), 0) FROM results AS T1 INNER JOIN races AS T2 ON T1.\"results_raceId\" = T2.raceId INNER JOIN drivers AS T3 ON T1.driverId = T3.driverId WHERE T3.nationality = 'Japanese' AND T2.year BETWEEN 2007 AND 2009",
+   "955": "WITH time_in_seconds AS (SELECT T2.year, T2.raceId, T1.positionOrder, CASE WHEN T1.positionOrder = 1 THEN (CAST(SUBSTRING(T1.time, 1, 1) AS DOUBLE) * 3600) + (CAST(SUBSTRING(T1.time, 3, 2) AS DOUBLE) * 60) + CAST(SUBSTRING(T1.time, 6, 2) AS DOUBLE) + CAST(SUBSTRING(T1.time, 9) AS DOUBLE) / NULLIF(NULLIF(1000, 0), 0) ELSE 0 END AS time_seconds FROM results AS T1 INNER JOIN races AS T2 ON T1.\"results_raceId\" = T2.raceId WHERE NOT T1.time IS NULL), champion_time AS (SELECT year, raceId, time_seconds FROM time_in_seconds WHERE positionOrder = 1) SELECT year, AVG(time_seconds) FROM champion_time WHERE year < 1975 GROUP BY year HAVING NOT AVG(time_seconds) IS NULL",
+   "959": "SELECT T1.fastestLap FROM results AS T1 INNER JOIN races AS T2 ON T1.\"results_raceId\" = T2.raceId WHERE T2.year = 2009 AND T1.time LIKE '_:%:__.___'",
+   "961": "SELECT T1.name, T1.year FROM races AS T1 INNER JOIN results AS T2 ON T1.raceId = T2.\"results_raceId\" WHERE NOT T2.milliseconds IS NULL ORDER BY T2.milliseconds NULLS FIRST LIMIT 1",
+   "977": "SELECT SUM(CASE WHEN NOT time IS NULL THEN 1 ELSE 0 END) FROM results WHERE statusId = 2 AND \"results_raceId\" < 100 AND \"results_raceId\" > 50",
+   "989": "SELECT T1.time FROM results AS T1 INNER JOIN races AS T2 ON T1.\"results_raceId\" = T2.raceId WHERE T2.name = 'Canadian Grand Prix' AND T2.year = 2008 AND T1.time LIKE '_:%:__.___'"
+  }
+ },
+ {
+  "id": "formula_1:27:rename:results.results_raceid",
+  "db_id": "formula_1",
+  "before_qid": 950,
+  "kind": "rename",
+  "table": "results",
+  "column": "results_raceId",
+  "sql": "ALTER TABLE \"results\" RENAME COLUMN \"results_raceId\" TO \"results_results_raceId\"",
+  "touched": [
+   "catalog",
+   "table:results",
+   "col:results.results_raceid"
+  ],
+  "affected_qids": [
+   954,
+   955,
+   959,
+   961,
+   977,
+   989
+  ],
+  "gold_overrides": {
+   "954": "SELECT CAST(SUM(CASE WHEN NOT T1.time IS NULL THEN 1 ELSE 0 END) AS DOUBLE) * 100 / NULLIF(NULLIF(NULLIF(COUNT(T1.\"results_results_raceId\"), 0), 0), 0) FROM results AS T1 INNER JOIN races AS T2 ON T1.\"results_results_raceId\" = T2.raceId INNER JOIN drivers AS T3 ON T1.driverId = T3.driverId WHERE T3.nationality = 'Japanese' AND T2.year BETWEEN 2007 AND 2009",
+   "955": "WITH time_in_seconds AS (SELECT T2.year, T2.raceId, T1.positionOrder, CASE WHEN T1.positionOrder = 1 THEN (CAST(SUBSTRING(T1.time, 1, 1) AS DOUBLE) * 3600) + (CAST(SUBSTRING(T1.time, 3, 2) AS DOUBLE) * 60) + CAST(SUBSTRING(T1.time, 6, 2) AS DOUBLE) + CAST(SUBSTRING(T1.time, 9) AS DOUBLE) / NULLIF(NULLIF(NULLIF(1000, 0), 0), 0) ELSE 0 END AS time_seconds FROM results AS T1 INNER JOIN races AS T2 ON T1.\"results_results_raceId\" = T2.raceId WHERE NOT T1.time IS NULL), champion_time AS (SELECT year, raceId, time_seconds FROM time_in_seconds WHERE positionOrder = 1) SELECT year, AVG(time_seconds) FROM champion_time WHERE year < 1975 GROUP BY year HAVING NOT AVG(time_seconds) IS NULL",
+   "959": "SELECT T1.fastestLap FROM results AS T1 INNER JOIN races AS T2 ON T1.\"results_results_raceId\" = T2.raceId WHERE T2.year = 2009 AND T1.time LIKE '_:%:__.___'",
+   "961": "SELECT T1.name, T1.year FROM races AS T1 INNER JOIN results AS T2 ON T1.raceId = T2.\"results_results_raceId\" WHERE NOT T2.milliseconds IS NULL ORDER BY T2.milliseconds NULLS FIRST LIMIT 1",
+   "977": "SELECT SUM(CASE WHEN NOT time IS NULL THEN 1 ELSE 0 END) FROM results WHERE statusId = 2 AND \"results_results_raceId\" < 100 AND \"results_results_raceId\" > 50",
+   "989": "SELECT T1.time FROM results AS T1 INNER JOIN races AS T2 ON T1.\"results_results_raceId\" = T2.raceId WHERE T2.name = 'Canadian Grand Prix' AND T2.year = 2008 AND T1.time LIKE '_:%:__.___'"
+  }
+ },
+ {
+  "id": "formula_1:31:delete:results.results_results_raceid",
+  "db_id": "formula_1",
+  "before_qid": 959,
+  "kind": "delete",
+  "table": "results",
+  "column": "results_results_raceId",
+  "sql": "DELETE FROM \"results\" WHERE rowid % 20 = 11",
+  "touched": [
+   "rows:results"
+  ],
+  "affected_qids": [
+   959,
+   961,
+   977,
+   989
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "formula_1:35:delete:laptimes.time",
+  "db_id": "formula_1",
+  "before_qid": 969,
+  "kind": "delete",
+  "table": "lapTimes",
+  "column": "time",
+  "sql": "DELETE FROM \"lapTimes\" WHERE rowid % 20 = 15",
+  "touched": [
+   "rows:laptimes"
+  ],
+  "affected_qids": [
+   975,
+   976,
+   985,
+   1017
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "formula_1:39:delete:circuits.circuitid",
+  "db_id": "formula_1",
+  "before_qid": 977,
+  "kind": "delete",
+  "table": "circuits",
+  "column": "circuitId",
+  "sql": "DELETE FROM \"circuits\" WHERE rowid % 20 = 19",
+  "touched": [
+   "rows:circuits"
+  ],
+  "affected_qids": [
+   1001,
+   1017
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "formula_1:43:delete:pitstops.duration",
+  "db_id": "formula_1",
+  "before_qid": 1007,
+  "kind": "delete",
+  "table": "pitStops",
+  "column": "duration",
+  "sql": "DELETE FROM \"pitStops\" WHERE rowid % 20 = 3",
+  "touched": [
+   "rows:pitstops"
+  ],
+  "affected_qids": [
+   1007
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "student_club:3:rename:member.last_name",
+  "db_id": "student_club",
+  "before_qid": 1325,
+  "kind": "rename",
+  "table": "member",
+  "column": "last_name",
+  "sql": "ALTER TABLE \"member\" RENAME COLUMN \"last_name\" TO \"member_last_name\"",
+  "touched": [
+   "catalog",
+   "table:member",
+   "col:member.last_name"
+  ],
+  "affected_qids": [
+   1329,
+   1346,
+   1347,
+   1375,
+   1382,
+   1387,
+   1393,
+   1414,
+   1426,
+   1445,
+   1456,
+   1461,
+   1466,
+   1468
+  ],
+  "gold_overrides": {
+   "1329": "SELECT T2.county FROM member AS T1 INNER JOIN zip_code AS T2 ON T1.zip = T2.zip_code WHERE T1.first_name = 'Sherri' AND T1.\"member_last_name\" = 'Ramsey'",
+   "1346": "SELECT phone FROM member WHERE first_name = 'Carlo' AND \"member_last_name\" = 'Jacobs'",
+   "1347": "SELECT T2.county FROM member AS T1 INNER JOIN zip_code AS T2 ON T1.zip = T2.zip_code WHERE T1.first_name = 'Adela' AND T1.\"member_last_name\" = 'O''Gallagher'",
+   "1375": "SELECT T1.first_name, T1.\"member_last_name\" FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T2.department = 'School of Applied Sciences, Technology and Education'",
+   "1382": "SELECT T2.first_name, T2.\"member_last_name\" FROM major AS T1 INNER JOIN member AS T2 ON T1.major_id = T2.link_to_major INNER JOIN attendance AS T3 ON T2.member_id = T3.link_to_member INNER JOIN event AS T4 ON T3.link_to_event = T4.event_id WHERE T4.event_name = 'Community Theater' AND T1.major_name = 'Interior Design'",
+   "1387": "SELECT T4.first_name, T4.\"member_last_name\" FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event INNER JOIN expense AS T3 ON T2.budget_id = T3.link_to_budget INNER JOIN member AS T4 ON T3.link_to_member = T4.member_id WHERE T1.event_name = 'Yearly Kickoff'",
+   "1393": "SELECT first_name, \"member_last_name\", email FROM member WHERE position = 'Secretary'",
+   "1414": "SELECT T1.major_name FROM major AS T1 INNER JOIN member AS T2 ON T1.major_id = T2.link_to_major WHERE T2.first_name = 'Phillip' AND T2.\"member_last_name\" = 'Cullen'",
+   "1426": "SELECT T2.\"member_last_name\", T1.department, T1.college FROM major AS T1 INNER JOIN member AS T2 ON T1.major_id = T2.link_to_major WHERE T2.position = 'Member' AND T1.major_name = 'Environmental Engineering'",
+   "1445": "SELECT first_name, \"member_last_name\" FROM member WHERE t_shirt_size = 'X-Large'",
+   "1456": "SELECT T3.first_name, T3.\"member_last_name\" FROM expense AS T1 INNER JOIN budget AS T2 ON T1.link_to_budget = T2.budget_id INNER JOIN member AS T3 ON T1.link_to_member = T3.member_id ORDER BY T2.spent DESC LIMIT 5",
+   "1461": "SELECT T1.\"member_last_name\", T1.phone FROM member AS T1 INNER JOIN major AS T2 ON T2.major_id = T1.link_to_major WHERE T2.major_name = 'Elementary Education'",
+   "1466": "SELECT T1.first_name, T1.\"member_last_name\", college FROM member AS T1 INNER JOIN major AS T2 ON T2.major_id = T1.link_to_major WHERE T1.position = 'Secretary'",
+   "1468": "SELECT T2.city FROM member AS T1 INNER JOIN zip_code AS T2 ON T2.zip_code = T1.zip WHERE T1.first_name = 'Garrett' AND T1.\"member_last_name\" = 'Gerke'"
+  }
+ },
+ {
+  "id": "student_club:7:rename:member.member_last_name",
+  "db_id": "student_club",
+  "before_qid": 1346,
+  "kind": "rename",
+  "table": "member",
+  "column": "member_last_name",
+  "sql": "ALTER TABLE \"member\" RENAME COLUMN \"member_last_name\" TO \"member_member_last_name\"",
+  "touched": [
+   "catalog",
+   "table:member",
+   "col:member.member_last_name"
+  ],
+  "affected_qids": [
+   1346,
+   1347,
+   1375,
+   1382,
+   1387,
+   1393,
+   1414,
+   1426,
+   1445,
+   1456,
+   1461,
+   1466,
+   1468
+  ],
+  "gold_overrides": {
+   "1346": "SELECT phone FROM member WHERE first_name = 'Carlo' AND \"member_member_last_name\" = 'Jacobs'",
+   "1347": "SELECT T2.county FROM member AS T1 INNER JOIN zip_code AS T2 ON T1.zip = T2.zip_code WHERE T1.first_name = 'Adela' AND T1.\"member_member_last_name\" = 'O''Gallagher'",
+   "1375": "SELECT T1.first_name, T1.\"member_member_last_name\" FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T2.department = 'School of Applied Sciences, Technology and Education'",
+   "1382": "SELECT T2.first_name, T2.\"member_member_last_name\" FROM major AS T1 INNER JOIN member AS T2 ON T1.major_id = T2.link_to_major INNER JOIN attendance AS T3 ON T2.member_id = T3.link_to_member INNER JOIN event AS T4 ON T3.link_to_event = T4.event_id WHERE T4.event_name = 'Community Theater' AND T1.major_name = 'Interior Design'",
+   "1387": "SELECT T4.first_name, T4.\"member_member_last_name\" FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event INNER JOIN expense AS T3 ON T2.budget_id = T3.link_to_budget INNER JOIN member AS T4 ON T3.link_to_member = T4.member_id WHERE T1.event_name = 'Yearly Kickoff'",
+   "1393": "SELECT first_name, \"member_member_last_name\", email FROM member WHERE position = 'Secretary'",
+   "1414": "SELECT T1.major_name FROM major AS T1 INNER JOIN member AS T2 ON T1.major_id = T2.link_to_major WHERE T2.first_name = 'Phillip' AND T2.\"member_member_last_name\" = 'Cullen'",
+   "1426": "SELECT T2.\"member_member_last_name\", T1.department, T1.college FROM major AS T1 INNER JOIN member AS T2 ON T1.major_id = T2.link_to_major WHERE T2.position = 'Member' AND T1.major_name = 'Environmental Engineering'",
+   "1445": "SELECT first_name, \"member_member_last_name\" FROM member WHERE t_shirt_size = 'X-Large'",
+   "1456": "SELECT T3.first_name, T3.\"member_member_last_name\" FROM expense AS T1 INNER JOIN budget AS T2 ON T1.link_to_budget = T2.budget_id INNER JOIN member AS T3 ON T1.link_to_member = T3.member_id ORDER BY T2.spent DESC LIMIT 5",
+   "1461": "SELECT T1.\"member_member_last_name\", T1.phone FROM member AS T1 INNER JOIN major AS T2 ON T2.major_id = T1.link_to_major WHERE T2.major_name = 'Elementary Education'",
+   "1466": "SELECT T1.first_name, T1.\"member_member_last_name\", college FROM member AS T1 INNER JOIN major AS T2 ON T2.major_id = T1.link_to_major WHERE T1.position = 'Secretary'",
+   "1468": "SELECT T2.city FROM member AS T1 INNER JOIN zip_code AS T2 ON T2.zip_code = T1.zip WHERE T1.first_name = 'Garrett' AND T1.\"member_member_last_name\" = 'Gerke'"
+  }
+ },
+ {
+  "id": "student_club:11:recode:member.member_member_last_name",
+  "db_id": "student_club",
+  "before_qid": 1371,
+  "kind": "recode",
+  "table": "member",
+  "column": "member_member_last_name",
+  "sql": "UPDATE \"member\" SET \"member_member_last_name\" = CASE WHEN \"member_member_last_name\" = 'Sanders' THEN 'SANDERS' WHEN \"member_member_last_name\" = 'Gilmour' THEN 'GILMOUR' WHEN \"member_member_last_name\" = 'Guidi' THEN 'GUIDI' WHEN \"member_member_last_name\" = 'Woodard' THEN 'WOODARD' WHEN \"member_member_last_name\" = 'Hilton' THEN 'HILTON' WHEN \"member_member_last_name\" = 'Harrison' THEN 'HARRISON' WHEN \"member_member_last_name\" = 'Nielson' THEN 'NIELSON' WHEN \"member_member_last_name\" = 'Jacobs' THEN 'JACOBS' WHEN \"member_member_last_name\" = 'Cullen' THEN 'CULLEN' WHEN \"member_member_last_name\" = 'Snay' THEN 'SNAY' WHEN \"member_member_last_name\" = 'Deleon' THEN 'DELEON' WHEN \"member_member_last_name\" = 'Mason' THEN 'MASON' WHEN \"member_member_last_name\" = 'Smith' THEN 'SMITH' WHEN \"member_member_last_name\" = 'Mckee' THEN 'MCKEE' WHEN \"member_member_last_name\" = 'Balentine' THEN 'BALENTINE' WHEN \"member_member_last_name\" = 'O''Reilly' THEN 'O''REILLY' WHEN \"member_member_last_name\" = 'Jaquith' THEN 'JAQUITH' WHEN \"member_member_last_name\" = 'Ing' THEN 'ING' WHEN \"member_member_last_name\" = 'Firth' THEN 'FIRTH' WHEN \"member_member_last_name\" = 'Nash' THEN 'NASH' WHEN \"member_member_last_name\" = 'Hewitt' THEN 'HEWITT' WHEN \"member_member_last_name\" = 'Mclean' THEN 'MCLEAN' WHEN \"member_member_last_name\" = 'Thomason' THEN 'THOMASON' WHEN \"member_member_last_name\" = 'Ratcliffe' THEN 'RATCLIFFE' WHEN \"member_member_last_name\" = 'O''Gallagher' THEN 'O''GALLAGHER' WHEN \"member_member_last_name\" = 'Gerke' THEN 'GERKE' WHEN \"member_member_last_name\" = 'Mccray' THEN 'MCCRAY' WHEN \"member_member_last_name\" = 'Dunlop' THEN 'DUNLOP' WHEN \"member_member_last_name\" = 'Allen' THEN 'ALLEN' WHEN \"member_member_last_name\" = 'Nicholson' THEN 'NICHOLSON' WHEN \"member_member_last_name\" = 'Warren' THEN 'WARREN' WHEN \"member_member_last_name\" = 'Pierce' THEN 'PIERCE' WHEN \"member_member_last_name\" = 'Ramsey' THEN 'RAMSEY' ELSE \"member_member_last_name\" END",
+  "touched": [
+   "col:member.member_member_last_name"
+  ],
+  "affected_qids": [
+   1375,
+   1382,
+   1387,
+   1393,
+   1414,
+   1426,
+   1445,
+   1456,
+   1461,
+   1466,
+   1468
+  ],
+  "gold_overrides": {
+   "1375": "SELECT T1.first_name, T1.\"member_member_last_name\" FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T2.department = 'School of Applied Sciences, Technology and Education'",
+   "1382": "SELECT T2.first_name, T2.\"member_member_last_name\" FROM major AS T1 INNER JOIN member AS T2 ON T1.major_id = T2.link_to_major INNER JOIN attendance AS T3 ON T2.member_id = T3.link_to_member INNER JOIN event AS T4 ON T3.link_to_event = T4.event_id WHERE T4.event_name = 'Community Theater' AND T1.major_name = 'Interior Design'",
+   "1387": "SELECT T4.first_name, T4.\"member_member_last_name\" FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event INNER JOIN expense AS T3 ON T2.budget_id = T3.link_to_budget INNER JOIN member AS T4 ON T3.link_to_member = T4.member_id WHERE T1.event_name = 'Yearly Kickoff'",
+   "1393": "SELECT first_name, \"member_member_last_name\", email FROM member WHERE position = 'Secretary'",
+   "1414": "SELECT T1.major_name FROM major AS T1 INNER JOIN member AS T2 ON T1.major_id = T2.link_to_major WHERE T2.first_name = 'Phillip' AND T2.\"member_member_last_name\" = 'CULLEN'",
+   "1426": "SELECT T2.\"member_member_last_name\", T1.department, T1.college FROM major AS T1 INNER JOIN member AS T2 ON T1.major_id = T2.link_to_major WHERE T2.position = 'Member' AND T1.major_name = 'Environmental Engineering'",
+   "1445": "SELECT first_name, \"member_member_last_name\" FROM member WHERE t_shirt_size = 'X-Large'",
+   "1456": "SELECT T3.first_name, T3.\"member_member_last_name\" FROM expense AS T1 INNER JOIN budget AS T2 ON T1.link_to_budget = T2.budget_id INNER JOIN member AS T3 ON T1.link_to_member = T3.member_id ORDER BY T2.spent DESC LIMIT 5",
+   "1461": "SELECT T1.\"member_member_last_name\", T1.phone FROM member AS T1 INNER JOIN major AS T2 ON T2.major_id = T1.link_to_major WHERE T2.major_name = 'Elementary Education'",
+   "1466": "SELECT T1.first_name, T1.\"member_member_last_name\", college FROM member AS T1 INNER JOIN major AS T2 ON T2.major_id = T1.link_to_major WHERE T1.position = 'Secretary'",
+   "1468": "SELECT T2.city FROM member AS T1 INNER JOIN zip_code AS T2 ON T2.zip_code = T1.zip WHERE T1.first_name = 'Garrett' AND T1.\"member_member_last_name\" = 'GERKE'"
+  }
+ },
+ {
+  "id": "student_club:15:delete:event.event_id",
+  "db_id": "student_club",
+  "before_qid": 1387,
+  "kind": "delete",
+  "table": "event",
+  "column": "event_id",
+  "sql": "DELETE FROM \"event\" WHERE rowid % 20 = 15",
+  "touched": [
+   "rows:event"
+  ],
+  "affected_qids": [
+   1387,
+   1400,
+   1405,
+   1418,
+   1429,
+   1448,
+   1453,
+   1463
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "student_club:19:delete:budget.category",
+  "db_id": "student_club",
+  "before_qid": 1405,
+  "kind": "delete",
+  "table": "budget",
+  "column": "category",
+  "sql": "DELETE FROM \"budget\" WHERE rowid % 20 = 19",
+  "touched": [
+   "rows:budget"
+  ],
+  "affected_qids": [
+   1405,
+   1406,
+   1418,
+   1448,
+   1453,
+   1456,
+   1463,
+   1465
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "student_club:23:rename:member.member_member_last_name",
+  "db_id": "student_club",
+  "before_qid": 1414,
+  "kind": "rename",
+  "table": "member",
+  "column": "member_member_last_name",
+  "sql": "ALTER TABLE \"member\" RENAME COLUMN \"member_member_last_name\" TO \"member_member_member_last_name\"",
+  "touched": [
+   "catalog",
+   "table:member",
+   "col:member.member_member_last_name"
+  ],
+  "affected_qids": [
+   1414,
+   1426,
+   1445,
+   1456,
+   1461,
+   1466,
+   1468
+  ],
+  "gold_overrides": {
+   "1414": "SELECT T1.major_name FROM major AS T1 INNER JOIN member AS T2 ON T1.major_id = T2.link_to_major WHERE T2.first_name = 'Phillip' AND T2.\"member_member_member_last_name\" = 'CULLEN'",
+   "1426": "SELECT T2.\"member_member_member_last_name\", T1.department, T1.college FROM major AS T1 INNER JOIN member AS T2 ON T1.major_id = T2.link_to_major WHERE T2.position = 'Member' AND T1.major_name = 'Environmental Engineering'",
+   "1445": "SELECT first_name, \"member_member_member_last_name\" FROM member WHERE t_shirt_size = 'X-Large'",
+   "1456": "SELECT T3.first_name, T3.\"member_member_member_last_name\" FROM expense AS T1 INNER JOIN budget AS T2 ON T1.link_to_budget = T2.budget_id INNER JOIN member AS T3 ON T1.link_to_member = T3.member_id ORDER BY T2.spent DESC LIMIT 5",
+   "1461": "SELECT T1.\"member_member_member_last_name\", T1.phone FROM member AS T1 INNER JOIN major AS T2 ON T2.major_id = T1.link_to_major WHERE T2.major_name = 'Elementary Education'",
+   "1466": "SELECT T1.first_name, T1.\"member_member_member_last_name\", college FROM member AS T1 INNER JOIN major AS T2 ON T2.major_id = T1.link_to_major WHERE T1.position = 'Secretary'",
+   "1468": "SELECT T2.city FROM member AS T1 INNER JOIN zip_code AS T2 ON T2.zip_code = T1.zip WHERE T1.first_name = 'Garrett' AND T1.\"member_member_member_last_name\" = 'GERKE'"
+  }
+ },
+ {
+  "id": "student_club:27:rename:member.member_member_member_last_name",
+  "db_id": "student_club",
+  "before_qid": 1426,
+  "kind": "rename",
+  "table": "member",
+  "column": "member_member_member_last_name",
+  "sql": "ALTER TABLE \"member\" RENAME COLUMN \"member_member_member_last_name\" TO \"member_member_member_member_last_name\"",
+  "touched": [
+   "catalog",
+   "table:member",
+   "col:member.member_member_member_last_name"
+  ],
+  "affected_qids": [
+   1426,
+   1445,
+   1456,
+   1461,
+   1466,
+   1468
+  ],
+  "gold_overrides": {
+   "1426": "SELECT T2.\"member_member_member_member_last_name\", T1.department, T1.college FROM major AS T1 INNER JOIN member AS T2 ON T1.major_id = T2.link_to_major WHERE T2.position = 'Member' AND T1.major_name = 'Environmental Engineering'",
+   "1445": "SELECT first_name, \"member_member_member_member_last_name\" FROM member WHERE t_shirt_size = 'X-Large'",
+   "1456": "SELECT T3.first_name, T3.\"member_member_member_member_last_name\" FROM expense AS T1 INNER JOIN budget AS T2 ON T1.link_to_budget = T2.budget_id INNER JOIN member AS T3 ON T1.link_to_member = T3.member_id ORDER BY T2.spent DESC LIMIT 5",
+   "1461": "SELECT T1.\"member_member_member_member_last_name\", T1.phone FROM member AS T1 INNER JOIN major AS T2 ON T2.major_id = T1.link_to_major WHERE T2.major_name = 'Elementary Education'",
+   "1466": "SELECT T1.first_name, T1.\"member_member_member_member_last_name\", college FROM member AS T1 INNER JOIN major AS T2 ON T2.major_id = T1.link_to_major WHERE T1.position = 'Secretary'",
+   "1468": "SELECT T2.city FROM member AS T1 INNER JOIN zip_code AS T2 ON T2.zip_code = T1.zip WHERE T1.first_name = 'Garrett' AND T1.\"member_member_member_member_last_name\" = 'GERKE'"
+  }
+ },
+ {
+  "id": "student_club:31:recode:member.member_member_member_member_last_name",
+  "db_id": "student_club",
+  "before_qid": 1445,
+  "kind": "recode",
+  "table": "member",
+  "column": "member_member_member_member_last_name",
+  "sql": "UPDATE \"member\" SET \"member_member_member_member_last_name\" = CASE WHEN \"member_member_member_member_last_name\" = 'SANDERS' THEN 'sanders' WHEN \"member_member_member_member_last_name\" = 'GILMOUR' THEN 'gilmour' WHEN \"member_member_member_member_last_name\" = 'GUIDI' THEN 'guidi' WHEN \"member_member_member_member_last_name\" = 'WOODARD' THEN 'woodard' WHEN \"member_member_member_member_last_name\" = 'HILTON' THEN 'hilton' WHEN \"member_member_member_member_last_name\" = 'HARRISON' THEN 'harrison' WHEN \"member_member_member_member_last_name\" = 'NIELSON' THEN 'nielson' WHEN \"member_member_member_member_last_name\" = 'JACOBS' THEN 'jacobs' WHEN \"member_member_member_member_last_name\" = 'CULLEN' THEN 'cullen' WHEN \"member_member_member_member_last_name\" = 'SNAY' THEN 'snay' WHEN \"member_member_member_member_last_name\" = 'DELEON' THEN 'deleon' WHEN \"member_member_member_member_last_name\" = 'MASON' THEN 'mason' WHEN \"member_member_member_member_last_name\" = 'SMITH' THEN 'smith' WHEN \"member_member_member_member_last_name\" = 'MCKEE' THEN 'mckee' WHEN \"member_member_member_member_last_name\" = 'BALENTINE' THEN 'balentine' WHEN \"member_member_member_member_last_name\" = 'O''REILLY' THEN 'o''reilly' WHEN \"member_member_member_member_last_name\" = 'JAQUITH' THEN 'jaquith' WHEN \"member_member_member_member_last_name\" = 'ING' THEN 'ing' WHEN \"member_member_member_member_last_name\" = 'FIRTH' THEN 'firth' WHEN \"member_member_member_member_last_name\" = 'NASH' THEN 'nash' WHEN \"member_member_member_member_last_name\" = 'HEWITT' THEN 'hewitt' WHEN \"member_member_member_member_last_name\" = 'MCLEAN' THEN 'mclean' WHEN \"member_member_member_member_last_name\" = 'THOMASON' THEN 'thomason' WHEN \"member_member_member_member_last_name\" = 'RATCLIFFE' THEN 'ratcliffe' WHEN \"member_member_member_member_last_name\" = 'O''GALLAGHER' THEN 'o''gallagher' WHEN \"member_member_member_member_last_name\" = 'GERKE' THEN 'gerke' WHEN \"member_member_member_member_last_name\" = 'MCCRAY' THEN 'mccray' WHEN \"member_member_member_member_last_name\" = 'DUNLOP' THEN 'dunlop' WHEN \"member_member_member_member_last_name\" = 'ALLEN' THEN 'allen' WHEN \"member_member_member_member_last_name\" = 'NICHOLSON' THEN 'nicholson' WHEN \"member_member_member_member_last_name\" = 'WARREN' THEN 'warren' WHEN \"member_member_member_member_last_name\" = 'PIERCE' THEN 'pierce' WHEN \"member_member_member_member_last_name\" = 'RAMSEY' THEN 'ramsey' ELSE \"member_member_member_member_last_name\" END",
+  "touched": [
+   "col:member.member_member_member_member_last_name"
+  ],
+  "affected_qids": [
+   1445,
+   1456,
+   1461,
+   1466,
+   1468
+  ],
+  "gold_overrides": {
+   "1445": "SELECT first_name, \"member_member_member_member_last_name\" FROM member WHERE t_shirt_size = 'X-Large'",
+   "1456": "SELECT T3.first_name, T3.\"member_member_member_member_last_name\" FROM expense AS T1 INNER JOIN budget AS T2 ON T1.link_to_budget = T2.budget_id INNER JOIN member AS T3 ON T1.link_to_member = T3.member_id ORDER BY T2.spent DESC LIMIT 5",
+   "1461": "SELECT T1.\"member_member_member_member_last_name\", T1.phone FROM member AS T1 INNER JOIN major AS T2 ON T2.major_id = T1.link_to_major WHERE T2.major_name = 'Elementary Education'",
+   "1466": "SELECT T1.first_name, T1.\"member_member_member_member_last_name\", college FROM member AS T1 INNER JOIN major AS T2 ON T2.major_id = T1.link_to_major WHERE T1.position = 'Secretary'",
+   "1468": "SELECT T2.city FROM member AS T1 INNER JOIN zip_code AS T2 ON T2.zip_code = T1.zip WHERE T1.first_name = 'Garrett' AND T1.\"member_member_member_member_last_name\" = 'gerke'"
+  }
+ },
+ {
+  "id": "student_club:35:delete:budget.budget_id",
+  "db_id": "student_club",
+  "before_qid": 1456,
+  "kind": "delete",
+  "table": "budget",
+  "column": "budget_id",
+  "sql": "DELETE FROM \"budget\" WHERE rowid % 20 = 15",
+  "touched": [
+   "rows:budget"
+  ],
+  "affected_qids": [
+   1456,
+   1463,
+   1465
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "student_club:39:delete:major.college",
+  "db_id": "student_club",
+  "before_qid": 1466,
+  "kind": "delete",
+  "table": "major",
+  "column": "college",
+  "sql": "DELETE FROM \"major\" WHERE rowid % 20 = 19",
+  "touched": [
+   "rows:major"
+  ],
+  "affected_qids": [
+   1466
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "superhero:3:recode:publisher.publisher_name",
+  "db_id": "superhero",
+  "before_qid": 720,
+  "kind": "recode",
+  "table": "publisher",
+  "column": "publisher_name",
+  "sql": "UPDATE \"publisher\" SET \"publisher_name\" = CASE WHEN \"publisher_name\" = 'ABC Studios' THEN 'ABC STUDIOS' WHEN \"publisher_name\" = 'Dark Horse Comics' THEN 'DARK HORSE COMICS' WHEN \"publisher_name\" = 'DC Comics' THEN 'DC COMICS' WHEN \"publisher_name\" = 'George Lucas' THEN 'GEORGE LUCAS' WHEN \"publisher_name\" = 'Hanna-Barbera' THEN 'HANNA-BARBERA' WHEN \"publisher_name\" = 'HarperCollins' THEN 'HARPERCOLLINS' WHEN \"publisher_name\" = 'Icon Comics' THEN 'ICON COMICS' WHEN \"publisher_name\" = 'IDW Publishing' THEN 'IDW PUBLISHING' WHEN \"publisher_name\" = 'Image Comics' THEN 'IMAGE COMICS' WHEN \"publisher_name\" = 'J. K. Rowling' THEN 'J. K. ROWLING' WHEN \"publisher_name\" = 'J. R. R. Tolkien' THEN 'J. R. R. TOLKIEN' WHEN \"publisher_name\" = 'Marvel Comics' THEN 'MARVEL COMICS' WHEN \"publisher_name\" = 'Microsoft' THEN 'MICROSOFT' WHEN \"publisher_name\" = 'NBC - Heroes' THEN 'NBC - HEROES' WHEN \"publisher_name\" = 'Rebellion' THEN 'REBELLION' WHEN \"publisher_name\" = 'Shueisha' THEN 'SHUEISHA' WHEN \"publisher_name\" = 'Sony Pictures' THEN 'SONY PICTURES' WHEN \"publisher_name\" = 'South Park' THEN 'SOUTH PARK' WHEN \"publisher_name\" = 'Star Trek' THEN 'STAR TREK' WHEN \"publisher_name\" = 'SyFy' THEN 'SYFY' WHEN \"publisher_name\" = 'Team Epic TV' THEN 'TEAM EPIC TV' WHEN \"publisher_name\" = 'Titan Books' THEN 'TITAN BOOKS' WHEN \"publisher_name\" = 'Universal Studios' THEN 'UNIVERSAL STUDIOS' WHEN \"publisher_name\" = 'Wildstorm' THEN 'WILDSTORM' ELSE \"publisher_name\" END",
+  "touched": [
+   "col:publisher.publisher_name"
+  ],
+  "affected_qids": [
+   732,
+   733,
+   745,
+   772,
+   826,
+   829,
+   834,
+   835
+  ],
+  "gold_overrides": {
+   "732": "SELECT T2.publisher_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN hero_attribute AS T3 ON T1.id = T3.hero_id INNER JOIN attribute AS T4 ON T3.attribute_id = T4.id WHERE T4.attribute_name = 'Speed' ORDER BY T3.attribute_value NULLS FIRST LIMIT 1",
+   "733": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN colour AS T3 ON T1.eye_colour_id = T3.id WHERE T2.publisher_name = 'MARVEL COMICS' AND T3.colour = 'Gold'",
+   "745": "SELECT id FROM publisher WHERE publisher_name = 'STAR TREK'",
+   "772": "SELECT T1.eye_colour_id, T1.hair_colour_id, T1.skin_colour_id FROM superhero AS T1 INNER JOIN publisher AS T2 ON T2.id = T1.publisher_id INNER JOIN gender AS T3 ON T3.id = T1.gender_id WHERE T2.publisher_name = 'DARK HORSE COMICS' AND T3.gender = 'Female'",
+   "826": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T2.publisher_name = 'DC COMICS' ORDER BY T1.weight_kg DESC LIMIT 1",
+   "829": "SELECT SUM(CASE WHEN T2.publisher_name = 'DC COMICS' THEN 1 ELSE 0 END) - SUM(CASE WHEN T2.publisher_name = 'MARVEL COMICS' THEN 1 ELSE 0 END) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id",
+   "834": "SELECT CAST(COUNT(CASE WHEN T3.gender = 'Female' THEN 1 ELSE NULL END) AS DOUBLE) * 100 / NULLIF(NULLIF(COUNT(T1.id), 0), 0) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN gender AS T3 ON T1.gender_id = T3.id WHERE T2.publisher_name = 'GEORGE LUCAS'",
+   "835": "SELECT CAST(COUNT(CASE WHEN T3.alignment = 'Good' THEN T1.id ELSE NULL END) AS DOUBLE) * 100 / NULLIF(NULLIF(COUNT(T1.id), 0), 0) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN alignment AS T3 ON T1.alignment_id = T3.id WHERE T2.publisher_name = 'MARVEL COMICS'"
+  }
+ },
+ {
+  "id": "superhero:7:rename:superhero.superhero_name",
+  "db_id": "superhero",
+  "before_qid": 738,
+  "kind": "rename",
+  "table": "superhero",
+  "column": "superhero_name",
+  "sql": "ALTER TABLE \"superhero\" RENAME COLUMN \"superhero_name\" TO \"superhero_superhero_name\"",
+  "touched": [
+   "catalog",
+   "table:superhero",
+   "col:superhero.superhero_name"
+  ],
+  "affected_qids": [
+   738,
+   761,
+   763,
+   774,
+   778,
+   816,
+   826,
+   838
+  ],
+  "gold_overrides": {
+   "738": "SELECT \"superhero_superhero_name\" FROM superhero AS T1 WHERE EXISTS(SELECT 1 FROM hero_attribute AS T2 INNER JOIN attribute AS T3 ON T2.attribute_id = T3.id WHERE T3.attribute_name = 'Durability' AND T2.attribute_value < 50 AND T1.id = T2.hero_id)",
+   "761": "SELECT T1.\"superhero_superhero_name\" FROM superhero AS T1 INNER JOIN gender AS T2 ON T1.gender_id = T2.id WHERE T2.gender = 'Male' AND T1.weight_kg * 100 > (SELECT AVG(weight_kg) FROM superhero) * 79",
+   "763": "SELECT T2.attribute_value FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id WHERE T1.\"superhero_superhero_name\" = 'Abomination'",
+   "774": "SELECT T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.\"superhero_superhero_name\" = 'A-Bomb'",
+   "778": "SELECT T1.\"superhero_superhero_name\" FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Adaptation'",
+   "816": "SELECT T1.\"superhero_superhero_name\" FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id WHERE T2.attribute_value BETWEEN 75 AND 80",
+   "826": "SELECT T1.\"superhero_superhero_name\" FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T2.publisher_name = 'DC COMICS' ORDER BY T1.weight_kg DESC LIMIT 1",
+   "838": "SELECT full_name FROM superhero WHERE \"superhero_superhero_name\" = 'Alien'"
+  }
+ },
+ {
+  "id": "superhero:11:recode:alignment.alignment",
+  "db_id": "superhero",
+  "before_qid": 756,
+  "kind": "recode",
+  "table": "alignment",
+  "column": "alignment",
+  "sql": "UPDATE \"alignment\" SET \"alignment\" = CASE WHEN \"alignment\" = 'Good' THEN 'GOOD' WHEN \"alignment\" = 'Bad' THEN 'BAD' WHEN \"alignment\" = 'Neutral' THEN 'NEUTRAL' WHEN \"alignment\" = 'N/A' THEN 'n/a' ELSE \"alignment\" END",
+  "touched": [
+   "col:alignment.alignment"
+  ],
+  "affected_qids": [
+   756,
+   795,
+   822,
+   835
+  ],
+  "gold_overrides": {
+   "756": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN alignment AS T2 ON T1.alignment_id = T2.id WHERE T2.alignment = 'BAD'",
+   "795": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN alignment AS T2 ON T1.alignment_id = T2.id WHERE T2.alignment = 'NEUTRAL'",
+   "822": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN alignment AS T2 ON T1.alignment_id = T2.id INNER JOIN colour AS T3 ON T1.skin_colour_id = T3.id WHERE T2.alignment = 'BAD' AND T3.colour = 'Green'",
+   "835": "SELECT CAST(COUNT(CASE WHEN T3.alignment = 'GOOD' THEN T1.id ELSE NULL END) AS DOUBLE) * 100 / NULLIF(NULLIF(NULLIF(COUNT(T1.id), 0), 0), 0) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN alignment AS T3 ON T1.alignment_id = T3.id WHERE T2.publisher_name = 'MARVEL COMICS'"
+  }
+ },
+ {
+  "id": "superhero:15:rename:superhero.id",
+  "db_id": "superhero",
+  "before_qid": 763,
+  "kind": "rename",
+  "table": "superhero",
+  "column": "id",
+  "sql": "ALTER TABLE \"superhero\" RENAME COLUMN \"id\" TO \"superhero_id\"",
+  "touched": [
+   "catalog",
+   "table:superhero",
+   "col:superhero.id"
+  ],
+  "affected_qids": [
+   763,
+   766,
+   778,
+   780,
+   795,
+   799,
+   800,
+   810,
+   814,
+   816,
+   822,
+   834,
+   835,
+   845
+  ],
+  "gold_overrides": {
+   "763": "SELECT T2.attribute_value FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.\"superhero_id\" = T2.hero_id WHERE T1.\"superhero_superhero_name\" = 'Abomination'",
+   "766": "SELECT T1.full_name FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.\"superhero_id\" = T2.hero_id INNER JOIN attribute AS T3 ON T2.attribute_id = T3.id WHERE T3.attribute_name = 'Strength' ORDER BY T2.attribute_value DESC LIMIT 1",
+   "778": "SELECT T1.\"superhero_superhero_name\" FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.\"superhero_id\" = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Adaptation'",
+   "780": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.\"superhero_id\" = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.full_name = 'Hunter Zolomon'",
+   "795": "SELECT COUNT(T1.\"superhero_id\") FROM superhero AS T1 INNER JOIN alignment AS T2 ON T1.alignment_id = T2.id WHERE T2.alignment = 'NEUTRAL'",
+   "799": "SELECT COUNT(T1.\"superhero_id\") FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T2.id = 1",
+   "800": "SELECT CAST(COUNT(CASE WHEN T2.colour = 'Blue' THEN 1 ELSE NULL END) AS DOUBLE) * 100 / NULLIF(NULLIF(COUNT(T1.\"superhero_id\"), 0), 0) FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id",
+   "810": "SELECT T3.race FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.\"superhero_id\" = T2.hero_id INNER JOIN race AS T3 ON T1.race_id = T3.id ORDER BY T2.attribute_value DESC LIMIT 1",
+   "814": "SELECT DISTINCT T2.colour FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.skin_colour_id = T2.id INNER JOIN hero_attribute AS T3 ON T1.\"superhero_id\" = T3.hero_id WHERE T3.attribute_value = 100",
+   "816": "SELECT T1.\"superhero_superhero_name\" FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.\"superhero_id\" = T2.hero_id WHERE T2.attribute_value BETWEEN 75 AND 80",
+   "822": "SELECT COUNT(T1.\"superhero_id\") FROM superhero AS T1 INNER JOIN alignment AS T2 ON T1.alignment_id = T2.id INNER JOIN colour AS T3 ON T1.skin_colour_id = T3.id WHERE T2.alignment = 'BAD' AND T3.colour = 'Green'",
+   "834": "SELECT CAST(COUNT(CASE WHEN T3.gender = 'Female' THEN 1 ELSE NULL END) AS DOUBLE) * 100 / NULLIF(NULLIF(NULLIF(COUNT(T1.\"superhero_id\"), 0), 0), 0) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN gender AS T3 ON T1.gender_id = T3.id WHERE T2.publisher_name = 'GEORGE LUCAS'",
+   "835": "SELECT CAST(COUNT(CASE WHEN T3.alignment = 'GOOD' THEN T1.\"superhero_id\" ELSE NULL END) AS DOUBLE) * 100 / NULLIF(NULLIF(NULLIF(NULLIF(COUNT(T1.\"superhero_id\"), 0), 0), 0), 0) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN alignment AS T3 ON T1.alignment_id = T3.id WHERE T2.publisher_name = 'MARVEL COMICS'",
+   "845": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.\"superhero_id\" = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.height_cm * 100 > (SELECT AVG(height_cm) FROM superhero) * 80"
+  }
+ },
+ {
+  "id": "superhero:19:rename:superhero.superhero_id",
+  "db_id": "superhero",
+  "before_qid": 778,
+  "kind": "rename",
+  "table": "superhero",
+  "column": "superhero_id",
+  "sql": "ALTER TABLE \"superhero\" RENAME COLUMN \"superhero_id\" TO \"superhero_superhero_id\"",
+  "touched": [
+   "catalog",
+   "table:superhero",
+   "col:superhero.superhero_id"
+  ],
+  "affected_qids": [
+   778,
+   780,
+   795,
+   799,
+   800,
+   810,
+   814,
+   816,
+   822,
+   834,
+   835,
+   845
+  ],
+  "gold_overrides": {
+   "778": "SELECT T1.\"superhero_superhero_name\" FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.\"superhero_superhero_id\" = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Adaptation'",
+   "780": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.\"superhero_superhero_id\" = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.full_name = 'Hunter Zolomon'",
+   "795": "SELECT COUNT(T1.\"superhero_superhero_id\") FROM superhero AS T1 INNER JOIN alignment AS T2 ON T1.alignment_id = T2.id WHERE T2.alignment = 'NEUTRAL'",
+   "799": "SELECT COUNT(T1.\"superhero_superhero_id\") FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T2.id = 1",
+   "800": "SELECT CAST(COUNT(CASE WHEN T2.colour = 'Blue' THEN 1 ELSE NULL END) AS DOUBLE) * 100 / NULLIF(NULLIF(NULLIF(COUNT(T1.\"superhero_superhero_id\"), 0), 0), 0) FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id",
+   "810": "SELECT T3.race FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.\"superhero_superhero_id\" = T2.hero_id INNER JOIN race AS T3 ON T1.race_id = T3.id ORDER BY T2.attribute_value DESC LIMIT 1",
+   "814": "SELECT DISTINCT T2.colour FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.skin_colour_id = T2.id INNER JOIN hero_attribute AS T3 ON T1.\"superhero_superhero_id\" = T3.hero_id WHERE T3.attribute_value = 100",
+   "816": "SELECT T1.\"superhero_superhero_name\" FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.\"superhero_superhero_id\" = T2.hero_id WHERE T2.attribute_value BETWEEN 75 AND 80",
+   "822": "SELECT COUNT(T1.\"superhero_superhero_id\") FROM superhero AS T1 INNER JOIN alignment AS T2 ON T1.alignment_id = T2.id INNER JOIN colour AS T3 ON T1.skin_colour_id = T3.id WHERE T2.alignment = 'BAD' AND T3.colour = 'Green'",
+   "834": "SELECT CAST(COUNT(CASE WHEN T3.gender = 'Female' THEN 1 ELSE NULL END) AS DOUBLE) * 100 / NULLIF(NULLIF(NULLIF(NULLIF(COUNT(T1.\"superhero_superhero_id\"), 0), 0), 0), 0) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN gender AS T3 ON T1.gender_id = T3.id WHERE T2.publisher_name = 'GEORGE LUCAS'",
+   "835": "SELECT CAST(COUNT(CASE WHEN T3.alignment = 'GOOD' THEN T1.\"superhero_superhero_id\" ELSE NULL END) AS DOUBLE) * 100 / NULLIF(NULLIF(NULLIF(NULLIF(NULLIF(COUNT(T1.\"superhero_superhero_id\"), 0), 0), 0), 0), 0) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN alignment AS T3 ON T1.alignment_id = T3.id WHERE T2.publisher_name = 'MARVEL COMICS'",
+   "845": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.\"superhero_superhero_id\" = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.height_cm * 100 > (SELECT AVG(height_cm) FROM superhero) * 80"
+  }
+ },
+ {
+  "id": "superhero:23:recode:colour.colour",
+  "db_id": "superhero",
+  "before_qid": 800,
+  "kind": "recode",
+  "table": "colour",
+  "column": "colour",
+  "sql": "UPDATE \"colour\" SET \"colour\" = CASE WHEN \"colour\" = 'No Colour' THEN 'NO COLOUR' WHEN \"colour\" = 'Amber' THEN 'AMBER' WHEN \"colour\" = 'Auburn' THEN 'AUBURN' WHEN \"colour\" = 'Black' THEN 'BLACK' WHEN \"colour\" = 'Black/Blue' THEN 'BLACK/BLUE' WHEN \"colour\" = 'Blond' THEN 'BLOND' WHEN \"colour\" = 'Blue' THEN 'BLUE' WHEN \"colour\" = 'Blue/White' THEN 'BLUE/WHITE' WHEN \"colour\" = 'Brown' THEN 'BROWN' WHEN \"colour\" = 'Brown/Black' THEN 'BROWN/BLACK' WHEN \"colour\" = 'Brown/White' THEN 'BROWN/WHITE' WHEN \"colour\" = 'Gold' THEN 'GOLD' WHEN \"colour\" = 'Grey' THEN 'GREY' WHEN \"colour\" = 'Green' THEN 'GREEN' WHEN \"colour\" = 'Green/Blue' THEN 'GREEN/BLUE' WHEN \"colour\" = 'Hazel' THEN 'HAZEL' WHEN \"colour\" = 'Indigo' THEN 'INDIGO' WHEN \"colour\" = 'Magenta' THEN 'MAGENTA' WHEN \"colour\" = 'Orange' THEN 'ORANGE' WHEN \"colour\" = 'Orange/White' THEN 'ORANGE/WHITE' WHEN \"colour\" = 'Pink' THEN 'PINK' WHEN \"colour\" = 'Purple' THEN 'PURPLE' WHEN \"colour\" = 'Red' THEN 'RED' WHEN \"colour\" = 'Red/Black' THEN 'RED/BLACK' WHEN \"colour\" = 'Red/Grey' THEN 'RED/GREY' WHEN \"colour\" = 'Red/Orange' THEN 'RED/ORANGE' WHEN \"colour\" = 'Red/White' THEN 'RED/WHITE' WHEN \"colour\" = 'Silver' THEN 'SILVER' WHEN \"colour\" = 'Strawberry Blond' THEN 'STRAWBERRY BLOND' WHEN \"colour\" = 'Violet' THEN 'VIOLET' WHEN \"colour\" = 'White' THEN 'WHITE' WHEN \"colour\" = 'White/Red' THEN 'WHITE/RED' WHEN \"colour\" = 'Yellow' THEN 'YELLOW' WHEN \"colour\" = 'Yellow/Blue' THEN 'YELLOW/BLUE' WHEN \"colour\" = 'Yellow/Red' THEN 'YELLOW/RED' ELSE \"colour\" END",
+  "touched": [
+   "col:colour.colour"
+  ],
+  "affected_qids": [
+   800,
+   814,
+   822
+  ],
+  "gold_overrides": {
+   "800": "SELECT CAST(COUNT(CASE WHEN T2.colour = 'BLUE' THEN 1 ELSE NULL END) AS DOUBLE) * 100 / NULLIF(NULLIF(NULLIF(NULLIF(COUNT(T1.\"superhero_superhero_id\"), 0), 0), 0), 0) FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id",
+   "814": "SELECT DISTINCT T2.colour FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.skin_colour_id = T2.id INNER JOIN hero_attribute AS T3 ON T1.\"superhero_superhero_id\" = T3.hero_id WHERE T3.attribute_value = 100",
+   "822": "SELECT COUNT(T1.\"superhero_superhero_id\") FROM superhero AS T1 INNER JOIN alignment AS T2 ON T1.alignment_id = T2.id INNER JOIN colour AS T3 ON T1.skin_colour_id = T3.id WHERE T2.alignment = 'BAD' AND T3.colour = 'GREEN'"
+  }
+ },
+ {
+  "id": "superhero:27:recode:gender.gender",
+  "db_id": "superhero",
+  "before_qid": 816,
+  "kind": "recode",
+  "table": "gender",
+  "column": "gender",
+  "sql": "UPDATE \"gender\" SET \"gender\" = CASE WHEN \"gender\" = 'Male' THEN 'MALE' WHEN \"gender\" = 'Female' THEN 'FEMALE' WHEN \"gender\" = 'N/A' THEN 'n/a' ELSE \"gender\" END",
+  "touched": [
+   "col:gender.gender"
+  ],
+  "affected_qids": [
+   834
+  ],
+  "gold_overrides": {
+   "834": "SELECT CAST(COUNT(CASE WHEN T3.gender = 'FEMALE' THEN 1 ELSE NULL END) AS DOUBLE) * 100 / NULLIF(NULLIF(NULLIF(NULLIF(NULLIF(COUNT(T1.\"superhero_superhero_id\"), 0), 0), 0), 0), 0) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN gender AS T3 ON T1.gender_id = T3.id WHERE T2.publisher_name = 'GEORGE LUCAS'"
+  }
+ },
+ {
+  "id": "superhero:31:delete:superhero.superhero_superhero_id",
+  "db_id": "superhero",
+  "before_qid": 834,
+  "kind": "delete",
+  "table": "superhero",
+  "column": "superhero_superhero_id",
+  "sql": "DELETE FROM \"superhero\" WHERE rowid % 20 = 11",
+  "touched": [
+   "rows:superhero"
+  ],
+  "affected_qids": [
+   834,
+   835,
+   838,
+   845
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "superhero:35:delete:hero_power.hero_id",
+  "db_id": "superhero",
+  "before_qid": 845,
+  "kind": "delete",
+  "table": "hero_power",
+  "column": "hero_id",
+  "sql": "DELETE FROM \"hero_power\" WHERE rowid % 20 = 15",
+  "touched": [
+   "rows:hero_power"
+  ],
+  "affected_qids": [
+   845
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "thrombosis_prediction:3:rename:examination.thrombosis",
+  "db_id": "thrombosis_prediction",
+  "before_qid": 1185,
+  "kind": "rename",
+  "table": "Examination",
+  "column": "Thrombosis",
+  "sql": "ALTER TABLE \"Examination\" RENAME COLUMN \"Thrombosis\" TO \"Examination_Thrombosis\"",
+  "touched": [
+   "catalog",
+   "table:examination",
+   "col:examination.thrombosis"
+  ],
+  "affected_qids": [
+   1189,
+   1301,
+   1304,
+   1311
+  ],
+  "gold_overrides": {
+   "1189": "SELECT COUNT(*) FROM Examination WHERE \"Examination_Thrombosis\" = 2 AND \"ANA Pattern\" = 'S' AND \"aCL IgM\" > (SELECT AVG(\"aCL IgM\") * 1.2 FROM Examination WHERE \"Examination_Thrombosis\" = 2 AND \"ANA Pattern\" = 'S')",
+   "1301": "SELECT DISTINCT T1.ID FROM Laboratory AS T1 INNER JOIN Examination AS T2 ON T1.ID = T2.ID WHERE T2.\"Examination_Thrombosis\" = 0 AND T1.CPK < 250",
+   "1304": "SELECT COUNT(T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID INNER JOIN Examination AS T3 ON T1.ID = T3.ID WHERE T2.GLU < 180 AND T3.\"Examination_Thrombosis\" = 0",
+   "1311": "SELECT COUNT(T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID INNER JOIN Examination AS T3 ON T1.ID = T3.ID WHERE T2.PT < 14 AND T3.\"Examination_Thrombosis\" < 3 AND T3.\"Examination_Thrombosis\" > 0"
+  }
+ },
+ {
+  "id": "thrombosis_prediction:7:recode:laboratory.sm",
+  "db_id": "thrombosis_prediction",
+  "before_qid": 1193,
+  "kind": "recode",
+  "table": "Laboratory",
+  "column": "SM",
+  "sql": "UPDATE \"Laboratory\" SET \"SM\" = CASE WHEN \"SM\" = 'negative' THEN 'NEGATIVE' ELSE \"SM\" END",
+  "touched": [
+   "col:laboratory.sm"
+  ],
+  "affected_qids": [
+   1268
+  ],
+  "gold_overrides": {
+   "1268": "SELECT T1.ID FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE NOT T2.SM IN ('NEGATIVE', '0') ORDER BY T1.Birthday DESC LIMIT 3"
+  }
+ },
+ {
+  "id": "thrombosis_prediction:11:rename:examination.id",
+  "db_id": "thrombosis_prediction",
+  "before_qid": 1207,
+  "kind": "rename",
+  "table": "Examination",
+  "column": "ID",
+  "sql": "ALTER TABLE \"Examination\" RENAME COLUMN \"ID\" TO \"Examination_ID\"",
+  "touched": [
+   "catalog",
+   "table:examination",
+   "col:examination.id"
+  ],
+  "affected_qids": [
+   1251,
+   1252,
+   1263,
+   1300,
+   1301,
+   1302,
+   1304,
+   1311
+  ],
+  "gold_overrides": {
+   "1251": "SELECT COUNT(DISTINCT T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID INNER JOIN Examination AS T3 ON T3.\"Examination_ID\" = T2.ID WHERE T2.IGG >= 2000",
+   "1252": "SELECT COUNT(T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID INNER JOIN Examination AS T3 ON T3.\"Examination_ID\" = T2.ID WHERE T2.IGG BETWEEN 900 AND 2000 AND NOT T3.Symptoms IS NULL",
+   "1263": "SELECT DISTINCT T1.ID FROM Patient AS T1 INNER JOIN Examination AS T2 ON T1.ID = T2.\"Examination_ID\" INNER JOIN Laboratory AS T3 ON T1.ID = T3.ID WHERE (T3.HCT >= 52 OR T3.HCT <= 29) ORDER BY T2.\"aCL IgA\" DESC LIMIT 1",
+   "1300": "SELECT T1.Diagnosis FROM Examination AS T1 INNER JOIN Laboratory AS T2 ON T1.\"Examination_ID\" = T2.ID WHERE T2.TG < 200 ORDER BY T2.TG DESC LIMIT 1",
+   "1301": "SELECT DISTINCT T1.ID FROM Laboratory AS T1 INNER JOIN Examination AS T2 ON T1.ID = T2.\"Examination_ID\" WHERE T2.\"Examination_Thrombosis\" = 0 AND T1.CPK < 250",
+   "1302": "SELECT COUNT(T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID INNER JOIN Examination AS T3 ON T1.ID = T3.\"Examination_ID\" WHERE T2.CPK < 250 AND (T3.KCT = '+' OR T3.RVVT = '+' OR T3.LAC = '+')",
+   "1304": "SELECT COUNT(T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID INNER JOIN Examination AS T3 ON T1.ID = T3.\"Examination_ID\" WHERE T2.GLU < 180 AND T3.\"Examination_Thrombosis\" = 0",
+   "1311": "SELECT COUNT(T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID INNER JOIN Examination AS T3 ON T1.ID = T3.\"Examination_ID\" WHERE T2.PT < 14 AND T3.\"Examination_Thrombosis\" < 3 AND T3.\"Examination_Thrombosis\" > 0"
+  }
+ },
+ {
+  "id": "thrombosis_prediction:15:delete:laboratory.id",
+  "db_id": "thrombosis_prediction",
+  "before_qid": 1222,
+  "kind": "delete",
+  "table": "Laboratory",
+  "column": "ID",
+  "sql": "DELETE FROM \"Laboratory\" WHERE rowid % 20 = 15",
+  "touched": [
+   "rows:laboratory"
+  ],
+  "affected_qids": [
+   1222,
+   1224,
+   1230,
+   1231,
+   1248,
+   1251,
+   1252,
+   1255,
+   1259,
+   1263,
+   1264,
+   1268,
+   1271,
+   1282,
+   1284,
+   1300,
+   1301,
+   1302,
+   1303,
+   1304,
+   1305,
+   1311
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "thrombosis_prediction:19:rename:examination.examination_id",
+  "db_id": "thrombosis_prediction",
+  "before_qid": 1248,
+  "kind": "rename",
+  "table": "Examination",
+  "column": "Examination_ID",
+  "sql": "ALTER TABLE \"Examination\" RENAME COLUMN \"Examination_ID\" TO \"Examination_Examination_ID\"",
+  "touched": [
+   "catalog",
+   "table:examination",
+   "col:examination.examination_id"
+  ],
+  "affected_qids": [
+   1251,
+   1252,
+   1263,
+   1300,
+   1301,
+   1302,
+   1304,
+   1311
+  ],
+  "gold_overrides": {
+   "1251": "SELECT COUNT(DISTINCT T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID INNER JOIN Examination AS T3 ON T3.\"Examination_Examination_ID\" = T2.ID WHERE T2.IGG >= 2000",
+   "1252": "SELECT COUNT(T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID INNER JOIN Examination AS T3 ON T3.\"Examination_Examination_ID\" = T2.ID WHERE T2.IGG BETWEEN 900 AND 2000 AND NOT T3.Symptoms IS NULL",
+   "1263": "SELECT DISTINCT T1.ID FROM Patient AS T1 INNER JOIN Examination AS T2 ON T1.ID = T2.\"Examination_Examination_ID\" INNER JOIN Laboratory AS T3 ON T1.ID = T3.ID WHERE (T3.HCT >= 52 OR T3.HCT <= 29) ORDER BY T2.\"aCL IgA\" DESC LIMIT 1",
+   "1300": "SELECT T1.Diagnosis FROM Examination AS T1 INNER JOIN Laboratory AS T2 ON T1.\"Examination_Examination_ID\" = T2.ID WHERE T2.TG < 200 ORDER BY T2.TG DESC LIMIT 1",
+   "1301": "SELECT DISTINCT T1.ID FROM Laboratory AS T1 INNER JOIN Examination AS T2 ON T1.ID = T2.\"Examination_Examination_ID\" WHERE T2.\"Examination_Thrombosis\" = 0 AND T1.CPK < 250",
+   "1302": "SELECT COUNT(T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID INNER JOIN Examination AS T3 ON T1.ID = T3.\"Examination_Examination_ID\" WHERE T2.CPK < 250 AND (T3.KCT = '+' OR T3.RVVT = '+' OR T3.LAC = '+')",
+   "1304": "SELECT COUNT(T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID INNER JOIN Examination AS T3 ON T1.ID = T3.\"Examination_Examination_ID\" WHERE T2.GLU < 180 AND T3.\"Examination_Thrombosis\" = 0",
+   "1311": "SELECT COUNT(T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID INNER JOIN Examination AS T3 ON T1.ID = T3.\"Examination_Examination_ID\" WHERE T2.PT < 14 AND T3.\"Examination_Thrombosis\" < 3 AND T3.\"Examination_Thrombosis\" > 0"
+  }
+ },
+ {
+  "id": "thrombosis_prediction:23:delete:patient.id",
+  "db_id": "thrombosis_prediction",
+  "before_qid": 1259,
+  "kind": "delete",
+  "table": "Patient",
+  "column": "ID",
+  "sql": "DELETE FROM \"Patient\" WHERE rowid % 20 = 3",
+  "touched": [
+   "rows:patient"
+  ],
+  "affected_qids": [
+   1259,
+   1263,
+   1264,
+   1268,
+   1271,
+   1282,
+   1284,
+   1302,
+   1303,
+   1304,
+   1305,
+   1311
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "thrombosis_prediction:27:delete:examination.examination_examination_id",
+  "db_id": "thrombosis_prediction",
+  "before_qid": 1271,
+  "kind": "delete",
+  "table": "Examination",
+  "column": "Examination_Examination_ID",
+  "sql": "DELETE FROM \"Examination\" WHERE rowid % 20 = 7",
+  "touched": [
+   "rows:examination"
+  ],
+  "affected_qids": [
+   1300,
+   1301,
+   1302,
+   1304,
+   1311
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "thrombosis_prediction:31:rename:laboratory.id",
+  "db_id": "thrombosis_prediction",
+  "before_qid": 1301,
+  "kind": "rename",
+  "table": "Laboratory",
+  "column": "ID",
+  "sql": "ALTER TABLE \"Laboratory\" RENAME COLUMN \"ID\" TO \"Laboratory_ID\"",
+  "touched": [
+   "catalog",
+   "table:laboratory",
+   "col:laboratory.id"
+  ],
+  "affected_qids": [
+   1301,
+   1302,
+   1303,
+   1304,
+   1305,
+   1311
+  ],
+  "gold_overrides": {
+   "1301": "SELECT DISTINCT T1.\"Laboratory_ID\" FROM Laboratory AS T1 INNER JOIN Examination AS T2 ON T1.\"Laboratory_ID\" = T2.\"Examination_Examination_ID\" WHERE T2.\"Examination_Thrombosis\" = 0 AND T1.CPK < 250",
+   "1302": "SELECT COUNT(T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.\"Laboratory_ID\" INNER JOIN Examination AS T3 ON T1.ID = T3.\"Examination_Examination_ID\" WHERE T2.CPK < 250 AND (T3.KCT = '+' OR T3.RVVT = '+' OR T3.LAC = '+')",
+   "1303": "SELECT T1.Birthday FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.\"Laboratory_ID\" WHERE T2.GLU > 180 ORDER BY T1.Birthday ASC NULLS FIRST LIMIT 1",
+   "1304": "SELECT COUNT(T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.\"Laboratory_ID\" INNER JOIN Examination AS T3 ON T1.ID = T3.\"Examination_Examination_ID\" WHERE T2.GLU < 180 AND T3.\"Examination_Thrombosis\" = 0",
+   "1305": "SELECT COUNT(T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.\"Laboratory_ID\" WHERE T2.WBC BETWEEN 3.5 AND 9 AND T1.Admission = '+'",
+   "1311": "SELECT COUNT(T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.\"Laboratory_ID\" INNER JOIN Examination AS T3 ON T1.ID = T3.\"Examination_Examination_ID\" WHERE T2.PT < 14 AND T3.\"Examination_Thrombosis\" < 3 AND T3.\"Examination_Thrombosis\" > 0"
+  }
+ },
+ {
+  "id": "thrombosis_prediction:35:rename:patient.id",
+  "db_id": "thrombosis_prediction",
+  "before_qid": 1305,
+  "kind": "rename",
+  "table": "Patient",
+  "column": "ID",
+  "sql": "ALTER TABLE \"Patient\" RENAME COLUMN \"ID\" TO \"Patient_ID\"",
+  "touched": [
+   "catalog",
+   "table:patient",
+   "col:patient.id"
+  ],
+  "affected_qids": [
+   1305,
+   1311
+  ],
+  "gold_overrides": {
+   "1305": "SELECT COUNT(T1.\"Patient_ID\") FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.\"Patient_ID\" = T2.\"Laboratory_ID\" WHERE T2.WBC BETWEEN 3.5 AND 9 AND T1.Admission = '+'",
+   "1311": "SELECT COUNT(T1.\"Patient_ID\") FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.\"Patient_ID\" = T2.\"Laboratory_ID\" INNER JOIN Examination AS T3 ON T1.\"Patient_ID\" = T3.\"Examination_Examination_ID\" WHERE T2.PT < 14 AND T3.\"Examination_Thrombosis\" < 3 AND T3.\"Examination_Thrombosis\" > 0"
+  }
+ },
+ {
+  "id": "toxicology:3:rename:atom.molecule_id",
+  "db_id": "toxicology",
+  "before_qid": 210,
+  "kind": "rename",
+  "table": "atom",
+  "column": "molecule_id",
+  "sql": "ALTER TABLE \"atom\" RENAME COLUMN \"molecule_id\" TO \"atom_molecule_id\"",
+  "touched": [
+   "catalog",
+   "table:atom",
+   "col:atom.molecule_id"
+  ],
+  "affected_qids": [
+   218,
+   235,
+   237,
+   242,
+   251,
+   260,
+   269,
+   274,
+   297,
+   300,
+   306,
+   312,
+   315,
+   326,
+   328,
+   329,
+   337
+  ],
+  "gold_overrides": {
+   "218": "SELECT CAST(COUNT(DISTINCT CASE WHEN T1.element <> 'f' THEN T2.molecule_id ELSE NULL END) AS DOUBLE) * 100 / NULLIF(COUNT(DISTINCT T2.molecule_id), 0) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.\"atom_molecule_id\" = T2.molecule_id WHERE T2.label = '+'",
+   "235": "SELECT COUNT(DISTINCT T2.molecule_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.\"atom_molecule_id\" = T2.molecule_id WHERE T2.label = '+' AND T1.element = 'br'",
+   "237": "SELECT T2.molecule_id, CASE WHEN T2.label = '+' THEN 'YES' ELSE 'NO' END AS flag_carcinogenic FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.\"atom_molecule_id\" = T2.molecule_id WHERE T1.atom_id = 'TR001_10'",
+   "242": "SELECT DISTINCT T2.molecule_id FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.\"atom_molecule_id\" = T2.molecule_id WHERE SUBSTRING(T1.atom_id, -2) BETWEEN '21' AND '25' AND T2.label = '+'",
+   "251": "SELECT T.element FROM (SELECT T2.element, COUNT(DISTINCT T2.\"atom_molecule_id\") FROM molecule AS T1 INNER JOIN atom AS T2 ON T1.molecule_id = T2.\"atom_molecule_id\" WHERE T1.label = '+' GROUP BY T2.element ORDER BY COUNT(DISTINCT T2.\"atom_molecule_id\") NULLS FIRST LIMIT 1) AS t",
+   "260": "SELECT COUNT(T1.atom_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.\"atom_molecule_id\" = T2.molecule_id INNER JOIN bond AS T3 ON T2.molecule_id = T3.molecule_id WHERE T3.bond_type = '#' AND T1.element IN ('p', 'br')",
+   "269": "SELECT COUNT(T3.bond_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.\"atom_molecule_id\" = T2.molecule_id INNER JOIN bond AS T3 ON T2.molecule_id = T3.molecule_id WHERE T1.element = 'i'",
+   "274": "SELECT DISTINCT T.element FROM atom AS T WHERE T.\"atom_molecule_id\" = 'TR001'",
+   "297": "SELECT T1.atom_id FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.\"atom_molecule_id\" = T2.molecule_id WHERE T1.element = 'c' AND T2.label = '-'",
+   "300": "SELECT T.atom_id FROM atom AS T WHERE T.\"atom_molecule_id\" = 'TR186'",
+   "306": "SELECT DISTINCT T1.molecule_id, T2.element FROM bond AS T1 INNER JOIN atom AS T2 ON T1.molecule_id = T2.\"atom_molecule_id\" WHERE T1.bond_type = '#'",
+   "312": "SELECT DISTINCT T2.label FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.\"atom_molecule_id\" = T2.molecule_id INNER JOIN bond AS T3 ON T2.molecule_id = T3.molecule_id WHERE T3.bond_id = 'TR001_2_4'",
+   "315": "SELECT DISTINCT T1.\"atom_molecule_id\" FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.\"atom_molecule_id\" = T2.molecule_id WHERE T1.element = 'cl' AND T2.label = '+'",
+   "326": "SELECT DISTINCT T1.\"atom_molecule_id\" FROM atom AS T1 INNER JOIN bond AS T2 ON T1.\"atom_molecule_id\" = T2.molecule_id WHERE T1.element = 's' AND T2.bond_type = '='",
+   "328": "SELECT T1.element FROM atom AS T1 INNER JOIN bond AS T2 ON T1.\"atom_molecule_id\" = T2.molecule_id WHERE T1.\"atom_molecule_id\" = 'TR024' AND T2.bond_type = '='",
+   "329": "SELECT T.molecule_id FROM (SELECT T2.molecule_id, COUNT(T1.atom_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.\"atom_molecule_id\" = T2.molecule_id WHERE T2.label = '+' GROUP BY T2.molecule_id ORDER BY COUNT(T1.atom_id) DESC LIMIT 1) AS t",
+   "337": "SELECT DISTINCT T1.element, T2.bond_type FROM atom AS T1 INNER JOIN bond AS T2 ON T1.\"atom_molecule_id\" = T2.molecule_id WHERE T1.\"atom_molecule_id\" = 'TR002'"
+  }
+ },
+ {
+  "id": "toxicology:7:delete:atom.atom_molecule_id",
+  "db_id": "toxicology",
+  "before_qid": 229,
+  "kind": "delete",
+  "table": "atom",
+  "column": "atom_molecule_id",
+  "sql": "DELETE FROM \"atom\" WHERE rowid % 20 = 7",
+  "touched": [
+   "rows:atom"
+  ],
+  "affected_qids": [
+   235,
+   237,
+   242,
+   243,
+   247,
+   249,
+   251,
+   252,
+   260,
+   269,
+   274,
+   297,
+   300,
+   306,
+   312,
+   315,
+   326,
+   328,
+   329,
+   337
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "toxicology:11:delete:atom.element",
+  "db_id": "toxicology",
+  "before_qid": 237,
+  "kind": "delete",
+  "table": "atom",
+  "column": "element",
+  "sql": "DELETE FROM \"atom\" WHERE rowid % 20 = 11",
+  "touched": [
+   "rows:atom"
+  ],
+  "affected_qids": [
+   237,
+   242,
+   243,
+   247,
+   249,
+   251,
+   252,
+   260,
+   269,
+   274,
+   297,
+   300,
+   306,
+   312,
+   315,
+   326,
+   328,
+   329,
+   337
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "toxicology:15:rename:bond.bond_type",
+  "db_id": "toxicology",
+  "before_qid": 247,
+  "kind": "rename",
+  "table": "bond",
+  "column": "bond_type",
+  "sql": "ALTER TABLE \"bond\" RENAME COLUMN \"bond_type\" TO \"bond_bond_type\"",
+  "touched": [
+   "catalog",
+   "table:bond",
+   "col:bond.bond_type"
+  ],
+  "affected_qids": [
+   254,
+   260,
+   275,
+   276,
+   303,
+   305,
+   306,
+   326,
+   328,
+   332,
+   337
+  ],
+  "gold_overrides": {
+   "254": "SELECT CAST((SELECT COUNT(T1.atom_id) FROM connected AS T1 INNER JOIN bond AS T2 ON T1.bond_id = T2.bond_id GROUP BY T2.\"bond_bond_type\" ORDER BY COUNT(T2.bond_id) DESC LIMIT 1) AS DOUBLE) * 100 / NULLIF(NULLIF((SELECT COUNT(atom_id) FROM connected), 0), 0)",
+   "260": "SELECT COUNT(T1.atom_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.\"atom_molecule_id\" = T2.molecule_id INNER JOIN bond AS T3 ON T2.molecule_id = T3.molecule_id WHERE T3.\"bond_bond_type\" = '#' AND T1.element IN ('p', 'br')",
+   "275": "SELECT DISTINCT T.molecule_id FROM bond AS T WHERE T.\"bond_bond_type\" = '='",
+   "276": "SELECT T2.atom_id, T2.atom_id2 FROM bond AS T1 INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id WHERE T1.\"bond_bond_type\" = '#'",
+   "303": "SELECT COUNT(T1.bond_id), T2.label FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.\"bond_bond_type\" = '=' AND T2.molecule_id = 'TR006' GROUP BY T2.label",
+   "305": "SELECT T1.bond_id, T2.atom_id, T2.atom_id2 FROM bond AS T1 INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id WHERE T1.\"bond_bond_type\" = '-'",
+   "306": "SELECT DISTINCT T1.molecule_id, T2.element FROM bond AS T1 INNER JOIN atom AS T2 ON T1.molecule_id = T2.\"atom_molecule_id\" WHERE T1.\"bond_bond_type\" = '#'",
+   "326": "SELECT DISTINCT T1.\"atom_molecule_id\" FROM atom AS T1 INNER JOIN bond AS T2 ON T1.\"atom_molecule_id\" = T2.molecule_id WHERE T1.element = 's' AND T2.\"bond_bond_type\" = '='",
+   "328": "SELECT T1.element FROM atom AS T1 INNER JOIN bond AS T2 ON T1.\"atom_molecule_id\" = T2.molecule_id WHERE T1.\"atom_molecule_id\" = 'TR024' AND T2.\"bond_bond_type\" = '='",
+   "332": "SELECT COUNT(DISTINCT T.molecule_id) FROM bond AS T WHERE T.molecule_id BETWEEN 'TR004' AND 'TR010' AND T.\"bond_bond_type\" = '-'",
+   "337": "SELECT DISTINCT T1.element, T2.\"bond_bond_type\" FROM atom AS T1 INNER JOIN bond AS T2 ON T1.\"atom_molecule_id\" = T2.molecule_id WHERE T1.\"atom_molecule_id\" = 'TR002'"
+  }
+ },
+ {
+  "id": "toxicology:19:recode:atom.element",
+  "db_id": "toxicology",
+  "before_qid": 254,
+  "kind": "recode",
+  "table": "atom",
+  "column": "element",
+  "sql": "UPDATE \"atom\" SET \"element\" = CASE WHEN \"element\" = 'cl' THEN 'CL' WHEN \"element\" = 'c' THEN 'C' WHEN \"element\" = 'h' THEN 'H' WHEN \"element\" = 's' THEN 'S' WHEN \"element\" = 'n' THEN 'N' WHEN \"element\" = 'o' THEN 'O' WHEN \"element\" = 'na' THEN 'NA' WHEN \"element\" = 'p' THEN 'P' WHEN \"element\" = 'br' THEN 'BR' WHEN \"element\" = 'f' THEN 'F' WHEN \"element\" = 'i' THEN 'I' WHEN \"element\" = 'sn' THEN 'SN' WHEN \"element\" = 'pb' THEN 'PB' WHEN \"element\" = 'te' THEN 'TE' WHEN \"element\" = 'zn' THEN 'ZN' WHEN \"element\" = 'si' THEN 'SI' WHEN \"element\" = 'b' THEN 'B' WHEN \"element\" = 'k' THEN 'K' WHEN \"element\" = 'cu' THEN 'CU' WHEN \"element\" = 'y' THEN 'Y' ELSE \"element\" END",
+  "touched": [
+   "col:atom.element"
+  ],
+  "affected_qids": [
+   260,
+   269,
+   274,
+   297,
+   306,
+   315,
+   326,
+   328,
+   337
+  ],
+  "gold_overrides": {
+   "260": "SELECT COUNT(T1.atom_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.\"atom_molecule_id\" = T2.molecule_id INNER JOIN bond AS T3 ON T2.molecule_id = T3.molecule_id WHERE T3.\"bond_bond_type\" = '#' AND T1.element IN ('P', 'BR')",
+   "269": "SELECT COUNT(T3.bond_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.\"atom_molecule_id\" = T2.molecule_id INNER JOIN bond AS T3 ON T2.molecule_id = T3.molecule_id WHERE T1.element = 'I'",
+   "274": "SELECT DISTINCT T.element FROM atom AS T WHERE T.\"atom_molecule_id\" = 'TR001'",
+   "297": "SELECT T1.atom_id FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.\"atom_molecule_id\" = T2.molecule_id WHERE T1.element = 'C' AND T2.label = '-'",
+   "306": "SELECT DISTINCT T1.molecule_id, T2.element FROM bond AS T1 INNER JOIN atom AS T2 ON T1.molecule_id = T2.\"atom_molecule_id\" WHERE T1.\"bond_bond_type\" = '#'",
+   "315": "SELECT DISTINCT T1.\"atom_molecule_id\" FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.\"atom_molecule_id\" = T2.molecule_id WHERE T1.element = 'CL' AND T2.label = '+'",
+   "326": "SELECT DISTINCT T1.\"atom_molecule_id\" FROM atom AS T1 INNER JOIN bond AS T2 ON T1.\"atom_molecule_id\" = T2.molecule_id WHERE T1.element = 'S' AND T2.\"bond_bond_type\" = '='",
+   "328": "SELECT T1.element FROM atom AS T1 INNER JOIN bond AS T2 ON T1.\"atom_molecule_id\" = T2.molecule_id WHERE T1.\"atom_molecule_id\" = 'TR024' AND T2.\"bond_bond_type\" = '='",
+   "337": "SELECT DISTINCT T1.element, T2.\"bond_bond_type\" FROM atom AS T1 INNER JOIN bond AS T2 ON T1.\"atom_molecule_id\" = T2.molecule_id WHERE T1.\"atom_molecule_id\" = 'TR002'"
+  }
+ },
+ {
+  "id": "toxicology:23:rename:atom.atom_molecule_id",
+  "db_id": "toxicology",
+  "before_qid": 274,
+  "kind": "rename",
+  "table": "atom",
+  "column": "atom_molecule_id",
+  "sql": "ALTER TABLE \"atom\" RENAME COLUMN \"atom_molecule_id\" TO \"atom_atom_molecule_id\"",
+  "touched": [
+   "catalog",
+   "table:atom",
+   "col:atom.atom_molecule_id"
+  ],
+  "affected_qids": [
+   274,
+   297,
+   300,
+   306,
+   312,
+   315,
+   326,
+   328,
+   329,
+   337
+  ],
+  "gold_overrides": {
+   "274": "SELECT DISTINCT T.element FROM atom AS T WHERE T.\"atom_atom_molecule_id\" = 'TR001'",
+   "297": "SELECT T1.atom_id FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.\"atom_atom_molecule_id\" = T2.molecule_id WHERE T1.element = 'C' AND T2.label = '-'",
+   "300": "SELECT T.atom_id FROM atom AS T WHERE T.\"atom_atom_molecule_id\" = 'TR186'",
+   "306": "SELECT DISTINCT T1.molecule_id, T2.element FROM bond AS T1 INNER JOIN atom AS T2 ON T1.molecule_id = T2.\"atom_atom_molecule_id\" WHERE T1.\"bond_bond_type\" = '#'",
+   "312": "SELECT DISTINCT T2.label FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.\"atom_atom_molecule_id\" = T2.molecule_id INNER JOIN bond AS T3 ON T2.molecule_id = T3.molecule_id WHERE T3.bond_id = 'TR001_2_4'",
+   "315": "SELECT DISTINCT T1.\"atom_atom_molecule_id\" FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.\"atom_atom_molecule_id\" = T2.molecule_id WHERE T1.element = 'CL' AND T2.label = '+'",
+   "326": "SELECT DISTINCT T1.\"atom_atom_molecule_id\" FROM atom AS T1 INNER JOIN bond AS T2 ON T1.\"atom_atom_molecule_id\" = T2.molecule_id WHERE T1.element = 'S' AND T2.\"bond_bond_type\" = '='",
+   "328": "SELECT T1.element FROM atom AS T1 INNER JOIN bond AS T2 ON T1.\"atom_atom_molecule_id\" = T2.molecule_id WHERE T1.\"atom_atom_molecule_id\" = 'TR024' AND T2.\"bond_bond_type\" = '='",
+   "329": "SELECT T.molecule_id FROM (SELECT T2.molecule_id, COUNT(T1.atom_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.\"atom_atom_molecule_id\" = T2.molecule_id WHERE T2.label = '+' GROUP BY T2.molecule_id ORDER BY COUNT(T1.atom_id) DESC LIMIT 1) AS t",
+   "337": "SELECT DISTINCT T1.element, T2.\"bond_bond_type\" FROM atom AS T1 INNER JOIN bond AS T2 ON T1.\"atom_atom_molecule_id\" = T2.molecule_id WHERE T1.\"atom_atom_molecule_id\" = 'TR002'"
+  }
+ },
+ {
+  "id": "toxicology:27:delete:atom.atom_atom_molecule_id",
+  "db_id": "toxicology",
+  "before_qid": 300,
+  "kind": "delete",
+  "table": "atom",
+  "column": "atom_atom_molecule_id",
+  "sql": "DELETE FROM \"atom\" WHERE rowid % 20 = 7",
+  "touched": [
+   "rows:atom"
+  ],
+  "affected_qids": [
+   300,
+   306,
+   312,
+   315,
+   326,
+   328,
+   329,
+   337
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "toxicology:31:delete:bond.molecule_id",
+  "db_id": "toxicology",
+  "before_qid": 312,
+  "kind": "delete",
+  "table": "bond",
+  "column": "molecule_id",
+  "sql": "DELETE FROM \"bond\" WHERE rowid % 20 = 11",
+  "touched": [
+   "rows:bond"
+  ],
+  "affected_qids": [
+   312,
+   326,
+   328,
+   332,
+   337
+  ],
+  "gold_overrides": {}
+ },
+ {
+  "id": "toxicology:35:rename:molecule.label",
+  "db_id": "toxicology",
+  "before_qid": 329,
+  "kind": "rename",
+  "table": "molecule",
+  "column": "label",
+  "sql": "ALTER TABLE \"molecule\" RENAME COLUMN \"label\" TO \"molecule_label\"",
+  "touched": [
+   "catalog",
+   "table:molecule",
+   "col:molecule.label"
+  ],
+  "affected_qids": [
+   329,
+   331
+  ],
+  "gold_overrides": {
+   "329": "SELECT T.molecule_id FROM (SELECT T2.molecule_id, COUNT(T1.atom_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.\"atom_atom_molecule_id\" = T2.molecule_id WHERE T2.\"molecule_label\" = '+' GROUP BY T2.molecule_id ORDER BY COUNT(T1.atom_id) DESC LIMIT 1) AS t",
+   "331": "SELECT COUNT(T.molecule_id) FROM molecule AS T WHERE T.\"molecule_label\" = '+'"
+  }
+ }
+]

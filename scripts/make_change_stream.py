@@ -77,10 +77,12 @@ def column_refs(sql, schema):
 
 
 def run_key(be, sql, mapping=None):
-    r = be.execute(sql, timeout_s=60)
-    if r.error:
+    # on be.con itself, not a cursor: a cursor is a separate connection and does not see
+    # the uncommitted change being checked inside try_change's transaction
+    try:
+        rows = be.con.execute(sql).fetchall()
+    except Exception:  # noqa: BLE001
         return None
-    rows = r.rows
     if mapping:
         rows = [tuple(mapping.get(v, v) if isinstance(v, str) else v for v in row) for row in rows]
     return result_key(rows)[0]
@@ -262,9 +264,11 @@ def try_change(kind, be, schema, tl, cl, future, gold, a, db_id, pos):
                 ok = False
             if not ok:
                 break
-        if kind == "delete":
-            # a delete is only useful if at least one future answer changes or stays valid; keep it
-            ok = ok and all(run_key(be, gold[qid]) is not None for qid in affected)
+        if ok:
+            # every later gold on this database must still run (catches references the
+            # column resolver missed, e.g. superhero q738 after renaming superhero.id)
+            ok = all(run_key(be, new_gold.get(q["question_id"], gold[q["question_id"]])) is not None
+                     for q in future)
     except Exception:  # noqa: BLE001
         ok = False
     if not ok:
