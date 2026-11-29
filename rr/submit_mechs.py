@@ -90,9 +90,13 @@ class SubmitDraft(Mechanism):
             return r1
         draft = self.SEP + last
         info = {"drafted": True, "accepted": False}
-        r2 = call_next(messages, **dict(kw, prefill=pre + text + draft, max_tokens=4,
-                                        extra={"prompt_logprobs": 0}))
-        ends = r2.finish_reason == "stop" and _strip_stop(r2.text).strip() == ""
+        try:
+            r2 = call_next(messages, **dict(kw, prefill=pre + text + draft, max_tokens=4,
+                                            extra={"prompt_logprobs": 0}))
+        except RuntimeError as e:  # e.g. the server refuses prompt_logprobs: verification off
+            info["verify_error"] = str(e)[:200]
+            r2 = None
+        ends = r2 is not None and r2.finish_reason == "stop" and _strip_stop(r2.text).strip() == ""
         if ends and self._draft_accepted(r2.raw, draft):
             info["accepted"] = True
             state["submit_draft_info"] = info

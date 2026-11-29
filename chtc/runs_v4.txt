@@ -8,8 +8,8 @@ v4_baseline, none, 1, yes
 v4_combo, short_thoughts+loop_stop+db_memory_prefix, 1, yes
 # Group 1: speculative decoding (model-free drafting; lossless at temperature 0 up to
 # floating-point effects). Offline replay: 1.7 (ngram) to 2.5 (suffix) tokens per pass.
-v4_baseline_suffix, none, 1, yes, suffix
-v4_combo_suffix, short_thoughts+loop_stop+db_memory_prefix, 1, yes, suffix
+# Suffix decoding dropped 2026-11-29: arctic-inference does not install against this
+# vLLM 0.31 / torch 2.13 environment (it builds from source and pulls a CUDA 13 torch).
 v4_baseline_ngram, none, 1, yes, ngram
 v4_combo_ngram, short_thoughts+loop_stop+db_memory_prefix, 1, yes, ngram
 # Group 1b (added 2026-11-25 after offline mining of the v3 combo trajectories):
@@ -20,7 +20,7 @@ v4_combo_think_sql, short_thoughts+loop_stop+db_memory_prefix+think_before_sql, 
 v4_combo_trust, short_thoughts+loop_stop+db_memory_prefix+trust_memory, 1, yes
 v4_combo_strict, short_thoughts+loop_stop_strict+db_memory_prefix, 1, yes
 v4_all, short_thoughts+loop_stop_strict+db_memory_prefix+trust_memory+think_before_sql+submit_draft, 1, yes
-v4_all_suffix, short_thoughts+loop_stop_strict+db_memory_prefix+trust_memory+think_before_sql+submit_draft, 1, yes, suffix
+v4_all_ngram, short_thoughts+loop_stop_strict+db_memory_prefix+trust_memory+think_before_sql+submit_draft, 1, yes, ngram
 v4_baseline_submit_draft, submit_draft, 1, yes
 # Group 2: reasoning-side mechanisms (rr/reasoning_mechs.py)
 v4_adaptive_thoughts, adaptive_thoughts, 1, yes
