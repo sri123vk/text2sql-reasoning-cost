@@ -193,6 +193,9 @@ class Agent:
                 step["prefill"] = prefill
             if state.get("branch_info"):
                 step["branches"] = state.pop("branch_info")
+            for k in ("submit_draft_info", "gate_info"):
+                if state.get(k):
+                    step[k] = state.pop(k)
             if parsed is None or parsed[1] not in TOOL_NAMES:
                 obs = ToolResult("Format error: reply with 'Thought:', then 'Action:' (one of "
                                  f"{', '.join(TOOL_NAMES)}), then 'Action Input:'.", error=True,
