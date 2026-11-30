@@ -1,0 +1,5 @@
+# name, mechanisms, prefix_cache(1|0), evidence(yes|no)[, spec(none|ngram|suffix)[, extra agent args]]
+# v5 step 1 (2026-11-30): UGT calibration on the 98 DESIGN questions only. The agent thinks as
+# usual; the probe records the predicted next action and its probability. chtc/run_v5.sh then
+# fixes the thresholds with scripts/calibrate_ugt.py before any heldout run.
+v5_ugt_probe, short_thoughts+loop_stop+db_memory_v5+trust_memory+ugt_probe, 1, yes, ngram, --split design
