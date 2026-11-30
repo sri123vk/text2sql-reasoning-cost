@@ -48,6 +48,10 @@ class ToolEnv:
         self.sample_rows = sample_rows
         self.timeout_s = timeout_s
         self.max_describe_chars = 3900  # under the agent's 4000-char observation cap
+        # SQL that already timed out on this backend is answered with the same error at once:
+        # DuckDB's interrupt does not stop every plan (v4_no_thoughts q710 re-ran one timing-out
+        # query 15 times, 3,197 s of DB time, which starved the VM's CPUs for other workers)
+        self._timed_out = set()
 
     # --- tools -----------------------------------------------------------
     def list_tables(self, _arg="") -> ToolResult:
@@ -83,10 +87,18 @@ class ToolEnv:
             # DuckDB's own message here is 'No open result set', which the agent cannot act on
             return ToolResult("Error: empty query. Put the full SQL query after 'Action Input:'.",
                               error=True)
+        key = " ".join(sql.split()).lower()
+        if key in self._timed_out:
+            return ToolResult(f"Error: Query timed out after {self.timeout_s:.0f}s (this exact query "
+                              "already timed out; it was not run again)", error=True, served_by="harness")
         res = self.db.execute(sql, max_rows=self.max_rows, timeout_s=self.timeout_s)
         if res.error:
+            if "timed out" in res.error.lower() or res.latency_s > self.timeout_s:
+                self._timed_out.add(key)
             return ToolResult(f"Error: {res.error}", error=True,
                               db_latency_s=res.latency_s, db_queries=1)
+        if res.latency_s > self.timeout_s:
+            self._timed_out.add(key)  # finished only after the deadline: the interrupt was ignored
         return ToolResult(format_rows(res.columns, res.rows, res.truncated, self.max_cell_chars),
                           n_rows=len(res.rows), truncated=res.truncated,
                           db_latency_s=res.latency_s, db_queries=1)

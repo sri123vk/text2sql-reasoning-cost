@@ -483,6 +483,19 @@ def build_mechanisms(names, out_dir, args):
             mechs.append({"submit_draft": sm.SubmitDraft, "submit_gate": sm.SubmitGate,
                           "think_before_sql": sm.ThinkBeforeSQL, "trust_memory": sm.TrustMemory,
                           "loop_stop_strict": sm.LoopStopStrict}[n]())
+        elif n in ("ugt", "ugt_probe"):
+            from .submit_mechs import UncertaintyGatedThinking
+            mechs.append(UncertaintyGatedThinking(tau_run=args.ugt_tau_run, tau_explore=args.ugt_tau_explore,
+                                                  tau_submit=args.ugt_tau_submit, probe_only=(n == "ugt_probe")))
+        elif n == "typed_thoughts":
+            from .submit_mechs import TypedThoughts
+            mechs.append(TypedThoughts())
+        elif n == "db_memory_v5":
+            from .memory_v5 import DBMemoryV5
+            mechs.append(DBMemoryV5(os.path.join(out_dir, "memory"), verify_joins=not args.memory_no_verify_joins,
+                                    rich=not args.memory_no_rich, echo_chars=args.memory_echo_chars,
+                                    budget_chars=args.memory_prefix_budget_chars, mode=args.memory_mode,
+                                    load_dir=args.memory_load_dir, kinds=tuple(args.memory_kinds.split(","))))
         elif n == "maintained_memory":
             from .maintained_memory import build as build_maintained
             mechs.append(build_maintained(out_dir, args))

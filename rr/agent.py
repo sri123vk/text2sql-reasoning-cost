@@ -160,7 +160,7 @@ class Agent:
             n, facts = mech.task_context(task, state)
             if n:
                 notes_parts.append(n)
-                injected.extend(facts)
+            injected.extend(facts)  # prefix-placed memory returns no notes text but does inject facts
         notes = "\n\n".join(notes_parts)
         system = SYSTEM_PROMPT.format(dialect=self.tools.db.dialect, max_rows=self.tools.max_rows,
                                       sample_rows=self.tools.sample_rows)
@@ -193,7 +193,7 @@ class Agent:
                 step["prefill"] = prefill
             if state.get("branch_info"):
                 step["branches"] = state.pop("branch_info")
-            for k in ("submit_draft_info", "gate_info"):
+            for k in ("submit_draft_info", "gate_info", "ugt_info"):
                 if state.get(k):
                     step[k] = state.pop(k)
             if parsed is None or parsed[1] not in TOOL_NAMES:

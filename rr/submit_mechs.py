@@ -180,3 +180,84 @@ class LoopStopStrict(LoopStop):
             state["total_errors"] = state.get("total_errors", 0) + 1
             if state["total_errors"] >= self.max_total_errors and not state.get("stop"):
                 state["stop"] = f"{state['total_errors']} tool errors"
+
+
+_ACTION_PREFIX = (("sub", "submit"), ("run", "run_sql"), ("des", "describe_table"), ("list", "list_tables"))
+
+
+def _action_dist(top):
+    """Probability per action from the top logprobs of the first token after 'Action:'."""
+    d = {}
+    for tok, lp in top:
+        t = tok.strip().lower()
+        for pre, act in _ACTION_PREFIX:
+            if t and (t.startswith(pre) or pre.startswith(t)) and len(t) >= 2:
+                d[act] = d.get(act, 0.0) + math.exp(lp)
+                break
+    return d
+
+
+class UncertaintyGatedThinking(Mechanism):
+    """ugt: think only when the next action is uncertain.
+
+    Before each turn (except right after a tool or format error, where the agent always
+    thinks) one probe request pre-fills 'Action:' and asks for 1 token with top logprobs.
+    It shares the prompt prefix with the real request, so the real request's prefill is
+    served from the prefix cache. With p = probability of the most likely action:
+      - submit after a run_sql that returned rows, p >= tau_submit: submit that query now
+        (as submit_gate: no Thought, no copied SQL);
+      - p >= tau for that action (tau_explore for list/describe, tau_run for run_sql):
+        the turn is generated with 'Action:' pre-filled, i.e. without a Thought;
+      - otherwise the turn is generated as usual, with a Thought.
+    probe_only=True records the probe but always generates the usual turn (calibration
+    on the design split)."""
+    name = "ugt"
+
+    def __init__(self, tau_run=0.95, tau_explore=0.8, tau_submit=0.9, probe_only=False):
+        self.tau = {"run_sql": tau_run, "describe_table": tau_explore, "list_tables": tau_explore,
+                    "submit": tau_submit}
+        self.tau_submit = tau_submit
+        self.probe_only = probe_only
+        if probe_only:
+            self.name = "ugt_probe"
+
+    def observe_step(self, task, step, state):
+        _track_last_ok(step, state)
+
+    def wrap_llm(self, messages, call_next, task, state, **kw):
+        steps = state["steps"]
+        last = steps[-1] if steps else None
+        if kw.get("prefill") or (last and (last["tool"]["error"] or last["action"] == "format_error")):
+            return call_next(messages, **kw)
+        probe = call_next(messages, **dict(kw, prefill="Action:", max_tokens=1, top_logprobs=10))
+        dist = _action_dist((probe.top_logprobs or [[]])[0] if probe.top_logprobs else [])
+        act, p = max(dist.items(), key=lambda x: x[1]) if dist else (None, 0.0)
+        info = {"action": act, "p": round(p, 4), "dist": {k: round(v, 4) for k, v in dist.items()}}
+        state["ugt_info"] = info
+        if self.probe_only or act is None:
+            info["mode"] = "think"
+            return _sum(probe, call_next(messages, **kw))
+        ran_rows = last and last["action"] == "run_sql" and not last["tool"]["error"] and last["tool"]["n_rows"]
+        if act == "submit" and p >= self.tau_submit and ran_rows:
+            info["mode"] = "commit"
+            return LLMResponse("Action: submit\nAction Input: " + last["arg"], probe.prompt_tokens,
+                               probe.completion_tokens, probe.cached_tokens, probe.latency_s, "stop")
+        if p >= self.tau.get(act, 1.1):
+            info["mode"] = "no_thought"
+            r = call_next(messages, **dict(kw, prefill="Action:"))
+            r.text = "Action:" + r.text
+            return _sum(probe, r)
+        info["mode"] = "think"
+        return _sum(probe, call_next(messages, **kw))
+
+
+class TypedThoughts(Mechanism):
+    """typed_thoughts: a slot-structured Thought made of names already in context (replaces
+    short_thoughts' free sentence), so it is short and largely copyable by n-gram drafting."""
+    name = "typed_thoughts"
+    NOTE = ("\n\nWrite each Thought only as slots, using exact table and column names from the notes "
+            "or earlier observations, e.g.\nThought: tables=<t1,t2>; cols=<c1,c2>; filter=<...>; "
+            "next=<what this action checks>\nNo other words in the Thought.")
+
+    def transform_messages(self, messages, task, state):
+        return [{"role": "system", "content": messages[0]["content"] + self.NOTE}] + messages[1:]
