@@ -63,6 +63,15 @@ def parse_args(argv=None):
     p.add_argument("--memory-load-dir", default=None)
     p.add_argument("--memory-kinds", default="tables,schema,values,join,failure")
     p.add_argument("--branch-k", type=int, default=4, help="candidates per branched step")
+    p.add_argument("--ugt-tau-run", type=float, default=0.95)
+    p.add_argument("--ugt-tau-explore", type=float, default=0.8)
+    p.add_argument("--ugt-tau-submit", type=float, default=0.9)
+    p.add_argument("--ugt-taus-file", default=None,
+                   help="JSON from scripts/calibrate_ugt.py; overrides the three --ugt-tau-* values")
+    p.add_argument("--memory-echo-chars", type=int, default=0, help="db_memory_v5: echo budget (chars)")
+    p.add_argument("--memory-no-verify-joins", action="store_true")
+    p.add_argument("--memory-no-rich", action="store_true")
+    p.add_argument("--split", default=None, help="run only 'design' or 'heldout' questions")
     # evolving-database runs (maintained_memory)
     p.add_argument("--maintain-policy", default="refresh", choices=["none", "flush", "invalidate", "refresh"])
     p.add_argument("--memory-layout", default="append", choices=["append", "grouped"])
@@ -138,6 +147,14 @@ def main(argv=None):
         t.setdefault("gold_sql", t.get("SQL"))
         if not args.use_evidence:
             t["evidence"] = ""  # so no mechanism (e.g. db_memory retrieval) can read it
+    if args.ugt_taus_file:
+        with open(args.ugt_taus_file, encoding="utf-8") as f:
+            taus = json.load(f)
+        args.ugt_tau_run = taus["tau_run"]
+        args.ugt_tau_explore = taus["tau_explore"]
+        args.ugt_tau_submit = taus["tau_submit"]
+    if args.split:
+        tasks = [t for t in tasks if t.get("split") == args.split]
     if args.limit:
         tasks = tasks[: args.limit]
 
