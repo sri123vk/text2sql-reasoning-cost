@@ -1,0 +1,26 @@
+# name, mechanisms, prefix_cache(1|0), evidence(yes|no)[, spec(none|ngram|suffix)[, extra agent args]]
+# v5 step 2 (2026-11-30), designed after the v4 results and the v4 review (results.md).
+# Harness differences from v4: a query that already timed out is not re-run; facts_injected logged.
+# UGT thresholds come from runs_v5/v5_ugt_probe/taus.json (design split, chtc/run_v5.sh).
+# Ordered by priority.
+v5_baseline, none, 1, yes
+v5_combo_ngram, short_thoughts+loop_stop+db_memory_prefix, 1, yes, ngram
+# memory fixes (key-join check, example values, column locations) + trust + submit gate
+v5_mem_ngram, short_thoughts+loop_stop+db_memory_v5+trust_memory+submit_gate, 1, yes, ngram
+# uncertainty-gated thinking
+v5_ugt_ngram, short_thoughts+loop_stop+db_memory_v5+trust_memory+ugt, 1, yes, ngram, --ugt-taus-file runs_v5/v5_ugt_probe/taus.json
+# + echo of the agent's own earlier turns in the cached block (draft source for n-gram decoding)
+v5_ugt_echo_ngram, short_thoughts+loop_stop+db_memory_v5+trust_memory+ugt, 1, yes, ngram, --ugt-taus-file runs_v5/v5_ugt_probe/taus.json --memory-echo-chars 6000
+v5_ugt_echo, short_thoughts+loop_stop+db_memory_v5+trust_memory+ugt, 1, yes, none, --ugt-taus-file runs_v5/v5_ugt_probe/taus.json --memory-echo-chars 6000
+# slot-structured thoughts instead of one free sentence
+v5_typed_ugt_echo_ngram, typed_thoughts+loop_stop+db_memory_v5+trust_memory+ugt, 1, yes, ngram, --ugt-taus-file runs_v5/v5_ugt_probe/taus.json --memory-echo-chars 6000
+# thinking-free agent with the fixed memory
+v5_nothink_mem_ngram, no_thoughts+loop_stop+db_memory_v5+trust_memory, 1, yes, ngram
+# fair cache-aware reference: full schema in the cached system prompt
+v5_schema_combo_ngram, schema_prefix+short_thoughts+loop_stop, 1, yes, ngram
+# repeats (question order changes what memory learns; batching changes greedy outputs)
+v5_baseline_o1, none, 1, yes, none, --order-seed 1
+v5_baseline_o2, none, 1, yes, none, --order-seed 2
+v5_ugt_echo_ngram_o1, short_thoughts+loop_stop+db_memory_v5+trust_memory+ugt, 1, yes, ngram, --ugt-taus-file runs_v5/v5_ugt_probe/taus.json --memory-echo-chars 6000 --order-seed 1
+v5_ugt_echo_ngram_o2, short_thoughts+loop_stop+db_memory_v5+trust_memory+ugt, 1, yes, ngram, --ugt-taus-file runs_v5/v5_ugt_probe/taus.json --memory-echo-chars 6000 --order-seed 2
+v5_combo_ngram_o1, short_thoughts+loop_stop+db_memory_prefix, 1, yes, ngram, --order-seed 1

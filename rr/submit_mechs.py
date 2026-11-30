@@ -131,7 +131,11 @@ class SubmitGate(Mechanism):
             return call_next(messages, **kw)
         pre = kw.get("prefill") or ""
         probe_pre = pre if pre.strip().endswith("Action:") else pre + "Action:"
-        probe = call_next(messages, **dict(kw, prefill=probe_pre, max_tokens=1, top_logprobs=10))
+        try:
+            probe = call_next(messages, **dict(kw, prefill=probe_pre, max_tokens=1, top_logprobs=10))
+        except RuntimeError as e:  # the server refused the probe: behave as without the gate
+            state["gate_info"] = {"probe_error": str(e)[:200]}
+            return call_next(messages, **kw)
         p = 0.0
         for tok, lp in ((probe.top_logprobs or [[]])[0] if probe.top_logprobs else []):
             if tok.strip().lower().startswith("sub"):
@@ -229,7 +233,11 @@ class UncertaintyGatedThinking(Mechanism):
         last = steps[-1] if steps else None
         if kw.get("prefill") or (last and (last["tool"]["error"] or last["action"] == "format_error")):
             return call_next(messages, **kw)
-        probe = call_next(messages, **dict(kw, prefill="Action:", max_tokens=1, top_logprobs=10))
+        try:
+            probe = call_next(messages, **dict(kw, prefill="Action:", max_tokens=1, top_logprobs=10))
+        except RuntimeError as e:  # the server refused the probe: think as usual
+            state["ugt_info"] = {"mode": "think", "probe_error": str(e)[:200]}
+            return call_next(messages, **kw)
         dist = _action_dist((probe.top_logprobs or [[]])[0] if probe.top_logprobs else [])
         act, p = max(dist.items(), key=lambda x: x[1]) if dist else (None, 0.0)
         info = {"action": act, "p": round(p, 4), "dist": {k: round(v, 4) for k, v in dist.items()}}
