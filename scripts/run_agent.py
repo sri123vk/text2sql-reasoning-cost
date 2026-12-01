@@ -63,6 +63,9 @@ def parse_args(argv=None):
     p.add_argument("--memory-load-dir", default=None)
     p.add_argument("--memory-kinds", default="tables,schema,values,join,failure")
     p.add_argument("--branch-k", type=int, default=4, help="candidates per branched step")
+    p.add_argument("--learned-stop-model", default="results/analysis/learned_stop/model.json")
+    p.add_argument("--learned-stop-value", type=float, default=None,
+                   help="learned_stop: LLM seconds one correct answer is worth (default: the model's)")
     p.add_argument("--interp-min-n", type=int, default=3)
     p.add_argument("--interp-tau-publish", type=float, default=0.5)
     p.add_argument("--interp-tau-retract", type=float, default=0.3)
