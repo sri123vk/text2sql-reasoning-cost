@@ -1,6 +1,37 @@
-# Handoff (2026-12-01)
+# Handoff (updated 2026-12-01, evening)
 
 Branch: `maintained-memory` (not yet merged into `master`). Everything below is in this branch.
+
+## What's new since the first handoff
+- **Analysis layer:** `python scripts/analysis/make_all.py` regenerates `results/analysis/` (REPORT.md, CSVs, plots), from the existing v3/v4/v5 data with no GPU. It covers:
+  - cost model, $ per 1k questions and memory break-even;
+  - Pareto frontier and reasoning elasticity;
+  - C1 characterization;
+  - Holm-corrected McNemar over 98 comparisons, TOST equivalence and the cluster bootstrap;
+  - the evolving-database safety metric.
+- **Key results from the analysis:**
+  - **Only one accuracy gain survives Holm:** `v5_ugt_ngram`, +13.0 points (cluster CI [+5.4, +21.5], p = 0.0016).
+  - **"Accuracy unchanged" claims:** say "no detectable change", with the CI. TOST at ±3 points passes for only 3 of the 98 comparisons.
+  - **$ per 1k questions** (L4 at $0.71/h): baseline $1.50; `v5_ugt_ngram` $0.39; `v5_nothink_mem_ngram` $0.22.
+  - **Memory break-even:** memory pays for itself by question 1–3 of each database.
+  - **Never-updated memory on changing databases:**
+    - 75% of questions see stale facts;
+    - those questions score 25.2% vs 31.9% with refresh (p = 0.017);
+    - refresh/invalidate/flush show 0 stale facts, at about 10 ms per change.
+- **Research plan:** `docs/research_plan.md`. It has the thesis (reasoning reuse as materialized views) and an item-by-item status of all three sets of reviewer suggestions.
+- **v6 code** (commit `416b2f9`):
+  - `rr/baselines.py`: semantic cache, and workflow memory in the style of Agent Workflow Memory.
+  - Shared board: false-fact injection (`--inject-false`) and `--verify strict` (key-join check).
+  - `--maintain-granularity column|table`.
+  - Run lists `chtc/runs_v6.txt` and `chtc/runs_s6.txt`, plus `chtc/run_v6.sh`.
+- **v6 is RUNNING** on the GPU VM `rr-v4` (us-central1-a; started 2026-12-01 20:38 UTC):
+  - 22 run_agent conditions: repeats of the two best configs, the combo ablation, a memory-size sweep, the two baselines, table-level invalidation, single-worker latency.
+  - Then 4 shared-board runs with injected false facts.
+  - About 9–10 h; the VM powers off at the end. Results go to `~/runs_v6` and `~/runs_s6` on that VM, and will be copied into `results/v6`.
+- **GPU note:** a kernel update broke the NVIDIA driver on boot (DKMS was built for the old kernel).
+  - Fixed on `rr-v4` with `sudo apt-get install linux-headers-$(uname -r) && sudo dkms autoinstall -k $(uname -r)`.
+  - Kernel packages are now on hold.
+  - The original VM `instance-20261030-205415` will need the same fix the next time it starts.
 
 ## Status
 - **v4 and v5 are finished.** All runs completed. The GPU VM (`instance-20261030-205415`, us-central1-a) powered itself off at 2026-12-01 00:19 UTC.
