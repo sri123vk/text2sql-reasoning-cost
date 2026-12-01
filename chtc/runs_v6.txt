@@ -1,0 +1,34 @@
+# name, mechanisms, prefix_cache(1|0), evidence(yes|no)[, spec(none|ngram|suffix)[, extra agent args]]
+# v6 (2026-12-01): repeats, ablations, baselines and sweeps
+# (docs/research_plan.md). Same harness as v5 plus rr/baselines.py and
+# --maintain-granularity. UGT thresholds: the v5 design-split calibration (runs_v5/.../taus.json).
+# Ordered by priority.
+#
+# 1. repeats of the two best v5 configurations (2 more question orders each)
+v6_nothink_mem_ngram_o1, no_thoughts+loop_stop+db_memory_v5+trust_memory, 1, yes, ngram, --order-seed 1
+v6_nothink_mem_ngram_o2, no_thoughts+loop_stop+db_memory_v5+trust_memory, 1, yes, ngram, --order-seed 2
+v6_ugt_ngram_o1, short_thoughts+loop_stop+db_memory_v5+trust_memory+ugt, 1, yes, ngram, --ugt-taus-file runs_v5/v5_ugt_probe/taus.json --order-seed 1
+v6_ugt_ngram_o2, short_thoughts+loop_stop+db_memory_v5+trust_memory+ugt, 1, yes, ngram, --ugt-taus-file runs_v5/v5_ugt_probe/taus.json --order-seed 2
+# 2. combo ablation: singles and pairs, all with n-gram decoding (full combo = v5_combo_ngram)
+v6_baseline_ngram, none, 1, yes, ngram
+v6_short_ngram, short_thoughts, 1, yes, ngram
+v6_loop_ngram, loop_stop, 1, yes, ngram
+v6_mem_ngram, db_memory_prefix, 1, yes, ngram
+v6_short_loop_ngram, short_thoughts+loop_stop, 1, yes, ngram
+v6_short_mem_ngram, short_thoughts+db_memory_prefix, 1, yes, ngram
+v6_loop_mem_ngram, loop_stop+db_memory_prefix, 1, yes, ngram
+# 3. memory size sweep (v5_mem_ngram config, default budget 4000 chars)
+v6_memsize1000_ngram, short_thoughts+loop_stop+db_memory_v5+trust_memory+submit_gate, 1, yes, ngram, --memory-prefix-budget-chars 1000
+v6_memsize2000_ngram, short_thoughts+loop_stop+db_memory_v5+trust_memory+submit_gate, 1, yes, ngram, --memory-prefix-budget-chars 2000
+v6_memsize8000_ngram, short_thoughts+loop_stop+db_memory_v5+trust_memory+submit_gate, 1, yes, ngram, --memory-prefix-budget-chars 8000
+# 4. related-work baselines (rr/baselines.py)
+v6_semantic_cache_ngram, short_thoughts+loop_stop+db_memory_prefix+semantic_cache, 1, yes, ngram
+v6_workflow_ngram, short_thoughts+loop_stop+workflow_memory, 1, yes, ngram
+# 5. invalidation granularity under database changes (column level = v4 evo_refresh)
+v6_evo_refresh_table, maintained_memory, 1, no, none, --change-stream bird/changes_v1.json --maintain-policy refresh --maintain-granularity table
+# 6. single-worker latency: first 60 heldout questions, one request at a time (no batching)
+v6_w1_baseline, none, 1, yes, none, --workers 1 --split heldout --limit 60
+v6_w1_baseline_ngram, none, 1, yes, ngram, --workers 1 --split heldout --limit 60
+v6_w1_combo_ngram, short_thoughts+loop_stop+db_memory_prefix, 1, yes, ngram, --workers 1 --split heldout --limit 60
+v6_w1_nothink_mem_ngram, no_thoughts+loop_stop+db_memory_v5+trust_memory, 1, yes, ngram, --workers 1 --split heldout --limit 60
+v6_w1_ugt_ngram, short_thoughts+loop_stop+db_memory_v5+trust_memory+ugt, 1, yes, ngram, --ugt-taus-file runs_v5/v5_ugt_probe/taus.json --workers 1 --split heldout --limit 60

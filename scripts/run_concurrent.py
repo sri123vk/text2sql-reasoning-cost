@@ -71,7 +71,10 @@ def parse_args(argv=None):
     p.add_argument("--memory", default="shared", choices=["none", "private", "shared"])
     p.add_argument("--placement", default="prefix", choices=["prefix", "question"])
     p.add_argument("--publish", default="question", help="question | epoch:K | immediate")
-    p.add_argument("--verify", default="on", choices=["on", "off"])
+    p.add_argument("--verify", default="on", choices=["on", "off", "strict"],
+                   help="strict = on, and join facts must be key joins (v5 check)")
+    p.add_argument("--inject-false", type=int, default=0,
+                   help="shared board: propose this many false facts per database before agents start")
     p.add_argument("--extra-mechanisms", default="none",
                    help="non-memory mechanisms applied to every agent, e.g. short_thoughts+loop_stop")
     p.add_argument("--llm", default="openai", choices=["openai", "mock"])
@@ -173,7 +176,7 @@ def main(argv=None):
         json.dump(config, f, indent=2)
 
     board_log = os.path.join(args.out, "board_log.jsonl")
-    verify = args.verify == "on"
+    verify = args.verify in ("on", "strict")
     budget = args.memory_prefix_budget_chars if args.placement == "prefix" else args.memory_budget_chars
     kinds = tuple(args.memory_kinds.split(","))
     boards = []
@@ -181,6 +184,7 @@ def main(argv=None):
     def new_board(owner):
         b = SharedBoard(os.path.join(args.out, "memory", owner), board_log, publish=args.publish,
                         verify=verify, owner=owner, budget_chars=budget, kinds=kinds,
+                        strict_joins=(args.verify == "strict"),
                         placement=args.placement)
         boards.append(b)
         return b
@@ -248,6 +252,13 @@ def main(argv=None):
         t0 = time.perf_counter()
         shared_be = open_shared_backend(db_id) if args.engine == "duckdb" else None
         agents = [make_agent(db_id, i, args.seed + i, shared_be) for i in range(args.agents)]
+        if args.inject_false and shared is not None:
+            from rr.shared_board import inject_false
+            res = inject_false(shared, db_id, shared_be or agents[0].tools.db, args.inject_false, args.seed)
+            with write_lock:
+                with open(os.path.join(args.out, "injected.jsonl"), "a", encoding="utf-8") as f:
+                    for r in res:
+                        f.write(json.dumps(dict(r, db_id=db_id)) + "\n")
         if args.workload == "users":
             q = deque(enumerate(db_tasks))
             qlock = threading.Lock()

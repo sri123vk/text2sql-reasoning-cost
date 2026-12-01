@@ -154,7 +154,7 @@ class Agent:
 
     def run(self, task) -> dict:
         t_start = time.perf_counter()
-        state = {"steps": [], "masked": set(), "backend": self.tools.db}
+        state = {"steps": [], "masked": set(), "backend": self.tools.db, "llm": self.llm}
         notes_parts, injected = [], []
         for mech in self.mechs:
             n, facts = mech.task_context(task, state)

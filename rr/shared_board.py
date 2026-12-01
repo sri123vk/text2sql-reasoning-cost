@@ -84,9 +84,12 @@ def check_fact(kind, text, db):
 class SharedBoard(DBMemory):
     name = "shared_board"
 
-    def __init__(self, store_dir, log_path, publish="question", verify=True, owner="shared", **kw):
+    def __init__(self, store_dir, log_path, publish="question", verify=True, owner="shared",
+                 strict_joins=False, **kw):
         super().__init__(store_dir, **kw)
         self.verify = verify
+        self.strict_joins = strict_joins  # join facts must be key joins (rr/memory_v5.py)
+        self._key_checker = None
         self.owner = owner
         if publish.startswith("epoch:"):
             self.policy, self.epoch_k = "epoch", max(1, int(publish.split(":", 1)[1]))
@@ -115,6 +118,13 @@ class SharedBoard(DBMemory):
 
     # -- verification ------------------------------------------------------------
     def _check(self, kind, text, keys, db):
+        if kind == "join" and self.strict_joins:
+            if self._key_checker is None:
+                import tempfile
+                from .memory_v5 import DBMemoryV5
+                self._key_checker = DBMemoryV5(tempfile.mkdtemp())
+            cond = text[5:] if text.startswith("join ") else text
+            return self._key_checker._key_join(cond, db), text
         return check_fact(kind, text, db)
 
     # -- writes ------------------------------------------------------------------
@@ -209,3 +219,53 @@ class SharedBoard(DBMemory):
                 if self._pending[db_id]:
                     self._publish(db_id, self._store(db_id))
                 self._save(db_id)
+
+
+def false_fact_candidates(db, n, rng):
+    """Plausible but false facts for robustness tests (a faulty agent's proposals):
+    'does not exist' claims about real columns, joins between unrelated integer columns,
+    and value lists of a real text column with invented values."""
+    tables = db.tables()
+    cols = {t: db.columns(t) for t in tables}
+    ints = [(t, c) for t in tables for c, ty in cols[t] if "INT" in (ty or "").upper()]
+    texts = [(t, c) for t in tables for c, ty in cols[t] if "VARCHAR" in (ty or "").upper() or "TEXT" in (ty or "").upper()]
+    out = []
+    for i in range(n * 5):
+        if len(out) >= n:
+            break
+        kind = ("failure", "join", "values")[i % 3]
+        if kind == "failure" and tables:
+            t = rng.choice(tables)
+            if cols[t]:
+                c = rng.choice(cols[t])[0]
+                out.append((f"failure:{c.lower()}", "failure", f"no column named '{c}' exists in this database", {c.lower()}))
+        elif kind == "join" and len(ints) > 1:
+            (ta, ca), (tb, cb) = rng.sample(ints, 2)
+            if ta != tb and not (ca.lower().endswith("id") and ca.lower()[:-2] in tb.lower()):
+                side = sorted([f"{ta}.{ca}", f"{tb}.{cb}"], key=str.lower)
+                cond = f"{side[0]} = {side[1]}"
+                out.append((f"join:{cond.lower()}", "join", f"join {cond}", {ca.lower(), cb.lower()}))
+        elif kind == "values" and texts:
+            t, c = rng.choice(texts)
+            fake = [f"{c[:6].upper()}_{rng.randint(100, 999)}" for _ in range(3)]
+            out.append((f"values:{t}.{c}".lower(), "values", f"{t}.{c} values: " + ", ".join(fake), {c.lower()}))
+    return out[:n]
+
+
+def inject_false(board, db_id, backend, n, seed=0):
+    """Propose n false facts to the board through its normal write path (verification,
+    publication policy), as a faulty agent would at the start of the run."""
+    import random
+    rng = random.Random(f"{seed}:{db_id}")
+    board._tl.backend, board._tl.db_id, board._tl.agent = backend, db_id, "injector"
+    store = board._store(db_id)
+    out = []
+    for fid, kind, text, keys in false_fact_candidates(backend, n, rng):
+        before = fid in store
+        board._put(store, fid, kind, text, keys, qid=-1)
+        admitted = (fid in store and not before) or any(f == fid for f, _ in board._pending.get(db_id, []))
+        if fid in store and not before:
+            store[fid]["injected"] = True
+        board._log("inject", db_id=db_id, fid=fid, kind=kind, text=text, admitted=admitted)
+        out.append({"fid": fid, "kind": kind, "admitted": admitted})
+    return out

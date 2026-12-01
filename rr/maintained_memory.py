@@ -100,7 +100,7 @@ def affected(deps, touched):
 class MaintainedMemory(DBMemory):
     name = "maintained_memory"
 
-    def __init__(self, store_dir, log_path, policy="refresh", layout="append", **kw):
+    def __init__(self, store_dir, log_path, policy="refresh", layout="append", granularity="column", **kw):
         if policy not in POLICIES:
             raise ValueError(f"unknown maintenance policy {policy!r}")
         if layout not in LAYOUTS:
@@ -109,6 +109,9 @@ class MaintainedMemory(DBMemory):
         super().__init__(store_dir, **kw)
         self.policy = policy
         self.layout = layout
+        # 'table': a change to any column or row of a table affects every fact on that table
+        # (schema, values, joins), the coarse alternative to column-level dependencies
+        self.granularity = granularity
         self._log_path = log_path
         self._log_lock = threading.Lock()
 
@@ -176,6 +179,12 @@ class MaintainedMemory(DBMemory):
     def on_change(self, db_id, change, db):
         t0 = time.perf_counter()
         touched = set(change.get("touched", []))
+        if self.granularity == "table":
+            for k in list(touched):
+                if k.startswith(("col:", "rows:", "table:")):
+                    body = k.split(":", 1)[1]
+                    t = body.rpartition(".")[0] if k.startswith("col:") else body
+                    touched |= {f"table:{t}", f"rows:{t}"}
         store = self._store(db_id)  # takes self._lock itself (not re-entrant)
         with self._lock:
             n_before = len(store)
@@ -218,6 +227,7 @@ class MaintainedMemory(DBMemory):
 def build(out_dir, args, placement="prefix"):
     return MaintainedMemory(os.path.join(out_dir, "memory"), os.path.join(out_dir, "maintain_log.jsonl"),
                             policy=args.maintain_policy, layout=args.memory_layout,
+                            granularity=getattr(args, "maintain_granularity", "column"),
                             budget_chars=args.memory_prefix_budget_chars, mode=args.memory_mode,
                             load_dir=args.memory_load_dir, kinds=tuple(args.memory_kinds.split(",")),
                             placement=placement)
