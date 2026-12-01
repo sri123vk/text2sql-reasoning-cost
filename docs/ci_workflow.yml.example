@@ -1,0 +1,31 @@
+# CPU-only CI benchmark: toy BIRD databases + the mock LLM (no GPU, no model, no BIRD data).
+# Runs every tests/test_*.py, a few mock conditions (baseline, combo, v5 memory + UGT,
+# maintained memory under a 2-change stream) with scoring, and the analysis smoke tests.
+# Locally: python tests/run_ci.py   (well under 2 minutes)
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  mock-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - name: Install the subset of requirements.lock the harness needs
+        # duckdb: engine (version must match the one that built the .duckdb files);
+        # sqlglot: gold transpiling and the failure-taxonomy SQL comparison.
+        # matplotlib/numpy are only needed for plots and the analysis layer, not for CI.
+        run: |
+          python -m pip install --upgrade pip
+          pip install $(grep -E '^(duckdb|sqlglot)==' requirements.lock)
+      - name: CI benchmark
+        run: python tests/run_ci.py
