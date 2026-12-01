@@ -1,4 +1,16 @@
-# Handoff (updated 2026-12-01, evening)
+# Handoff (updated 2026-12-01, late)
+
+> **Start here:**
+> - `docs/FULL_REPORT.md`: the whole project from the proposal to now, with every result.
+> - `docs/STUDY_GUIDE.md`: concepts, key numbers, likely questions.
+>
+> **Other documents:**
+> - Research: `docs/research/` (audit and roadmap, theory, generality; serving and the master agenda are in progress), `docs/literature_gaps.md`.
+> - Presentation: `docs/presentation_dec3/`.
+>
+> **v6 status:** running on VM `rr-v4`. First repeats on all 398 questions:
+> - no thoughts + verified memory: 53.5% and 52.8%;
+> - UGT: 51.0%.
 
 Branch: `maintained-memory` (not yet merged into `master`). Everything below is in this branch.
 
