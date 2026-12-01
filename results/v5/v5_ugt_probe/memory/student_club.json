@@ -1,0 +1,194 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: attendance, budget, event, expense, income, major, member, zip_code",
+  "keys": [],
+  "source_qid": 1332,
+  "hits_written": 1
+ },
+ "schema:expense": {
+  "kind": "schema",
+  "text": "expense(expense_id VARCHAR e.g. 'rec017x6R3hQqkLAo', expense_description VARCHAR e.g. 'Post Cards, Posters', expense_date VARCHAR e.g. '2019-08-20', cost DOUBLE e.g. '122.06', approved VARCHAR e.g. 'true', link_to_member VARCHAR e.g. 'rec4BLdZHS2Blfp4v', link_to_budget VARCHAR e.g. 'recvKTAWAFKkVNnXQ')",
+  "keys": [
+   "approved",
+   "budget",
+   "cost",
+   "date",
+   "description",
+   "expense",
+   "link",
+   "member"
+  ],
+  "source_qid": 1332,
+  "hits_written": 3
+ },
+ "loc:category": {
+  "kind": "loc",
+  "text": "column category is in table(s) budget",
+  "keys": [
+   "category"
+  ],
+  "source_qid": 1332,
+  "hits_written": 1
+ },
+ "schema:event": {
+  "kind": "schema",
+  "text": "event(event_id VARCHAR e.g. 'rec0Si5cQ4rJRVzd6', event_name VARCHAR e.g. 'March Meeting', event_date VARCHAR e.g. '2020-03-10T12:00:00', type VARCHAR e.g. 'Meeting', notes VARCHAR e.g. 'All active members can v...', location VARCHAR e.g. 'MU 215', status VARCHAR e.g. 'Open')",
+  "keys": [
+   "date",
+   "event",
+   "location",
+   "name",
+   "note",
+   "statu",
+   "type"
+  ],
+  "source_qid": 1332,
+  "hits_written": 2
+ },
+ "loc:event_id": {
+  "kind": "loc",
+  "text": "column event_id is in table(s) event",
+  "keys": [
+   "event"
+  ],
+  "source_qid": 1332,
+  "hits_written": 1
+ },
+ "schema:income": {
+  "kind": "schema",
+  "text": "income(income_id VARCHAR e.g. 'rec0s9ZrO15zhzUeE', date_received VARCHAR e.g. '2019-10-17', amount BIGINT e.g. '50', source VARCHAR e.g. 'Dues', notes VARCHAR e.g. 'Secured donations to hel...', link_to_member VARCHAR e.g. 'reccW7q1KkhSKZsea')",
+  "keys": [
+   "amount",
+   "date",
+   "income",
+   "link",
+   "member",
+   "note",
+   "received",
+   "source"
+  ],
+  "source_qid": 1332,
+  "hits_written": 1
+ },
+ "loc:major_id": {
+  "kind": "loc",
+  "text": "column major_id is in table(s) major",
+  "keys": [
+   "major"
+  ],
+  "source_qid": 1352,
+  "hits_written": 1
+ },
+ "schema:member": {
+  "kind": "schema",
+  "text": "member(member_id VARCHAR e.g. 'rec1x5zBFIqoOuPW8', first_name VARCHAR e.g. 'Angela', last_name VARCHAR e.g. 'Sanders', email VARCHAR e.g. 'angela.sanders@lpu.edu', \"position\" VARCHAR e.g. 'Member', t_shirt_size VARCHAR e.g. 'Medium', phone VARCHAR e.g. '(651) 928-4507', zip BIGINT e.g. '55108', link_to_major VARCHAR e.g. 'recxK3MHQFbR9J5uO')",
+  "keys": [
+   "email",
+   "first",
+   "last",
+   "link",
+   "major",
+   "member",
+   "name",
+   "phone",
+   "position",
+   "shirt",
+   "size",
+   "zip"
+  ],
+  "source_qid": 1352,
+  "hits_written": 2
+ },
+ "join:major.major_id = member.link_to_major": {
+  "kind": "join",
+  "text": "join major.major_id = member.link_to_major",
+  "keys": [
+   "link",
+   "major",
+   "member"
+  ],
+  "source_qid": 1352,
+  "hits_written": 6
+ },
+ "join:member.zip = zip_code.zip_code": {
+  "kind": "join",
+  "text": "join member.zip = zip_code.zip_code",
+  "keys": [
+   "code",
+   "member",
+   "zip"
+  ],
+  "source_qid": 1373,
+  "hits_written": 4
+ },
+ "schema:budget": {
+  "kind": "schema",
+  "text": "budget(budget_id VARCHAR e.g. 'rec0QmEc3cSQFQ6V2', category VARCHAR e.g. 'Advertisement', spent DOUBLE e.g. '67.81', remaining DOUBLE e.g. '7.19', amount BIGINT e.g. '75', event_status VARCHAR e.g. 'Closed', link_to_event VARCHAR e.g. 'recI43CzsZ0Q625ma')",
+  "keys": [
+   "amount",
+   "budget",
+   "category",
+   "event",
+   "link",
+   "remaining",
+   "spent",
+   "statu"
+  ],
+  "source_qid": 1418,
+  "hits_written": 1
+ },
+ "join:budget.link_to_event = event.event_id": {
+  "kind": "join",
+  "text": "join budget.link_to_event = event.event_id",
+  "keys": [
+   "budget",
+   "event",
+   "link"
+  ],
+  "source_qid": 1418,
+  "hits_written": 2
+ },
+ "loc:member_id": {
+  "kind": "loc",
+  "text": "column member_id is in table(s) member",
+  "keys": [
+   "member"
+  ],
+  "source_qid": 1429,
+  "hits_written": 1
+ },
+ "join:attendance.link_to_member = member.member_id": {
+  "kind": "join",
+  "text": "join attendance.link_to_member = member.member_id",
+  "keys": [
+   "attendance",
+   "link",
+   "member"
+  ],
+  "source_qid": 1429,
+  "hits_written": 2
+ },
+ "join:attendance.link_to_event = event.event_id": {
+  "kind": "join",
+  "text": "join attendance.link_to_event = event.event_id",
+  "keys": [
+   "attendance",
+   "event",
+   "link"
+  ],
+  "source_qid": 1429,
+  "hits_written": 2
+ },
+ "join:budget.budget_id = expense.link_to_budget": {
+  "kind": "join",
+  "text": "join budget.budget_id = expense.link_to_budget",
+  "keys": [
+   "budget",
+   "expense",
+   "link"
+  ],
+  "source_qid": 1465,
+  "hits_written": 2
+ }
+}

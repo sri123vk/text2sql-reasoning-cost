@@ -1,0 +1,180 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: Examination, Laboratory, Patient",
+  "keys": [],
+  "source_qid": 1202,
+  "hits_written": 1
+ },
+ "schema:Patient": {
+  "kind": "schema",
+  "text": "Patient(ID BIGINT e.g. '2110', SEX VARCHAR e.g. 'F', Birthday VARCHAR e.g. '1934-02-13', Description VARCHAR e.g. '1994-02-14', \"First Date\" VARCHAR e.g. '1993-02-10', Admission VARCHAR e.g. '+', Diagnosis VARCHAR e.g. 'RA susp.')",
+  "keys": [
+   "admission",
+   "birthday",
+   "date",
+   "description",
+   "diagnosi",
+   "first",
+   "patient",
+   "sex"
+  ],
+  "source_qid": 1202,
+  "hits_written": 2
+ },
+ "schema:Examination": {
+  "kind": "schema",
+  "text": "Examination(ID BIGINT e.g. '14872', \"Examination Date\" VARCHAR e.g. '1997-05-27', \"aCL IgG\" DOUBLE e.g. '1.3', \"aCL IgM\" DOUBLE e.g. '1.6', ANA BIGINT e.g. '256', \"ANA Pattern\" VARCHAR e.g. 'P', \"aCL IgA\" BIGINT e.g. '0', Diagnosis VARCHAR e.g. 'MCTD, AMI', KCT VARCHAR e.g. '-', RVVT VARCHAR e.g. '-', LAC VARCHAR e.g. '-', Symptoms VARCHAR e.g. 'AMI', Thrombosis BIGINT e.g. '1')",
+  "keys": [
+   "ana",
+   "date",
+   "diagnosi",
+   "examination",
+   "kct",
+   "lac",
+   "pattern",
+   "rvvt",
+   "symptom",
+   "thrombosi"
+  ],
+  "source_qid": 1202,
+  "hits_written": 7
+ },
+ "echo:1202": {
+  "kind": "echo",
+  "text": "Earlier question: How many male patients who underwent testing between 1995 and 1997 and were subsequently diagnosed with Behcet disease did not stay in the hospital for treatment?\nAction: list_tables\nAction: describe_table \"Patient\"\nAction: describe_table \"Examination\"\nAction: run_sql \"SELECT COUNT(*) FROM Patient AS P JOIN Examination AS E ON P.ID = E.ID WHERE P.SEX = 'M' AND E.`Examination Date` BETWEEN '1995' AND '1997' AND P.Diagnosis = 'Behcet' AND P.Admission = '-'\"\nAction: submit\n\nSELECT COUNT(*) FROM Patient AS P JOIN Examination AS E ON P.ID = E.ID WHERE P.SEX = 'M' AND E.`Examination Date` BETWEEN '1995' AND '1997' AND P.Diagnosis = 'Behcet' AND P.Admission = '-'",
+  "keys": [],
+  "source_qid": 1202,
+  "hits_written": 1
+ },
+ "echo:1151": {
+  "kind": "echo",
+  "text": "Earlier question: For patient born between Year 1930 to 1940, how many percent of them were inpatient?\nThought: I need to calculate the percentage of patients who were inpatients and were born between 1930 and 1940.\nAction: run_sql \"SELECT CAST(SUM(CASE WHEN Admission = '+' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM Patient WHERE Birthday BETWEEN '1930-01-01' AND '1940-12-31'\"\nThought: The query provided calculates the percentage of inpatients among patients born between 1930 and 1940.\nAction: submit\n\nSELECT CAST(SUM(CASE WHEN Admission = '+' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM Patient WHERE Birthday BETWEEN '1930-01-01' AND '1940-12-31'",
+  "keys": [],
+  "source_qid": 1151,
+  "hits_written": 1
+ },
+ "loc:t-cho": {
+  "kind": "loc",
+  "text": "column \"T-CHO\" is in table(s) Laboratory",
+  "keys": [
+   "cho"
+  ],
+  "source_qid": 1185,
+  "hits_written": 1
+ },
+ "join:laboratory.id = patient.id": {
+  "kind": "join",
+  "text": "join Laboratory.ID = Patient.ID",
+  "keys": [
+   "laboratory",
+   "patient"
+  ],
+  "source_qid": 1248,
+  "hits_written": 14
+ },
+ "echo:1248": {
+  "kind": "echo",
+  "text": "Earlier question: How many patients born after 1980/1/1 have an abnormal fibrinogen level?\nThought: I need to find patients born after 1980/1/1 with an abnormal fibrinogen level. Abnormal fibrinogen level is defined as FG outside the range of 150 to 450. I will count distinct patients based on their ID.\n\nAction: run_sql \"SELECT COUNT(DISTINCT P.ID) FROM Patient AS P JOIN Laboratory AS L ON P.ID = L.ID WHERE P.Birthday > '1980-01-01' AND (L.FG < 150 OR L.FG > 450)\"\nThought: The query provided counts the number of distinct patients born after 1980/1/1 with an abnormal fibrinogen level.\n\nAction: submit\n\nSELECT COUNT(DISTINCT P.ID) FROM Patient AS P JOIN Laboratory AS L ON P.ID = L.ID WHERE P.Birthday > '1980-01-01' AND (L.FG < 150 OR L.FG > 450)",
+  "keys": [],
+  "source_qid": 1248,
+  "hits_written": 1
+ },
+ "echo:1230": {
+  "kind": "echo",
+  "text": "Earlier question: List all outpatient within normal range of creatinine phosphokinase. Give me the distinct ids.\nAction: run_sql \"SELECT DISTINCT P.ID FROM Patient AS P JOIN Laboratory AS L ON P.ID = L.ID WHERE P.Admission = '-' AND L.CPK < 250\"\nThought: The query provided correctly lists distinct patient IDs for outpatients with creatinine phosphokinase levels within the normal range.\n\nAction: submit\n\nSELECT DISTINCT P.ID FROM Patient AS P JOIN Laboratory AS L ON P.ID = L.ID WHERE P.Admission = '-' AND L.CPK < 250",
+  "keys": [],
+  "source_qid": 1230,
+  "hits_written": 1
+ },
+ "echo:1282": {
+  "kind": "echo",
+  "text": "Earlier question: Please list the top three patients' birthdays with the highest glutamic pylvic transaminase in the normal range.\nThought: I need to find the top three patients with the highest glutamic pyruvic transaminase (GPT) levels that are within the normal range (GPT < 60). I will order the results by GPT in descending order and limit the output to the top three.\n\nAction: run_sql \"SELECT P.Birthday FROM Patient AS P JOIN Laboratory AS L ON P.ID = L.ID WHERE L.GPT < 60 ORDER BY L.GPT DESC LIMIT 3\"\nThought: The query provided correctly lists the top three patients' birthdays with the highest glutamic pyruvic transaminase (GPT) levels that are within the normal range.\n\nAction: submit\n\nSELECT P.Birthday FROM Patient AS P JOIN Laboratory AS L ON P.ID = L.ID WHERE L.GPT < 60 ORDER BY L.GPT DESC LIMIT 3",
+  "keys": [],
+  "source_qid": 1282,
+  "hits_written": 1
+ },
+ "loc:glu": {
+  "kind": "loc",
+  "text": "column GLU is in table(s) Laboratory",
+  "keys": [
+   "glu"
+  ],
+  "source_qid": 1304,
+  "hits_written": 1
+ },
+ "echo:1305": {
+  "kind": "echo",
+  "text": "Earlier question: How many patients accepted to the hospital have a normal level of white blood cells?\nAction: run_sql \"SELECT COUNT(*) FROM Patient AS P JOIN Laboratory AS L ON P.ID = L.ID WHERE P.Admission = '+' AND L.WBC BETWEEN 3.5 AND 9.0\"\nThought: The query provided counts the number of patients who were admitted to the hospital and have a normal level of white blood cells.\n\nAction: submit\n\nSELECT COUNT(*) FROM Patient AS P JOIN Laboratory AS L ON P.ID = L.ID WHERE P.Admission = '+' AND L.WBC BETWEEN 3.5 AND 9.0",
+  "keys": [],
+  "source_qid": 1305,
+  "hits_written": 1
+ },
+ "echo:1231": {
+  "kind": "echo",
+  "text": "Earlier question: For patient born between 1936-1956, how many male patients have creatinine phosphokinase beyond the normal range?\nAction: run_sql \"SELECT COUNT(DISTINCT P.ID) FROM Patient AS P JOIN Laboratory AS L ON P.ID = L.ID WHERE P.SEX = 'M' AND P.Birthday BETWEEN '1936-01-01' AND '1956-12-31' AND L.CPK >= 250\"\nThought: The query provided correctly counts the number of distinct male patients born between 1936 and 1956 with creatinine phosphokinase levels beyond the normal range.\n\nAction: submit\n\nSELECT COUNT(DISTINCT P.ID) FROM Patient AS P JOIN Laboratory AS L ON P.ID = L.ID WHERE P.SEX = 'M' AND P.Birthday BETWEEN '1936-01-01' AND '1956-12-31' AND L.CPK >= 250",
+  "keys": [],
+  "source_qid": 1231,
+  "hits_written": 1
+ },
+ "echo:1188": {
+  "kind": "echo",
+  "text": "Earlier question: How many female patients born in 1964 were admitted to the hospital? List them by ID.\nAction: run_sql \"SELECT ID FROM Patient WHERE YEAR(Birthday) = 1964 AND SEX = 'F' AND Admission = '+'\"\nThought: The error indicates that the YEAR function does not accept a VARCHAR argument. I need to cast the Birthday column to a DATE type before applying the YEAR function.\n\nAction: run_sql \"SELECT ID FROM Patient WHERE YEAR(CAST(Birthday AS DATE)) = 1964 AND SEX = 'F' AND Admission = '+'\"\nThought: The query has successfully returned the IDs of female patients born in 1964 who were admitted to the hospital.\n\nAction: submit\n\nSELECT ID FROM Patient WHERE YEAR(CAST(Birthday AS DATE)) = 1964 AND SEX = 'F' AND Admission = '+'",
+  "keys": [],
+  "source_qid": 1188,
+  "hits_written": 1
+ },
+ "echo:1193": {
+  "kind": "echo",
+  "text": "Earlier question: Excluding all P only ANA Pattern patients, how many of the remainder are women born between 1980 and 1989?\nAction: run_sql \"SELECT COUNT(*) FROM Patient WHERE SEX = 'F' AND BIRTHDAY BETWEEN '1980-01-01' AND '1989-12-31' AND `ANA Pattern` != 'P'\"\nThought: The error indicates that the column `ANA Pattern` is not found in the FROM clause. I need to ensure that the correct table is being referenced and that the column exists in that table.\n\nAction: describe_table \"Examination\"\nAction: run_sql \"SELECT COUNT(*) FROM Examination AS E JOIN Patient AS P ON E.ID = P.ID WHERE P.SEX = 'F' AND P.BIRTHDAY BETWEEN '1980-01-01' AND '1989-12-31' AND E.`ANA Pattern` != 'P'\"\nThought: The query provided counts the number of patients who are women, born between 1980 and 1989, and do not have an `ANA Pattern` of 'P'.\n\nAction: submit\n\nSELECT COUNT(*) FROM Examination AS E JOIN Patient AS P ON E.ID = P.ID WHERE P.SEX = 'F' AND P.BIRTHDAY BETWEEN '1980-01-01' AND '1989-12-31' AND E.`ANA Pattern` != 'P'",
+  "keys": [],
+  "source_qid": 1193,
+  "hits_written": 1
+ },
+ "echo:1252": {
+  "kind": "echo",
+  "text": "Earlier question: Among the patients with a normal Ig G level, how many of them have symptoms?\nAction: run_sql \"SELECT COUNT(*) FROM Examination WHERE `aCL IgG` > 900 AND `aCL IgG` < 2000 AND Symptoms IS NOT NULL\"\nThought: The query provided counts the number of patients with a normal Ig G level who have symptoms.\n\nAction: submit\n\nSELECT COUNT(*) FROM Examination WHERE `aCL IgG` > 900 AND `aCL IgG` < 2000 AND Symptoms IS NOT NULL",
+  "keys": [],
+  "source_qid": 1252,
+  "hits_written": 1
+ },
+ "loc:pt": {
+  "kind": "loc",
+  "text": "column PT is in table(s) Laboratory",
+  "keys": [],
+  "source_qid": 1311,
+  "hits_written": 1
+ },
+ "failure:examination": {
+  "kind": "failure",
+  "text": "no column named 'Examination' exists in this database",
+  "keys": [
+   "examination"
+  ],
+  "source_qid": 1187,
+  "hits_written": 1
+ },
+ "echo:1187": {
+  "kind": "echo",
+  "text": "Earlier question: How many patients who were examined between 1987/7/6 and 1996/1/31 had a GPT level greater than 30 and an ALB level less than 4? List them by their ID.\nAction: run_sql \"SELECT DISTINCT P.ID FROM Patient AS P JOIN Laboratory AS L ON P.ID = L.ID WHERE L.GPT > 30 AND L.ALB < 4 AND P.`Examination Date` BETWEEN '1987-07-06' AND '1996-01-31'\"\nThought: The error indicates that the column \"Examination Date\" does not exist in the \"Patient\" table. I need to check the correct column name for the examination date.\n\nAction: describe_table \"Patient\"\nAction: run_sql \"SELECT DISTINCT P.ID FROM Patient AS P JOIN Laboratory AS L ON P.ID = L.ID WHERE L.GPT > 30 AND L.ALB < 4 AND P.`First Date` BETWEEN '1987-07-06' AND '1996-01-31'\"\nThought: The query has successfully returned the IDs of patients who were examined between 1987/7/6 and 1996/1/31 and had a GPT level greater than 30 and an ALB level less than 4.\n\nAction: submit\n\nSELECT DISTINCT P.ID FROM Patient AS P JOIN Laboratory AS L ON P.ID = L.ID WHERE L.GPT > 30 AND L.ALB < 4 AND P.`First Date` BETWEEN '1987-07-06' AND '1996-01-31'",
+  "keys": [],
+  "source_qid": 1187,
+  "hits_written": 1
+ },
+ "loc:sex": {
+  "kind": "loc",
+  "text": "column SEX is in table(s) Patient",
+  "keys": [
+   "sex"
+  ],
+  "source_qid": 1160,
+  "hits_written": 1
+ },
+ "echo:1160": {
+  "kind": "echo",
+  "text": "Earlier question: What is the percentage of female patient had total protein not within the normal range?\nAction: run_sql \"SELECT CAST(SUM(CASE WHEN SEX = 'F' AND TP < '6.0' OR TP > '8.5' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(ID) FROM Laboratory\"\nThought: The error indicates that the column \"SEX\" is not found in the FROM clause. I need to join the Laboratory table with the Patient table to access the \"SEX\" column.\n\nAction: run_sql \"SELECT CAST(SUM(CASE WHEN P.SEX = 'F' AND TP < '6.0' OR TP > '8.5' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(L.ID) FROM Laboratory AS L JOIN Patient AS P ON L.ID = P.ID\"\nThought: The query provided calculates the percentage of female patients with total protein not within the normal range.\n\nAction: submit\n\nSELECT CAST(SUM(CASE WHEN P.SEX = 'F' AND TP < '6.0' OR TP > '8.5' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(L.ID) FROM Laboratory AS L JOIN Patient AS P ON L.ID = P.ID",
+  "keys": [],
+  "source_qid": 1160,
+  "hits_written": 1
+ }
+}

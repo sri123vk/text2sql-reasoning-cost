@@ -1,0 +1,266 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: account, card, client, disp, district, loan, order, trans",
+  "keys": [],
+  "source_qid": 92,
+  "hits_written": 1
+ },
+ "schema:district": {
+  "kind": "schema",
+  "text": "district(district_id BIGINT e.g. '1', A2 VARCHAR e.g. 'Hl.m. Praha', A3 VARCHAR e.g. 'Prague', A4 VARCHAR e.g. '1204953', A5 VARCHAR e.g. '0', A6 VARCHAR e.g. '0', A7 VARCHAR e.g. '0', A8 BIGINT e.g. '1', A9 BIGINT e.g. '1', A10 DOUBLE e.g. '100.0', A11 BIGINT e.g. '12541', A12 DOUBLE e.g. '0.2', A13 DOUBLE e.g. '0.43', A14 BIGINT e.g. '167', A15 BIGINT e.g. '85677', A16 BIGINT e.g. '99107')",
+  "keys": [
+   "a10",
+   "a11",
+   "a12",
+   "a13",
+   "a14",
+   "a15",
+   "a16",
+   "district"
+  ],
+  "source_qid": 92,
+  "hits_written": 4
+ },
+ "echo:92": {
+  "kind": "echo",
+  "text": "Earlier question: List out the no. of districts that have female average salary is more than 6000 but less than 10000?\nAction: list_tables\nAction: describe_table \"district\"\nAction: run_sql \"SELECT COUNT(*) FROM district WHERE A11 > 6000 AND A11 < 10000\"\nAction: submit\n\nSELECT COUNT(*) FROM district WHERE A11 > 6000 AND A11 < 10000",
+  "keys": [],
+  "source_qid": 92,
+  "hits_written": 1
+ },
+ "echo:93": {
+  "kind": "echo",
+  "text": "Earlier question: How many male customers who are living in North Bohemia have average salary greater than 8000?\nThought: I need to count male customers in North Bohemia with an average salary greater than 8000. This requires filtering by gender, region, and average salary.\nAction: run_sql \"SELECT COUNT(*) FROM district WHERE A3 = 'North Bohemia' AND A11 > 8000 AND A12 = 'M'\"\nThought: The query returned 0, meaning no male customers in North Bohemia have an average salary greater than 8000.\nAction: submit\n\nSELECT COUNT(*) FROM district WHERE A3 = 'North Bohemia' AND A11 > 8000 AND A12 = 'M'",
+  "keys": [],
+  "source_qid": 93,
+  "hits_written": 1
+ },
+ "loc:client_id": {
+  "kind": "loc",
+  "text": "column client_id is in table(s) client, disp",
+  "keys": [
+   "client"
+  ],
+  "source_qid": 95,
+  "hits_written": 1
+ },
+ "schema:account": {
+  "kind": "schema",
+  "text": "account(account_id BIGINT e.g. '1', district_id BIGINT e.g. '18', frequency VARCHAR e.g. 'POPLATEK MESICNE', date VARCHAR e.g. '1995-03-24')",
+  "keys": [
+   "account",
+   "date",
+   "district",
+   "frequency"
+  ],
+  "source_qid": 95,
+  "hits_written": 4
+ },
+ "failure:birthdate": {
+  "kind": "failure",
+  "text": "no column named 'birthdate' exists in this database",
+  "keys": [
+   "birthdate"
+  ],
+  "source_qid": 95,
+  "hits_written": 1
+ },
+ "schema:client": {
+  "kind": "schema",
+  "text": "client(client_id BIGINT e.g. '1', gender VARCHAR e.g. 'F', birth_date VARCHAR e.g. '1970-12-13', district_id BIGINT e.g. '18')",
+  "keys": [
+   "birth",
+   "client",
+   "date",
+   "district",
+   "gender"
+  ],
+  "source_qid": 95,
+  "hits_written": 4
+ },
+ "loc:a11": {
+  "kind": "loc",
+  "text": "column A11 is in table(s) district",
+  "keys": [
+   "a11"
+  ],
+  "source_qid": 95,
+  "hits_written": 1
+ },
+ "join:account.account_id = disp.account_id": {
+  "kind": "join",
+  "text": "join account.account_id = disp.account_id",
+  "keys": [
+   "account",
+   "disp"
+  ],
+  "source_qid": 96,
+  "hits_written": 4
+ },
+ "echo:96": {
+  "kind": "echo",
+  "text": "Earlier question: How many customers who choose statement of weekly issuance are Owner?\nThought: I need to count customers who have chosen weekly issuance and are owners. This requires filtering by account frequency and client type.\nAction: run_sql \"SELECT COUNT(*) FROM account AS T1 JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T1.frequency = 'POPLATEK TYDNE' AND T2.type = 'OWNER'\"\nThought: The query returned 240, meaning there are 240 customers who choose statement of weekly issuance and are owners.\nAction: submit\n\nSELECT COUNT(*) FROM account AS T1 JOIN disp AS T2 ON T1.account_id = T2.account_id WHERE T1.frequency = 'POPLATEK TYDNE' AND T2.type = 'OWNER'",
+  "keys": [],
+  "source_qid": 96,
+  "hits_written": 1
+ },
+ "join:account.account_id = loan.account_id": {
+  "kind": "join",
+  "text": "join account.account_id = loan.account_id",
+  "keys": [
+   "account",
+   "loan"
+  ],
+  "source_qid": 98,
+  "hits_written": 2
+ },
+ "echo:98": {
+  "kind": "echo",
+  "text": "Earlier question: Among the accounts who have approved loan date in 1997, list out the accounts that have the lowest approved amount and choose weekly issuance statement.\nThought: I need to find accounts with an approved loan date in 1997, the lowest approved amount, and weekly issuance. This requires filtering by loan date, selecting the lowest amount, and ensuring the account frequency is weekly issuance.\nAction: run_sql \"SELECT T1.account_id, T1.frequency, T1.date, T2.amount FROM account AS T1 JOIN loan AS T2 ON T1.account_id = T2.account_id WHERE T1.date LIKE '1997%' AND T1.frequency = 'POPLATEK TYDNE' ORDER BY T2.amount ASC LIMIT 1\"\nThought: The query returned the account with the lowest approved amount in 1997 that has weekly issuance. The account ID is 11141.\nAction: submit\n\nSELECT T1.account_id, T1.frequency, T1.date, T2.amount FROM account AS T1 JOIN loan AS T2 ON T1.account_id = T2.account_id WHERE T1.date LIKE '1997%' AND T1.frequency = 'POPLATEK TYDNE' ORDER BY T2.amount ASC LIMIT 1",
+  "keys": [],
+  "source_qid": 98,
+  "hits_written": 1
+ },
+ "join:client.client_id = disp.client_id": {
+  "kind": "join",
+  "text": "join client.client_id = disp.client_id",
+  "keys": [
+   "client",
+   "disp"
+  ],
+  "source_qid": 107,
+  "hits_written": 4
+ },
+ "echo:107": {
+  "kind": "echo",
+  "text": "Earlier question: What is the gender of the oldest client who opened his/her account in the highest average salary branch?\nThought: To find the gender of the oldest client who opened their account in the highest average salary branch, I need to join the `client`, `disp`, and `account` tables. I will filter by the highest average salary branch and then find the oldest client by birthdate.\n\nAction: run_sql \"SELECT T1.gender FROM client AS T1 JOIN disp AS T2 ON T1.client_id = T2.client_id JOIN account AS T3 ON T2.account_id = T3.account_id ORDER BY T1.birth_date ASC, T3.date DESC LIMIT 1\"\nThought: The query returned that the gender of the oldest client who opened their account in the highest average salary branch is 'M' (Male).\n\nAction: submit\n\nSELECT T1.gender FROM client AS T1 JOIN disp AS T2 ON T1.client_id = T2.client_id JOIN account AS T3 ON T2.account_id = T3.account_id ORDER BY T1.birth_date ASC, T3.date DESC LIMIT 1",
+  "keys": [],
+  "source_qid": 107,
+  "hits_written": 1
+ },
+ "loc:a2": {
+  "kind": "loc",
+  "text": "column A2 is in table(s) district",
+  "keys": [],
+  "source_qid": 112,
+  "hits_written": 1
+ },
+ "echo:118": {
+  "kind": "echo",
+  "text": "Earlier question: For loan amount less than USD100,000, what is the percentage of accounts that is still running with no issue.\nThought: To find the percentage of accounts with a loan amount less than USD100,000 that are still running (Status = 'C'), I need to count the total number of such accounts and divide it by the total number of accounts with a loan amount less than USD100,000, then multiply by 100.\n\nAction: run_sql \"SELECT CAST(SUM(CASE WHEN T2.status = 'C' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM loan AS T2 WHERE T2.amount < 100000\"\nThought: The query returned the percentage of accounts with a loan amount less than USD100,000 that are still running (Status = 'C') as 46.89%.\n\nAction: submit\n\nSELECT CAST(SUM(CASE WHEN T2.status = 'C' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM loan AS T2 WHERE T2.amount < 100000",
+  "keys": [],
+  "source_qid": 118,
+  "hits_written": 1
+ },
+ "join:account.account_id = trans.account_id": {
+  "kind": "join",
+  "text": "join account.account_id = trans.account_id",
+  "keys": [
+   "account",
+   "tran"
+  ],
+  "source_qid": 119,
+  "hits_written": 2
+ },
+ "join:account.district_id = district.district_id": {
+  "kind": "join",
+  "text": "join account.district_id = district.district_id",
+  "keys": [
+   "account",
+   "district"
+  ],
+  "source_qid": 119,
+  "hits_written": 6
+ },
+ "echo:119": {
+  "kind": "echo",
+  "text": "Earlier question: For accounts in 1993 with statement issued after transaction, list the account ID, district name and district region.\nThought: To list the account ID, district name, and district region for accounts in 1993 with statement issued after transaction, I need to join the `account`, `trans`, and `district` tables. I will filter by the year 1993 and the statement frequency 'POPLATEK PO OBRATU'.\n\nAction: run_sql \"SELECT T1.account_id, T3.A2 AS district_name, T3.A3 AS district_region FROM account AS T1 JOIN trans AS T2 ON T1.account_id = T2.account_id JOIN district AS T3 ON T1.district_id = T3.district_id WHERE T1.date LIKE '1993%' AND T1.frequency = 'POPLATEK PO OBRATU'\"\nThought: The query returned the account ID, district name, and district region for accounts in 1993 with statement issued after transaction. The account ID is 66, and the district is Rychnov nad Kneznou in east Bohemia.\n\nAction: submit\n\nSELECT T1.account_id, T3.A2 AS district_name, T3.A3 AS district_region FROM account AS T1 JOIN trans AS T2 ON T1.account_id = T2.account_id JOIN district AS T3 ON T1.district_id = T3.district_id WHERE T1.date LIKE '1993%' AND T1.frequency = 'POPLATEK PO OBRATU'",
+  "keys": [],
+  "source_qid": 119,
+  "hits_written": 1
+ },
+ "echo:121": {
+  "kind": "echo",
+  "text": "Earlier question: List account ID and account opening date for accounts from 'Prachatice'.\nThought: To list account ID and account opening date for accounts from 'Prachatice', I need to join the `account` and `district` tables. I will filter by the district name 'Prachatice'.\n\nAction: run_sql \"SELECT T1.account_id, T1.date FROM account AS T1 JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T2.A2 = 'Prachatice'\"\nThought: The query returned the account ID and account opening date for accounts from 'Prachatice'. The results are listed above.\n\nAction: submit\n\nSELECT T1.account_id, T1.date FROM account AS T1 JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T2.A2 = 'Prachatice'",
+  "keys": [],
+  "source_qid": 121,
+  "hits_written": 1
+ },
+ "schema:loan": {
+  "kind": "schema",
+  "text": "loan(loan_id BIGINT e.g. '4959', account_id BIGINT e.g. '2', date VARCHAR e.g. '1994-01-05', amount BIGINT e.g. '80952', duration BIGINT e.g. '24', payments DOUBLE e.g. '3373.0', status VARCHAR e.g. 'A')",
+  "keys": [
+   "account",
+   "amount",
+   "date",
+   "duration",
+   "loan",
+   "payment",
+   "statu"
+  ],
+  "source_qid": 132,
+  "hits_written": 1
+ },
+ "echo:140": {
+  "kind": "echo",
+  "text": "Earlier question: How many accounts are there in the district of \"Pisek\"?\nAction: run_sql \"SELECT COUNT(*) FROM district AS T1 JOIN account AS T2 ON T1.district_id = T2.district_id WHERE T1.A2 = 'Pisek'\"\nAction: submit\n\nSELECT COUNT(*) FROM district AS T1 JOIN account AS T2 ON T1.district_id = T2.district_id WHERE T1.A2 = 'Pisek'",
+  "keys": [],
+  "source_qid": 140,
+  "hits_written": 1
+ },
+ "schema:card": {
+  "kind": "schema",
+  "text": "card(card_id BIGINT e.g. '1', disp_id BIGINT e.g. '9', type VARCHAR e.g. 'gold', issued VARCHAR e.g. '1998-10-16')",
+  "keys": [
+   "card",
+   "disp",
+   "issued",
+   "type"
+  ],
+  "source_qid": 143,
+  "hits_written": 3
+ },
+ "loc:disp_id": {
+  "kind": "loc",
+  "text": "column disp_id is in table(s) card, disp",
+  "keys": [
+   "disp"
+  ],
+  "source_qid": 143,
+  "hits_written": 1
+ },
+ "loc:district_id": {
+  "kind": "loc",
+  "text": "column district_id is in table(s) account, client, district",
+  "keys": [
+   "district"
+  ],
+  "source_qid": 143,
+  "hits_written": 1
+ },
+ "join:client.district_id = district.district_id": {
+  "kind": "join",
+  "text": "join client.district_id = district.district_id",
+  "keys": [
+   "client",
+   "district"
+  ],
+  "source_qid": 162,
+  "hits_written": 4
+ },
+ "echo:162": {
+  "kind": "echo",
+  "text": "Earlier question: What is the region of the client with the id 3541 from?\nAction: run_sql \"SELECT T3.A3 AS region FROM client AS T1 JOIN disp AS T2 ON T1.client_id = T2.client_id JOIN district AS T3 ON T1.district_id = T3.district_id WHERE T1.client_id = 3541\"\nAction: submit\n\nSELECT T3.A3 AS region FROM client AS T1 JOIN disp AS T2 ON T1.client_id = T2.client_id JOIN district AS T3 ON T1.district_id = T3.district_id WHERE T1.client_id = 3541",
+  "keys": [],
+  "source_qid": 162,
+  "hits_written": 1
+ },
+ "echo:190": {
+  "kind": "echo",
+  "text": "Earlier question: How many clients who were born in 1920 stay in east Bohemia?\nThought: To find the number of clients who were born in 1920 and stay in east Bohemia, I need to join the `client` and `district` tables. I will filter by the birth year 1920 and the region 'East Bohemia'.\n\nAction: run_sql \"SELECT COUNT(*) FROM client AS T1 JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T1.birth_date LIKE '1920%' AND T2.A3 = 'East Bohemia'\"\nThought: The query returned 0, meaning there are no clients who were born in 1920 and stay in east Bohemia.\n\nAction: submit\n\nSELECT COUNT(*) FROM client AS T1 JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T1.birth_date LIKE '1920%' AND T2.A3 = 'East Bohemia'",
+  "keys": [],
+  "source_qid": 190,
+  "hits_written": 1
+ }
+}

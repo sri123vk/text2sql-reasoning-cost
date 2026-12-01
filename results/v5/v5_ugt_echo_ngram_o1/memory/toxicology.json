@@ -1,0 +1,378 @@
+{
+ "schema:atom": {
+  "kind": "schema",
+  "text": "atom(atom_id VARCHAR e.g. 'TR000_1', molecule_id VARCHAR e.g. 'TR000', element VARCHAR e.g. 'cl')",
+  "keys": [
+   "atom",
+   "element",
+   "molecule"
+  ],
+  "source_qid": 252,
+  "hits_written": 2
+ },
+ "failure:atom1": {
+  "kind": "failure",
+  "text": "no column named 'atom1' exists in this database",
+  "keys": [
+   "atom1"
+  ],
+  "source_qid": 252,
+  "hits_written": 3
+ },
+ "failure:atom1_id": {
+  "kind": "failure",
+  "text": "no column named 'atom1_id' exists in this database",
+  "keys": [
+   "atom1"
+  ],
+  "source_qid": 252,
+  "hits_written": 1
+ },
+ "loc:atom_id2": {
+  "kind": "loc",
+  "text": "column atom_id2 is in table(s) connected",
+  "keys": [
+   "atom",
+   "id2"
+  ],
+  "source_qid": 224,
+  "hits_written": 1
+ },
+ "schema:bond": {
+  "kind": "schema",
+  "text": "bond(bond_id VARCHAR e.g. 'TR000_1_2', molecule_id VARCHAR e.g. 'TR000', bond_type VARCHAR e.g. '-')",
+  "keys": [
+   "bond",
+   "molecule",
+   "type"
+  ],
+  "source_qid": 224,
+  "hits_written": 4
+ },
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: atom, bond, connected, molecule",
+  "keys": [],
+  "source_qid": 224,
+  "hits_written": 4
+ },
+ "schema:connected": {
+  "kind": "schema",
+  "text": "connected(atom_id VARCHAR e.g. 'TR000_1', atom_id2 VARCHAR e.g. 'TR000_2', bond_id VARCHAR e.g. 'TR000_1_2')",
+  "keys": [
+   "atom",
+   "bond",
+   "connected",
+   "id2"
+  ],
+  "source_qid": 224,
+  "hits_written": 4
+ },
+ "echo:224": {
+  "kind": "echo",
+  "text": "Earlier question: What are the bond IDs that have the same atom ID 2 of TR000_2?\nThought: I need to find bond IDs where atom_id2 is 'TR000_2'.\nAction: run_sql\nAction Input: SELECT bond_id FROM bond WHERE atom_id2 = 'TR000_2'\nThought: The error indicates that 'atom_id2' does not exist in the bond table. I need to check the schema to confirm.\nAction: describe_table\nAction Input: bond\nThought: The 'bond' table does not contain 'atom_id2'. I need to find another table that might have this information.\nAction: list_tables\nAction: describe_table\nAction Input: atom\nThought: The 'atom' table does not contain 'atom_id2'. I need to find another table that might have this information.\nAction: describe_table\nAction Input: bond\nThought: The 'bond' table does not contain 'atom_id2'. I need to find another table that might have this information.\nAction: describe_table\nAction Input: connected\nThought: The 'connected' table contains 'atom_id2'. I can use this table to find the bond IDs.\nAction: run_sql\nAction Input: SELECT bond_id FROM connected WHERE atom_id2 = 'TR000_2'\nThought: The query has returned the bond IDs that have the same atom ID 2 of 'TR000_2'.\nAction: submit\nAction Input: SELECT bond_id FROM connected WHERE atom_id2 = 'TR000_2'",
+  "keys": [],
+  "source_qid": 224,
+  "hits_written": 1
+ },
+ "join:bond.bond_id = connected.bond_id": {
+  "kind": "join",
+  "text": "join bond.bond_id = connected.bond_id",
+  "keys": [
+   "bond",
+   "connected"
+  ],
+  "source_qid": 305,
+  "hits_written": 24
+ },
+ "join:atom.atom_id = connected.atom_id": {
+  "kind": "join",
+  "text": "join atom.atom_id = connected.atom_id",
+  "keys": [
+   "atom",
+   "connected"
+  ],
+  "source_qid": 305,
+  "hits_written": 22
+ },
+ "join:atom.atom_id = connected.atom_id2": {
+  "kind": "join",
+  "text": "join atom.atom_id = connected.atom_id2",
+  "keys": [
+   "atom",
+   "connected",
+   "id2"
+  ],
+  "source_qid": 305,
+  "hits_written": 17
+ },
+ "echo:305": {
+  "kind": "echo",
+  "text": "Earlier question: Name all bonds with single bond types and what atoms are connected to the molecules.\nThought: I need to find bonds with single bond types and the atoms connected to the molecules. The 'bond' table contains bond types, and the 'connected' table links atoms to bonds.\nAction: run_sql\nAction Input: SELECT bond.bond_id, atom1.element AS atom1, atom2.element AS atom2 FROM bond JOIN connected ON bond.bond_id = connected.bond_id JOIN atom AS atom1 ON connected.atom_id = atom1.atom_id JOIN atom AS atom2 ON connected.atom_id2 = atom2.atom_id WHERE bond.bond_type = '-'\nThought: The query has returned the bond IDs with single bond types and the atoms connected to the molecules.\nAction: submit\nAction Input: SELECT bond.bond_id, atom1.element AS atom1, atom2.element AS atom2 FROM bond JOIN connected ON bond.bond_id = connected.bond_id JOIN atom AS atom1 ON connected.atom_id = atom1.atom_id JOIN atom AS atom2 ON connected.atom_id2 = atom2.atom_id WHERE bond.bond_type = '-'",
+  "keys": [],
+  "source_qid": 305,
+  "hits_written": 1
+ },
+ "echo:269": {
+  "kind": "echo",
+  "text": "Earlier question: How many bond id have element iodine?\nThought: I need to find the number of bond IDs where either atom1 or atom2 is iodine.\nAction: run_sql\nAction Input: SELECT COUNT(*) FROM bond JOIN connected ON bond.bond_id = connected.bond_id JOIN atom AS atom1 ON connected.atom_id = atom1.atom_id JOIN atom AS atom2 ON connected.atom_id2 = atom2.atom_id WHERE atom1.element = 'i' OR atom2.element = 'i'\nThought: The query has returned the count of bond IDs where either atom1 or atom2 is iodine.\nAction: submit\nAction Input: SELECT COUNT(*) FROM bond JOIN connected ON bond.bond_id = connected.bond_id JOIN atom AS atom1 ON connected.atom_id = atom1.atom_id JOIN atom AS atom2 ON connected.atom_id2 = atom2.atom_id WHERE atom1.element = 'i' OR atom2.element = 'i'",
+  "keys": [],
+  "source_qid": 269,
+  "hits_written": 1
+ },
+ "echo:329": {
+  "kind": "echo",
+  "text": "Earlier question: Which carcinogenic molecule have the highest number of atoms consisted in it?\nThought: I need to find the molecule with the highest number of atoms and check if it is carcinogenic. The 'molecule' table contains molecule IDs, and the 'atom' table contains atom IDs linked to molecule IDs. The 'label' column in the 'molecule' table indicates if a molecule is carcinogenic.\n\nAction: run_sql\nAction Input: SELECT molecule_id FROM atom GROUP BY molecule_id ORDER BY COUNT(atom_id) DESC LIMIT 1\nThought: The molecule with the highest number of atoms is 'TR338'. Now, I need to check if this molecule is carcinogenic.\n\nAction: run_sql\nAction Input: SELECT label FROM molecule WHERE molecule_id = 'TR338'\nThought: The molecule 'TR338' does not have a label in the 'molecule' table, which means it is not explicitly marked as carcinogenic or non-carcinogenic. However, based on the question, we are only interested in the molecule with the highest number of atoms.\n\nAction: submit\nAction Input: SELECT molecule_id FROM atom GROUP BY molecule_id ORDER BY COUNT(atom_id) DESC LIMIT 1",
+  "keys": [],
+  "source_qid": 329,
+  "hits_written": 1
+ },
+ "echo:315": {
+  "kind": "echo",
+  "text": "Earlier question: Among the molecules which contain \"cl\" element, which of them are carcinogenic?\nAction: run_sql\nAction Input: SELECT molecule_id FROM atom WHERE element = 'cl' GROUP BY molecule_id\nAction: run_sql\nAction Input: SELECT molecule_id FROM molecule WHERE molecule_id IN (SELECT molecule_id FROM atom WHERE element = 'cl') AND label = '+'\nAction: submit\nAction Input: SELECT molecule_id FROM molecule WHERE molecule_id IN (SELECT molecule_id FROM atom WHERE element = 'cl') AND label = '+'",
+  "keys": [],
+  "source_qid": 315,
+  "hits_written": 1
+ },
+ "echo:237": {
+  "kind": "echo",
+  "text": "Earlier question: Which molecule does the atom TR001_10 belong to? Please state whether this molecule is carcinogenic or not.\nThought: I need to find the molecule ID associated with the atom ID 'TR001_10' and check if the molecule is carcinogenic.\n\nAction: run_sql\nAction Input: SELECT molecule_id FROM atom WHERE atom_id = 'TR001_10'\nAction: run_sql\nAction Input: SELECT label FROM molecule WHERE molecule_id = 'TR001'\nThought: The molecule with atom ID 'TR001_10' is 'TR001' and it is carcinogenic.\n\nAction: submit\nAction Input: SELECT molecule_id, label FROM molecule WHERE molecule_id = (SELECT molecule_id FROM atom WHERE atom_id = 'TR001_10')",
+  "keys": [],
+  "source_qid": 237,
+  "hits_written": 1
+ },
+ "echo:218": {
+  "kind": "echo",
+  "text": "Earlier question: What percentage of carcinogenic-type molecules does not contain fluorine?\nAction: run_sql\nAction Input: SELECT CAST(SUM(CASE WHEN element = 'f' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(DISTINCT molecule_id) FROM atom WHERE molecule_id IN (SELECT molecule_id FROM molecule WHERE label = '+')\nThought: The query has returned the percentage of carcinogenic-type molecules that contain fluorine. The result is approximately 2.63%.\n\nAction: submit\nAction Input: SELECT CAST(SUM(CASE WHEN element = 'f' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(DISTINCT molecule_id) FROM atom WHERE molecule_id IN (SELECT molecule_id FROM molecule WHERE label = '+')",
+  "keys": [],
+  "source_qid": 218,
+  "hits_written": 1
+ },
+ "echo:254": {
+  "kind": "echo",
+  "text": "Earlier question: What percentage of bonds have the most common combination of atoms' elements?\nThought: To find the percentage of bonds with the most common combination of atoms' elements, I need to:\n1. Identify the most common combination of atoms' elements.\n2. Count the number of bonds associated with this combination.\n3. Calculate the percentage of these bonds out of all bonds.\n\nAction: run_sql\nAction Input: SELECT atom1.element AS element1, atom2.element AS element2, COUNT(*) AS count FROM bond JOIN connected ON bond.bond_id = connected.bond_id JOIN atom AS atom1 ON connected.atom_id = atom1.atom_id JOIN atom AS atom2 ON connected.atom_id2 = atom2.atom_id GROUP BY element1, element2 ORDER BY count DESC LIMIT 1\nAction: run_sql\nAction Input: SELECT COUNT(*) AS total_bonds FROM bond\nThought: Now I have the total number of bonds. I need to calculate the percentage of bonds with the most common combination of atoms' elements.\n\nAction: run_sql\nAction Input: SELECT CAST(8340 AS REAL) * 100 / 12379 AS percentage\nThought: The percentage of bonds with the most common combination of atoms' elements is approximately 67.37%.\n\nAction: submit\nAction Input: SELECT CAST(8340 AS REAL) * 100 / 12379 AS percentage",
+  "keys": [],
+  "source_qid": 254,
+  "hits_written": 1
+ },
+ "echo:300": {
+  "kind": "echo",
+  "text": "Earlier question: What atoms comprise TR186?\nAction: run_sql\nAction Input: SELECT element FROM atom WHERE molecule_id = 'TR186'\nThought: The elements that comprise TR186 are carbon (c), nitrogen (n), and hydrogen (h).\nAction: submit\nAction Input: SELECT element FROM atom WHERE molecule_id = 'TR186'",
+  "keys": [],
+  "source_qid": 300,
+  "hits_written": 1
+ },
+ "echo:204": {
+  "kind": "echo",
+  "text": "Earlier question: Of the first 100 molecules in number order, how many are carcinogenic?\nAction: run_sql\nAction Input: SELECT COUNT(*) FROM molecule WHERE molecule_id BETWEEN 'TR000' AND 'TR099' AND label = '+'\nThought: The query has returned the count of carcinogenic molecules among the first 100 molecules in number order.\nAction: submit\nAction Input: SELECT COUNT(*) FROM molecule WHERE molecule_id BETWEEN 'TR000' AND 'TR099' AND label = '+'",
+  "keys": [],
+  "source_qid": 204,
+  "hits_written": 1
+ },
+ "echo:276": {
+  "kind": "echo",
+  "text": "Earlier question: Write down the atom IDs of the first and second atoms of triple bond type molecules.\nAction: run_sql\nAction Input: SELECT atom_id, atom_id2 FROM connected WHERE bond_id IN (SELECT bond_id FROM bond WHERE bond_type = '#')\nThought: The query has returned the atom IDs of the first and second atoms of triple bond type molecules.\nAction: submit\nAction Input: SELECT atom_id, atom_id2 FROM connected WHERE bond_id IN (SELECT bond_id FROM bond WHERE bond_type = '#')",
+  "keys": [],
+  "source_qid": 276,
+  "hits_written": 1
+ },
+ "echo:249": {
+  "kind": "echo",
+  "text": "Earlier question: What are the elements of the atoms of TR144_8_19?\nThought: I need to find the elements of the atoms connected to the bond with ID 'TR144_8_19'. The 'connected' table links atoms to bonds, and the 'atom' table contains the elements of the atoms.\n\nAction: run_sql\nAction Input: SELECT atom1.element AS atom1_element, atom2.element AS atom2_element FROM connected AS c JOIN atom AS atom1 ON c.atom_id = atom1.atom_id JOIN atom AS atom2 ON c.atom_id2 = atom2.atom_id WHERE c.bond_id = 'TR144_8_19'\nThought: The elements of the atoms connected to the bond with ID 'TR144_8_19' are hydrogen (h) and carbon (c).\n\nAction: submit\nAction Input: SELECT atom1.element AS atom1_element, atom2.element AS atom2_element FROM connected AS c JOIN atom AS atom1 ON c.atom_id = atom1.atom_id JOIN atom AS atom2 ON c.atom_id2 = atom2.atom_id WHERE c.bond_id = 'TR144_8_19'",
+  "keys": [],
+  "source_qid": 249,
+  "hits_written": 1
+ },
+ "echo:207": {
+  "kind": "echo",
+  "text": "Earlier question: What elements are in a double type bond?\nAction: run_sql\nAction Input: SELECT DISTINCT atom1.element, atom2.element FROM bond JOIN connected ON bond.bond_id = connected.bond_id JOIN atom AS atom1 ON connected.atom_id = atom1.atom_id JOIN atom AS atom2 ON connected.atom_id2 = atom2.atom_id WHERE bond.bond_type = '='\nThought: The elements in a double type bond are carbon (c), oxygen (o), nitrogen (n), sulfur (s), and calcium (ca).\nAction: submit\nAction Input: SELECT DISTINCT atom1.element, atom2.element FROM bond JOIN connected ON bond.bond_id = connected.bond_id JOIN atom AS atom1 ON connected.atom_id = atom1.atom_id JOIN atom AS atom2 ON connected.atom_id2 = atom2.atom_id WHERE bond.bond_type = '='",
+  "keys": [],
+  "source_qid": 207,
+  "hits_written": 1
+ },
+ "echo:312": {
+  "kind": "echo",
+  "text": "Earlier question: What is the carcinogenic label for bond TR001_2_4?\nAction: run_sql\nAction Input: SELECT label FROM molecule WHERE molecule_id IN (SELECT molecule_id FROM bond WHERE bond_id = 'TR001_2_4')\nThought: The label for bond TR001_2_4 indicates that the molecule it is part of is carcinogenic.\n\nAction: submit\nAction Input: SELECT label FROM molecule WHERE molecule_id IN (SELECT molecule_id FROM bond WHERE bond_id = 'TR001_2_4')",
+  "keys": [],
+  "source_qid": 312,
+  "hits_written": 1
+ },
+ "echo:231": {
+  "kind": "echo",
+  "text": "Earlier question: Which bond type accounted for the majority of the bonds found in molecule TR010 and state whether or not this molecule is carcinogenic?\nAction: run_sql\nAction Input: SELECT bond_type, COUNT(*) AS count FROM bond WHERE molecule_id = 'TR010' GROUP BY bond_type ORDER BY count DESC LIMIT 1\nAction: run_sql\nAction Input: SELECT label FROM molecule WHERE molecule_id = 'TR010'\nThought: The molecule 'TR010' does not have a label in the 'molecule' table, which means it is not explicitly marked as carcinogenic or non-carcinogenic. However, based on the question, we are only interested in the bond type that accounted for the majority of the bonds in molecule TR010.\n\nAction: submit\nAction Input: SELECT bond_type, COUNT(*) AS count FROM bond WHERE molecule_id = 'TR010' GROUP BY bond_type ORDER BY count DESC LIMIT 1",
+  "keys": [],
+  "source_qid": 231,
+  "hits_written": 1
+ },
+ "echo:260": {
+  "kind": "echo",
+  "text": "Earlier question: Calculate the total atoms with triple-bond molecules containing the element phosphorus or bromine.\nAction: run_sql\nAction Input: SELECT COUNT(*) FROM atom JOIN connected ON atom.atom_id = connected.atom_id JOIN bond ON connected.bond_id = bond.bond_id WHERE bond.bond_type = '#' AND (atom.element = 'p' OR atom.element = 'br')\nThought: The query has returned the count of atoms with triple-bond molecules containing the element phosphorus or bromine.\nAction: submit\nAction Input: SELECT COUNT(*) FROM atom JOIN connected ON atom.atom_id = connected.atom_id JOIN bond ON connected.bond_id = bond.bond_id WHERE bond.bond_type = '#' AND (atom.element = 'p' OR atom.element = 'br')",
+  "keys": [],
+  "source_qid": 260,
+  "hits_written": 1
+ },
+ "echo:235": {
+  "kind": "echo",
+  "text": "Earlier question: How many molecules are carcinogenic and have the bromine element?\nAction: run_sql\nAction Input: SELECT COUNT(*) FROM molecule WHERE molecule_id IN (SELECT molecule_id FROM atom WHERE element = 'br') AND label = '+'\nThought: The query has returned the count of molecules that are carcinogenic and contain the bromine element.\nAction: submit\nAction Input: SELECT COUNT(*) FROM molecule WHERE molecule_id IN (SELECT molecule_id FROM atom WHERE element = 'br') AND label = '+'",
+  "keys": [],
+  "source_qid": 235,
+  "hits_written": 1
+ },
+ "echo:251": {
+  "kind": "echo",
+  "text": "Earlier question: What is the least common element of all carcinogenic molecules?\nThought: To find the least common element in all carcinogenic molecules, I need to identify the molecules that are carcinogenic, then find the elements in these molecules, and finally determine which element appears the least frequently.\n\nAction: run_sql\nAction Input: SELECT molecule_id FROM molecule WHERE label = '+'\nAction: run_sql\nAction Input: SELECT element FROM atom WHERE molecule_id IN (SELECT molecule_id FROM molecule WHERE label = '+') GROUP BY element ORDER BY COUNT(element) ASC LIMIT 1\nThought: The least common element in all carcinogenic molecules is zinc (zn).\n\nAction: submit\nAction Input: SELECT element FROM atom WHERE molecule_id IN (SELECT molecule_id FROM molecule WHERE label = '+') GROUP BY element ORDER BY COUNT(element) ASC LIMIT 1",
+  "keys": [],
+  "source_qid": 251,
+  "hits_written": 1
+ },
+ "echo:328": {
+  "kind": "echo",
+  "text": "Earlier question: List all the elements with double bond, consisted in molecule TR024.\nAction: run_sql\nAction Input: SELECT DISTINCT atom1.element FROM bond JOIN connected ON bond.bond_id = connected.bond_id JOIN atom AS atom1 ON connected.atom_id = atom1.atom_id JOIN atom AS atom2 ON connected.atom_id2 = atom2.atom_id WHERE bond.bond_type = '=' AND (atom1.molecule_id = 'TR024' OR atom2.molecule_id = 'TR024')\nThought: The elements that comprise molecule TR024 with double bonds are carbon (c) and oxygen (o).\nAction: submit\nAction Input: SELECT DISTINCT atom1.element FROM bond JOIN connected ON bond.bond_id = connected.bond_id JOIN atom AS atom1 ON connected.atom_id = atom1.atom_id JOIN atom AS atom2 ON connected.atom_id2 = atom2.atom_id WHERE bond.bond_type = '=' AND (atom1.molecule_id = 'TR024' OR atom2.molecule_id = 'TR024')",
+  "keys": [],
+  "source_qid": 328,
+  "hits_written": 1
+ },
+ "echo:242": {
+  "kind": "echo",
+  "text": "Earlier question: Among all the atoms from 21 to 25, list all the molecules that are carcinogenic.\nAction: run_sql\nAction Input: SELECT DISTINCT T2.molecule_id FROM atom AS T1 JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE SUBSTR(T1.atom_id, 7, 2) BETWEEN '21' AND '25' AND T2.label = '+'\nThought: The query has returned the list of molecules that are carcinogenic and contain atoms with IDs from 21 to 25.\nAction: submit\nAction Input: SELECT DISTINCT T2.molecule_id FROM atom AS T1 JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE SUBSTR(T1.atom_id, 7, 2) BETWEEN '21' AND '25' AND T2.label = '+'",
+  "keys": [],
+  "source_qid": 242,
+  "hits_written": 1
+ },
+ "echo:306": {
+  "kind": "echo",
+  "text": "Earlier question: Which molecules have triple bonds and list all the elements they contain.\nAction: run_sql\nAction Input: SELECT molecule_id, GROUP_CONCAT(DISTINCT element) AS elements FROM bond JOIN connected ON bond.bond_id = connected.bond_id JOIN atom ON connected.atom_id = atom.atom_id WHERE bond_type = '#' GROUP BY molecule_id\nThought: The error indicates that the column name 'molecule_id' is ambiguous. I need to specify the table from which to select the 'molecule_id' column.\n\nAction: run_sql\nAction Input: SELECT bond.molecule_id, GROUP_CONCAT(DISTINCT atom.element) AS elements FROM bond JOIN connected ON bond.bond_id = connected.bond_id JOIN atom ON connected.atom_id = atom.atom_id WHERE bond_type = '#' GROUP BY bond.molecule_id\nThought: The query has returned the molecule IDs and the elements they contain for molecules with triple bonds. However, the elements are not correctly mapped to their corresponding symbols.\n\nAction: run_sql\nAction Input: SELECT bond.molecule_id, GROUP_CONCAT(DISTINCT CASE WHEN atom.element = 'cl' THEN 'Cl' WHEN atom.element = 'c' THEN 'C' WHEN atom.element = 'h' THEN 'H' WHEN atom.element = 'o' THEN 'O' WHEN atom.element = 's' THEN 'S' WHEN atom.element = 'n' THEN 'N' WHEN atom.element = 'p' THEN 'P' WHEN atom.element = 'na' THEN 'Na' WHEN atom.element = 'br' THEN 'Br' WHEN atom.element = 'f' THEN 'F' WHEN atom.element = 'i' THEN 'I' WHEN atom.element = 'sn' THEN 'Sn' WHEN atom.element = 'pb' THEN 'Pb' WHEN atom.element = 'te' THEN 'Te' WHEN atom.element = 'ca' THEN 'Ca' ELSE atom.element END) AS elements FROM bond JOIN connected ON bond.bond_id = connected.bond_id JOIN atom ON connected.atom_id = atom.atom_id WHERE bond_type = '#' GROUP BY bond.molecule_id\nThought: The query has returned the molecule IDs and the elements they contain for molecules with triple bonds, with the elements correctly mapped to their corresponding symbols.\n\nAction: submit\nAction Input: SELECT bond.molecule_id, GROUP_CONCAT(DISTINCT CASE WHEN atom.element = 'cl' THEN 'Cl' WHEN atom.element = 'c' THEN 'C' WHEN atom.element = 'h' THEN 'H' WHEN atom.element = 'o' THEN 'O' WHEN atom.element = 's' THEN 'S' WHEN atom.element = 'n' THEN 'N' WHEN atom.element = 'p' THEN 'P' WHEN atom.element = 'na' THEN 'Na' WHEN atom.element = 'br' THEN 'Br' WHEN atom.element = 'f' THEN 'F' WHEN atom.element = 'i' THEN 'I' WHEN atom.element = 'sn' THEN 'Sn' WHEN atom.element = 'pb' THEN 'Pb' WHEN atom.element = 'te' THEN 'Te' WHEN atom.element = 'ca' THEN 'Ca' ELSE atom.element END) AS elements FROM bond JOIN connected ON bond.bond_id = connected.bond_id JOIN atom ON connected.atom_id = atom.atom_id WHERE bond_type = '#' GROUP BY bond.molecule_id",
+  "keys": [],
+  "source_qid": 306,
+  "hits_written": 1
+ },
+ "echo:274": {
+  "kind": "echo",
+  "text": "Earlier question: List the toxicology elements associated with molecule TR001.\nAction: run_sql\nAction Input: SELECT element FROM atom WHERE molecule_id = 'TR001'\nThought: The elements associated with molecule TR001 are carbon (c), oxygen (o), and chlorine (cl).\nAction: submit\nAction Input: SELECT element FROM atom WHERE molecule_id = 'TR001'",
+  "keys": [],
+  "source_qid": 274,
+  "hits_written": 1
+ },
+ "echo:303": {
+  "kind": "echo",
+  "text": "Earlier question: How many double bonds does TR006 have and is it carcinogenic?\nAction: run_sql\nAction Input: SELECT COUNT(*) FROM bond WHERE molecule_id = 'TR006' AND bond_type = ' = '\nAction: run_sql\nAction Input: SELECT label FROM molecule WHERE molecule_id = 'TR006'\nAction: submit\nAction Input: SELECT COUNT(*) FROM bond WHERE molecule_id = 'TR006' AND bond_type = ' = ', (SELECT label FROM molecule WHERE molecule_id = 'TR006')\nAction: submit\nAction Input: SELECT COUNT(*) FROM bond WHERE molecule_id = 'TR006' AND bond_type = ' = '; SELECT label FROM molecule WHERE molecule_id = 'TR006'",
+  "keys": [],
+  "source_qid": 303,
+  "hits_written": 1
+ },
+ "echo:331": {
+  "kind": "echo",
+  "text": "Earlier question: How many of the molecules are carcinogenic?\nAction: run_sql\nAction Input: SELECT COUNT(*) FROM molecule WHERE label = '+'\nThought: The number of carcinogenic molecules is 152.\nAction: submit\nAction Input: SELECT COUNT(*) FROM molecule WHERE label = '+'",
+  "keys": [],
+  "source_qid": 331,
+  "hits_written": 1
+ },
+ "loc:molecule_id": {
+  "kind": "loc",
+  "text": "column molecule_id is in table(s) atom, bond, molecule",
+  "keys": [
+   "molecule"
+  ],
+  "source_qid": 261,
+  "hits_written": 1
+ },
+ "schema:molecule": {
+  "kind": "schema",
+  "text": "molecule(molecule_id VARCHAR e.g. 'TR000', label VARCHAR e.g. '+')",
+  "keys": [
+   "label",
+   "molecule"
+  ],
+  "source_qid": 261,
+  "hits_written": 2
+ },
+ "echo:337": {
+  "kind": "echo",
+  "text": "Earlier question: List the element and bond type included in the molecule with molecule ID of TR002.\nAction: run_sql\nAction Input: SELECT T1.element, T2.bond_type FROM atom AS T1 JOIN bond AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.molecule_id = 'TR002'\nThought: The query has returned the elements and bond types included in the molecule with molecule ID 'TR002'.\nAction: submit\nAction Input: SELECT T1.element, T2.bond_type FROM atom AS T1 JOIN bond AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.molecule_id = 'TR002'",
+  "keys": [],
+  "source_qid": 337,
+  "hits_written": 1
+ },
+ "echo:243": {
+  "kind": "echo",
+  "text": "Earlier question: What are the bonds that have phosphorus and nitrogen as their atom elements?\nAction: run_sql\nAction Input: SELECT bond.bond_id FROM bond JOIN connected ON bond.bond_id = connected.bond_id JOIN atom AS atom1 ON connected.atom_id = atom1.atom_id JOIN atom AS atom2 ON connected.atom_id2 = atom2.atom_id WHERE (atom1.element = 'p' AND atom2.element = 'n') OR (atom1.element = 'n' AND atom2.element = 'p')\nThought: The query has returned the bond IDs that have phosphorus and nitrogen as their atom elements.\nAction: submit\nAction Input: SELECT bond.bond_id FROM bond JOIN connected ON bond.bond_id = connected.bond_id JOIN atom AS atom1 ON connected.atom_id = atom1.atom_id JOIN atom AS atom2 ON connected.atom_id2 = atom2.atom_id WHERE (atom1.element = 'p' AND atom2.element = 'n') OR (atom1.element = 'n' AND atom2.element = 'p')",
+  "keys": [],
+  "source_qid": 243,
+  "hits_written": 1
+ },
+ "echo:210": {
+  "kind": "echo",
+  "text": "Earlier question: What atoms are connected in single type bonds?\nAction: run_sql\nAction Input: SELECT atom1.element AS atom1, atom2.element AS atom2 FROM bond JOIN connected ON bond.bond_id = connected.bond_id JOIN atom AS atom1 ON connected.atom_id = atom1.atom_id JOIN atom AS atom2 ON connected.atom_id2 = atom2.atom_id WHERE bond.bond_type = '-'\nThought: The query has returned the atoms connected in single type bonds.\nAction: submit\nAction Input: SELECT atom1.element AS atom1, atom2.element AS atom2 FROM bond JOIN connected ON bond.bond_id = connected.bond_id JOIN atom AS atom1 ON connected.atom_id = atom1.atom_id JOIN atom AS atom2 ON connected.atom_id2 = atom2.atom_id WHERE bond.bond_type = '-'",
+  "keys": [],
+  "source_qid": 210,
+  "hits_written": 1
+ },
+ "loc:atom_id": {
+  "kind": "loc",
+  "text": "column atom_id is in table(s) atom, connected",
+  "keys": [
+   "atom"
+  ],
+  "source_qid": 236,
+  "hits_written": 1
+ },
+ "loc:bond_type": {
+  "kind": "loc",
+  "text": "column bond_type is in table(s) bond",
+  "keys": [
+   "bond",
+   "type"
+  ],
+  "source_qid": 236,
+  "hits_written": 1
+ },
+ "echo:236": {
+  "kind": "echo",
+  "text": "Earlier question: What are the bond type and the atoms of the bond ID of TR001_6_9?\nAction: run_sql\nAction Input: SELECT bond_type, atom_id, atom_id2 FROM bond WHERE bond_id = 'TR001_6_9'\nThought: The error indicates that 'atom_id' does not exist in the 'bond' table. I need to check the schema to confirm.\nAction: describe_table\nAction Input: bond\nThought: The 'bond' table does not contain 'atom_id' or 'atom_id2'. I need to find another table that might have this information.\nAction: list_tables\nAction: describe_table\nAction Input: connected\nAction: describe_table\nAction Input: connected\nAction: run_sql\nAction Input: SELECT bond_type, atom_id, atom_id2 FROM connected WHERE bond_id = 'TR001_6_9'\nThought: The error indicates that 'bond_type' does not exist in the 'connected' table. I need to check the schema to confirm.\nAction: describe_table\nAction Input: bond\nThought: The 'bond' table contains 'bond_type', but 'atom_id' and 'atom_id2' are in the 'connected' table. I need to join these tables to get the required information.\nAction: run_sql\nAction Input: SELECT bond.bond_type, connected.atom_id, connected.atom_id2 FROM bond JOIN connected ON bond.bond_id = connected.bond_id WHERE bond.bond_id = 'TR001_6_9'\nThought: The query has returned the bond type and the atoms for the bond ID 'TR001_6_9'.\nAction: submit\nAction Input: SELECT bond.bond_type, connected.atom_id, connected.atom_id2 FROM bond JOIN connected ON bond.bond_id = connected.bond_id WHERE bond.bond_id = 'TR001_6_9'",
+  "keys": [],
+  "source_qid": 236,
+  "hits_written": 1
+ },
+ "echo:332": {
+  "kind": "echo",
+  "text": "Earlier question: Among the molecules between TR004 to TR010, how many of them has single bonds?\nAction: run_sql\nAction Input: SELECT COUNT(*) FROM bond JOIN connected ON bond.bond_id = connected.bond_id WHERE bond_type = '-' AND molecule_id BETWEEN 'TR004' AND 'TR010'\nThought: The query has returned the count of bond IDs with single bond types among the molecules between TR004 and TR010.\nAction: submit\nAction Input: SELECT COUNT(*) FROM bond JOIN connected ON bond.bond_id = connected.bond_id WHERE bond_type = '-' AND molecule_id BETWEEN 'TR004' AND 'TR010'",
+  "keys": [],
+  "source_qid": 332,
+  "hits_written": 1
+ },
+ "echo:247": {
+  "kind": "echo",
+  "text": "Earlier question: List all the elements of atoms that can not bond with any other atoms.\nAction: run_sql\nAction Input: SELECT element FROM atom WHERE atom_id NOT IN (SELECT atom_id FROM connected)\nThought: The query has returned the elements of atoms that cannot bond with any other atoms.\nAction: submit\nAction Input: SELECT element FROM atom WHERE atom_id NOT IN (SELECT atom_id FROM connected)",
+  "keys": [],
+  "source_qid": 247,
+  "hits_written": 1
+ },
+ "echo:238": {
+  "kind": "echo",
+  "text": "Earlier question: How many molecules have a triple bond type?\nAction: run_sql\nAction Input: SELECT COUNT(*) FROM bond WHERE bond_type = '#'\nThought: The query has returned the count of molecules with a triple bond type.\nAction: submit\nAction Input: SELECT COUNT(*) FROM bond WHERE bond_type = '#'",
+  "keys": [],
+  "source_qid": 238,
+  "hits_written": 1
+ },
+ "echo:229": {
+  "kind": "echo",
+  "text": "Earlier question: What is the type of bond that molecule TR000 has when involved in any bonds?\nAction: run_sql\nAction Input: SELECT DISTINCT bond_type FROM bond WHERE molecule_id = 'TR000'\nThought: The molecule TR000 has a bond type of '-'.\nAction: submit\nAction Input: SELECT DISTINCT bond_type FROM bond WHERE molecule_id = 'TR000'",
+  "keys": [],
+  "source_qid": 229,
+  "hits_written": 1
+ },
+ "echo:297": {
+  "kind": "echo",
+  "text": "Earlier question: Among the atoms that contain element carbon, which one does not contain compound carcinogenic?\nAction: run_sql\nAction Input: SELECT atom_id FROM atom WHERE element = 'c' AND molecule_id NOT IN (SELECT molecule_id FROM molecule WHERE label = '+')\nThought: The query has returned the atom IDs of carbon atoms that are not part of any carcinogenic molecules.\nAction: submit\nAction Input: SELECT atom_id FROM atom WHERE element = 'c' AND molecule_id NOT IN (SELECT molecule_id FROM molecule WHERE label = '+')",
+  "keys": [],
+  "source_qid": 297,
+  "hits_written": 1
+ },
+ "echo:221": {
+  "kind": "echo",
+  "text": "Earlier question: What are the atoms that are bonded in the molecule TR001 with the bond ID of TR001_2_6?\nAction: run_sql\nAction Input: SELECT atom1.element AS atom1, atom2.element AS atom2 FROM bond JOIN connected ON bond.bond_id = connected.bond_id JOIN atom AS atom1 ON connected.atom_id = atom1.atom_id JOIN atom AS atom2 ON connected.atom_id2 = atom2.atom_id WHERE bond.bond_id = 'TR001_2_6' AND bond.molecule_id = 'TR001'\nThought: The atoms that are bonded in the molecule TR001 with the bond ID of TR001_2_6 are carbon (c) and carbon (c).\nAction: submit\nAction Input: SELECT atom1.element AS atom1, atom2.element AS atom2 FROM bond JOIN connected ON bond.bond_id = connected.bond_id JOIN atom AS atom1 ON connected.atom_id = atom1.atom_id JOIN atom AS atom2 ON connected.atom_id2 = atom2.atom_id WHERE bond.bond_id = 'TR001_2_6' AND bond.molecule_id = 'TR001'",
+  "keys": [],
+  "source_qid": 221,
+  "hits_written": 1
+ }
+}

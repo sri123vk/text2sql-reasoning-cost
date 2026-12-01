@@ -1,0 +1,209 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: account, card, client, disp, district, loan, order, trans",
+  "keys": [],
+  "source_qid": 92,
+  "hits_written": 4
+ },
+ "schema:client": {
+  "kind": "schema",
+  "text": "client(client_id BIGINT, gender VARCHAR, birth_date VARCHAR, district_id BIGINT)",
+  "keys": [
+   "birth",
+   "client",
+   "date",
+   "district",
+   "gender"
+  ],
+  "source_qid": 92,
+  "hits_written": 10
+ },
+ "schema:disp": {
+  "kind": "schema",
+  "text": "disp(disp_id BIGINT, client_id BIGINT, account_id BIGINT, type VARCHAR)",
+  "keys": [
+   "account",
+   "client",
+   "disp",
+   "type"
+  ],
+  "source_qid": 92,
+  "hits_written": 5
+ },
+ "schema:account": {
+  "kind": "schema",
+  "text": "account(account_id BIGINT, district_id BIGINT, frequency VARCHAR, date VARCHAR)",
+  "keys": [
+   "account",
+   "date",
+   "district",
+   "frequency"
+  ],
+  "source_qid": 92,
+  "hits_written": 6
+ },
+ "schema:trans": {
+  "kind": "schema",
+  "text": "trans(trans_id BIGINT, account_id BIGINT, date VARCHAR, type VARCHAR, operation VARCHAR, amount BIGINT, balance BIGINT, k_symbol VARCHAR, bank VARCHAR, account BIGINT)",
+  "keys": [
+   "account",
+   "amount",
+   "balance",
+   "bank",
+   "date",
+   "operation",
+   "symbol",
+   "tran",
+   "type"
+  ],
+  "source_qid": 92,
+  "hits_written": 5
+ },
+ "join:account.account_id = trans.account_id": {
+  "kind": "join",
+  "text": "join account.account_id = trans.account_id",
+  "keys": [
+   "account",
+   "tran"
+  ],
+  "source_qid": 92,
+  "hits_written": 13
+ },
+ "schema:district": {
+  "kind": "schema",
+  "text": "district(district_id BIGINT, A2 VARCHAR, A3 VARCHAR, A4 VARCHAR, A5 VARCHAR, A6 VARCHAR, A7 VARCHAR, A8 BIGINT, A9 BIGINT, A10 DOUBLE, A11 BIGINT, A12 DOUBLE, A13 DOUBLE, A14 BIGINT, A15 BIGINT, A16 BIGINT)",
+  "keys": [
+   "a10",
+   "a11",
+   "a12",
+   "a13",
+   "a14",
+   "a15",
+   "a16",
+   "district"
+  ],
+  "source_qid": 93,
+  "hits_written": 11
+ },
+ "join:client.client_id = disp.client_id": {
+  "kind": "join",
+  "text": "join client.client_id = disp.client_id",
+  "keys": [
+   "client",
+   "disp"
+  ],
+  "source_qid": 96,
+  "hits_written": 13
+ },
+ "join:account.account_id = disp.account_id": {
+  "kind": "join",
+  "text": "join account.account_id = disp.account_id",
+  "keys": [
+   "account",
+   "disp"
+  ],
+  "source_qid": 96,
+  "hits_written": 11
+ },
+ "schema:loan": {
+  "kind": "schema",
+  "text": "loan(loan_id BIGINT, account_id BIGINT, date VARCHAR, amount BIGINT, duration BIGINT, payments DOUBLE, status VARCHAR)",
+  "keys": [
+   "account",
+   "amount",
+   "date",
+   "duration",
+   "loan",
+   "payment",
+   "statu"
+  ],
+  "source_qid": 98,
+  "hits_written": 3
+ },
+ "join:disp.account_id = loan.account_id": {
+  "kind": "join",
+  "text": "join disp.account_id = loan.account_id",
+  "keys": [
+   "account",
+   "disp",
+   "loan"
+  ],
+  "source_qid": 108,
+  "hits_written": 3
+ },
+ "join:account.account_id = loan.account_id": {
+  "kind": "join",
+  "text": "join account.account_id = loan.account_id",
+  "keys": [
+   "account",
+   "loan"
+  ],
+  "source_qid": 108,
+  "hits_written": 6
+ },
+ "join:client.district_id = district.district_id": {
+  "kind": "join",
+  "text": "join client.district_id = district.district_id",
+  "keys": [
+   "client",
+   "district"
+  ],
+  "source_qid": 112,
+  "hits_written": 6
+ },
+ "join:account.district_id = district.district_id": {
+  "kind": "join",
+  "text": "join account.district_id = district.district_id",
+  "keys": [
+   "account",
+   "district"
+  ],
+  "source_qid": 119,
+  "hits_written": 8
+ },
+ "join:district.district_id = loan.account_id": {
+  "kind": "join",
+  "text": "join district.district_id = loan.account_id",
+  "keys": [
+   "account",
+   "district",
+   "loan"
+  ],
+  "source_qid": 125,
+  "hits_written": 1
+ },
+ "join:district.district_id = trans.account_id": {
+  "kind": "join",
+  "text": "join district.district_id = trans.account_id",
+  "keys": [
+   "account",
+   "district",
+   "tran"
+  ],
+  "source_qid": 141,
+  "hits_written": 2
+ },
+ "schema:card": {
+  "kind": "schema",
+  "text": "card(card_id BIGINT, disp_id BIGINT, type VARCHAR, issued VARCHAR)",
+  "keys": [
+   "card",
+   "disp",
+   "issued",
+   "type"
+  ],
+  "source_qid": 143,
+  "hits_written": 1
+ },
+ "join:card.disp_id = disp.disp_id": {
+  "kind": "join",
+  "text": "join card.disp_id = disp.disp_id",
+  "keys": [
+   "card",
+   "disp"
+  ],
+  "source_qid": 143,
+  "hits_written": 2
+ }
+}

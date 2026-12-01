@@ -1,0 +1,200 @@
+{
+ "schema:superhero": {
+  "kind": "schema",
+  "text": "superhero(id BIGINT e.g. '1', superhero_name VARCHAR e.g. '3-D Man', full_name VARCHAR e.g. 'Charles Chandler', gender_id BIGINT e.g. '1', eye_colour_id BIGINT e.g. '9', hair_colour_id BIGINT e.g. '13', skin_colour_id BIGINT e.g. '1', race_id BIGINT e.g. '1', publisher_id BIGINT e.g. '13', alignment_id BIGINT e.g. '1', height_cm BIGINT e.g. '188', weight_kg BIGINT e.g. '90')",
+  "keys": [
+   "alignment",
+   "colour",
+   "eye",
+   "full",
+   "gender",
+   "hair",
+   "height",
+   "name",
+   "publisher",
+   "race",
+   "skin",
+   "superhero",
+   "weight"
+  ],
+  "source_qid": 717,
+  "hits_written": 1
+ },
+ "schema:superpower": {
+  "kind": "schema",
+  "text": "superpower(id BIGINT e.g. '1', power_name VARCHAR e.g. 'Agility')",
+  "keys": [
+   "name",
+   "power",
+   "superpower"
+  ],
+  "source_qid": 717,
+  "hits_written": 1
+ },
+ "schema:hero_power": {
+  "kind": "schema",
+  "text": "hero_power(hero_id BIGINT e.g. '1', power_id BIGINT e.g. '1')",
+  "keys": [
+   "hero",
+   "power"
+  ],
+  "source_qid": 717,
+  "hits_written": 1
+ },
+ "loc:power_name": {
+  "kind": "loc",
+  "text": "column power_name is in table(s) superpower",
+  "keys": [
+   "name",
+   "power"
+  ],
+  "source_qid": 717,
+  "hits_written": 1
+ },
+ "join:hero_power.hero_id = superhero.id": {
+  "kind": "join",
+  "text": "join hero_power.hero_id = superhero.id",
+  "keys": [
+   "hero",
+   "power",
+   "superhero"
+  ],
+  "source_qid": 717,
+  "hits_written": 12
+ },
+ "join:hero_power.power_id = superpower.id": {
+  "kind": "join",
+  "text": "join hero_power.power_id = superpower.id",
+  "keys": [
+   "hero",
+   "power",
+   "superpower"
+  ],
+  "source_qid": 717,
+  "hits_written": 12
+ },
+ "echo:717": {
+  "kind": "echo",
+  "text": "Earlier question: Please list all the superpowers of 3-D Man.\nThought: I need to find the superpowers associated with the superhero named '3-D Man'.\nAction: describe_table \"superheroes\"\nAction Input: superheroes\nThought: The table 'superheroes' does not exist. I need to find the correct table that contains information about superheroes.\nAction: describe_table \"superhero\"\nAction Input: superhero\nThought: The 'superhero' table contains information about superheroes, but it does not directly list superpowers. I need to find a table that links superheroes to their superpowers.\nAction: describe_table \"superpower\"\nAction Input: superpower\nThought: The 'superpower' table contains the names of superpowers, but it does not link superheroes to their superpowers. I need to find a table that links superheroes to their superpowers.\nAction: describe_table \"hero_power\"\nAction Input: hero_power\nThought: The 'hero_power' table links superheroes to their superpowers. I can use this table to find the superpowers of '3-D Man'.\nAction: run_sql \"SELECT T2.power_name FROM superhero AS T1 JOIN hero_power AS T2 ON T1.id = T2.hero_id JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.superhero_name = '3-D Man'\"\nAction Input: SELECT T2.power_name FROM superhero AS T1 JOIN hero_power AS T2 ON T1.id = T2.hero_id JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.superhero_name = '3-D Man'\nThought: The 'hero_power' table does not have a 'power_name' column. I need to join it with the 'superpower' table to get the power names.\nAction: run_sql \"SELECT T3.power_name FROM superhero AS T1 JOIN hero_power AS T2 ON T1.id = T2.hero_id JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.superhero_name = '3-D Man'\"\nAction Input: SELECT T3.power_name FROM superhero AS T1 JOIN hero_power AS T2 ON T1.id = T2.hero_id JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.superhero_name = '3-D Man'\nThought: The query has successfully returned the superpowers of '3-D Man'.\nAction: submit\nAction Input: SELECT T3.power_name FROM superhero AS T1 JOIN hero_power AS T2 ON T1.id = T2.hero_id JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.superhero_name = '3-D Man'",
+  "keys": [],
+  "source_qid": 717,
+  "hits_written": 1
+ },
+ "echo:718": {
+  "kind": "echo",
+  "text": "Earlier question: How many superheroes have the super power of \"Super Strength\"?\nThought: I need to count the number of superheroes who have the superpower \"Super Strength\". This requires joining the 'superhero', 'hero_power', and 'superpower' tables.\nAction: run_sql \"SELECT COUNT(T1.id) FROM superhero AS T1 JOIN hero_power AS T2 ON T1.id = T2.hero_id JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Super Strength'\"\nAction Input: SELECT COUNT(T1.id) FROM superhero AS T1 JOIN hero_power AS T2 ON T1.id = T2.hero_id JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Super Strength'\nThought: The query has successfully returned the number of superheroes with the superpower \"Super Strength\".\nAction: submit\nAction Input: SELECT COUNT(T1.id) FROM superhero AS T1 JOIN hero_power AS T2 ON T1.id = T2.hero_id JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Super Strength'",
+  "keys": [],
+  "source_qid": 718,
+  "hits_written": 1
+ },
+ "echo:719": {
+  "kind": "echo",
+  "text": "Earlier question: Among the superheroes with the super power of \"Super Strength\", how many of them have a height of over 200cm?\nAction: run_sql \"SELECT COUNT(T1.id) FROM superhero AS T1 JOIN hero_power AS T2 ON T1.id = T2.hero_id JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Super Strength' AND T1.height_cm > 200\"\nAction Input: SELECT COUNT(T1.id) FROM superhero AS T1 JOIN hero_power AS T2 ON T1.id = T2.hero_id JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Super Strength' AND T1.height_cm > 200\nThought: The query has successfully returned the number of superheroes with the superpower \"Super Strength\" and a height of over 200cm.\nAction: submit\nAction Input: SELECT COUNT(T1.id) FROM superhero AS T1 JOIN hero_power AS T2 ON T1.id = T2.hero_id JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Super Strength' AND T1.height_cm > 200",
+  "keys": [],
+  "source_qid": 719,
+  "hits_written": 1
+ },
+ "loc:publisher_id": {
+  "kind": "loc",
+  "text": "column publisher_id is in table(s) superhero",
+  "keys": [
+   "publisher"
+  ],
+  "source_qid": 745,
+  "hits_written": 1
+ },
+ "echo:745": {
+  "kind": "echo",
+  "text": "Earlier question: Give the publisher ID of Star Trek.\nThought: I need to find the publisher ID associated with the publisher name 'Star Trek'.\nAction: run_sql \"SELECT publisher_id FROM publisher WHERE publisher_name = 'Star Trek'\"\nAction Input: SELECT publisher_id FROM publisher WHERE publisher_name = 'Star Trek'\nThought: The error indicates that the column 'publisher_id' is not found in the 'publisher' table. I need to use the correct column name, which is 'id'.\nAction: run_sql \"SELECT id FROM publisher WHERE publisher_name = 'Star Trek'\"\nAction Input: SELECT id FROM publisher WHERE publisher_name = 'Star Trek'\nThought: The query has successfully returned the publisher ID for 'Star Trek'.\nAction: submit\nAction Input: SELECT id FROM publisher WHERE publisher_name = 'Star Trek'",
+  "keys": [],
+  "source_qid": 745,
+  "hits_written": 1
+ },
+ "echo:747": {
+  "kind": "echo",
+  "text": "Earlier question: What is the total number of superheroes without full name?\nAction: run_sql \"SELECT COUNT(*) FROM superhero WHERE full_name IS NULL\"\nAction Input: SELECT COUNT(*) FROM superhero WHERE full_name IS NULL\nThought: The query has successfully returned the total number of superheroes without a full name.\nAction: submit\nAction Input: SELECT COUNT(*) FROM superhero WHERE full_name IS NULL",
+  "keys": [],
+  "source_qid": 747,
+  "hits_written": 1
+ },
+ "loc:hero_id": {
+  "kind": "loc",
+  "text": "column hero_id is in table(s) hero_attribute, hero_power",
+  "keys": [
+   "hero"
+  ],
+  "source_qid": 766,
+  "hits_written": 1
+ },
+ "echo:780": {
+  "kind": "echo",
+  "text": "Earlier question: List the powers of Hunter Zolomon.\nThought: I need to find the superpowers associated with the superhero named 'Hunter Zolomon'.\nAction: run_sql \"SELECT T3.power_name FROM superhero AS T1 JOIN hero_power AS T2 ON T1.id = T2.hero_id JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.full_name = 'Hunter Zolomon'\"\nAction Input: SELECT T3.power_name FROM superhero AS T1 JOIN hero_power AS T2 ON T1.id = T2.hero_id JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.full_name = 'Hunter Zolomon'\nThought: The query has successfully returned the superpowers of Hunter Zolomon.\nAction: submit\nAction Input: SELECT T3.power_name FROM superhero AS T1 JOIN hero_power AS T2 ON T1.id = T2.hero_id JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.full_name = 'Hunter Zolomon'",
+  "keys": [],
+  "source_qid": 780,
+  "hits_written": 1
+ },
+ "echo:795": {
+  "kind": "echo",
+  "text": "Earlier question: How many superheroes have a neutral alignment?\nAction: run_sql \"SELECT COUNT(*) FROM superhero WHERE alignment_id = 3\"\nAction Input: SELECT COUNT(*) FROM superhero WHERE alignment_id = 3\nThought: The query has successfully returned the number of superheroes with a neutral alignment.\nAction: submit\nAction Input: SELECT COUNT(*) FROM superhero WHERE alignment_id = 3",
+  "keys": [],
+  "source_qid": 795,
+  "hits_written": 1
+ },
+ "failure:race_name": {
+  "kind": "failure",
+  "text": "no column named 'race_name' exists in this database",
+  "keys": [
+   "name",
+   "race"
+  ],
+  "source_qid": 808,
+  "hits_written": 3
+ },
+ "loc:gender": {
+  "kind": "loc",
+  "text": "column gender is in table(s) gender",
+  "keys": [
+   "gender"
+  ],
+  "source_qid": 834,
+  "hits_written": 1
+ },
+ "join:publisher.id = superhero.publisher_id": {
+  "kind": "join",
+  "text": "join publisher.id = superhero.publisher_id",
+  "keys": [
+   "publisher",
+   "superhero"
+  ],
+  "source_qid": 834,
+  "hits_written": 2
+ },
+ "echo:834": {
+  "kind": "echo",
+  "text": "Earlier question: Among all superheroes created by George Lucas, identify the percentage of female superheroes.\nThought: I need to find the percentage of female superheroes created by George Lucas. This requires joining the 'superhero' and 'publisher' tables and then calculating the percentage based on the gender and publisher name.\nAction: run_sql \"SELECT CAST(SUM(CASE WHEN T1.gender = 'Female' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM superhero AS T1 JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T2.publisher_name = 'George Lucas'\"\nAction Input: SELECT CAST(SUM(CASE WHEN T1.gender = 'Female' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM superhero AS T1 JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T2.publisher_name = 'George Lucas'\nThought: The error indicates that the column 'gender' does not exist in the 'superhero' table. I need to use the correct column name, which is 'gender_id'.\nAction: run_sql \"SELECT CAST(SUM(CASE WHEN T1.gender_id = 2 THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM superhero AS T1 JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T2.publisher_name = 'George Lucas'\"\nAction Input: SELECT CAST(SUM(CASE WHEN T1.gender_id = 2 THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM superhero AS T1 JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T2.publisher_name = 'George Lucas'\nThought: The query has successfully returned the percentage of female superheroes created by George Lucas.\nAction: submit\nAction Input: SELECT CAST(SUM(CASE WHEN T1.gender_id = 2 THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM superhero AS T1 JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T2.publisher_name = 'George Lucas'",
+  "keys": [],
+  "source_qid": 834,
+  "hits_written": 1
+ },
+ "echo:838": {
+  "kind": "echo",
+  "text": "Earlier question: Provide the full name of the superhero named Alien.\nAction: run_sql \"SELECT full_name FROM superhero WHERE superhero_name = 'Alien'\"\nAction Input: SELECT full_name FROM superhero WHERE superhero_name = 'Alien'\nThought: The query has successfully returned the full name of the superhero named Alien.\nAction: submit\nAction Input: SELECT full_name FROM superhero WHERE superhero_name = 'Alien'",
+  "keys": [],
+  "source_qid": 838,
+  "hits_written": 1
+ },
+ "echo:843": {
+  "kind": "echo",
+  "text": "Earlier question: List the hero ID of superheroes have intellegence as their power.\nThought: I need to find the hero IDs of superheroes who have 'Intelligence' as one of their powers. This requires joining the 'superhero', 'hero_power', and 'superpower' tables.\nAction: run_sql \"SELECT T1.id FROM superhero AS T1 JOIN hero_power AS T2 ON T1.id = T2.hero_id JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Intelligence'\"\nAction Input: SELECT T1.id FROM superhero AS T1 JOIN hero_power AS T2 ON T1.id = T2.hero_id JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Intelligence'\nThought: The query has successfully returned the hero IDs of superheroes who have 'Intelligence' as one of their powers.\nAction: submit\nAction Input: SELECT T1.id FROM superhero AS T1 JOIN hero_power AS T2 ON T1.id = T2.hero_id JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Intelligence'",
+  "keys": [],
+  "source_qid": 843,
+  "hits_written": 1
+ },
+ "echo:845": {
+  "kind": "echo",
+  "text": "Earlier question: List the power of superheroes with height greater than 80% of the average height of all superheroes.\nAction: run_sql \"SELECT T3.power_name FROM superhero AS T1 JOIN hero_power AS T2 ON T1.id = T2.hero_id JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.height_cm > (SELECT AVG(height_cm) * 0.8 FROM superhero)\"\nAction Input: SELECT T3.power_name FROM superhero AS T1 JOIN hero_power AS T2 ON T1.id = T2.hero_id JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.height_cm > (SELECT AVG(height_cm) * 0.8 FROM superhero)\nThought: The query has successfully returned the power names of superheroes with a height greater than 80% of the average height of all superheroes.\nAction: submit\nAction Input: SELECT T3.power_name FROM superhero AS T1 JOIN hero_power AS T2 ON T1.id = T2.hero_id JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.height_cm > (SELECT AVG(height_cm) * 0.8 FROM superhero)",
+  "keys": [],
+  "source_qid": 845,
+  "hits_written": 1
+ }
+}

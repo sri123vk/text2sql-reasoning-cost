@@ -1,0 +1,321 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: circuits, constructorResults, constructorStandings, constructors, driverStandings, drivers, lapTimes, pitStops, qualifying, races, results, seasons, status",
+  "keys": [],
+  "source_qid": 846,
+  "hits_written": 43
+ },
+ "schema:drivers": {
+  "kind": "schema",
+  "text": "drivers(driverId BIGINT e.g. '1', driverRef VARCHAR e.g. 'hamilton', number BIGINT e.g. '44', code VARCHAR e.g. 'HAM', forename VARCHAR e.g. 'Lewis', surname VARCHAR e.g. 'Hamilton', dob VARCHAR e.g. '1985-01-07', nationality VARCHAR e.g. 'British', url VARCHAR e.g. 'http://en.wikipedia.org/...')",
+  "keys": [
+   "code",
+   "dob",
+   "driver",
+   "forename",
+   "nationality",
+   "number",
+   "ref",
+   "surname",
+   "url"
+  ],
+  "source_qid": 846,
+  "hits_written": 1
+ },
+ "schema:qualifying": {
+  "kind": "schema",
+  "text": "qualifying(qualifyId BIGINT e.g. '1', raceId BIGINT e.g. '18', driverId BIGINT e.g. '1', constructorId BIGINT e.g. '1', number BIGINT e.g. '22', \"position\" BIGINT e.g. '1', q1 VARCHAR e.g. '1:26.572', q2 VARCHAR e.g. '1:25.187', q3 VARCHAR e.g. '1:26.714')",
+  "keys": [
+   "constructor",
+   "driver",
+   "number",
+   "position",
+   "qualify",
+   "qualifying",
+   "race"
+  ],
+  "source_qid": 846,
+  "hits_written": 1
+ },
+ "join:drivers.driverid = qualifying.driverid": {
+  "kind": "join",
+  "text": "join drivers.driverId = qualifying.driverId",
+  "keys": [
+   "driver",
+   "qualifying"
+  ],
+  "source_qid": 846,
+  "hits_written": 6
+ },
+ "echo:846": {
+  "kind": "echo",
+  "text": "Earlier question: Please list the reference names of the drivers who are eliminated in the first period in race number 20.\nAction: list_tables\nAction: describe_table \"drivers\"\nAction: describe_table \"qualifying\"\nThought: tables=drivers, qualifying; cols=driverRef, raceId, q1; filter=raceId=20 AND q1 IS NOT NULL; next=check if q1 is not null and raceId is 20\nAction: run_sql \"SELECT T1.driverRef FROM drivers AS T1 JOIN qualifying AS T2 ON T1.driverId = T2.driverId WHERE T2.raceId = 20 AND T2.q1 IS NOT NULL ORDER BY T2.q1 DESC LIMIT 5\"\nThought: tables=drivers, qualifying; cols=driverRef, raceId, q1; filter=raceId=20 AND q1 IS NOT NULL; next=submit the final SQL query\nAction: submit \"SELECT T1.driverRef FROM drivers AS T1 JOIN qualifying AS T2 ON T1.driverId = T2.driverId WHERE T2.raceId = 20 AND T2.q1 IS NOT NULL ORDER BY T2.q1 DESC LIMIT 5\"",
+  "keys": [],
+  "source_qid": 846,
+  "hits_written": 1
+ },
+ "schema:circuits": {
+  "kind": "schema",
+  "text": "circuits(circuitId BIGINT e.g. '2', circuitRef VARCHAR e.g. 'sepang', name VARCHAR e.g. 'Sepang International Cir...', location VARCHAR e.g. 'Kuala Lumpur', country VARCHAR e.g. 'Malaysia', lat DOUBLE e.g. '2.76083', lng DOUBLE e.g. '101.738', alt BIGINT, url VARCHAR e.g. 'http://en.wikipedia.org/...')",
+  "keys": [
+   "alt",
+   "circuit",
+   "country",
+   "lat",
+   "lng",
+   "location",
+   "name",
+   "ref",
+   "url"
+  ],
+  "source_qid": 849,
+  "hits_written": 2
+ },
+ "schema:races": {
+  "kind": "schema",
+  "text": "races(raceId BIGINT e.g. '1', year BIGINT e.g. '2009', round BIGINT e.g. '1', circuitId BIGINT e.g. '1', name VARCHAR e.g. 'Australian Grand Prix', date VARCHAR e.g. '2009-03-29', \"time\" VARCHAR e.g. '06:00:00', url VARCHAR e.g. 'http://en.wikipedia.org/...')",
+  "keys": [
+   "circuit",
+   "date",
+   "name",
+   "race",
+   "round",
+   "time",
+   "url",
+   "year"
+  ],
+  "source_qid": 849,
+  "hits_written": 2
+ },
+ "echo:859": {
+  "kind": "echo",
+  "text": "Earlier question: What's Bruno Senna's Q1 result in the qualifying race No. 354?\nAction: list_tables\nAction: describe_table \"drivers\"\nAction: describe_table \"qualifying\"\nThought: tables=drivers, qualifying; cols=forename, surname, raceId, q1; filter=forename='Bruno' AND surname='Senna' AND raceId=354; next=check if forename is 'Bruno', surname is 'Senna', and raceId is 354\nAction: run_sql \"SELECT T2.q1 FROM drivers AS T1 JOIN qualifying AS T2 ON T1.driverId = T2.driverId WHERE T1.forename = 'Bruno' AND T1.surname = 'Senna' AND T2.raceId = 354\"\nThought: tables=drivers, qualifying; cols=forename, surname, raceId, q1; filter=forename='Bruno' AND surname='Senna' AND raceId=354; next=submit the final SQL query\nAction: submit \"SELECT T2.q1 FROM drivers AS T1 JOIN qualifying AS T2 ON T1.driverId = T2.driverId WHERE T1.forename = 'Bruno' AND T1.surname = 'Senna' AND T2.raceId = 354\"\nThought: tables=drivers, qualifying; cols=forename, surname, raceId, q1; filter=forename='Bruno' AND surname='Senna' AND raceId=354; next=submit the final SQL query\nAction: submit \"SELECT T2.q1 FROM drivers AS T1 JOIN qualifying AS T2 ON T1.driverId = T2.driverId WHERE T1.forename = 'Bruno' AND T1.surname = 'Senna' AND T2.raceId = 354\"",
+  "keys": [],
+  "source_qid": 859,
+  "hits_written": 1
+ },
+ "join:drivers.driverid = laptimes.driverid": {
+  "kind": "join",
+  "text": "join drivers.driverId = lapTimes.driverId",
+  "keys": [
+   "driver",
+   "lap",
+   "time"
+  ],
+  "source_qid": 866,
+  "hits_written": 1
+ },
+ "echo:866": {
+  "kind": "echo",
+  "text": "Earlier question: Who was the player that got the lap time of 0:01:27 in the race No. 161? Show his introduction website.\nAction: list_tables\nAction: describe_table \"drivers\"\nAction: describe_table \"lapTimes\"\nThought: tables=drivers, lapTimes; cols=driverId, url, raceId, time; filter=raceId=161 AND time LIKE '1:27%'; next=check if raceId is 161 and time is '1:27%'\nAction: run_sql \"SELECT T1.driverId, T1.url FROM drivers AS T1 JOIN lapTimes AS T2 ON T1.driverId = T2.driverId WHERE T2.raceId = 161 AND T2.time LIKE '1:27%'\"\nThought: tables=drivers, lapTimes; cols=driverId, url, raceId, time; filter=raceId=161 AND time LIKE '1:27%'; next=submit the final SQL query\nAction: submit \"SELECT T1.driverId, T1.url FROM drivers AS T1 JOIN lapTimes AS T2 ON T1.driverId = T2.driverId WHERE T2.raceId = 161 AND T2.time LIKE '1:27%'\"\nThought: tables=drivers, lapTimes; cols=driverId, url, raceId, time; filter=raceId=161 AND time LIKE '1:27%'; next=submit the final SQL query\nAction: submit \"SELECT T1.driverId, T1.url FROM drivers AS T1 JOIN lapTimes AS T2 ON T1.driverId = T2.driverId WHERE T2.raceId = 161 AND T2.time LIKE '1:27%'\"",
+  "keys": [],
+  "source_qid": 866,
+  "hits_written": 1
+ },
+ "echo:871": {
+  "kind": "echo",
+  "text": "Earlier question: For the driver who had the Q2 time as 0:01:15 in race No. 347, where is he from?\nAction: list_tables\nAction: describe_table \"drivers\"\nAction: describe_table \"qualifying\"\nThought: tables=drivers, qualifying; cols=driverId, nationality, raceId, q2; filter=raceId=347 AND q2 LIKE '1:15%'; next=check if raceId is 347 and q2 is '1:15%'\nAction: run_sql \"SELECT T1.nationality FROM drivers AS T1 JOIN qualifying AS T2 ON T1.driverId = T2.driverId WHERE T2.raceId = 347 AND T2.q2 LIKE '1:15%'\"\nThought: tables=drivers, qualifying; cols=driverId, nationality, raceId, q2; filter=raceId=347 AND q2 LIKE '1:15%'; next=submit the final SQL query\nAction: submit \"SELECT T1.nationality FROM drivers AS T1 JOIN qualifying AS T2 ON T1.driverId = T2.driverId WHERE T2.raceId = 347 AND T2.q2 LIKE '1:15%'\"\nThought: tables=drivers, qualifying; cols=driverId, nationality, raceId, q2; filter=raceId=347 AND q2 LIKE '1:15%'; next=submit the final SQL query\nAction: submit \"SELECT T1.nationality FROM drivers AS T1 JOIN qualifying AS T2 ON T1.driverId = T2.driverId WHERE T2.raceId = 347 AND T2.q2 LIKE '1:15%'\"",
+  "keys": [],
+  "source_qid": 871,
+  "hits_written": 1
+ },
+ "join:circuits.circuitid = races.circuitid": {
+  "kind": "join",
+  "text": "join circuits.circuitId = races.circuitId",
+  "keys": [
+   "circuit",
+   "race"
+  ],
+  "source_qid": 889,
+  "hits_written": 3
+ },
+ "echo:889": {
+  "kind": "echo",
+  "text": "Earlier question: When was the last f1 season whereby Brands Hatch hosted the British Grand Prix?\nAction: list_tables\nAction: describe_table \"races\"\nAction: describe_table \"circuits\"\nThought: tables=races, circuits; cols=circuitId, name, year; filter=name='Brands Hatch' AND year = (SELECT MAX(year) FROM races WHERE circuitId = (SELECT circuitId FROM circuits WHERE name = 'Brands Hatch')); next=check if circuit name is 'Brands Hatch' and year is the maximum year\nAction: run_sql \"SELECT T1.year FROM races AS T1 JOIN circuits AS T2 ON T1.circuitId = T2.circuitId WHERE T2.name = 'Brands Hatch' ORDER BY T1.year DESC LIMIT 1\"\nThought: tables=races, circuits; cols=circuitId, name, year; filter=name='Brands Hatch' AND year = (SELECT MAX(year) FROM races WHERE circuitId = (SELECT circuitId FROM circuits WHERE name = 'Brands Hatch')); next=submit the final SQL query\nAction: submit \"SELECT T1.year FROM races AS T1 JOIN circuits AS T2 ON T1.circuitId = T2.circuitId WHERE T2.name = 'Brands Hatch' ORDER BY T1.year DESC LIMIT 1\"\nThought: tables=circuits, constructorResults, constructorStandings, constructors, driverStandings, drivers, lapTimes, pitStops, qualifying, races, results, seasons, status; cols=circuitId, name, year; filter=name='Brands Hatch' AND year = (SELECT MAX(year) FROM races WHERE circuitId = (SELECT circuitId FROM circuits WHERE name = 'Brands Hatch')); next=submit the final SQL query\nAction: submit \"SELECT T1.year FROM races AS T1 JOIN circuits AS T2 ON T1.circuitId = T2.circuitId WHERE T2.name = 'Brands Hatch' ORDER BY T1.year DESC LIMIT 1\"",
+  "keys": [],
+  "source_qid": 889,
+  "hits_written": 1
+ },
+ "join:drivers.driverid = results.driverid": {
+  "kind": "join",
+  "text": "join drivers.driverId = results.driverId",
+  "keys": [
+   "driver",
+   "result"
+  ],
+  "source_qid": 893,
+  "hits_written": 6
+ },
+ "join:races.raceid = results.raceid": {
+  "kind": "join",
+  "text": "join races.raceId = results.raceId",
+  "keys": [
+   "race",
+   "result"
+  ],
+  "source_qid": 893,
+  "hits_written": 4
+ },
+ "echo:893": {
+  "kind": "echo",
+  "text": "Earlier question: Name the top 3 drivers and the points they scored in the 2017 Chinese Grand Prix.\nAction: list_tables\nAction: describe_table \"drivers\"\nAction: describe_table \"results\"\nAction: describe_table \"races\"\nThought: tables=drivers, results, races; cols=driverId, points, raceId, driverRef, name; filter=raceId IN (SELECT raceId FROM races WHERE name = 'Chinese Grand Prix' AND YEAR = 2017); next=check if raceId is in the 2017 Chinese Grand Prix\nAction: run_sql \"SELECT T1.driverRef, T1.surname, T2.points FROM drivers AS T1 JOIN results AS T2 ON T1.driverId = T2.driverId JOIN races AS T3 ON T2.raceId = T3.raceId WHERE T3.name = 'Chinese Grand Prix' AND T3.YEAR = 2017 ORDER BY T2.points DESC LIMIT 3\"\nThought: tables=drivers, results, races; cols=driverId, points, raceId, driverRef, surname; filter=raceId IN (SELECT raceId FROM races WHERE name = 'Chinese Grand Prix' AND YEAR = 2017); next=submit the final SQL query\nAction: submit \"SELECT T1.driverRef, T1.surname, T2.points FROM drivers AS T1 JOIN results AS T2 ON T1.driverId = T2.driverId JOIN races AS T3 ON T2.raceId = T3.raceId WHERE T3.name = 'Chinese Grand Prix' AND T3.YEAR = 2017 ORDER BY T2.points DESC LIMIT 3\"\nThought: tables=drivers, results, races; cols=driverId, points, raceId, driverRef, surname; filter=raceId IN (SELECT raceId FROM races WHERE name = 'Chinese Grand Prix' AND YEAR = 2017); next=submit the final SQL query\nAction: submit \"SELECT T1.driverRef, T1.surname, T2.points FROM drivers AS T1 JOIN results AS T2 ON T1.driverId = T2.driverId JOIN races AS T3 ON T2.raceId = T3.raceId WHERE T3.name = 'Chinese Grand Prix' AND T3.YEAR = 2017 ORDER BY T2.points DESC LIMIT 3\"",
+  "keys": [],
+  "source_qid": 893,
+  "hits_written": 1
+ },
+ "echo:895": {
+  "kind": "echo",
+  "text": "Earlier question: What is the average lap time for Lewis Hamilton in the 2009 Malaysian Grand Prix?\nAction: list_tables\nAction: describe_table \"drivers\"\nAction: describe_table \"races\"\nAction: describe_table \"results\"\nAction: describe_table \"lapTimes\"\nThought: tables=drivers, races, results, lapTimes; cols=forename, surname, raceId, driverId, milliseconds, name; filter=forename='Lewis' AND surname='Hamilton' AND name='Malaysian Grand Prix'; next=check if forename is 'Lewis', surname is 'Hamilton', and name is 'Malaysian Grand Prix'\nAction: run_sql \"SELECT AVG(T4.milliseconds) FROM drivers AS T1 JOIN results AS T2 ON T1.driverId = T2.driverId JOIN races AS T3 ON T2.raceId = T3.raceId JOIN lapTimes AS T4 ON T1.driverId = T4.driverId WHERE T1.forename = 'Lewis' AND T1.surname = 'Hamilton' AND T3.name = 'Malaysian Grand Prix'\"\nThought: tables=drivers, races, results, lapTimes; cols=forename, surname, raceId, driverId, milliseconds, name; filter=forename='Lewis' AND surname='Hamilton' AND name='Malaysian Grand Prix'; next=submit the final SQL query\nAction: submit \"SELECT AVG(T4.milliseconds) FROM drivers AS T1 JOIN results AS T2 ON T1.driverId = T2.driverId JOIN races AS T3 ON T2.raceId = T3.raceId JOIN lapTimes AS T4 ON T1.driverId = T4.driverId WHERE T1.forename = 'Lewis' AND T1.surname = 'Hamilton' AND T3.name = 'Malaysian Grand Prix'\"\nThought: tables=drivers, qualifying; cols=driverId, nationality, raceId, q2; filter=raceId=347 AND q2 LIKE '1:15%'; next=submit the final SQL query\nAction: submit \"SELECT T1.nationality FROM drivers AS T1 JOIN qualifying AS T2 ON T1.driverId = T2.driverId WHERE T2.raceId = 347 AND T2.q2 LIKE '1:15%'\"",
+  "keys": [],
+  "source_qid": 895,
+  "hits_written": 1
+ },
+ "echo:900": {
+  "kind": "echo",
+  "text": "Earlier question: List circuits in USA which hosted f1 races in 2006. State the name and location of circuit and the name of the race it hosted.\nAction: list_tables\nAction: describe_table \"circuits\"\nAction: describe_table \"races\"\nThought: tables=circuits, races; cols=circuitId, country, name, location, raceId, year, name; filter=country='USA' AND year=2006; next=check if country is 'USA' and year is 2006\nAction: run_sql \"SELECT T1.name AS circuit_name, T1.location, T2.name AS race_name FROM circuits AS T1 JOIN races AS T2 ON T1.circuitId = T2.circuitId WHERE T1.country = 'USA' AND T2.year = 2006\"\nThought: tables=circuits, races; cols=circuitId, country, name, location, raceId, year, name; filter=country='USA' AND year=2006; next=submit the final SQL query\nAction: submit \"SELECT T1.name AS circuit_name, T1.location, T2.name AS race_name FROM circuits AS T1 JOIN races AS T2 ON T1.circuitId = T2.circuitId WHERE T1.country = 'USA' AND T2.year = 2006\"\nThought: tables=circuits, constructorResults, constructorStandings, constructors, driverStandings, drivers, lapTimes, pitStops, qualifying, races, results, seasons, status; next=submit the final SQL query\nAction: submit \"SELECT T1.name AS circuit_name, T1.location, T2.name AS race_name FROM circuits AS T1 JOIN races AS T2 ON T1.circuitId = T2.circuitId WHERE T1.country = 'USA' AND T2.year = 2006\"",
+  "keys": [],
+  "source_qid": 900,
+  "hits_written": 1
+ },
+ "loc:year": {
+  "kind": "loc",
+  "text": "column year is in table(s) races, seasons",
+  "keys": [
+   "year"
+  ],
+  "source_qid": 904,
+  "hits_written": 1
+ },
+ "loc:driverref": {
+  "kind": "loc",
+  "text": "column driverRef is in table(s) drivers",
+  "keys": [
+   "driver",
+   "ref"
+  ],
+  "source_qid": 905,
+  "hits_written": 1
+ },
+ "echo:910": {
+  "kind": "echo",
+  "text": "Earlier question: What's the location coordinates of Silverstone Circuit?\nThought: tables=circuits; cols=circuitId, lat, lng, name; filter=name='Silverstone Circuit'; next=check if name is 'Silverstone Circuit'\nAction: run_sql \"SELECT lat, lng FROM circuits WHERE name = 'Silverstone Circuit'\"\nThought: tables=circuits; cols=circuitId, lat, lng, name; filter=name='Silverstone Circuit'; next=submit the final SQL query\nAction: submit \"SELECT lat, lng FROM circuits WHERE name = 'Silverstone Circuit'\"",
+  "keys": [],
+  "source_qid": 910,
+  "hits_written": 1
+ },
+ "echo:913": {
+  "kind": "echo",
+  "text": "Earlier question: In which country can I find the circuit with the highest altitude?\nAction: list_tables\nAction: describe_table \"circuits\"\nThought: tables=circuits; cols=circuitId, circuitRef, name, location, country, lat, lng, alt, url; filter=none; next=check if alt is the column for altitude\nAction: run_sql \"SELECT country FROM circuits ORDER BY alt DESC LIMIT 1\"\nThought: tables=circuits; cols=circuitId, circuitRef, name, location, country, lat, lng, alt, url; filter=none; next=submit the final SQL query\nAction: submit \"SELECT country FROM circuits ORDER BY alt DESC LIMIT 1\"\nThought: tables=circuits, constructorResults, constructorStandings, constructors, driverStandings, drivers, lapTimes, pitStops, qualifying, races, results, seasons, status; next=submit the final SQL query\nAction: submit \"SELECT country FROM circuits ORDER BY alt DESC LIMIT 1\"",
+  "keys": [],
+  "source_qid": 913,
+  "hits_written": 1
+ },
+ "echo:917": {
+  "kind": "echo",
+  "text": "Earlier question: Which website should I go to if I want to know more about Anthony Davidson?\nAction: list_tables\nAction: describe_table \"drivers\"\nThought: tables=drivers; cols=driverRef, url; filter=driverRef='davidson'; next=check if driverRef is 'davidson'\nAction: run_sql \"SELECT url FROM drivers WHERE driverRef = 'davidson'\"\nThought: tables=drivers; cols=driverRef, url; filter=driverRef='davidson'; next=submit the final SQL query\nAction: submit \"SELECT url FROM drivers WHERE driverRef = 'davidson'\"\nThought: tables=drivers; cols=driverRef, url; filter=driverRef='davidson'; next=check if driverRef is 'davidson'\nAction: run_sql \"SELECT url FROM drivers WHERE driverRef = 'davidson'\"\nThought: tables=drivers; cols=driverRef, url; filter=driverRef='davidson'; next=submit the final SQL query\nAction: submit \"SELECT url FROM drivers WHERE driverRef = 'davidson'\"",
+  "keys": [],
+  "source_qid": 917,
+  "hits_written": 1
+ },
+ "echo:947": {
+  "kind": "echo",
+  "text": "Earlier question: How many British drivers were born after 1980?\nAction: list_tables\nAction: describe_table \"drivers\"\nThought: tables=drivers; cols=driverId, driverRef, number, code, forename, surname, dob, nationality, url; filter=nationality='British' AND dob > '1980-12-31'; next=check if nationality is 'British' and dob is after 1980\nAction: run_sql \"SELECT COUNT(*) FROM drivers WHERE nationality = 'British' AND dob > '1980-12-31'\"\nThought: tables=drivers; cols=driverId, driverRef, number, code, forename, surname, dob, nationality, url; filter=nationality='British' AND dob > '1980-12-31'; next=submit the final SQL query\nAction: submit \"SELECT COUNT(*) FROM drivers WHERE nationality = 'British' AND dob > '1980-12-31'\"\nThought: tables=drivers; cols=driverId, driverRef, number, code, forename, surname, dob, nationality, url; filter=nationality='British' AND dob > '1980-12-31'; next=submit the final SQL query\nAction: submit \"SELECT COUNT(*) FROM drivers WHERE nationality = 'British' AND dob > '1980-12-31'\"",
+  "keys": [],
+  "source_qid": 947,
+  "hits_written": 1
+ },
+ "join:constructors.constructorid = constructorstandings.constructorid": {
+  "kind": "join",
+  "text": "join constructors.constructorId = constructorStandings.constructorId",
+  "keys": [
+   "constructor",
+   "standing"
+  ],
+  "source_qid": 950,
+  "hits_written": 1
+ },
+ "echo:950": {
+  "kind": "echo",
+  "text": "Earlier question: Please list the constructor names with 0 points at race 291.\nAction: list_tables\nAction: describe_table \"constructors\"\nAction: describe_table \"constructorStandings\"\nThought: tables=constructors, constructorStandings; cols=constructorId, constructorRef, name, points, raceId; filter=raceId=291 AND points=0; next=check if raceId is 291 and points is 0\nAction: run_sql \"SELECT T1.name FROM constructors AS T1 JOIN constructorStandings AS T2 ON T1.constructorId = T2.constructorId WHERE T2.raceId = 291 AND T2.points = 0\"\nThought: tables=constructors, constructorStandings; cols=constructorId, constructorRef, name, points, raceId; filter=raceId=291 AND points=0; next=submit the final SQL query\nAction: submit \"SELECT T1.name FROM constructors AS T1 JOIN constructorStandings AS T2 ON T1.constructorId = T2.constructorId WHERE T2.raceId = 291 AND T2.points = 0\"\nThought: tables=constructors, constructorStandings; cols=constructorId, constructorRef, name, points, raceId; filter=raceId=291 AND points=0; next=submit the final SQL query\nAction: submit \"SELECT T1.name FROM constructors AS T1 JOIN constructorStandings AS T2 ON T1.constructorId = T2.constructorId WHERE T2.raceId = 291 AND T2.points = 0\"",
+  "keys": [],
+  "source_qid": 950,
+  "hits_written": 1
+ },
+ "echo:954": {
+  "kind": "echo",
+  "text": "Earlier question: Please calculate the race completion percentage of Japanese drivers from 2007 to 2009.\nAction: list_tables\nAction: describe_table \"drivers\"\nAction: describe_table \"results\"\nAction: describe_table \"races\"\nThought: tables=drivers, results, races; cols=driverId, nationality, year, time; filter=nationality='Japanese' AND year BETWEEN 2007 AND 2009; next=check if nationality is 'Japanese' and year is between 2007 and 2009\nAction: run_sql \"SELECT COUNT(CASE WHEN T2.time IS NOT NULL THEN 1 ELSE NULL END) AS completed_races, COUNT(*) AS total_races FROM drivers AS T1 JOIN results AS T2 ON T1.driverId = T2.driverId JOIN races AS T3 ON T2.raceId = T3.raceId WHERE T1.nationality = 'Japanese' AND T3.year BETWEEN 2007 AND 2009\"\nThought: tables=drivers, results, races; cols=driverId, nationality, year, time; filter=nationality='Japanese' AND year BETWEEN 2007 AND 2009; next=submit the final SQL query\nAction: submit \"SELECT CAST(COUNT(CASE WHEN T2.time IS NOT NULL THEN 1 ELSE NULL END) AS REAL) * 100 / COUNT(*) AS completion_percentage FROM drivers AS T1 JOIN results AS T2 ON T1.driverId = T2.driverId JOIN races AS T3 ON T2.raceId = T3.raceId WHERE T1.nationality = 'Japanese' AND T3.year BETWEEN 2007 AND 2009\"\nThought: tables=drivers, results, races; cols=driverId, nationality, year, time; filter=nationality='Japanese' AND year BETWEEN 2007 AND 2009; next=submit the final SQL query\nAction: submit \"SELECT CAST(COUNT(CASE WHEN T2.time IS NOT NULL THEN 1 ELSE NULL END) AS REAL) * 100 / COUNT(*) AS completion_percentage FROM drivers AS T1 JOIN results AS T2 ON T1.driverId = T2.driverId JOIN races AS T3 ON T2.raceId = T3.raceId WHERE T1.nationality = 'Japanese' AND T3.year BETWEEN 2007 AND 2009\"",
+  "keys": [],
+  "source_qid": 954,
+  "hits_written": 1
+ },
+ "echo:959": {
+  "kind": "echo",
+  "text": "Earlier question: What is the fastest lap number of the champion in 2009?\nAction: list_tables\nAction: describe_table \"drivers\"\nAction: describe_table \"results\"\nAction: describe_table \"races\"\nThought: tables=drivers, results, races; cols=driverId, driverRef, raceId, position, time; filter=year=2009; next=check if year is 2009\nAction: run_sql \"SELECT T1.driverId, T1.driverRef, T2.time FROM drivers AS T1 JOIN results AS T2 ON T1.driverId = T2.driverId JOIN races AS T3 ON T2.raceId = T3.raceId WHERE T3.year = 2009 ORDER BY T2.time LIMIT 1\"\nThought: tables=drivers, results, races; cols=driverId, driverRef, time; filter=year=2009; next=submit the final SQL query\nAction: submit \"SELECT T1.driverId, T1.driverRef, T2.time FROM drivers AS T1 JOIN results AS T2 ON T1.driverId = T2.driverId JOIN races AS T3 ON T2.raceId = T3.raceId WHERE T3.year = 2009 ORDER BY T2.time LIMIT 1\"\nThought: tables=drivers, results, races; cols=driverId, driverRef, time; filter=year=2009; next=submit the final SQL query\nAction: submit \"SELECT T1.driverId, T1.driverRef, T2.time FROM drivers AS T1 JOIN results AS T2 ON T1.driverId = T2.driverId JOIN races AS T3 ON T2.raceId = T3.raceId WHERE T3.year = 2009 ORDER BY T2.time LIMIT 1\"",
+  "keys": [],
+  "source_qid": 959,
+  "hits_written": 1
+ },
+ "echo:961": {
+  "kind": "echo",
+  "text": "Earlier question: Which race has the shortest actual finishing time? Please give the name and year.\nAction: list_tables\nAction: describe_table \"results\"\nThought: tables=results; cols=milliseconds, raceId, driverId; filter=milliseconds IS NOT NULL; next=check if milliseconds is not null\nAction: run_sql \"SELECT T2.name, T2.year FROM results AS T1 JOIN races AS T2 ON T1.raceId = T2.raceId WHERE T1.milliseconds IS NOT NULL ORDER BY T1.milliseconds ASC LIMIT 1\"\nThought: tables=results, races; cols=milliseconds, raceId, driverId, name, year; filter=milliseconds IS NOT NULL; next=submit the final SQL query\nAction: submit \"SELECT T2.name, T2.year FROM results AS T1 JOIN races AS T2 ON T1.raceId = T2.raceId WHERE T1.milliseconds IS NOT NULL ORDER BY T1.milliseconds ASC LIMIT 1\"\nThought: tables=results, races; cols=milliseconds, raceId, driverId, name, year; filter=milliseconds IS NOT NULL; next=submit the final SQL query\nAction: submit \"SELECT T2.name, T2.year FROM results AS T1 JOIN races AS T2 ON T1.raceId = T2.raceId WHERE T1.milliseconds IS NOT NULL ORDER BY T1.milliseconds ASC LIMIT 1\"",
+  "keys": [],
+  "source_qid": 961,
+  "hits_written": 1
+ },
+ "echo:968": {
+  "kind": "echo",
+  "text": "Earlier question: What is reference name of Robert Kubica?\nAction: list_tables\nAction: describe_table \"drivers\"\nThought: tables=drivers; cols=driverId, driverRef, number, code, forename, surname, dob, nationality, url; filter=forename='Robert' AND surname='Kubica'; next=check if forename is 'Robert' and surname is 'Kubica'\nAction: run_sql \"SELECT driverRef FROM drivers WHERE forename = 'Robert' AND surname = 'Kubica'\"\nThought: tables=drivers; cols=driverId, driverRef, number, code, forename, surname, dob, nationality, url; filter=forename='Robert' AND surname='Kubica'; next=submit the final SQL query\nAction: submit \"SELECT driverRef FROM drivers WHERE forename = 'Robert' AND surname = 'Kubica'\"\nThought: tables=drivers; cols=driverId, driverRef, number, code, forename, surname, dob, nationality, url; filter=forename='Robert' AND surname='Kubica'; next=submit the final SQL query\nAction: submit \"SELECT driverRef FROM drivers WHERE forename = 'Robert' AND surname = 'Kubica'\"",
+  "keys": [],
+  "source_qid": 968,
+  "hits_written": 1
+ },
+ "echo:969": {
+  "kind": "echo",
+  "text": "Earlier question: How many British drivers who were born in 1980?\nAction: list_tables\nAction: describe_table \"drivers\"\nThought: tables=drivers; cols=driverId, driverRef, number, code, forename, surname, dob, nationality, url; filter=nationality='British' AND EXTRACT(YEAR FROM dob) = 1980; next=check if nationality is 'British' and year of dob is 1980\nAction: run_sql \"SELECT COUNT(*) FROM drivers WHERE nationality = 'British' AND EXTRACT(YEAR FROM dob) = 1980\"\nThought: tables=drivers; cols=driverId, driverRef, number, code, forename, surname, dob, nationality, url; filter=nationality='British' AND EXTRACT(YEAR FROM dob) = 1980; next=submit the final SQL query\nAction: submit \"SELECT COUNT(*) FROM drivers WHERE nationality = 'British' AND EXTRACT(YEAR FROM dob) = 1980\"\nThought: tables=drivers; cols=driverId, driverRef, number, code, forename, surname, dob, nationality, url; filter=nationality='British' AND EXTRACT(YEAR FROM dob) = 1980; next=submit the final SQL query\nAction: submit \"SELECT COUNT(*) FROM drivers WHERE nationality = 'British' AND EXTRACT(YEAR FROM dob) = 1980\"\nThought: tables=drivers; cols=driverId, driverRef, number, code, forename, surname, dob, nationality, url; filter=nationality='British' AND EXTRACT(YEAR FROM dob) = 1980; next=submit the final SQL query with explicit type cast\nAction: submit \"SELECT COUNT(*) FROM drivers WHERE nationality = 'British' AND EXTRACT(YEAR FROM CAST(dob AS DATE)) = 1980\"",
+  "keys": [],
+  "source_qid": 969,
+  "hits_written": 1
+ },
+ "join:results.statusid = status.statusid": {
+  "kind": "join",
+  "text": "join results.statusId = status.statusId",
+  "keys": [
+   "result",
+   "statu"
+  ],
+  "source_qid": 977,
+  "hits_written": 1
+ },
+ "echo:977": {
+  "kind": "echo",
+  "text": "Earlier question: From race no. 50 to 100, how many finishers have been disqualified?\nAction: list_tables\nAction: describe_table \"results\"\nAction: describe_table \"status\"\nThought: tables=results, status; cols=statusId, resultId, raceId, driverId, constructorId, number, grid, position, positionText, positionOrder, points, laps, time, milliseconds, fastestLap, rank, fastestLapTime, fastestLapSpeed, statusId; filter=statusId=2 AND raceId BETWEEN 50 AND 100 AND time IS NOT NULL; next=check if statusId is 2, raceId is between 50 and 100, and time is not null\nAction: run_sql \"SELECT COUNT(*) FROM results AS T1 JOIN status AS T2 ON T1.statusId = T2.statusId WHERE T2.statusId = 2 AND T1.raceId BETWEEN 50 AND 100 AND T1.time IS NOT NULL\"\nThought: tables=results, status; cols=statusId, resultId, raceId, driverId, constructorId, number, grid, position, positionText, positionOrder, points, laps, time, milliseconds, fastestLap, rank, fastestLapTime, fastestLapSpeed, statusId; filter=statusId=2 AND raceId BETWEEN 50 AND 100 AND time IS NOT NULL; next=submit the final SQL query\nAction: submit \"SELECT COUNT(*) FROM results AS T1 JOIN status AS T2 ON T1.statusId = T2.statusId WHERE T2.statusId = 2 AND T1.raceId BETWEEN 50 AND 100 AND T1.time IS NOT NULL\"\nThought: tables=results, status; cols=statusId, resultId, raceId, driverId, constructorId, number, grid, position, positionText, positionOrder, points, laps, time, milliseconds, fastestLap, rank, fastestLapTime, fastestLapSpeed, statusId; filter=statusId=2 AND raceId BETWEEN 50 AND 100 AND time IS NOT NULL; next=submit the final SQL query\nAction: submit \"SELECT COUNT(*) FROM results AS T1 JOIN status AS T2 ON T1.statusId = T2.statusId WHERE T2.statusId = 2 AND T1.raceId BETWEEN 50 AND 100 AND T1.time IS NOT NULL\"",
+  "keys": [],
+  "source_qid": 977,
+  "hits_written": 1
+ },
+ "join:qualifying.raceid = races.raceid": {
+  "kind": "join",
+  "text": "join qualifying.raceId = races.raceId",
+  "keys": [
+   "qualifying",
+   "race"
+  ],
+  "source_qid": 1001,
+  "hits_written": 1
+ },
+ "echo:1001": {
+  "kind": "echo",
+  "text": "Earlier question: What is full name of the racer who ranked 1st in the 3rd qualifying race held in the Marina Bay Street Circuit in 2008?\nAction: list_tables\nAction: describe_table \"drivers\"\nAction: describe_table \"qualifying\"\nAction: describe_table \"races\"\nAction: describe_table \"circuits\"\nThought: tables=drivers, qualifying, races, circuits; cols=forename, surname, raceId, q3, year, circuitId, name; filter=year=2008 AND circuitId= Marina Bay Street Circuit AND q3 IS NOT NULL; next=check if year is 2008, circuitId is Marina Bay Street Circuit, and q3 is not null\nAction: run_sql \"SELECT T1.forename, T1.surname FROM drivers AS T1 JOIN qualifying AS T2 ON T1.driverId = T2.driverId JOIN races AS T3 ON T2.raceId = T3.raceId JOIN circuits AS T4 ON T3.circuitId = T4.circuitId WHERE T3.year = 2008 AND T4.name = 'Marina Bay Street Circuit' AND T2.q3 IS NOT NULL ORDER BY T2.q3 ASC LIMIT 1\"\nThought: tables=drivers, qualifying, races, circuits; cols=forename, surname, raceId, q3, year, circuitId, name; filter=year=2008 AND circuitId= Marina Bay Street Circuit AND q3 IS NOT NULL; next=submit the final SQL query\nAction: submit \"SELECT T1.forename, T1.surname FROM drivers AS T1 JOIN qualifying AS T2 ON T1.driverId = T2.driverId JOIN races AS T3 ON T2.raceId = T3.raceId JOIN circuits AS T4 ON T3.circuitId = T4.circuitId WHERE T3.year = 2008 AND T4.name = 'Marina Bay Street Circuit' AND T2.q3 IS NOT NULL ORDER BY T2.q3 ASC LIMIT 1\"\nThought: tables=drivers, qualifying, races, circuits; cols=forename, surname, raceId, q3, year, circuitId, name; filter=year=2008 AND circuitId= Marina Bay Street Circuit AND q3 IS NOT NULL; next=submit the final SQL query\nAction: submit \"SELECT T1.forename, T1.surname FROM drivers AS T1 JOIN qualifying AS T2 ON T1.driverId = T2.driverId JOIN races AS T3 ON T2.raceId = T3.raceId JOIN circuits AS T4 ON T3.circuitId = T4.circuitId WHERE T3.year = 2008 AND T4.name = 'Marina Bay Street Circuit' AND T2.q3 IS NOT NULL ORDER BY T2.q3 ASC LIMIT 1\"",
+  "keys": [],
+  "source_qid": 1001,
+  "hits_written": 1
+ },
+ "echo:1007": {
+  "kind": "echo",
+  "text": "Earlier question: What was the longest time that Lewis Hamilton had spent at a pit stop?\nAction: list_tables\nAction: describe_table \"drivers\"\nAction: describe_table \"pitStops\"\nThought: tables=drivers, pitStops; cols=driverId, duration; filter=driverId=1; next=check if driverId is 1\nAction: run_sql \"SELECT MAX(duration) AS longest_pit_stop FROM pitStops WHERE driverId = 1\"\nThought: tables=drivers, pitStops; cols=driverId, duration; filter=driverId=1; next=submit the final SQL query\nAction: submit \"SELECT MAX(duration) AS longest_pit_stop FROM pitStops WHERE driverId = 1\"\nThought: tables=drivers, pitStops; cols=driverId, duration; filter=driverId=1; next=check if driverId is 1\nAction: run_sql \"SELECT MAX(duration) AS longest_pit_stop FROM pitStops WHERE driverId = 1\"\nThought: The longest time that Lewis Hamilton had spent at a pit stop is 35.688.\nAction: submit \"SELECT MAX(duration) AS longest_pit_stop FROM pitStops WHERE driverId = 1\"",
+  "keys": [],
+  "source_qid": 1007,
+  "hits_written": 1
+ }
+}

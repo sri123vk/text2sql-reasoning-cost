@@ -1,0 +1,42 @@
+{
+ "schema:Laboratory": {
+  "kind": "schema",
+  "text": "Laboratory(Laboratory_ID BIGINT, Date VARCHAR, GOT BIGINT, GPT BIGINT, LDH BIGINT, ALP BIGINT, TP DOUBLE, ALB DOUBLE, UA DOUBLE, UN BIGINT, CRE DOUBLE, \"T-BIL\" DOUBLE, \"T-CHO\" BIGINT, TG BIGINT, CPK BIGINT, GLU BIGINT, WBC DOUBLE, RBC DOUBLE, HGB DOUBLE, HCT DOUBLE, PLT BIGINT, PT DOUBLE, APTT BIGINT, FG DOUBLE, PIC BIGINT, TAT BIGINT, TAT2 BIGINT, \"U-PRO\" VARCHAR, IGG BIGINT, IGA BIGINT, IGM BIGINT, CRP VARCHAR, RA VARCHAR, RF VARCHAR, C3 BIGINT, C4 BIGINT, RNP VARCHAR, SM VARCHAR, SC170 VARCHAR, SSA VARCHAR, SSB VARCHAR, CENTROMEA VARCHAR, DNA VARCHAR, \"DNA-II\" BIGINT)",
+  "keys": [
+   "alb",
+   "alp",
+   "aptt",
+   "bil",
+   "centromea",
+   "cho",
+   "cpk",
+   "cre",
+   "crp",
+   "date",
+   "dna",
+   "glu",
+   "got",
+   "gpt",
+   "hct",
+   "hgb",
+   "iga",
+   "igg",
+   "igm",
+   "laboratory",
+   "ldh",
+   "pic",
+   "plt",
+   "pro",
+   "rbc",
+   "rnp",
+   "sc170",
+   "ssa",
+   "ssb",
+   "tat",
+   "tat2",
+   "wbc"
+  ],
+  "source_qid": 1301,
+  "hits_written": 4
+ }
+}

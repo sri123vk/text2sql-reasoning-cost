@@ -1,0 +1,586 @@
+{
+ "failure:students": {
+  "kind": "failure",
+  "text": "no table named 'students' exists in this database",
+  "keys": [
+   "student"
+  ],
+  "source_qid": 1312,
+  "hits_written": 2
+ },
+ "schema:budget": {
+  "kind": "schema",
+  "text": "budget(budget_id VARCHAR e.g. 'rec0QmEc3cSQFQ6V2', category VARCHAR e.g. 'Advertisement', spent DOUBLE e.g. '67.81', remaining DOUBLE e.g. '7.19', amount BIGINT e.g. '75', event_status VARCHAR e.g. 'Closed', link_to_event VARCHAR e.g. 'recI43CzsZ0Q625ma')",
+  "keys": [
+   "amount",
+   "budget",
+   "category",
+   "event",
+   "link",
+   "remaining",
+   "spent",
+   "statu"
+  ],
+  "source_qid": 1312,
+  "hits_written": 2
+ },
+ "echo:1312": {
+  "kind": "echo",
+  "text": "Earlier question: What's Angela Sanders's major?\nThought: tables=<students, majors>; cols=<first_name, last_name, major_name>; filter=<first_name='Angela' AND last_name='Sanders'>; next=run SQL query to find Angela Sanders's major\nAction: run_sql\nAction Input: SELECT major_name FROM students JOIN majors ON students.major_id = majors.major_id WHERE first_name = 'Angela' AND last_name = 'Sanders'\nThought: tables=<budget>; cols=<>; filter=<>; next=describe_table for budget to understand its structure\nAction: describe_table\nAction Input: budget\nThought: tables=<budget>; cols=<budget_id, category, spent, remaining, amount, event_status, link_to_event>; filter=<>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT category FROM budget WHERE budget_id = 'rec1z6ISJU2HdIsVm'",
+  "keys": [],
+  "source_qid": 1312,
+  "hits_written": 1
+ },
+ "failure:student_club": {
+  "kind": "failure",
+  "text": "no table named 'Student_Club' exists in this database",
+  "keys": [
+   "club",
+   "student"
+  ],
+  "source_qid": 1316,
+  "hits_written": 1
+ },
+ "failure:student_id": {
+  "kind": "failure",
+  "text": "no column named 'student_id' exists in this database",
+  "keys": [
+   "student"
+  ],
+  "source_qid": 1316,
+  "hits_written": 1
+ },
+ "loc:budget_id": {
+  "kind": "loc",
+  "text": "column budget_id is in table(s) budget",
+  "keys": [
+   "budget"
+  ],
+  "source_qid": 1316,
+  "hits_written": 1
+ },
+ "failure:events": {
+  "kind": "failure",
+  "text": "no table named 'events' exists in this database",
+  "keys": [
+   "event"
+  ],
+  "source_qid": 1320,
+  "hits_written": 1
+ },
+ "failure:attendees": {
+  "kind": "failure",
+  "text": "no table named 'attendees' exists in this database",
+  "keys": [
+   "attendee"
+  ],
+  "source_qid": 1320,
+  "hits_written": 1
+ },
+ "loc:event_id": {
+  "kind": "loc",
+  "text": "column event_id is in table(s) event",
+  "keys": [
+   "event"
+  ],
+  "source_qid": 1320,
+  "hits_written": 1
+ },
+ "loc:first_name": {
+  "kind": "loc",
+  "text": "column first_name is in table(s) member",
+  "keys": [
+   "first",
+   "name"
+  ],
+  "source_qid": 1320,
+  "hits_written": 1
+ },
+ "loc:expense_description": {
+  "kind": "loc",
+  "text": "column expense_description is in table(s) expense",
+  "keys": [
+   "description",
+   "expense"
+  ],
+  "source_qid": 1325,
+  "hits_written": 1
+ },
+ "echo:1325": {
+  "kind": "echo",
+  "text": "Earlier question: What is the most expensive item that was spent in support of club events?\nThought: tables=<budget>; cols=<budget_id, category, spent, remaining, amount, event_status, link_to_event>; filter=<>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT expense_description, MAX(cost) FROM budget WHERE category = 'Club Events'\nThought: tables=<budget>; cols=<budget_id, category, spent, remaining, amount, event_status, link_to_event>; filter=<>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT category, MAX(spent) FROM budget WHERE category = 'Club Events'\nThought: tables=<budget>; cols=<budget_id, category, spent, remaining, amount, event_status, link_to_event>; filter=<>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT ANY_VALUE(category), MAX(spent) FROM budget WHERE category = 'Club Events'",
+  "keys": [],
+  "source_qid": 1325,
+  "hits_written": 1
+ },
+ "failure:members": {
+  "kind": "failure",
+  "text": "no table named 'members' exists in this database",
+  "keys": [
+   "member"
+  ],
+  "source_qid": 1326,
+  "hits_written": 2
+ },
+ "failure:majors": {
+  "kind": "failure",
+  "text": "no table named 'majors' exists in this database",
+  "keys": [
+   "major"
+  ],
+  "source_qid": 1326,
+  "hits_written": 2
+ },
+ "loc:major_id": {
+  "kind": "loc",
+  "text": "column major_id is in table(s) major",
+  "keys": [
+   "major"
+  ],
+  "source_qid": 1326,
+  "hits_written": 1
+ },
+ "schema:member": {
+  "kind": "schema",
+  "text": "member(member_id VARCHAR e.g. 'rec1x5zBFIqoOuPW8', first_name VARCHAR e.g. 'Angela', last_name VARCHAR e.g. 'Sanders', email VARCHAR e.g. 'angela.sanders@lpu.edu', \"position\" VARCHAR e.g. 'Member', t_shirt_size VARCHAR e.g. 'Medium', phone VARCHAR e.g. '(651) 928-4507', zip BIGINT e.g. '55108', link_to_major VARCHAR e.g. 'recxK3MHQFbR9J5uO')",
+  "keys": [
+   "email",
+   "first",
+   "last",
+   "link",
+   "major",
+   "member",
+   "name",
+   "phone",
+   "position",
+   "shirt",
+   "size",
+   "zip"
+  ],
+  "source_qid": 1326,
+  "hits_written": 10
+ },
+ "join:major.major_id = member.link_to_major": {
+  "kind": "join",
+  "text": "join major.major_id = member.link_to_major",
+  "keys": [
+   "link",
+   "major",
+   "member"
+  ],
+  "source_qid": 1326,
+  "hits_written": 16
+ },
+ "echo:1326": {
+  "kind": "echo",
+  "text": "Earlier question: How many members of the Student_Club have majored Environmental Engineering?\n\nThought: tables=<members, majors>; cols=<first_name, last_name, major_name>; filter=<major_name='Environmental Engineering'>; next=run SQL query to find the number of members who majored in Environmental Engineering\nAction: run_sql\nAction Input: SELECT COUNT(*) FROM members JOIN majors ON members.major_id = majors.major_id WHERE major_name = 'Environmental Engineering'\nThought: tables=<member, majors>; cols=<first_name, last_name, major_name>; filter=<major_name='Environmental Engineering'>; next=run SQL query to find the number of members who majored in Environmental Engineering\nAction: run_sql\nAction Input: SELECT COUNT(*) FROM member JOIN majors ON member.major_id = majors.major_id WHERE major_name = 'Environmental Engineering'\nThought: tables=<member, major>; cols=<first_name, last_name, major_name>; filter=<major_name='Environmental Engineering'>; next=run SQL query to find the number of members who majored in Environmental Engineering\nAction: run_sql\nAction Input: SELECT COUNT(*) FROM member JOIN major ON member.major_id = major.major_id WHERE major_name = 'Environmental Engineering'\nThought: tables=<member, major>; cols=<first_name, last_name, major_name>; filter=<major_name='Environmental Engineering'>; next=describe_table for member to understand its structure\nAction: describe_table\nAction Input: member\nThought: tables=<member, major>; cols=<first_name, last_name, major_name>; filter=<major_name='Environmental Engineering'>; next=run SQL query to find the number of members who majored in Environmental Engineering\nAction: run_sql\nAction Input: SELECT COUNT(*) FROM member JOIN major ON member.link_to_major = major.major_id WHERE major_name = 'Environmental Engineering'\nThought: tables=<member, major>; cols=<first_name, last_name, major_name>; filter=<major_name='Environmental Engineering'>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT COUNT(*) FROM member JOIN major ON member.link_to_major = major.major_id WHERE major_name = 'Environmental Engineering'",
+  "keys": [],
+  "source_qid": 1326,
+  "hits_written": 1
+ },
+ "loc:county": {
+  "kind": "loc",
+  "text": "column county is in table(s) zip_code",
+  "keys": [
+   "county"
+  ],
+  "source_qid": 1329,
+  "hits_written": 1
+ },
+ "echo:1329": {
+  "kind": "echo",
+  "text": "Earlier question: What county did Sherri Ramsey grew up?\nThought: tables=<member>; cols=<first_name, last_name, county>; filter=<first_name='Sherri' AND last_name='Ramsey'>; next=run SQL query to find the county where Sherri Ramsey grew up\nAction: run_sql\nAction Input: SELECT county FROM member WHERE first_name = 'Sherri' AND last_name = 'Ramsey'\nThought: tables=<member>; cols=<first_name, last_name, phone, position>; filter=<first_name='Sherri' AND last_name='Ramsey'>; next=describe_table for member to understand its structure\nAction: describe_table\nAction Input: member\nThought: tables=<member>; cols=<first_name, last_name, phone, position>; filter=<first_name='Sherri' AND last_name='Ramsey'>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT phone FROM member WHERE first_name = 'Sherri' AND last_name = 'Ramsey'",
+  "keys": [],
+  "source_qid": 1329,
+  "hits_written": 1
+ },
+ "echo:1332": {
+  "kind": "echo",
+  "text": "Earlier question: How much did the Student_Club members spend on food in September Meeting?\nThought: tables=<budget>; cols=<budget_id, category, spent, remaining, amount, event_status, link_to_event>; filter=<>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT SUM(spent) FROM budget WHERE category = 'Food' AND event_status = 'September Meeting'",
+  "keys": [],
+  "source_qid": 1332,
+  "hits_written": 1
+ },
+ "echo:1346": {
+  "kind": "echo",
+  "text": "Earlier question: Tell the phone number of \"Carlo Jacobs\".\nThought: tables=<member>; cols=<first_name, last_name, phone>; filter=<first_name='Carlo' AND last_name='Jacobs'>; next=run SQL query to find Carlo Jacobs's phone number\nAction: run_sql\nAction Input: SELECT phone FROM member WHERE first_name = 'Carlo' AND last_name = 'Jacobs'\nThought: tables=<member>; cols=<first_name, last_name, phone>; filter=<first_name='Carlo' AND last_name='Jacobs'>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT phone FROM member WHERE first_name = 'Carlo' AND last_name = 'Jacobs'",
+  "keys": [],
+  "source_qid": 1346,
+  "hits_written": 1
+ },
+ "echo:1347": {
+  "kind": "echo",
+  "text": "Earlier question: Tell the hometown county for \"Adela O'Gallagher\".\nThought: tables=<member>; cols=<first_name, last_name, county>; filter=<first_name='Adela' AND last_name='O'Gallagher'>; next=run SQL query to find Adela O'Gallagher's hometown county\nAction: run_sql\nAction Input: SELECT county FROM member WHERE first_name = 'Adela' AND last_name = 'O''Gallagher'\nThought: tables=<member>; cols=<first_name, last_name, phone, position>; filter=<first_name='Adela' AND last_name='O'Gallagher'>; next=describe_table for member to understand its structure\nAction: describe_table\nAction Input: member\nThought: tables=<member>; cols=<first_name, last_name, phone, position>; filter=<first_name='Adela' AND last_name='O'Gallagher'>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT phone FROM member WHERE first_name = 'Adela' AND last_name = 'O''Gallagher'",
+  "keys": [],
+  "source_qid": 1347,
+  "hits_written": 1
+ },
+ "schema:major": {
+  "kind": "schema",
+  "text": "major(major_id VARCHAR e.g. 'rec06DF6vZ1CyPKpc', major_name VARCHAR e.g. 'Outdoor Product Design a...', department VARCHAR e.g. 'School of Applied Scienc...', college VARCHAR e.g. 'College of Agriculture a...')",
+  "keys": [
+   "college",
+   "department",
+   "major",
+   "name"
+  ],
+  "source_qid": 1352,
+  "hits_written": 1
+ },
+ "echo:1352": {
+  "kind": "echo",
+  "text": "Earlier question: For all the club members from \"Business\" major, how many of them wear medium size t-shirt?\nThought: tables=<member, major>; cols=<first_name, last_name, t_shirt_size, major_name>; filter=<major_name='Business' AND t_shirt_size='Medium'>; next=run SQL query to find the number of club members from the Business major who wear medium size t-shirts\nAction: run_sql\nAction Input: SELECT COUNT(*) FROM member JOIN major ON member.major_id = major.major_id WHERE major_name = 'Business' AND t_shirt_size = 'Medium'\nThought: tables=<member, major>; cols=<first_name, last_name, t_shirt_size, major_name>; filter=<major_name='Business' AND t_shirt_size='Medium'>; next=describe_table for major to understand its structure\nAction: describe_table\nAction Input: major\nThought: tables=<member, major>; cols=<first_name, last_name, t_shirt_size, major_name>; filter=<major_name='Business' AND t_shirt_size='Medium'>; next=run SQL query to find the number of club members from the Business major who wear medium size t-shirts\nAction: run_sql\nAction Input: SELECT COUNT(*) FROM member JOIN major ON member.link_to_major = major.major_id WHERE major_name = 'Business' AND t_shirt_size = 'Medium'\nThought: tables=<member, major>; cols=<first_name, last_name, t_shirt_size, major_name>; filter=<major_name='Business' AND t_shirt_size='Medium'>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT COUNT(*) FROM member JOIN major ON member.link_to_major = major.major_id WHERE major_name = 'Business' AND t_shirt_size = 'Medium'",
+  "keys": [],
+  "source_qid": 1352,
+  "hits_written": 1
+ },
+ "echo:1363": {
+  "kind": "echo",
+  "text": "Earlier question: List all of the College of Humanities and Social Sciences' departments.\nThought: tables=<major>; cols=<major_id, major_name, department, college>; filter=<college='College of Humanities and Social Sciences'>; next=run SQL query to list all departments in the College of Humanities and Social Sciences\nAction: run_sql\nAction Input: SELECT DISTINCT department FROM major WHERE college = 'College of Humanities and Social Sciences'\nThought: tables=<major>; cols=<major_id, major_name, department, college>; filter=<college='College of Humanities and Social Sciences'>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT DISTINCT department FROM major WHERE college = 'College of Humanities and Social Sciences'",
+  "keys": [],
+  "source_qid": 1363,
+  "hits_written": 1
+ },
+ "echo:1373": {
+  "kind": "echo",
+  "text": "Earlier question: How many of the members' hometowns are from Maryland state?\nThought: tables=<member>; cols=<first_name, last_name, county>; filter=<county='Maryland'>; next=run SQL query to find the number of members from Maryland\nAction: run_sql\nAction Input: SELECT COUNT(*) FROM member WHERE county = 'Maryland'\nThought: tables=<member>; cols=<first_name, last_name, phone, position>; filter=<county='Maryland'>; next=describe_table for member to understand its structure\nAction: describe_table\nAction Input: member\nThought: tables=<member>; cols=<first_name, last_name, phone, position>; filter=<county='Maryland'>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT COUNT(*) FROM member WHERE zip IN (SELECT zip FROM zip_code WHERE county = 'Maryland')",
+  "keys": [],
+  "source_qid": 1373,
+  "hits_written": 1
+ },
+ "echo:1375": {
+  "kind": "echo",
+  "text": "Earlier question: List all the members of the \"School of Applied Sciences, Technology and Education\" department.\nThought: tables=<member, major>; cols=<first_name, last_name, department>; filter=<department='School of Applied Sciences, Technology and Education'>; next=run SQL query to list all members of the \"School of Applied Sciences, Technology and Education\" department\nAction: run_sql\nAction Input: SELECT first_name, last_name FROM member JOIN major ON member.major_id = major.major_id WHERE department = 'School of Applied Sciences, Technology and Education'\nThought: tables=<member, major>; cols=<first_name, last_name, link_to_major>; filter=<department='School of Applied Sciences, Technology and Education'>; next=run SQL query to list all members of the \"School of Applied Sciences, Technology and Education\" department\nAction: run_sql\nAction Input: SELECT first_name, last_name FROM member JOIN major ON member.link_to_major = major.major_id WHERE department = 'School of Applied Sciences, Technology and Education'\nThought: tables=<member, major>; cols=<first_name, last_name, link_to_major>; filter=<department='School of Applied Sciences, Technology and Education'>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT first_name, last_name FROM member JOIN major ON member.link_to_major = major.major_id WHERE department = 'School of Applied Sciences, Technology and Education'",
+  "keys": [],
+  "source_qid": 1375,
+  "hits_written": 1
+ },
+ "loc:member_id": {
+  "kind": "loc",
+  "text": "column member_id is in table(s) member",
+  "keys": [
+   "member"
+  ],
+  "source_qid": 1382,
+  "hits_written": 1
+ },
+ "schema:attendance": {
+  "kind": "schema",
+  "text": "attendance(link_to_event VARCHAR e.g. 'rec2N69DMcrqN9PJC', link_to_member VARCHAR e.g. 'recD078PnS3x2doBe')",
+  "keys": [
+   "attendance",
+   "event",
+   "link",
+   "member"
+  ],
+  "source_qid": 1382,
+  "hits_written": 1
+ },
+ "loc:event_status": {
+  "kind": "loc",
+  "text": "column event_status is in table(s) budget",
+  "keys": [
+   "event",
+   "statu"
+  ],
+  "source_qid": 1387,
+  "hits_written": 1
+ },
+ "echo:1391": {
+  "kind": "echo",
+  "text": "Earlier question: What is the ratio between students majored in finance and physics?\nThought: tables=<members, majors>; cols=<first_name, last_name, major_name>; filter=<major_name='Finance' OR major_name='Physics'>; next=run SQL query to find the ratio of students majored in Finance to those majored in Physics\nAction: run_sql\nAction Input: SELECT CAST(SUM(CASE WHEN major_name = 'Finance' THEN 1 ELSE 0 END) AS FLOAT) / SUM(CASE WHEN major_name = 'Physics' THEN 1 ELSE 0 END) AS ratio FROM members JOIN majors ON members.major_id = majors.major_id\nThought: tables=<member, majors>; cols=<first_name, last_name, major_name>; filter=<major_name='Finance' OR major_name='Physics'>; next=run SQL query to find the ratio of students majored in Finance to those majored in Physics\nAction: run_sql\nAction Input: SELECT CAST(SUM(CASE WHEN major_name = 'Finance' THEN 1 ELSE 0 END) AS FLOAT) / SUM(CASE WHEN major_name = 'Physics' THEN 1 ELSE 0 END) AS ratio FROM member JOIN majors ON member.major_id = majors.major_id\nThought: tables=<member, major>; cols=<first_name, last_name, major_name>; filter=<major_name='Finance' OR major_name='Physics'>; next=run SQL query to find the ratio of students majored in Finance to those majored in Physics\nAction: run_sql\nAction Input: SELECT CAST(SUM(CASE WHEN major_name = 'Finance' THEN 1 ELSE 0 END) AS FLOAT) / SUM(CASE WHEN major_name = 'Physics' THEN 1 ELSE 0 END) AS ratio FROM member JOIN major ON member.major_id = major.major_id\nThought: tables=<member, major>; cols=<first_name, last_name, major_name>; filter=<major_name='Finance' OR major_name='Physics'>; next=describe_table for member to understand its structure\nAction: describe_table\nAction Input: member\nThought: tables=<member, major>; cols=<first_name, last_name, major_name>; filter=<major_name='Finance' OR major_name='Physics'>; next=run SQL query to find the ratio of students majored in Finance to those majored in Physics\nAction: run_sql\nAction Input: SELECT CAST(SUM(CASE WHEN major_name = 'Finance' THEN 1 ELSE 0 END) AS FLOAT) / SUM(CASE WHEN major_name = 'Physics' THEN 1 ELSE 0 END) AS ratio FROM member JOIN major ON member.link_to_major = major.major_id\nThought: tables=<member, major>; cols=<first_name, last_name, major_name>; filter=<major_name='Finance' OR major_name='Physics'>; next=check if there are any students majored in Finance or Physics\nAction: run_sql\nAction Input: SELECT COUNT(*) FROM member JOIN major ON member.link_to_major = major.major_id WHERE major_name IN ('Finance', 'Physics')\nThought: tables=<member, major>; cols=<first_name, last_name, major_name>; filter=<major_name='Finance' OR major_name='Physics'>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT 'No students are majored in Finance or Physics.' AS result",
+  "keys": [],
+  "source_qid": 1391,
+  "hits_written": 1
+ },
+ "echo:1393": {
+  "kind": "echo",
+  "text": "Earlier question: Provide the full name and email address of the Student_Club's Secretary.\nThought: tables=<member>; cols=<first_name, last_name, email, position>; filter=<position='Secretary'>; next=run SQL query to find the full name and email address of the Student_Club's Secretary\nAction: run_sql\nAction Input: SELECT first_name, last_name, email FROM member WHERE position = 'Secretary'\nThought: tables=<member>; cols=<first_name, last_name, email, position>; filter=<position='Secretary'>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT first_name, last_name, email FROM member WHERE position = 'Secretary'",
+  "keys": [],
+  "source_qid": 1393,
+  "hits_written": 1
+ },
+ "echo:1400": {
+  "kind": "echo",
+  "text": "Earlier question: Among all events hold by the Student_Club in 2019, find the percentage share of events related to 'Community Service'\nThought: tables=<event>; cols=<event_id, event_date, type>; filter=<event_date BETWEEN '2019-01-01' AND '2019-12-31'>; next=run SQL query to find the percentage share of events related to 'Community Service'\nAction: run_sql\nAction Input: SELECT CAST(SUM(CASE WHEN type = 'Community Service' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(event_id) FROM event WHERE event_date BETWEEN '2019-01-01' AND '2019-12-31'\nThought: tables=<event>; cols=<event_id, event_date, type>; filter=<event_date BETWEEN '2019-01-01' AND '2019-12-31'>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT CAST(SUM(CASE WHEN type = 'Community Service' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(event_id) FROM event WHERE event_date BETWEEN '2019-01-01' AND '2019-12-31'",
+  "keys": [],
+  "source_qid": 1400,
+  "hits_written": 1
+ },
+ "echo:1405": {
+  "kind": "echo",
+  "text": "Earlier question: Calculate the amount budgeted for 'April Speaker' event. List all the budgeted categories for said event in an ascending order based on their amount budgeted.\nThought: tables=<budget>; cols=<budget_id, category, spent, remaining, amount, event_status, link_to_event>; filter=<event_status='April Speaker'>; next=run SQL query to calculate the total budgeted amount and list categories in ascending order\nAction: run_sql\nAction Input: SELECT SUM(amount) AS total_budgeted, category FROM budget WHERE event_status = 'April Speaker' GROUP BY category ORDER BY amount ASC\nThought: tables=<budget>; cols=<budget_id, category, spent, remaining, amount, event_status, link_to_event>; filter=<event_status='April Speaker'>; next=run SQL query to calculate the total budgeted amount and list categories in ascending order, using ANY_VALUE for amount\nAction: run_sql\nAction Input: SELECT SUM(amount) AS total_budgeted, category, ANY_VALUE(amount) AS amount FROM budget WHERE event_status = 'April Speaker' GROUP BY category ORDER BY amount ASC\nThought: tables=<budget>; cols=<budget_id, category, spent, remaining, amount, event_status, link_to_event>; filter=<event_status='April Speaker'>; next=check if there are any records for 'April Speaker' event\nAction: run_sql\nAction Input: SELECT * FROM budget WHERE event_status = 'April Speaker'\nThought: tables=<budget>; cols=<budget_id, category, spent, remaining, amount, event_status, link_to_event>; filter=<event_status='April Speaker'>; next=submit the final SQL query that answers the question, indicating no records found\nAction: submit\nAction Input: SELECT 'No records found for the event \"April Speaker\"' AS result",
+  "keys": [],
+  "source_qid": 1405,
+  "hits_written": 1
+ },
+ "echo:1406": {
+  "kind": "echo",
+  "text": "Earlier question: Among the budgets for Food, which one has the highest budgeted amount?\nThought: tables=<budget>; cols=<budget_id, category, spent, remaining, amount, event_status, link_to_event>; filter=<category='Food'>; next=run SQL query to find the budget with the highest budgeted amount for Food\nAction: run_sql\nAction Input: SELECT budget_id, amount FROM budget WHERE category = 'Food' ORDER BY amount DESC LIMIT 1\nThought: tables=<budget>; cols=<budget_id, category, spent, remaining, amount, event_status, link_to_event>; filter=<category='Food'>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT budget_id, amount FROM budget WHERE category = 'Food' ORDER BY amount DESC LIMIT 1",
+  "keys": [],
+  "source_qid": 1406,
+  "hits_written": 1
+ },
+ "echo:1409": {
+  "kind": "echo",
+  "text": "Earlier question: Mention the total expense used on 8/20/2019.\nThought: tables=<budget>; cols=<budget_id, category, spent, remaining, amount, event_status, link_to_event>; filter=<>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT SUM(spent) FROM budget WHERE event_status = '8/20/2019'",
+  "keys": [],
+  "source_qid": 1409,
+  "hits_written": 1
+ },
+ "loc:link_to_member": {
+  "kind": "loc",
+  "text": "column link_to_member is in table(s) attendance, expense, income",
+  "keys": [
+   "link",
+   "member"
+  ],
+  "source_qid": 1413,
+  "hits_written": 1
+ },
+ "echo:1414": {
+  "kind": "echo",
+  "text": "Earlier question: State the name of major that Phillip Cullen has joined.\nThought: tables=<member, major>; cols=<first_name, last_name, major_name>; filter=<first_name='Phillip' AND last_name='Cullen'>; next=run SQL query to find the major that Phillip Cullen has joined\nAction: run_sql\nAction Input: SELECT major_name FROM member JOIN major ON member.link_to_major = major.major_id WHERE first_name = 'Phillip' AND last_name = 'Cullen'\nThought: tables=<member, major>; cols=<first_name, last_name, major_name>; filter=<first_name='Phillip' AND last_name='Cullen'>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT major_name FROM member JOIN major ON member.link_to_major = major.major_id WHERE first_name = 'Phillip' AND last_name = 'Cullen'",
+  "keys": [],
+  "source_qid": 1414,
+  "hits_written": 1
+ },
+ "loc:category": {
+  "kind": "loc",
+  "text": "column category is in table(s) budget",
+  "keys": [
+   "category"
+  ],
+  "source_qid": 1418,
+  "hits_written": 1
+ },
+ "schema:event": {
+  "kind": "schema",
+  "text": "event(event_id VARCHAR e.g. 'rec0Si5cQ4rJRVzd6', event_name VARCHAR e.g. 'March Meeting', event_date VARCHAR e.g. '2020-03-10T12:00:00', type VARCHAR e.g. 'Meeting', notes VARCHAR e.g. 'All active members can v...', location VARCHAR e.g. 'MU 215', status VARCHAR e.g. 'Open')",
+  "keys": [
+   "date",
+   "event",
+   "location",
+   "name",
+   "note",
+   "statu",
+   "type"
+  ],
+  "source_qid": 1418,
+  "hits_written": 2
+ },
+ "echo:1418": {
+  "kind": "echo",
+  "text": "Earlier question: Mention the category of events which were held at MU 215.\nThought: tables=<event>; cols=<event_id, category, location>; filter=<location='MU 215'>; next=run SQL query to find the category of events held at MU 215\nAction: run_sql\nAction Input: SELECT category FROM event WHERE location = 'MU 215'\nThought: tables=<event>; cols=<event_id, type, notes>; filter=<location='MU 215'>; next=describe_table for event to understand its structure\nAction: describe_table\nAction Input: event\nThought: tables=<event>; cols=<event_id, type, notes, location, status>; filter=<location='MU 215'>; next=run SQL query to find the category of events held at MU 215\nAction: run_sql\nAction Input: SELECT type FROM event WHERE location = 'MU 215'\nThought: tables=<event>; cols=<event_id, type, notes, location, status>; filter=<location='MU 215'>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT type FROM event WHERE location = 'MU 215'",
+  "keys": [],
+  "source_qid": 1418,
+  "hits_written": 1
+ },
+ "echo:1423": {
+  "kind": "echo",
+  "text": "Earlier question: How many income are received with an amount of 50?\nThought: tables=<income>; cols=<income_id, amount, description>; filter=<amount = 50>; next=run SQL query to find the number of incomes with an amount of 50\nAction: run_sql\nAction Input: SELECT COUNT(*) FROM income WHERE amount = 50\nThought: tables=<income>; cols=<income_id, amount, description>; filter=<amount = 50>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT COUNT(*) FROM income WHERE amount = 50\nThought: tables=<income>; cols=<income_id, amount, description>; filter=<amount = 50>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT COUNT(*) FROM income WHERE amount = 50",
+  "keys": [],
+  "source_qid": 1423,
+  "hits_written": 1
+ },
+ "echo:1424": {
+  "kind": "echo",
+  "text": "Earlier question: Among the members, how many of them have an extra large t-shirt size?\nAction: run_sql\nAction Input: SELECT COUNT(*) FROM member WHERE position = 'Member' AND t_shirt_size = 'X-Large'\nThought: tables=<member>; cols=<first_name, last_name, t_shirt_size, position>; filter=<position='Member' AND t_shirt_size='X-Large'>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT COUNT(*) FROM member WHERE position = 'Member' AND t_shirt_size = 'X-Large'",
+  "keys": [],
+  "source_qid": 1424,
+  "hits_written": 1
+ },
+ "echo:1426": {
+  "kind": "echo",
+  "text": "Earlier question: List the last name of members with a major in environmental engineering and include its department and college name.\nThought: tables=<member, major>; cols=<first_name, last_name, major_name, department, college>; filter=<major_name='Environmental Engineering'>; next=run SQL query to find the last name of members with a major in Environmental Engineering and include its department and college name\nAction: run_sql\nAction Input: SELECT member.last_name, major.department, major.college FROM member JOIN major ON member.major_id = major.major_id WHERE major.major_name = 'Environmental Engineering'\nThought: tables=<member, major>; cols=<first_name, last_name, major_name, department, college>; filter=<major_name='Environmental Engineering'>; next=describe_table for member to understand its structure\nAction: describe_table\nAction Input: member\nThought: tables=<member, major>; cols=<first_name, last_name, major_name, department, college>; filter=<major_name='Environmental Engineering'>; next=run SQL query to find the last name of members with a major in Environmental Engineering and include its department and college name\nAction: run_sql\nAction Input: SELECT member.last_name, major.department, major.college FROM member JOIN major ON member.link_to_major = major.major_id WHERE major.major_name = 'Environmental Engineering'\nThought: tables=<member, major>; cols=<first_name, last_name, major_name, department, college>; filter=<major_name='Environmental Engineering'>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT member.last_name, major.department, major.college FROM member JOIN major ON member.link_to_major = major.major_id WHERE major.major_name = 'Environmental Engineering'",
+  "keys": [],
+  "source_qid": 1426,
+  "hits_written": 1
+ },
+ "loc:city": {
+  "kind": "loc",
+  "text": "column city is in table(s) zip_code",
+  "keys": [
+   "city"
+  ],
+  "source_qid": 1428,
+  "hits_written": 1
+ },
+ "schema:zip_code": {
+  "kind": "schema",
+  "text": "zip_code(zip_code BIGINT e.g. '501', type VARCHAR e.g. 'Unique', city VARCHAR e.g. 'Holtsville', county VARCHAR e.g. 'Suffolk County', state VARCHAR e.g. 'New York', short_state VARCHAR e.g. 'NY')",
+  "keys": [
+   "city",
+   "code",
+   "county",
+   "short",
+   "state",
+   "type",
+   "zip"
+  ],
+  "source_qid": 1428,
+  "hits_written": 1
+ },
+ "join:member.zip = zip_code.zip_code": {
+  "kind": "join",
+  "text": "join member.zip = zip_code.zip_code",
+  "keys": [
+   "code",
+   "member",
+   "zip"
+  ],
+  "source_qid": 1428,
+  "hits_written": 4
+ },
+ "echo:1428": {
+  "kind": "echo",
+  "text": "Earlier question: List the city and state of members enrolled under electrical and computer engineering department.\nThought: tables=<member, major>; cols=<first_name, last_name, position, department>; filter=<department='Electrical and Computer Engineering Department' AND position='Member'>; next=run SQL query to find the city and state of members enrolled under Electrical and Computer Engineering Department\nAction: run_sql\nAction Input: SELECT DISTINCT city, state FROM member JOIN major ON member.major_id = major.major_id WHERE department = 'Electrical and Computer Engineering Department' AND position = 'Member'\nThought: tables=<member, major>; cols=<first_name, last_name, position, department>; filter=<department='Electrical and Computer Engineering Department' AND position='Member'>; next=describe_table for member to understand its structure\nAction: describe_table\nAction Input: member\nThought: tables=<member, major>; cols=<first_name, last_name, position, department>; filter=<department='Electrical and Computer Engineering Department' AND position='Member'>; next=run SQL query to find the city and state of members enrolled under Electrical and Computer Engineering Department\nAction: run_sql\nAction Input: SELECT DISTINCT city, state FROM member JOIN major ON member.link_to_major = major.major_id WHERE department = 'Electrical and Computer Engineering Department' AND position = 'Member'\nThought: tables=<member, major>; cols=<first_name, last_name, position, department>; filter=<department='Electrical and Computer Engineering Department' AND position='Member'>; next=describe_table for zip_code to understand its structure\nAction: describe_table\nAction Input: zip_code\nThought: tables=<member, major, zip_code>; cols=<first_name, last_name, position, department, city, state>; filter=<department='Electrical and Computer Engineering Department' AND position='Member'>; next=run SQL query to find the city and state of members enrolled under Electrical and Computer Engineering Department\nAction: run_sql\nAction Input: SELECT DISTINCT z.city, z.state FROM member AS m JOIN major AS ma ON m.link_to_major = ma.major_id JOIN zip_code AS z ON m.zip = z.zip_code WHERE ma.department = 'Electrical and Computer Engineering Department' AND m.position = 'Member'\nThought: tables=<member, major, zip_code>; cols=<first_name, last_name, position, department, city, state>; filter=<department='Electrical and Computer Engineering Department' AND position='Member'>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT DISTINCT z.city, z.state FROM member AS m JOIN major AS ma ON m.link_to_major = ma.major_id JOIN zip_code AS z ON m.zip = z.zip_code WHERE ma.department = 'Electrical and Computer Engineering Department' AND m.position = 'Member'",
+  "keys": [],
+  "source_qid": 1428,
+  "hits_written": 1
+ },
+ "join:attendance.link_to_event = event.event_id": {
+  "kind": "join",
+  "text": "join attendance.link_to_event = event.event_id",
+  "keys": [
+   "attendance",
+   "event",
+   "link"
+  ],
+  "source_qid": 1429,
+  "hits_written": 2
+ },
+ "join:attendance.link_to_member = member.member_id": {
+  "kind": "join",
+  "text": "join attendance.link_to_member = member.member_id",
+  "keys": [
+   "attendance",
+   "link",
+   "member"
+  ],
+  "source_qid": 1429,
+  "hits_written": 4
+ },
+ "echo:1429": {
+  "kind": "echo",
+  "text": "Earlier question: What is the name of the social event that was attended by the vice president of the Student_Club located at 900 E. Washington St.?\nThought: tables=<member, attendance, event>; cols=<event_name, location, position>; filter=<position='Vice President' AND location='900 E. Washington St.' AND type='Social'>; next=run SQL query to find the name of the social event attended by the vice president of the Student_Club located at 900 E. Washington St.\nAction: run_sql\nAction Input: SELECT event_name FROM event JOIN attendance ON event.event_id = attendance.link_to_event JOIN member ON attendance.link_to_member = member.member_id WHERE member.position = 'Vice President' AND event.location = '900 E. Washington St.' AND event.type = 'Social'\nThought: tables=<member, attendance, event>; cols=<event_name, location, position>; filter=<position='Vice President' AND location='900 E. Washington St.' AND type='Social'>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT event_name FROM event JOIN attendance ON event.event_id = attendance.link_to_event JOIN member ON attendance.link_to_member = member.member_id WHERE member.position = 'Vice President' AND event.location = '900 E. Washington St.' AND event.type = 'Social'",
+  "keys": [],
+  "source_qid": 1429,
+  "hits_written": 1
+ },
+ "loc:link_to_event": {
+  "kind": "loc",
+  "text": "column link_to_event is in table(s) attendance, budget",
+  "keys": [
+   "event",
+   "link"
+  ],
+  "source_qid": 1437,
+  "hits_written": 1
+ },
+ "echo:1437": {
+  "kind": "echo",
+  "text": "Earlier question: Which members who were approved from 1/10/2019 to 11/19/2019? Please identify the member who attended the event and the link to their event.\nThought: tables=<member, attendance, expense>; cols=<first_name, last_name, link_to_event>; filter=<approved = 'true' AND expense_date BETWEEN '2019-01-10' AND '2019-11-19'>; next=run SQL query to find members who were approved from 1/10/2019 to 11/19/2019 and identify the member who attended the event and the link to their event\nAction: run_sql\nAction Input: SELECT member.first_name, member.last_name, attendance.link_to_event FROM member JOIN attendance ON member.member_id = attendance.link_to_member JOIN expense ON attendance.link_to_event = expense.link_to_event WHERE expense.approved = 'true' AND expense.expense_date BETWEEN '2019-01-10' AND '2019-11-19'\nThought: tables=<member, attendance, expense>; cols=<first_name, last_name, link_to_event>; filter=<approved = 'true' AND expense_date BETWEEN '2019-01-10' AND '2019-11-19'>; next=correct the SQL query by using the correct column name for the join condition\nAction: run_sql\nAction Input: SELECT member.first_name, member.last_name, attendance.link_to_event FROM member JOIN attendance ON member.member_id = attendance.link_to_member JOIN expense ON attendance.link_to_member = expense.link_to_member WHERE expense.approved = 'true' AND expense.expense_date BETWEEN '2019-01-10' AND '2019-11-19'\nThought: tables=<member, attendance, expense>; cols=<first_name, last_name, link_to_event>; filter=<approved = 'true' AND expense_date BETWEEN '2019-01-10' AND '2019-11-19'>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT member.first_name, member.last_name, attendance.link_to_event FROM member JOIN attendance ON member.member_id = attendance.link_to_member JOIN expense ON attendance.link_to_member = expense.link_to_member WHERE expense.approved = 'true' AND expense.expense_date BETWEEN '2019-01-10' AND '2019-11-19'",
+  "keys": [],
+  "source_qid": 1437,
+  "hits_written": 1
+ },
+ "echo:1445": {
+  "kind": "echo",
+  "text": "Earlier question: Find the full name of members whose t-shirt size is extra large.\nThought: tables=<member>; cols=<first_name, last_name, t_shirt_size>; filter=<t_shirt_size='X-Large'>; next=run SQL query to find the full name of members whose t-shirt size is extra large\nAction: run_sql\nAction Input: SELECT first_name, last_name FROM member WHERE t_shirt_size = 'X-Large'\nThought: tables=<member>; cols=<first_name, last_name, t_shirt_size>; filter=<t_shirt_size='X-Large'>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT first_name, last_name FROM member WHERE t_shirt_size = 'X-Large'",
+  "keys": [],
+  "source_qid": 1445,
+  "hits_written": 1
+ },
+ "schema:expense": {
+  "kind": "schema",
+  "text": "expense(expense_id VARCHAR e.g. 'rec017x6R3hQqkLAo', expense_description VARCHAR e.g. 'Post Cards, Posters', expense_date VARCHAR e.g. '2019-08-20', cost DOUBLE e.g. '122.06', approved VARCHAR e.g. 'true', link_to_member VARCHAR e.g. 'rec4BLdZHS2Blfp4v', link_to_budget VARCHAR e.g. 'recvKTAWAFKkVNnXQ')",
+  "keys": [
+   "approved",
+   "budget",
+   "cost",
+   "date",
+   "description",
+   "expense",
+   "link",
+   "member"
+  ],
+  "source_qid": 1448,
+  "hits_written": 1
+ },
+ "loc:cost": {
+  "kind": "loc",
+  "text": "column cost is in table(s) expense",
+  "keys": [
+   "cost"
+  ],
+  "source_qid": 1453,
+  "hits_written": 1
+ },
+ "join:expense.link_to_member = member.member_id": {
+  "kind": "join",
+  "text": "join expense.link_to_member = member.member_id",
+  "keys": [
+   "expense",
+   "link",
+   "member"
+  ],
+  "source_qid": 1456,
+  "hits_written": 2
+ },
+ "echo:1456": {
+  "kind": "echo",
+  "text": "Earlier question: List the full name of the top five members who spend the most money in the descending order of spending.\nThought: tables=<member, expense>; cols=<first_name, last_name, cost>; filter=<>; next=run SQL query to find the top five members who spend the most money\nAction: run_sql\nAction Input: SELECT member.first_name, member.last_name, SUM(expense.cost) AS total_spent FROM member JOIN expense ON member.member_id = expense.link_to_member GROUP BY member.first_name, member.last_name ORDER BY total_spent DESC LIMIT 5\nThought: tables=<member, expense>; cols=<first_name, last_name, cost>; filter=<>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT member.first_name, member.last_name, SUM(expense.cost) AS total_spent FROM member JOIN expense ON member.member_id = expense.link_to_member GROUP BY member.first_name, member.last_name ORDER BY total_spent DESC LIMIT 5",
+  "keys": [],
+  "source_qid": 1456,
+  "hits_written": 1
+ },
+ "echo:1461": {
+  "kind": "echo",
+  "text": "Earlier question: List the last names of students under the Elementary Education major and include their phone numbers.\nThought: tables=<member, major>; cols=<first_name, last_name, phone>; filter=<major_name='Elementary Education'>; next=run SQL query to find the last names and phone numbers of students under the Elementary Education major\nAction: run_sql\nAction Input: SELECT last_name, phone FROM member JOIN major ON member.major_id = major.major_id WHERE major_name = 'Elementary Education'\nThought: tables=<member, major>; cols=<first_name, last_name, phone>; filter=<major_name='Elementary Education'>; next=describe_table for member to understand its structure\nAction: describe_table\nAction Input: member\nThought: tables=<member, major>; cols=<first_name, last_name, phone>; filter=<major_name='Elementary Education'>; next=run SQL query to find the last names and phone numbers of students under the Elementary Education major\nAction: run_sql\nAction Input: SELECT last_name, phone FROM member JOIN major ON member.link_to_major = major.major_id WHERE major_name = 'Elementary Education'\nThought: tables=<member, major>; cols=<first_name, last_name, phone>; filter=<major_name='Elementary Education'>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT last_name, phone FROM member JOIN major ON member.link_to_major = major.major_id WHERE major_name = 'Elementary Education'",
+  "keys": [],
+  "source_qid": 1461,
+  "hits_written": 1
+ },
+ "join:budget.link_to_event = event.event_id": {
+  "kind": "join",
+  "text": "join budget.link_to_event = event.event_id",
+  "keys": [
+   "budget",
+   "event",
+   "link"
+  ],
+  "source_qid": 1463,
+  "hits_written": 2
+ },
+ "echo:1463": {
+  "kind": "echo",
+  "text": "Earlier question: List the event names which were budgeted for the food.\nThought: tables=<budget, event>; cols=<event_name>; filter=<category='Food'>; next=run SQL query to find event names budgeted for food\nAction: run_sql\nAction Input: SELECT T2.event_name FROM budget AS T1 JOIN event AS T2 ON T1.link_to_event = T2.event_id WHERE T1.category = 'Food'\nThought: tables=<budget, event>; cols=<event_name>; filter=<category='Food'>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT T2.event_name FROM budget AS T1 JOIN event AS T2 ON T1.link_to_event = T2.event_id WHERE T1.category = 'Food'",
+  "keys": [],
+  "source_qid": 1463,
+  "hits_written": 1
+ },
+ "loc:college": {
+  "kind": "loc",
+  "text": "column college is in table(s) major",
+  "keys": [
+   "college"
+  ],
+  "source_qid": 1466,
+  "hits_written": 1
+ },
+ "echo:1466": {
+  "kind": "echo",
+  "text": "Earlier question: Write the full name of the club member with the position of 'Secretary' and list which college the club member belongs to.\nThought: tables=<member, major>; cols=<first_name, last_name, position, college>; filter=<position='Secretary'>; next=run SQL query to find the full name and college of the club member with the position of 'Secretary'\nAction: run_sql\nAction Input: SELECT first_name, last_name, college FROM member WHERE position = 'Secretary'\nThought: tables=<member, major>; cols=<first_name, last_name, position, college>; filter=<position='Secretary'>; next=describe_table for member to understand its structure\nAction: describe_table\nAction Input: member\nThought: tables=<member, major>; cols=<first_name, last_name, position, college>; filter=<position='Secretary'>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT first_name, last_name FROM member WHERE position = 'Secretary'",
+  "keys": [],
+  "source_qid": 1466,
+  "hits_written": 1
+ },
+ "echo:1468": {
+  "kind": "echo",
+  "text": "Earlier question: Where is the hometown of Garrett Gerke?\nThought: tables=<member, zip_code>; cols=<first_name, last_name, city>; filter=<first_name='Garrett' AND last_name='Gerke'>; next=run SQL query to find Garrett Gerke's hometown\nAction: run_sql\nAction Input: SELECT city FROM member JOIN zip_code ON member.zip = zip_code.zip_code WHERE first_name = 'Garrett' AND last_name = 'Gerke'\nThought: tables=<member, zip_code>; cols=<first_name, last_name, city>; filter=<first_name='Garrett' AND last_name='Gerke'>; next=submit the final SQL query that answers the question\nAction: submit\nAction Input: SELECT city FROM member JOIN zip_code ON member.zip = zip_code.zip_code WHERE first_name = 'Garrett' AND last_name = 'Gerke'",
+  "keys": [],
+  "source_qid": 1468,
+  "hits_written": 1
+ }
+}

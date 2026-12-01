@@ -1,0 +1,262 @@
+{
+ "schema:cards": {
+  "kind": "schema",
+  "text": "cards(id BIGINT, artist VARCHAR, asciiName VARCHAR, availability VARCHAR, borderColor VARCHAR, cardKingdomFoilId VARCHAR, cardKingdomId VARCHAR, colorIdentity VARCHAR, colorIndicator VARCHAR, colors VARCHAR, convertedManaCost DOUBLE, duelDeck VARCHAR, edhrecRank BIGINT, faceConvertedManaCost DOUBLE, faceName VARCHAR, flavorName VARCHAR, flavorText VARCHAR, frameEffects VARCHAR, frameVersion VARCHAR, hand VARCHAR, hasAlternativeDeckLimit BIGINT, hasContentWarning BIGINT, hasFoil BIGINT, hasNonFoil BIGINT, isAlternative BIGINT, isFullArt BIGINT, isOnlineOnly BIGINT, isOversized BIGINT, isPromo BIGINT, isReprint BIGINT, isReserved BIGINT, isStarter BIGINT, isStorySpotlight BIGINT, isTextless BIGINT, isTimeshifted BIGINT, keywords VARCHAR, layout VARCHAR, leadershipSkills VARCHAR, life VARCHAR, loyalty VARCHAR, manaCost VARCHAR, mcmId VARCHAR, mcmMetaId VARCHAR, mtgArenaId VARCHAR, mtgjsonV4Id VARCHAR, mtgoFoilId VARCHAR, mtgoId VARCHAR, multiverseId VARCHAR, name VARCHAR, number VARCHAR, originalReleaseDate VARCHAR, originalText VARCHAR, originalType VARCHAR, otherFaceIds VARCHAR, power VARCHAR, printings VARCHAR, promoTypes VARCHAR, purchaseUrls VARCHAR, rarity VARCHAR, scryfallId VARCHAR, scryfallIllustrationId VARCHAR, scryfallOracleId VARCHAR, setCode VARCHAR, side VARCHAR, subtypes VARCHAR, supertypes VARCHAR, tcgplayerProductId VARCHAR, text VARCHAR, toughness VARCHAR, type VARCHAR, types VARCHAR, uuid VARCHAR, variations VARCHAR, watermark VARCHAR)",
+  "keys": [
+   "alternative",
+   "arena",
+   "art",
+   "artist",
+   "ascii",
+   "availability",
+   "border",
+   "card",
+   "code",
+   "color",
+   "content",
+   "converted",
+   "cost",
+   "date",
+   "deck",
+   "duel",
+   "edhrec",
+   "effect",
+   "face",
+   "flavor",
+   "foil",
+   "frame",
+   "full",
+   "hand",
+   "has",
+   "identity",
+   "ids",
+   "illustration",
+   "indicator",
+   "keyword",
+   "kingdom",
+   "layout",
+   "leadership",
+   "life",
+   "limit",
+   "loyalty",
+   "mana",
+   "mcm",
+   "meta",
+   "mtg",
+   "mtgjson",
+   "mtgo",
+   "multiverse",
+   "name",
+   "non",
+   "number",
+   "online",
+   "only",
+   "oracle",
+   "original",
+   "other",
+   "oversized",
+   "power",
+   "printing",
+   "product",
+   "promo",
+   "purchase",
+   "rank",
+   "rarity",
+   "release",
+   "reprint",
+   "reserved",
+   "scryfall",
+   "set",
+   "side",
+   "skill",
+   "spotlight",
+   "starter",
+   "story",
+   "subtype",
+   "supertype",
+   "tcgplayer",
+   "text",
+   "textles",
+   "timeshifted",
+   "toughnes",
+   "type",
+   "url",
+   "uuid",
+   "v4id",
+   "variation",
+   "version",
+   "warning",
+   "watermark"
+  ],
+  "source_qid": 340,
+  "hits_written": 16
+ },
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: cards, foreign_data, legalities, rulings, set_translations, sets",
+  "keys": [],
+  "source_qid": 354,
+  "hits_written": 6
+ },
+ "schema:legalities": {
+  "kind": "schema",
+  "text": "legalities(id BIGINT, format VARCHAR, status VARCHAR, uuid VARCHAR)",
+  "keys": [
+   "format",
+   "legalitie",
+   "statu",
+   "uuid"
+  ],
+  "source_qid": 357,
+  "hits_written": 2
+ },
+ "schema:foreign_data": {
+  "kind": "schema",
+  "text": "foreign_data(id BIGINT, flavorText VARCHAR, language VARCHAR, multiverseid BIGINT, name VARCHAR, text VARCHAR, type VARCHAR, uuid VARCHAR)",
+  "keys": [
+   "data",
+   "flavor",
+   "foreign",
+   "language",
+   "multiverseid",
+   "name",
+   "text",
+   "type",
+   "uuid"
+  ],
+  "source_qid": 357,
+  "hits_written": 5
+ },
+ "schema:rulings": {
+  "kind": "schema",
+  "text": "rulings(id BIGINT, date VARCHAR, text VARCHAR, uuid VARCHAR)",
+  "keys": [
+   "date",
+   "ruling",
+   "text",
+   "uuid"
+  ],
+  "source_qid": 357,
+  "hits_written": 2
+ },
+ "schema:sets": {
+  "kind": "schema",
+  "text": "sets(id BIGINT, baseSetSize BIGINT, block VARCHAR, booster VARCHAR, code VARCHAR, isFoilOnly BIGINT, isForeignOnly BIGINT, isNonFoilOnly BIGINT, isOnlineOnly BIGINT, isPartialPreview BIGINT, keyruneCode VARCHAR, mcmId BIGINT, mcmIdExtras BIGINT, mcmName VARCHAR, mtgoCode VARCHAR, name VARCHAR, parentCode VARCHAR, releaseDate VARCHAR, tcgplayerGroupId BIGINT, totalSetSize BIGINT, type VARCHAR)",
+  "keys": [
+   "base",
+   "block",
+   "booster",
+   "code",
+   "date",
+   "extra",
+   "foil",
+   "foreign",
+   "group",
+   "keyrune",
+   "mcm",
+   "mtgo",
+   "name",
+   "non",
+   "online",
+   "only",
+   "parent",
+   "partial",
+   "preview",
+   "release",
+   "set",
+   "size",
+   "tcgplayer",
+   "total",
+   "type"
+  ],
+  "source_qid": 357,
+  "hits_written": 9
+ },
+ "join:cards.uuid = legalities.uuid": {
+  "kind": "join",
+  "text": "join cards.uuid = legalities.uuid",
+  "keys": [
+   "card",
+   "legalitie",
+   "uuid"
+  ],
+  "source_qid": 366,
+  "hits_written": 7
+ },
+ "join:cards.uuid = foreign_data.uuid": {
+  "kind": "join",
+  "text": "join cards.uuid = foreign_data.uuid",
+  "keys": [
+   "card",
+   "data",
+   "foreign",
+   "uuid"
+  ],
+  "source_qid": 381,
+  "hits_written": 6
+ },
+ "join:foreign_data.uuid = legalities.uuid": {
+  "kind": "join",
+  "text": "join foreign_data.uuid = legalities.uuid",
+  "keys": [
+   "data",
+   "foreign",
+   "legalitie",
+   "uuid"
+  ],
+  "source_qid": 384,
+  "hits_written": 2
+ },
+ "join:cards.uuid = rulings.uuid": {
+  "kind": "join",
+  "text": "join cards.uuid = rulings.uuid",
+  "keys": [
+   "card",
+   "ruling",
+   "uuid"
+  ],
+  "source_qid": 409,
+  "hits_written": 4
+ },
+ "failure:set_id": {
+  "kind": "failure",
+  "text": "no column named 'set_id' exists in this database",
+  "keys": [
+   "set"
+  ],
+  "source_qid": 414,
+  "hits_written": 1
+ },
+ "failure:set_code": {
+  "kind": "failure",
+  "text": "no column named 'set_code' exists in this database",
+  "keys": [
+   "code",
+   "set"
+  ],
+  "source_qid": 414,
+  "hits_written": 1
+ },
+ "join:set_translations.setcode = sets.code": {
+  "kind": "join",
+  "text": "join set_translations.setCode = sets.code",
+  "keys": [
+   "code",
+   "set",
+   "translation"
+  ],
+  "source_qid": 414,
+  "hits_written": 8
+ },
+ "join:cards.setcode = sets.code": {
+  "kind": "join",
+  "text": "join cards.setCode = sets.code",
+  "keys": [
+   "card",
+   "code",
+   "set"
+  ],
+  "source_qid": 470,
+  "hits_written": 11
+ }
+}

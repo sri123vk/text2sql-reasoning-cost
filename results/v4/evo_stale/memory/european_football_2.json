@@ -1,0 +1,369 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: Country, League, Match, Player, Player_Attributes, Team, Team_Attributes",
+  "keys": [],
+  "source_qid": 1021,
+  "hits_written": 18
+ },
+ "schema:Player": {
+  "kind": "schema",
+  "text": "Player(id BIGINT, player_api_id BIGINT, player_name VARCHAR, player_fifa_api_id BIGINT, birthday VARCHAR, height DOUBLE, weight BIGINT)",
+  "keys": [
+   "api",
+   "birthday",
+   "fifa",
+   "height",
+   "name",
+   "player",
+   "weight"
+  ],
+  "source_qid": 1021,
+  "hits_written": 6
+ },
+ "schema:Player_Attributes": {
+  "kind": "schema",
+  "text": "Player_Attributes(id BIGINT, player_fifa_api_id BIGINT, player_api_id BIGINT, date VARCHAR, overall_rating BIGINT, potential BIGINT, preferred_foot VARCHAR, attacking_work_rate VARCHAR, defensive_work_rate VARCHAR, crossing BIGINT, finishing BIGINT, heading_accuracy BIGINT, short_passing BIGINT, volleys BIGINT, dribbling BIGINT, curve BIGINT, free_kick_accuracy BIGINT, long_passing BIGINT, ball_control BIGINT, acceleration BIGINT, sprint_speed BIGINT, agility BIGINT, reactions BIGINT, balance BIGINT, shot_power BIGINT, jumping BIGINT, stamina BIGINT, strength BIGINT, long_shots BIGINT, aggression BIGINT, interceptions BIGINT, positioning BIGINT, vision BIGINT, penalties BIGINT, marking BIGINT, standing_tackle BIGINT, sliding_tackle BIGINT, gk_diving BIGINT, gk_handling BIGINT, gk_kicking BIGINT, gk_positioning BIGINT, gk_reflexes BIGINT)",
+  "keys": [
+   "acceleration",
+   "accuracy",
+   "aggression",
+   "agility",
+   "api",
+   "attacking",
+   "attribute",
+   "balance",
+   "ball",
+   "control",
+   "crossing",
+   "curve",
+   "date",
+   "defensive",
+   "diving",
+   "dribbling",
+   "fifa",
+   "finishing",
+   "foot",
+   "free",
+   "handling",
+   "heading",
+   "interception",
+   "jumping",
+   "kick",
+   "kicking",
+   "long",
+   "marking",
+   "overall",
+   "passing",
+   "penaltie",
+   "player",
+   "positioning",
+   "potential",
+   "power",
+   "preferred",
+   "rate",
+   "rating",
+   "reaction",
+   "reflexe",
+   "short",
+   "shot",
+   "sliding",
+   "speed",
+   "sprint",
+   "stamina",
+   "standing",
+   "strength",
+   "tackle",
+   "vision",
+   "volley",
+   "work"
+  ],
+  "source_qid": 1021,
+  "hits_written": 8
+ },
+ "join:player.player_api_id = player.player_api_id": {
+  "kind": "join",
+  "text": "join Player.player_api_id = Player.player_api_id",
+  "keys": [
+   "api",
+   "player"
+  ],
+  "source_qid": 1021,
+  "hits_written": 2
+ },
+ "schema:Match": {
+  "kind": "schema",
+  "text": "Match(id BIGINT, country_id BIGINT, league_id BIGINT, season VARCHAR, stage BIGINT, date VARCHAR, match_api_id BIGINT, home_team_api_id BIGINT, away_team_api_id BIGINT, home_team_goal BIGINT, away_team_goal BIGINT, home_player_X1 BIGINT, home_player_X2 BIGINT, home_player_X3 BIGINT, home_player_X4 BIGINT, home_player_X5 BIGINT, home_player_X6 BIGINT, home_player_X7 BIGINT, home_player_X8 BIGINT, home_player_X9 BIGINT, home_player_X10 BIGINT, home_player_X11 BIGINT, away_player_X1 BIGINT, away_player_X2 BIGINT, away_player_X3 BIGINT, away_player_X4 BIGINT, away_player_X5 BIGINT, away_player_X6 BIGINT, away_player_X7 BIGINT, away_player_X8 BIGINT, away_player_X9 BIGINT, away_player_X10 BIGINT, away_player_X11 BIGINT, home_player_Y1 BIGINT, home_player_Y2 BIGINT, home_player_Y3 BIGINT, home_player_Y4 BIGINT, home_player_Y5 BIGINT, home_player_Y6 BIGINT, home_player_Y7 BIGINT, home_player_Y8 BIGINT, home_player_Y9 BIGINT, home_player_Y10 BIGINT, home_player_Y11 BIGINT, away_player_Y1 BIGINT, away_player_Y2 BIGINT, away_player_Y3 BIGINT, away_player_Y4 BIGINT, away_player_Y5 BIGINT, away_player_Y6 BIGINT, away_player_Y7 BIGINT, away_player_Y8 BIGINT, away_player_Y9 BIGINT, away_player_Y10 BIGINT, away_player_Y11 BIGINT, home_player_1 BIGINT, home_player_2 BIGINT, home_player_3 BIGINT, home_player_4 BIGINT, home_player_5 BIGINT, home_player_6 BIGINT, home_player_7 BIGINT, home_player_8 BIGINT, home_player_9 BIGINT, home_player_10 BIGINT, home_player_11 BIGINT, away_player_1 BIGINT, away_player_2 BIGINT, away_player_3 BIGINT, away_player_4 BIGINT, away_player_5 BIGINT, away_player_6 BIGINT, away_player_7 BIGINT, away_player_8 BIGINT, away_player_9 BIGINT, away_player_10 BIGINT, away_player_11 BIGINT, goal VARCHAR, shoton VARCHAR, shotoff VARCHAR, foulcommit VARCHAR, card VARCHAR, \"cross\" VARCHAR, corner VARCHAR, possession VARCHAR, B365H DOUBLE, B365D DOUBLE, B365A DOUBLE, BWH DOUBLE, BWD DOUBLE, BWA DOUBLE, IWH DOUBLE, IWD DOUBLE, IWA DOUBLE, LBH DOUBLE, LBD DOUBLE, LBA DOUBLE, PSH DOUBLE, PSD DOUBLE, PSA DOUBLE, WHH DOUBLE, WHD DOUBLE, WHA DOUBLE, SJH DOUBLE, SJD DOUBLE, SJA DOUBLE, VCH DOUBLE, VCD DOUBLE, VCA DOUBLE, GBH DOUBLE, GBD DOUBLE, GBA DOUBLE, BSH DOUBLE, BSD DOUBLE, BSA DOUBLE)",
+  "keys": [
+   "api",
+   "away",
+   "b365a",
+   "b365d",
+   "b365h",
+   "bsa",
+   "bsd",
+   "bsh",
+   "bwa",
+   "bwd",
+   "bwh",
+   "card",
+   "corner",
+   "country",
+   "cros",
+   "date",
+   "foulcommit",
+   "gba",
+   "gbd",
+   "gbh",
+   "goal",
+   "home",
+   "iwa",
+   "iwd",
+   "iwh",
+   "lba",
+   "lbd",
+   "lbh",
+   "league",
+   "match",
+   "player",
+   "possession",
+   "psa",
+   "psd",
+   "psh",
+   "season",
+   "shotoff",
+   "shoton",
+   "sja",
+   "sjd",
+   "sjh",
+   "stage",
+   "team",
+   "vca",
+   "vcd",
+   "vch",
+   "wha",
+   "whd",
+   "whh",
+   "x10",
+   "x11",
+   "y10",
+   "y11"
+  ],
+  "source_qid": 1025,
+  "hits_written": 14
+ },
+ "join:league.id = match.league_id": {
+  "kind": "join",
+  "text": "join League.id = Match.league_id",
+  "keys": [
+   "league",
+   "match"
+  ],
+  "source_qid": 1025,
+  "hits_written": 12
+ },
+ "schema:Team_Attributes": {
+  "kind": "schema",
+  "text": "Team_Attributes(id BIGINT, team_fifa_api_id BIGINT, team_api_id BIGINT, date VARCHAR, buildUpPlaySpeed BIGINT, buildUpPlaySpeedClass VARCHAR, buildUpPlayDribbling BIGINT, buildUpPlayDribblingClass VARCHAR, buildUpPlayPassing BIGINT, buildUpPlayPassingClass VARCHAR, buildUpPlayPositioningClass VARCHAR, chanceCreationPassing BIGINT, chanceCreationPassingClass VARCHAR, chanceCreationCrossing BIGINT, chanceCreationCrossingClass VARCHAR, chanceCreationShooting BIGINT, chanceCreationShootingClass VARCHAR, chanceCreationPositioningClass VARCHAR, defencePressure BIGINT, defencePressureClass VARCHAR, defenceAggression BIGINT, defenceAggressionClass VARCHAR, defenceTeamWidth BIGINT, defenceTeamWidthClass VARCHAR, defenceDefenderLineClass VARCHAR)",
+  "keys": [
+   "aggression",
+   "api",
+   "attribute",
+   "build",
+   "chance",
+   "clas",
+   "creation",
+   "crossing",
+   "date",
+   "defence",
+   "defender",
+   "dribbling",
+   "fifa",
+   "line",
+   "passing",
+   "play",
+   "positioning",
+   "pressure",
+   "shooting",
+   "speed",
+   "team",
+   "width"
+  ],
+  "source_qid": 1029,
+  "hits_written": 6
+ },
+ "values:match.season": {
+  "kind": "values",
+  "text": "Match.season values: 2008/2009, 2012/2013, 2009/2010, 2010/2011, 2011/2012, 2013/2014, 2014/2015, 2015/2016",
+  "keys": [
+   "2008",
+   "2009",
+   "2010",
+   "2011",
+   "2012",
+   "2013",
+   "2014",
+   "2015",
+   "2016",
+   "match",
+   "season"
+  ],
+  "source_qid": 1030,
+  "hits_written": 1
+ },
+ "join:team.team_api_id = team_attributes.team_api_id": {
+  "kind": "join",
+  "text": "join Team.team_api_id = Team_Attributes.team_api_id",
+  "keys": [
+   "api",
+   "attribute",
+   "team"
+  ],
+  "source_qid": 1035,
+  "hits_written": 8
+ },
+ "join:player.player_api_id = player_attributes.player_api_id": {
+  "kind": "join",
+  "text": "join Player.player_api_id = Player_Attributes.player_api_id",
+  "keys": [
+   "api",
+   "attribute",
+   "player"
+  ],
+  "source_qid": 1037,
+  "hits_written": 1
+ },
+ "schema:Team": {
+  "kind": "schema",
+  "text": "Team(id BIGINT, team_api_id BIGINT, team_fifa_api_id BIGINT, team_long_name VARCHAR, team_short_name VARCHAR)",
+  "keys": [
+   "api",
+   "fifa",
+   "long",
+   "name",
+   "short",
+   "team"
+  ],
+  "source_qid": 1043,
+  "hits_written": 3
+ },
+ "schema:League": {
+  "kind": "schema",
+  "text": "League(id BIGINT, country_id BIGINT, name VARCHAR)",
+  "keys": [
+   "country",
+   "league",
+   "name"
+  ],
+  "source_qid": 1049,
+  "hits_written": 5
+ },
+ "failure:player_api_id": {
+  "kind": "failure",
+  "text": "no column named 'player_api_id' exists in this database",
+  "keys": [
+   "api",
+   "player"
+  ],
+  "source_qid": 1050,
+  "hits_written": 16
+ },
+ "join:player.player_fifa_api_id = player_attributes.player_attributes_player_api_id": {
+  "kind": "join",
+  "text": "join Player.player_fifa_api_id = Player_Attributes.Player_Attributes_player_api_id",
+  "keys": [
+   "api",
+   "attribute",
+   "fifa",
+   "player"
+  ],
+  "source_qid": 1050,
+  "hits_written": 4
+ },
+ "join:player.player_fifa_api_id = player_attributes.player_fifa_api_id": {
+  "kind": "join",
+  "text": "join Player.player_fifa_api_id = Player_Attributes.player_fifa_api_id",
+  "keys": [
+   "api",
+   "attribute",
+   "fifa",
+   "player"
+  ],
+  "source_qid": 1052,
+  "hits_written": 13
+ },
+ "schema:Country": {
+  "kind": "schema",
+  "text": "Country(id BIGINT, name VARCHAR)",
+  "keys": [
+   "country",
+   "name"
+  ],
+  "source_qid": 1057,
+  "hits_written": 2
+ },
+ "join:player.player_player_api_id = player_attributes.player_attributes_player_api_id": {
+  "kind": "join",
+  "text": "join Player.Player_player_api_id = Player_Attributes.Player_Attributes_player_api_id",
+  "keys": [
+   "api",
+   "attribute",
+   "player"
+  ],
+  "source_qid": 1062,
+  "hits_written": 2
+ },
+ "failure:short_name": {
+  "kind": "failure",
+  "text": "no column named 'short_name' exists in this database",
+  "keys": [
+   "name",
+   "short"
+  ],
+  "source_qid": 1071,
+  "hits_written": 1
+ },
+ "join:country.id = match.country_id": {
+  "kind": "join",
+  "text": "join Country.id = Match.country_id",
+  "keys": [
+   "country",
+   "match"
+  ],
+  "source_qid": 1089,
+  "hits_written": 2
+ },
+ "failure:chance_creation_passing": {
+  "kind": "failure",
+  "text": "no column named 'chance_creation_passing' exists in this database",
+  "keys": [
+   "chance",
+   "creation",
+   "passing"
+  ],
+  "source_qid": 1098,
+  "hits_written": 1
+ },
+ "join:match.home_player_1 = player.player_fifa_api_id": {
+  "kind": "join",
+  "text": "join Match.home_player_1 = Player.player_fifa_api_id",
+  "keys": [
+   "api",
+   "fifa",
+   "home",
+   "match",
+   "player"
+  ],
+  "source_qid": 1124,
+  "hits_written": 2
+ },
+ "failure:curve": {
+  "kind": "failure",
+  "text": "no column named 'curve' exists in this database",
+  "keys": [
+   "curve"
+  ],
+  "source_qid": 1144,
+  "hits_written": 1
+ }
+}

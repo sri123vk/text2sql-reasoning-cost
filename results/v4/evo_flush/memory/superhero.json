@@ -1,0 +1,59 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: alignment, attribute, colour, gender, hero_attribute, hero_power, publisher, race, superhero, superpower",
+  "keys": [],
+  "source_qid": 845,
+  "hits_written": 1
+ },
+ "schema:superhero": {
+  "kind": "schema",
+  "text": "superhero(superhero_superhero_id BIGINT, superhero_superhero_name VARCHAR, full_name VARCHAR, gender_id BIGINT, eye_colour_id BIGINT, hair_colour_id BIGINT, skin_colour_id BIGINT, race_id BIGINT, publisher_id BIGINT, alignment_id BIGINT, height_cm BIGINT, weight_kg BIGINT)",
+  "keys": [
+   "alignment",
+   "colour",
+   "eye",
+   "full",
+   "gender",
+   "hair",
+   "height",
+   "name",
+   "publisher",
+   "race",
+   "skin",
+   "superhero",
+   "weight"
+  ],
+  "source_qid": 845,
+  "hits_written": 1
+ },
+ "failure:superhero_id": {
+  "kind": "failure",
+  "text": "no column named 'superhero_id' exists in this database",
+  "keys": [
+   "superhero"
+  ],
+  "source_qid": 845,
+  "hits_written": 2
+ },
+ "failure:power": {
+  "kind": "failure",
+  "text": "no column named 'power' exists in this database",
+  "keys": [
+   "power"
+  ],
+  "source_qid": 845,
+  "hits_written": 1
+ },
+ "join:hero_power.hero_id = superhero.superhero_superhero_id": {
+  "kind": "join",
+  "text": "join hero_power.hero_id = superhero.superhero_superhero_id",
+  "keys": [
+   "hero",
+   "power",
+   "superhero"
+  ],
+  "source_qid": 845,
+  "hits_written": 1
+ }
+}

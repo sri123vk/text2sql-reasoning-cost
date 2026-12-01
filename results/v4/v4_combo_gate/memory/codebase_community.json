@@ -1,0 +1,289 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: badges, comments, postHistory, postLinks, posts, tags, users, votes",
+  "keys": [],
+  "source_qid": 535,
+  "hits_written": 4
+ },
+ "schema:users": {
+  "kind": "schema",
+  "text": "users(Id BIGINT, Reputation BIGINT, CreationDate VARCHAR, DisplayName VARCHAR, LastAccessDate VARCHAR, WebsiteUrl VARCHAR, Location VARCHAR, AboutMe VARCHAR, Views BIGINT, UpVotes BIGINT, DownVotes BIGINT, AccountId BIGINT, Age BIGINT, ProfileImageUrl VARCHAR)",
+  "keys": [
+   "about",
+   "acces",
+   "account",
+   "age",
+   "creation",
+   "date",
+   "display",
+   "down",
+   "image",
+   "last",
+   "location",
+   "name",
+   "profile",
+   "reputation",
+   "url",
+   "user",
+   "view",
+   "vote",
+   "website"
+  ],
+  "source_qid": 535,
+  "hits_written": 6
+ },
+ "schema:votes": {
+  "kind": "schema",
+  "text": "votes(Id BIGINT, PostId BIGINT, VoteTypeId BIGINT, CreationDate VARCHAR, UserId BIGINT, BountyAmount BIGINT)",
+  "keys": [
+   "amount",
+   "bounty",
+   "creation",
+   "date",
+   "post",
+   "type",
+   "user",
+   "vote"
+  ],
+  "source_qid": 535,
+  "hits_written": 1
+ },
+ "schema:posts": {
+  "kind": "schema",
+  "text": "posts(Id BIGINT, PostTypeId BIGINT, AcceptedAnswerId BIGINT, CreaionDate VARCHAR, Score BIGINT, ViewCount BIGINT, Body VARCHAR, OwnerUserId BIGINT, LasActivityDate VARCHAR, Title VARCHAR, Tags VARCHAR, AnswerCount BIGINT, CommentCount BIGINT, FavoriteCount BIGINT, LastEditorUserId BIGINT, LastEditDate VARCHAR, CommunityOwnedDate VARCHAR, ParentId BIGINT, ClosedDate VARCHAR, OwnerDisplayName VARCHAR, LastEditorDisplayName VARCHAR)",
+  "keys": [
+   "accepted",
+   "activity",
+   "answer",
+   "body",
+   "closed",
+   "comment",
+   "community",
+   "count",
+   "creaion",
+   "date",
+   "display",
+   "edit",
+   "editor",
+   "favorite",
+   "las",
+   "last",
+   "name",
+   "owned",
+   "owner",
+   "parent",
+   "post",
+   "score",
+   "tag",
+   "title",
+   "type",
+   "user",
+   "view"
+  ],
+  "source_qid": 539,
+  "hits_written": 10
+ },
+ "schema:tags": {
+  "kind": "schema",
+  "text": "tags(Id BIGINT, TagName VARCHAR, Count BIGINT, ExcerptPostId BIGINT, WikiPostId BIGINT)",
+  "keys": [
+   "count",
+   "excerpt",
+   "name",
+   "post",
+   "tag",
+   "wiki"
+  ],
+  "source_qid": 549,
+  "hits_written": 1
+ },
+ "schema:badges": {
+  "kind": "schema",
+  "text": "badges(Id BIGINT, UserId BIGINT, Name VARCHAR, Date VARCHAR)",
+  "keys": [
+   "badge",
+   "date",
+   "name",
+   "user"
+  ],
+  "source_qid": 551,
+  "hits_written": 7
+ },
+ "join:badges.userid = users.accountid": {
+  "kind": "join",
+  "text": "join badges.UserId = users.AccountId",
+  "keys": [
+   "account",
+   "badge",
+   "user"
+  ],
+  "source_qid": 551,
+  "hits_written": 9
+ },
+ "join:posts.owneruserid = users.id": {
+  "kind": "join",
+  "text": "join posts.OwnerUserId = users.Id",
+  "keys": [
+   "owner",
+   "post",
+   "user"
+  ],
+  "source_qid": 555,
+  "hits_written": 8
+ },
+ "schema:comments": {
+  "kind": "schema",
+  "text": "comments(Id BIGINT, PostId BIGINT, Score BIGINT, Text VARCHAR, CreationDate VARCHAR, UserId BIGINT, UserDisplayName VARCHAR)",
+  "keys": [
+   "comment",
+   "creation",
+   "date",
+   "display",
+   "name",
+   "post",
+   "score",
+   "text",
+   "user"
+  ],
+  "source_qid": 565,
+  "hits_written": 2
+ },
+ "join:comments.postid = posts.id": {
+  "kind": "join",
+  "text": "join comments.PostId = posts.Id",
+  "keys": [
+   "comment",
+   "post"
+  ],
+  "source_qid": 565,
+  "hits_written": 4
+ },
+ "join:users.id = votes.userid": {
+  "kind": "join",
+  "text": "join users.Id = votes.UserId",
+  "keys": [
+   "user",
+   "vote"
+  ],
+  "source_qid": 568,
+  "hits_written": 4
+ },
+ "schema:postHistory": {
+  "kind": "schema",
+  "text": "postHistory(Id BIGINT, PostHistoryTypeId BIGINT, PostId BIGINT, RevisionGUID VARCHAR, CreationDate VARCHAR, UserId BIGINT, Text VARCHAR, Comment VARCHAR, UserDisplayName VARCHAR)",
+  "keys": [
+   "comment",
+   "creation",
+   "date",
+   "display",
+   "guid",
+   "history",
+   "name",
+   "post",
+   "revision",
+   "text",
+   "type",
+   "user"
+  ],
+  "source_qid": 595,
+  "hits_written": 1
+ },
+ "join:posthistory.postid = posts.id": {
+  "kind": "join",
+  "text": "join postHistory.PostId = posts.Id",
+  "keys": [
+   "history",
+   "post"
+  ],
+  "source_qid": 595,
+  "hits_written": 2
+ },
+ "join:badges.userid = users.id": {
+  "kind": "join",
+  "text": "join badges.UserId = users.Id",
+  "keys": [
+   "badge",
+   "user"
+  ],
+  "source_qid": 618,
+  "hits_written": 4
+ },
+ "failure:tag": {
+  "kind": "failure",
+  "text": "no column named 'Tag' exists in this database",
+  "keys": [
+   "tag"
+  ],
+  "source_qid": 630,
+  "hits_written": 1
+ },
+ "join:posthistory.userid = users.id": {
+  "kind": "join",
+  "text": "join postHistory.UserId = users.Id",
+  "keys": [
+   "history",
+   "post",
+   "user"
+  ],
+  "source_qid": 652,
+  "hits_written": 2
+ },
+ "join:postlinks.postid = posts.id": {
+  "kind": "join",
+  "text": "join postLinks.PostId = posts.Id",
+  "keys": [
+   "link",
+   "post"
+  ],
+  "source_qid": 655,
+  "hits_written": 2
+ },
+ "join:posts.id = votes.postid": {
+  "kind": "join",
+  "text": "join posts.Id = votes.PostId",
+  "keys": [
+   "post",
+   "vote"
+  ],
+  "source_qid": 666,
+  "hits_written": 3
+ },
+ "values:posts.ownerdisplayname": {
+  "kind": "values",
+  "text": "posts.OwnerDisplayName values: NULL, user28, user209, Guy Srinivasan, Branson, Tzippy, esco, zoran, Jay, Michael Mitchell, Mike, Paul Riedesel ...",
+  "keys": [
+   "branson",
+   "display",
+   "esco",
+   "guy",
+   "jay",
+   "michael",
+   "mike",
+   "mitchell",
+   "name",
+   "null",
+   "owner",
+   "paul",
+   "post",
+   "riedesel",
+   "srinivasan",
+   "tzippy",
+   "user209",
+   "user28",
+   "zoran"
+  ],
+  "source_qid": 678,
+  "hits_written": 1
+ },
+ "join:comments.userid = users.id": {
+  "kind": "join",
+  "text": "join comments.UserId = users.Id",
+  "keys": [
+   "comment",
+   "user"
+  ],
+  "source_qid": 705,
+  "hits_written": 6
+ }
+}
