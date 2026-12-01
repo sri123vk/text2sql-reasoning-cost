@@ -1,0 +1,75 @@
+{
+ "n": 600,
+ "unique_sources": 203,
+ "repeat_rate": 0.6617,
+ "expected_repeat_rate_analytic": 0.6667,
+ "kinds": {
+  "first": 203,
+  "exact": 204,
+  "paraphrase": 193
+ },
+ "exact_text_cache_hit_rate": 0.4733,
+ "semantic_cache_hit_rate": {
+  "0.5": {
+   "true_hits": 0.6583,
+   "false_hits": 0.0117
+  },
+  "0.6": {
+   "true_hits": 0.6567,
+   "false_hits": 0.0033
+  },
+  "0.7": {
+   "true_hits": 0.6433,
+   "false_hits": 0.0
+  },
+  "0.8": {
+   "true_hits": 0.6183,
+   "false_hits": 0.0
+  },
+  "0.9": {
+   "true_hits": 0.4983,
+   "false_hits": 0.0
+  }
+ },
+ "paraphrase_recall": {
+  "0.5": 0.9896,
+  "0.6": 0.9845,
+  "0.7": 0.943,
+  "0.8": 0.8653,
+  "0.9": 0.4922
+ },
+ "note": "repeat_rate is the ceiling for any answer cache keyed by source question. exact_text_cache_hit_rate counts queries whose exact text was asked before on the database. semantic_cache_hit_rate[tau] uses the SemanticCache rule (word Jaccard >= tau with the closest earlier question): true_hits match the same source question (same gold), false_hits match a different one (a wrong answer if the cached SQL is submitted). paraphrase_recall: share of paraphrase queries matched to their own source. All assume every earlier query was cached.",
+ "params": {
+  "tasks": "C:\\Users\\srima\\cs839\\reasonreuse\\scripts\\..\\bird_meta\\subset.json",
+  "parity": "C:\\Users\\srima\\cs839\\reasonreuse\\scripts\\..\\bird_meta\\parity.json",
+  "split": "heldout",
+  "dbs": null,
+  "n": 600,
+  "s": 1.0,
+  "seed": 0,
+  "paraphrase": "rule",
+  "paraphrase_frac": 0.5,
+  "max_variants": 3,
+  "base_url": "http://localhost:8000/v1",
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "llm_workers": 16,
+  "out": null,
+  "tag": "zipf_n600_s1_p0.5_rule_seed0"
+ },
+ "per_db_queries": {
+  "student_club": 67,
+  "financial": 43,
+  "toxicology": 44,
+  "card_games": 87,
+  "california_schools": 32,
+  "codebase_community": 64,
+  "european_football_2": 58,
+  "thrombosis_prediction": 51,
+  "debit_card_specializing": 32,
+  "superhero": 55,
+  "formula_1": 67
+ },
+ "paraphrase_methods": {
+  "rule": 218
+ }
+}

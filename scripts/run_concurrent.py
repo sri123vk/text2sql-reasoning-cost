@@ -92,6 +92,8 @@ def parse_args(argv=None):
     p.add_argument("--memory-budget-chars", type=int, default=1500)
     p.add_argument("--memory-prefix-budget-chars", type=int, default=4000)
     p.add_argument("--memory-kinds", default="tables,schema,values,join,failure")
+    p.add_argument("--singleflight-ttl", type=float, default=30.0,
+                   help="singleflight_memo: seconds a finished tool result is served to other agents")
     p.add_argument("--mask-keep-last", type=int, default=2)
     p.add_argument("--mask-trigger-chars", type=int, default=6000)
     p.add_argument("--memory-mode", default="online")
