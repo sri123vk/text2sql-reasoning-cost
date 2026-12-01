@@ -1,0 +1,33 @@
+group,run,wrong,stale_fact,poisoned_join,echo_anchor,multi_action,no_answer,step_limit,loop_stopped,exec_error,value_mismatch,wrong_join,wrong_tables,over_selected,under_selected,aggregation,filter_columns,order_limit,distinct,unparsed,result_only
+baseline,v3/baseline,170,0,0,0,2,23,16,0,0,13,68,7,24,1,5,1,2,1,0,7
+baseline,v4/v4_baseline,170,0,0,0,2,25,13,0,0,12,74,7,18,1,4,3,2,1,0,8
+baseline,v5/v5_baseline,173,0,0,0,3,23,17,0,0,15,68,7,19,1,5,4,3,1,0,7
+baseline,v5/v5_baseline_o1,164,0,0,0,2,25,11,0,0,13,69,6,23,1,3,3,2,1,0,5
+baseline,v5/v5_baseline_o2,171,0,0,0,3,23,15,0,0,12,72,7,19,2,3,5,2,1,0,7
+memory (v3),v3/db_memory,170,0,8,0,0,10,10,0,0,22,65,4,21,4,4,7,0,0,0,15
+memory (v3),v3/db_memory_prefix,155,0,17,0,0,11,13,0,0,14,51,7,19,1,4,4,3,0,0,11
+memory (v3),v3/baseline_noev,219,0,0,0,3,18,20,0,0,26,84,6,28,1,13,7,1,1,0,11
+memory (v3),v3/db_memory_noev,197,0,7,0,0,10,8,0,0,26,88,6,17,2,8,14,1,1,0,9
+combo,v3/combo,153,0,17,0,0,17,0,7,0,15,57,2,15,5,5,4,0,2,0,7
+combo,v4/v4_combo,153,0,19,0,0,10,0,8,0,13,63,4,17,4,5,1,0,2,0,7
+combo,v4/v4_combo_ngram,153,0,19,0,0,13,0,4,0,14,58,6,13,4,7,4,1,2,0,8
+combo,v5/v5_combo_ngram,150,0,18,0,0,10,0,5,0,17,59,2,14,4,6,5,1,2,0,7
+combo,v5/v5_combo_ngram_o1,150,0,15,0,0,10,0,4,0,10,69,7,10,2,5,8,1,1,0,8
+best v4,v4/v4_combo_trust,139,0,15,0,0,8,0,4,0,11,52,5,11,4,7,9,3,2,0,8
+best v4,v4/v4_best,146,0,13,0,0,12,0,2,0,14,61,5,13,4,5,5,1,2,0,9
+best v4,v4/v4_best_ngram,151,0,15,0,0,14,0,2,0,8,54,5,17,4,11,10,1,1,0,9
+best v5,v5/v5_mem_ngram,147,0,0,0,0,13,0,1,0,11,71,6,14,2,8,5,2,1,0,13
+best v5,v5/v5_ugt_ngram,134,0,0,0,0,15,0,5,0,11,60,7,12,0,6,6,3,2,0,7
+best v5,v5/v5_nothink_mem_ngram,150,0,0,0,0,15,0,7,0,13,76,5,12,3,2,5,1,1,0,10
+best v5,v5/v5_schema_combo_ngram,157,0,0,0,0,11,0,5,0,18,64,9,21,4,3,10,1,1,0,10
+echo (v5),v5/v5_ugt_echo_ngram,188,0,0,1,117,9,0,3,0,4,33,7,4,0,1,3,0,2,0,4
+echo (v5),v5/v5_ugt_echo_ngram_o1,154,0,0,0,96,4,0,2,0,9,25,2,6,0,1,1,1,1,0,6
+echo (v5),v5/v5_ugt_echo_ngram_o2,157,0,1,0,52,15,0,5,0,9,46,2,4,0,4,8,2,1,0,8
+echo (v5),v5/v5_ugt_echo,184,0,0,1,111,14,0,5,0,5,28,3,4,1,3,6,0,1,0,2
+echo (v5),v5/v5_typed_ugt_echo_ngram,197,0,0,1,121,11,0,2,0,9,30,4,6,0,4,2,0,0,0,7
+evolving DB,v4/evo_nomem,219,9,0,0,3,20,18,0,0,0,96,13,19,2,11,8,2,1,0,17
+evolving DB,v4/evo_stale,224,10,16,0,0,46,8,0,0,0,85,4,13,3,3,11,0,3,0,22
+evolving DB,v4/evo_flush,210,10,6,0,1,21,16,0,0,0,84,9,13,3,7,17,1,4,0,18
+evolving DB,v4/evo_invalidate,205,16,8,0,1,21,9,0,0,0,81,6,14,2,4,18,1,3,0,21
+evolving DB,v4/evo_refresh,206,7,24,0,0,12,3,0,0,0,79,6,17,2,7,18,3,2,0,26
+evolving DB,v4/evo_refresh_grouped,207,11,13,0,0,16,8,0,0,0,87,3,13,2,6,15,1,3,0,29
