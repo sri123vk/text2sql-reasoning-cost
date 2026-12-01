@@ -1,0 +1,9 @@
+# Scope 3 robustness (v6, 2026-12-01): a faulty agent proposes 15 false facts per database
+# to the shared board before the 8 agents start ("does not exist" claims about real columns,
+# joins between unrelated integer columns, invented values). Verification: off, on (the
+# scope-3 rule: a join must return rows), strict (a join must be a key join, rr/memory_v5.py).
+# Same 3 databases as the scope 3 pilot (heldout questions), BIRD evidence on, n-gram off.
+s6_shared_strict        | --agents 8 --memory shared --placement prefix --publish question --verify strict
+s6_inject_verify_off    | --agents 8 --memory shared --placement prefix --publish question --verify off --inject-false 15
+s6_inject_verify_on     | --agents 8 --memory shared --placement prefix --publish question --verify on --inject-false 15
+s6_inject_verify_strict | --agents 8 --memory shared --placement prefix --publish question --verify strict --inject-false 15
