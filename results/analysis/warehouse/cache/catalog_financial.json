@@ -1,0 +1,270 @@
+{
+ "account": {
+  "rows": 4500,
+  "columns": {
+   "account_id": {
+    "type": "BIGINT",
+    "bytes": 36000
+   },
+   "district_id": {
+    "type": "BIGINT",
+    "bytes": 36000
+   },
+   "frequency": {
+    "type": "VARCHAR",
+    "bytes": 80706
+   },
+   "date": {
+    "type": "VARCHAR",
+    "bytes": 54000
+   }
+  },
+  "bytes": 206706
+ },
+ "card": {
+  "rows": 892,
+  "columns": {
+   "card_id": {
+    "type": "BIGINT",
+    "bytes": 7136
+   },
+   "disp_id": {
+    "type": "BIGINT",
+    "bytes": 7136
+   },
+   "type": {
+    "type": "VARCHAR",
+    "bytes": 7619
+   },
+   "issued": {
+    "type": "VARCHAR",
+    "bytes": 10704
+   }
+  },
+  "bytes": 32595
+ },
+ "client": {
+  "rows": 5369,
+  "columns": {
+   "client_id": {
+    "type": "BIGINT",
+    "bytes": 42952
+   },
+   "gender": {
+    "type": "VARCHAR",
+    "bytes": 16107
+   },
+   "birth_date": {
+    "type": "VARCHAR",
+    "bytes": 64428
+   },
+   "district_id": {
+    "type": "BIGINT",
+    "bytes": 42952
+   }
+  },
+  "bytes": 166439
+ },
+ "disp": {
+  "rows": 5369,
+  "columns": {
+   "disp_id": {
+    "type": "BIGINT",
+    "bytes": 42952
+   },
+   "client_id": {
+    "type": "BIGINT",
+    "bytes": 42952
+   },
+   "account_id": {
+    "type": "BIGINT",
+    "bytes": 42952
+   },
+   "type": {
+    "type": "VARCHAR",
+    "bytes": 41059
+   }
+  },
+  "bytes": 169915
+ },
+ "district": {
+  "rows": 77,
+  "columns": {
+   "district_id": {
+    "type": "BIGINT",
+    "bytes": 616
+   },
+   "A2": {
+    "type": "VARCHAR",
+    "bytes": 855
+   },
+   "A3": {
+    "type": "VARCHAR",
+    "bytes": 1151
+   },
+   "A4": {
+    "type": "VARCHAR",
+    "bytes": 586
+   },
+   "A5": {
+    "type": "VARCHAR",
+    "bytes": 301
+   },
+   "A6": {
+    "type": "VARCHAR",
+    "bytes": 301
+   },
+   "A7": {
+    "type": "VARCHAR",
+    "bytes": 245
+   },
+   "A8": {
+    "type": "BIGINT",
+    "bytes": 616
+   },
+   "A9": {
+    "type": "BIGINT",
+    "bytes": 616
+   },
+   "A10": {
+    "type": "DOUBLE",
+    "bytes": 616
+   },
+   "A11": {
+    "type": "BIGINT",
+    "bytes": 616
+   },
+   "A12": {
+    "type": "DOUBLE",
+    "bytes": 608
+   },
+   "A13": {
+    "type": "DOUBLE",
+    "bytes": 616
+   },
+   "A14": {
+    "type": "BIGINT",
+    "bytes": 616
+   },
+   "A15": {
+    "type": "BIGINT",
+    "bytes": 608
+   },
+   "A16": {
+    "type": "BIGINT",
+    "bytes": 616
+   }
+  },
+  "bytes": 9583
+ },
+ "loan": {
+  "rows": 682,
+  "columns": {
+   "loan_id": {
+    "type": "BIGINT",
+    "bytes": 5456
+   },
+   "account_id": {
+    "type": "BIGINT",
+    "bytes": 5456
+   },
+   "date": {
+    "type": "VARCHAR",
+    "bytes": 8184
+   },
+   "amount": {
+    "type": "BIGINT",
+    "bytes": 5456
+   },
+   "duration": {
+    "type": "BIGINT",
+    "bytes": 5456
+   },
+   "payments": {
+    "type": "DOUBLE",
+    "bytes": 5456
+   },
+   "status": {
+    "type": "VARCHAR",
+    "bytes": 2046
+   }
+  },
+  "bytes": 37510
+ },
+ "order": {
+  "rows": 6471,
+  "columns": {
+   "order_id": {
+    "type": "BIGINT",
+    "bytes": 51768
+   },
+   "account_id": {
+    "type": "BIGINT",
+    "bytes": 51768
+   },
+   "bank_to": {
+    "type": "VARCHAR",
+    "bytes": 25884
+   },
+   "account_to": {
+    "type": "BIGINT",
+    "bytes": 51768
+   },
+   "amount": {
+    "type": "DOUBLE",
+    "bytes": 51768
+   },
+   "k_symbol": {
+    "type": "VARCHAR",
+    "bytes": 36461
+   }
+  },
+  "bytes": 269417
+ },
+ "trans": {
+  "rows": 1056320,
+  "columns": {
+   "trans_id": {
+    "type": "BIGINT",
+    "bytes": 8450560
+   },
+   "account_id": {
+    "type": "BIGINT",
+    "bytes": 8450560
+   },
+   "date": {
+    "type": "VARCHAR",
+    "bytes": 12675840
+   },
+   "type": {
+    "type": "VARCHAR",
+    "bytes": 7799323
+   },
+   "operation": {
+    "type": "VARCHAR",
+    "bytes": 8565049
+   },
+   "amount": {
+    "type": "BIGINT",
+    "bytes": 8450560
+   },
+   "balance": {
+    "type": "BIGINT",
+    "bytes": 8450560
+   },
+   "k_symbol": {
+    "type": "VARCHAR",
+    "bytes": 3743714
+   },
+   "bank": {
+    "type": "VARCHAR",
+    "bytes": 1094032
+   },
+   "account": {
+    "type": "BIGINT",
+    "bytes": 2363112
+   }
+  },
+  "bytes": 70043310
+ }
+}

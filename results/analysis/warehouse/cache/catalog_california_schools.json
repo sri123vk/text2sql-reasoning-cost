@@ -1,0 +1,376 @@
+{
+ "frpm": {
+  "rows": 9986,
+  "columns": {
+   "CDSCode": {
+    "type": "VARCHAR",
+    "bytes": 159776
+   },
+   "Academic Year": {
+    "type": "VARCHAR",
+    "bytes": 109846
+   },
+   "County Code": {
+    "type": "VARCHAR",
+    "bytes": 39944
+   },
+   "District Code": {
+    "type": "BIGINT",
+    "bytes": 79888
+   },
+   "School Code": {
+    "type": "VARCHAR",
+    "bytes": 89874
+   },
+   "County Name": {
+    "type": "VARCHAR",
+    "bytes": 110093
+   },
+   "District Name": {
+    "type": "VARCHAR",
+    "bytes": 215283
+   },
+   "School Name": {
+    "type": "VARCHAR",
+    "bytes": 239745
+   },
+   "District Type": {
+    "type": "VARCHAR",
+    "bytes": 258141
+   },
+   "School Type": {
+    "type": "VARCHAR",
+    "bytes": 293192
+   },
+   "Educational Option Type": {
+    "type": "VARCHAR",
+    "bytes": 142932
+   },
+   "NSLP Provision Status": {
+    "type": "VARCHAR",
+    "bytes": 25658
+   },
+   "Charter School (Y/N)": {
+    "type": "BIGINT",
+    "bytes": 79528
+   },
+   "Charter School Number": {
+    "type": "VARCHAR",
+    "bytes": 7002
+   },
+   "Charter Funding Type": {
+    "type": "VARCHAR",
+    "bytes": 19519
+   },
+   "IRC": {
+    "type": "BIGINT",
+    "bytes": 79528
+   },
+   "Low Grade": {
+    "type": "VARCHAR",
+    "bytes": 30031
+   },
+   "High Grade": {
+    "type": "VARCHAR",
+    "bytes": 32771
+   },
+   "Enrollment (K-12)": {
+    "type": "DOUBLE",
+    "bytes": 79888
+   },
+   "Free Meal Count (K-12)": {
+    "type": "DOUBLE",
+    "bytes": 79440
+   },
+   "Percent (%) Eligible Free (K-12)": {
+    "type": "DOUBLE",
+    "bytes": 79440
+   },
+   "FRPM Count (K-12)": {
+    "type": "DOUBLE",
+    "bytes": 79488
+   },
+   "Percent (%) Eligible FRPM (K-12)": {
+    "type": "DOUBLE",
+    "bytes": 79488
+   },
+   "Enrollment (Ages 5-17)": {
+    "type": "DOUBLE",
+    "bytes": 79776
+   },
+   "Free Meal Count (Ages 5-17)": {
+    "type": "DOUBLE",
+    "bytes": 79264
+   },
+   "Percent (%) Eligible Free (Ages 5-17)": {
+    "type": "DOUBLE",
+    "bytes": 79264
+   },
+   "FRPM Count (Ages 5-17)": {
+    "type": "DOUBLE",
+    "bytes": 79312
+   },
+   "Percent (%) Eligible FRPM (Ages 5-17)": {
+    "type": "DOUBLE",
+    "bytes": 79312
+   },
+   "2013-14 CALPADS Fall 1 Certification Status": {
+    "type": "BIGINT",
+    "bytes": 79888
+   }
+  },
+  "bytes": 2887311
+ },
+ "satscores": {
+  "rows": 2269,
+  "columns": {
+   "cds": {
+    "type": "VARCHAR",
+    "bytes": 36093
+   },
+   "rtype": {
+    "type": "VARCHAR",
+    "bytes": 6807
+   },
+   "sname": {
+    "type": "VARCHAR",
+    "bytes": 40714
+   },
+   "dname": {
+    "type": "VARCHAR",
+    "bytes": 49864
+   },
+   "cname": {
+    "type": "VARCHAR",
+    "bytes": 24673
+   },
+   "enroll12": {
+    "type": "BIGINT",
+    "bytes": 18152
+   },
+   "NumTstTakr": {
+    "type": "BIGINT",
+    "bytes": 18152
+   },
+   "AvgScrRead": {
+    "type": "BIGINT",
+    "bytes": 13384
+   },
+   "AvgScrMath": {
+    "type": "BIGINT",
+    "bytes": 13384
+   },
+   "AvgScrWrite": {
+    "type": "BIGINT",
+    "bytes": 13384
+   },
+   "NumGE1500": {
+    "type": "BIGINT",
+    "bytes": 13384
+   }
+  },
+  "bytes": 247991
+ },
+ "schools": {
+  "rows": 17686,
+  "columns": {
+   "CDSCode": {
+    "type": "VARCHAR",
+    "bytes": 282976
+   },
+   "NCESDist": {
+    "type": "VARCHAR",
+    "bytes": 149904
+   },
+   "NCESSchool": {
+    "type": "VARCHAR",
+    "bytes": 88522
+   },
+   "StatusType": {
+    "type": "VARCHAR",
+    "bytes": 141500
+   },
+   "County": {
+    "type": "VARCHAR",
+    "bytes": 193128
+   },
+   "District": {
+    "type": "VARCHAR",
+    "bytes": 403735
+   },
+   "School": {
+    "type": "VARCHAR",
+    "bytes": 398933
+   },
+   "Street": {
+    "type": "VARCHAR",
+    "bytes": 378735
+   },
+   "StreetAbr": {
+    "type": "VARCHAR",
+    "bytes": 344604
+   },
+   "City": {
+    "type": "VARCHAR",
+    "bytes": 191652
+   },
+   "Zip": {
+    "type": "VARCHAR",
+    "bytes": 184031
+   },
+   "State": {
+    "type": "VARCHAR",
+    "bytes": 69572
+   },
+   "MailStreet": {
+    "type": "VARCHAR",
+    "bytes": 368866
+   },
+   "MailStrAbr": {
+    "type": "VARCHAR",
+    "bytes": 336896
+   },
+   "MailCity": {
+    "type": "VARCHAR",
+    "bytes": 191011
+   },
+   "MailZip": {
+    "type": "VARCHAR",
+    "bytes": 180623
+   },
+   "MailState": {
+    "type": "VARCHAR",
+    "bytes": 69576
+   },
+   "Phone": {
+    "type": "VARCHAR",
+    "bytes": 187472
+   },
+   "Ext": {
+    "type": "VARCHAR",
+    "bytes": 3011
+   },
+   "Website": {
+    "type": "VARCHAR",
+    "bytes": 165220
+   },
+   "OpenDate": {
+    "type": "VARCHAR",
+    "bytes": 195804
+   },
+   "ClosedDate": {
+    "type": "VARCHAR",
+    "bytes": 68328
+   },
+   "Charter": {
+    "type": "BIGINT",
+    "bytes": 130536
+   },
+   "CharterNum": {
+    "type": "VARCHAR",
+    "bytes": 10806
+   },
+   "FundingType": {
+    "type": "VARCHAR",
+    "bytes": 27502
+   },
+   "DOC": {
+    "type": "VARCHAR",
+    "bytes": 70744
+   },
+   "DOCType": {
+    "type": "VARCHAR",
+    "bytes": 470339
+   },
+   "SOC": {
+    "type": "VARCHAR",
+    "bytes": 65268
+   },
+   "SOCType": {
+    "type": "VARCHAR",
+    "bytes": 468835
+   },
+   "EdOpsCode": {
+    "type": "VARCHAR",
+    "bytes": 73273
+   },
+   "EdOpsName": {
+    "type": "VARCHAR",
+    "bytes": 175865
+   },
+   "EILCode": {
+    "type": "VARCHAR",
+    "bytes": 95226
+   },
+   "EILName": {
+    "type": "VARCHAR",
+    "bytes": 244108
+   },
+   "GSoffered": {
+    "type": "VARCHAR",
+    "bytes": 73544
+   },
+   "GSserved": {
+    "type": "VARCHAR",
+    "bytes": 62943
+   },
+   "Virtual": {
+    "type": "VARCHAR",
+    "bytes": 32454
+   },
+   "Magnet": {
+    "type": "BIGINT",
+    "bytes": 84880
+   },
+   "Latitude": {
+    "type": "DOUBLE",
+    "bytes": 102904
+   },
+   "Longitude": {
+    "type": "DOUBLE",
+    "bytes": 102904
+   },
+   "AdmFName1": {
+    "type": "VARCHAR",
+    "bytes": 89243
+   },
+   "AdmLName1": {
+    "type": "VARCHAR",
+    "bytes": 101985
+   },
+   "AdmEmail1": {
+    "type": "VARCHAR",
+    "bytes": 283956
+   },
+   "AdmFName2": {
+    "type": "VARCHAR",
+    "bytes": 3319
+   },
+   "AdmLName2": {
+    "type": "VARCHAR",
+    "bytes": 3711
+   },
+   "AdmEmail2": {
+    "type": "VARCHAR",
+    "bytes": 10565
+   },
+   "AdmFName3": {
+    "type": "VARCHAR",
+    "bytes": 308
+   },
+   "AdmLName3": {
+    "type": "VARCHAR",
+    "bytes": 364
+   },
+   "AdmEmail3": {
+    "type": "VARCHAR",
+    "bytes": 1055
+   },
+   "LastUpdate": {
+    "type": "VARCHAR",
+    "bytes": 212232
+   }
+  },
+  "bytes": 7592968
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "customers": {
+  "rows": 32461,
+  "columns": {
+   "CustomerID": {
+    "type": "BIGINT",
+    "bytes": 259688
+   },
+   "Segment": {
+    "type": "VARCHAR",
+    "bytes": 162305
+   },
+   "Currency": {
+    "type": "VARCHAR",
+    "bytes": 162305
+   }
+  },
+  "bytes": 584298
+ },
+ "gasstations": {
+  "rows": 5716,
+  "columns": {
+   "GasStationID": {
+    "type": "BIGINT",
+    "bytes": 45728
+   },
+   "ChainID": {
+    "type": "BIGINT",
+    "bytes": 45728
+   },
+   "Country": {
+    "type": "VARCHAR",
+    "bytes": 28580
+   },
+   "Segment": {
+    "type": "VARCHAR",
+    "bytes": 50725
+   }
+  },
+  "bytes": 170761
+ },
+ "products": {
+  "rows": 591,
+  "columns": {
+   "ProductID": {
+    "type": "BIGINT",
+    "bytes": 4728
+   },
+   "Description": {
+    "type": "VARCHAR",
+    "bytes": 11679
+   }
+  },
+  "bytes": 16407
+ },
+ "transactions_1k": {
+  "rows": 1000,
+  "columns": {
+   "TransactionID": {
+    "type": "BIGINT",
+    "bytes": 8000
+   },
+   "Date": {
+    "type": "VARCHAR",
+    "bytes": 12000
+   },
+   "Time": {
+    "type": "VARCHAR",
+    "bytes": 10000
+   },
+   "CustomerID": {
+    "type": "BIGINT",
+    "bytes": 8000
+   },
+   "CardID": {
+    "type": "BIGINT",
+    "bytes": 8000
+   },
+   "GasStationID": {
+    "type": "BIGINT",
+    "bytes": 8000
+   },
+   "ProductID": {
+    "type": "BIGINT",
+    "bytes": 8000
+   },
+   "Amount": {
+    "type": "BIGINT",
+    "bytes": 8000
+   },
+   "Price": {
+    "type": "DOUBLE",
+    "bytes": 8000
+   }
+  },
+  "bytes": 78000
+ },
+ "yearmonth": {
+  "rows": 383282,
+  "columns": {
+   "CustomerID": {
+    "type": "BIGINT",
+    "bytes": 3066256
+   },
+   "Date": {
+    "type": "VARCHAR",
+    "bytes": 3066256
+   },
+   "Consumption": {
+    "type": "DOUBLE",
+    "bytes": 3066256
+   }
+  },
+  "bytes": 9198768
+ }
+}

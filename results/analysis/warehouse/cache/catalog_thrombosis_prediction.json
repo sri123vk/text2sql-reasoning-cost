@@ -1,0 +1,276 @@
+{
+ "Examination": {
+  "rows": 806,
+  "columns": {
+   "ID": {
+    "type": "BIGINT",
+    "bytes": 6160
+   },
+   "Examination Date": {
+    "type": "VARCHAR",
+    "bytes": 9552
+   },
+   "aCL IgG": {
+    "type": "DOUBLE",
+    "bytes": 6448
+   },
+   "aCL IgM": {
+    "type": "DOUBLE",
+    "bytes": 6448
+   },
+   "ANA": {
+    "type": "BIGINT",
+    "bytes": 6144
+   },
+   "ANA Pattern": {
+    "type": "VARCHAR",
+    "bytes": 1861
+   },
+   "aCL IgA": {
+    "type": "BIGINT",
+    "bytes": 6448
+   },
+   "Diagnosis": {
+    "type": "VARCHAR",
+    "bytes": 4165
+   },
+   "KCT": {
+    "type": "VARCHAR",
+    "bytes": 438
+   },
+   "RVVT": {
+    "type": "VARCHAR",
+    "bytes": 438
+   },
+   "LAC": {
+    "type": "VARCHAR",
+    "bytes": 666
+   },
+   "Symptoms": {
+    "type": "VARCHAR",
+    "bytes": 1159
+   },
+   "Thrombosis": {
+    "type": "BIGINT",
+    "bytes": 6448
+   }
+  },
+  "bytes": 56375
+ },
+ "Laboratory": {
+  "rows": 13908,
+  "columns": {
+   "ID": {
+    "type": "BIGINT",
+    "bytes": 111264
+   },
+   "Date": {
+    "type": "VARCHAR",
+    "bytes": 166896
+   },
+   "GOT": {
+    "type": "BIGINT",
+    "bytes": 90224
+   },
+   "GPT": {
+    "type": "BIGINT",
+    "bytes": 90192
+   },
+   "LDH": {
+    "type": "BIGINT",
+    "bytes": 90440
+   },
+   "ALP": {
+    "type": "BIGINT",
+    "bytes": 89208
+   },
+   "TP": {
+    "type": "DOUBLE",
+    "bytes": 88944
+   },
+   "ALB": {
+    "type": "DOUBLE",
+    "bytes": 88544
+   },
+   "UA": {
+    "type": "DOUBLE",
+    "bytes": 88824
+   },
+   "UN": {
+    "type": "BIGINT",
+    "bytes": 89904
+   },
+   "CRE": {
+    "type": "DOUBLE",
+    "bytes": 90024
+   },
+   "T-BIL": {
+    "type": "DOUBLE",
+    "bytes": 76968
+   },
+   "T-CHO": {
+    "type": "BIGINT",
+    "bytes": 85312
+   },
+   "TG": {
+    "type": "BIGINT",
+    "bytes": 51496
+   },
+   "CPK": {
+    "type": "BIGINT",
+    "bytes": 40128
+   },
+   "GLU": {
+    "type": "BIGINT",
+    "bytes": 13640
+   },
+   "WBC": {
+    "type": "DOUBLE",
+    "bytes": 96648
+   },
+   "RBC": {
+    "type": "DOUBLE",
+    "bytes": 96648
+   },
+   "HGB": {
+    "type": "DOUBLE",
+    "bytes": 96648
+   },
+   "HCT": {
+    "type": "DOUBLE",
+    "bytes": 96648
+   },
+   "PLT": {
+    "type": "BIGINT",
+    "bytes": 90296
+   },
+   "PT": {
+    "type": "DOUBLE",
+    "bytes": 4968
+   },
+   "APTT": {
+    "type": "BIGINT",
+    "bytes": 408
+   },
+   "FG": {
+    "type": "DOUBLE",
+    "bytes": 3640
+   },
+   "PIC": {
+    "type": "BIGINT",
+    "bytes": 608
+   },
+   "TAT": {
+    "type": "BIGINT",
+    "bytes": 1136
+   },
+   "TAT2": {
+    "type": "BIGINT",
+    "bytes": 952
+   },
+   "U-PRO": {
+    "type": "VARCHAR",
+    "bytes": 30926
+   },
+   "IGG": {
+    "type": "BIGINT",
+    "bytes": 21440
+   },
+   "IGA": {
+    "type": "BIGINT",
+    "bytes": 21440
+   },
+   "IGM": {
+    "type": "BIGINT",
+    "bytes": 21424
+   },
+   "CRP": {
+    "type": "VARCHAR",
+    "bytes": 53549
+   },
+   "RA": {
+    "type": "VARCHAR",
+    "bytes": 9078
+   },
+   "RF": {
+    "type": "VARCHAR",
+    "bytes": 19960
+   },
+   "C3": {
+    "type": "BIGINT",
+    "bytes": 43688
+   },
+   "C4": {
+    "type": "BIGINT",
+    "bytes": 43688
+   },
+   "RNP": {
+    "type": "VARCHAR",
+    "bytes": 614
+   },
+   "SM": {
+    "type": "VARCHAR",
+    "bytes": 524
+   },
+   "SC170": {
+    "type": "VARCHAR",
+    "bytes": 169
+   },
+   "SSA": {
+    "type": "VARCHAR",
+    "bytes": 509
+   },
+   "SSB": {
+    "type": "VARCHAR",
+    "bytes": 491
+   },
+   "CENTROMEA": {
+    "type": "VARCHAR",
+    "bytes": 73
+   },
+   "DNA": {
+    "type": "VARCHAR",
+    "bytes": 398
+   },
+   "DNA-II": {
+    "type": "BIGINT",
+    "bytes": 0
+   }
+  },
+  "bytes": 2108579
+ },
+ "Patient": {
+  "rows": 1238,
+  "columns": {
+   "ID": {
+    "type": "BIGINT",
+    "bytes": 9904
+   },
+   "SEX": {
+    "type": "VARCHAR",
+    "bytes": 3701
+   },
+   "Birthday": {
+    "type": "VARCHAR",
+    "bytes": 14844
+   },
+   "Description": {
+    "type": "VARCHAR",
+    "bytes": 12264
+   },
+   "First Date": {
+    "type": "VARCHAR",
+    "bytes": 11844
+   },
+   "Admission": {
+    "type": "VARCHAR",
+    "bytes": 3683
+   },
+   "Diagnosis": {
+    "type": "VARCHAR",
+    "bytes": 9819
+   }
+  },
+  "bytes": 66059
+ }
+}
