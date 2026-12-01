@@ -1,0 +1,13 @@
+scale,config,cheapest_run,cheapest_total,cheapest_acc,best_per_correct_run,best_usd_per_1k_correct,best_per_correct_acc,cheapest_within5pt_run,cheapest_within5pt_total,cheapest_within5pt_acc
+1,GPU+BQ,v5/v5_nothink_mem_ngram,0.374845,0.5,v5/v5_nothink_mem_ngram,0.74969,0.5,v4/v4_best,0.503893,0.513333
+1,API+BQ,v4/v4_best_ngram,1.53106,0.496667,v4/v4_best_ngram,3.08267,0.496667,v4/v4_best,1.61707,0.513333
+10,GPU+BQ,v5/v5_nothink_mem_ngram,0.499977,0.5,v5/v5_nothink_mem_ngram,0.999953,0.5,v4/v4_best,0.643654,0.513333
+10,API+BQ,v4/v4_best_ngram,1.69365,0.496667,v4/v4_best_ngram,3.41003,0.496667,v4/v4_best,1.75683,0.513333
+100,GPU+BQ,v5/v5_ugt_echo_ngram,1.60673,0.373333,v5/v5_nothink_mem_ngram,4.01683,0.5,v4/v4_best,2.26651,0.513333
+100,API+BQ,v4/v4_best,3.37968,0.513333,v4/v4_best,6.5838,0.513333,v4/v4_best,3.37968,0.513333
+1000,GPU+BQ,v5/v5_ugt_echo,10.6563,0.386667,v5/v5_ugt_echo,27.5595,0.386667,v4/v4_best,18.9315,0.513333
+1000,API+BQ,v5/v5_ugt_echo,13.0298,0.386667,v5/v5_ugt_echo,33.6979,0.386667,v4/v4_best,20.0447,0.513333
+10000,GPU+BQ,v5/v5_ugt_echo,95.674,0.386667,v5/v5_ugt_echo,247.433,0.386667,v4/v4_best,185.844,0.513333
+10000,API+BQ,v5/v5_ugt_echo,98.0475,0.386667,v5/v5_ugt_echo,253.571,0.386667,v4/v4_best,186.958,0.513333
+100000,GPU+BQ,v5/v5_ugt_echo,945.957,0.386667,v5/v5_ugt_echo,2446.44,0.386667,v4/v4_best,1855.09,0.513333
+100000,API+BQ,v5/v5_ugt_echo,948.331,0.386667,v5/v5_ugt_echo,2452.58,0.386667,v4/v4_best,1856.2,0.513333

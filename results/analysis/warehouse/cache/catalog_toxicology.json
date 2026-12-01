@@ -1,0 +1,70 @@
+{
+ "atom": {
+  "rows": 12333,
+  "columns": {
+   "atom_id": {
+    "type": "VARCHAR",
+    "bytes": 119530
+   },
+   "molecule_id": {
+    "type": "VARCHAR",
+    "bytes": 86331
+   },
+   "element": {
+    "type": "VARCHAR",
+    "bytes": 37522
+   }
+  },
+  "bytes": 243383
+ },
+ "bond": {
+  "rows": 12379,
+  "columns": {
+   "bond_id": {
+    "type": "VARCHAR",
+    "bytes": 150348
+   },
+   "molecule_id": {
+    "type": "VARCHAR",
+    "bytes": 86653
+   },
+   "bond_type": {
+    "type": "VARCHAR",
+    "bytes": 37134
+   }
+  },
+  "bytes": 274135
+ },
+ "connected": {
+  "rows": 24758,
+  "columns": {
+   "atom_id": {
+    "type": "VARCHAR",
+    "bytes": 237001
+   },
+   "atom_id2": {
+    "type": "VARCHAR",
+    "bytes": 237001
+   },
+   "bond_id": {
+    "type": "VARCHAR",
+    "bytes": 300696
+   }
+  },
+  "bytes": 774698
+ },
+ "molecule": {
+  "rows": 343,
+  "columns": {
+   "molecule_id": {
+    "type": "VARCHAR",
+    "bytes": 2401
+   },
+   "label": {
+    "type": "VARCHAR",
+    "bytes": 1029
+   }
+  },
+  "bytes": 3430
+ }
+}

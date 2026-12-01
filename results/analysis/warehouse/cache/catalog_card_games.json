@@ -1,0 +1,498 @@
+{
+ "cards": {
+  "rows": 56822,
+  "columns": {
+   "id": {
+    "type": "BIGINT",
+    "bytes": 454576
+   },
+   "artist": {
+    "type": "VARCHAR",
+    "bytes": 841133
+   },
+   "asciiName": {
+    "type": "VARCHAR",
+    "bytes": 1029
+   },
+   "availability": {
+    "type": "VARCHAR",
+    "bytes": 575142
+   },
+   "borderColor": {
+    "type": "VARCHAR",
+    "bytes": 398306
+   },
+   "cardKingdomFoilId": {
+    "type": "VARCHAR",
+    "bytes": 227551
+   },
+   "cardKingdomId": {
+    "type": "VARCHAR",
+    "bytes": 335695
+   },
+   "colorIdentity": {
+    "type": "VARCHAR",
+    "bytes": 171356
+   },
+   "colorIndicator": {
+    "type": "VARCHAR",
+    "bytes": 535
+   },
+   "colors": {
+    "type": "VARCHAR",
+    "bytes": 145668
+   },
+   "convertedManaCost": {
+    "type": "DOUBLE",
+    "bytes": 454576
+   },
+   "duelDeck": {
+    "type": "VARCHAR",
+    "bytes": 4782
+   },
+   "edhrecRank": {
+    "type": "BIGINT",
+    "bytes": 416488
+   },
+   "faceConvertedManaCost": {
+    "type": "DOUBLE",
+    "bytes": 7640
+   },
+   "faceName": {
+    "type": "VARCHAR",
+    "bytes": 22296
+   },
+   "flavorName": {
+    "type": "VARCHAR",
+    "bytes": 582
+   },
+   "flavorText": {
+    "type": "VARCHAR",
+    "bytes": 2814701
+   },
+   "frameEffects": {
+    "type": "VARCHAR",
+    "bytes": 37073
+   },
+   "frameVersion": {
+    "type": "VARCHAR",
+    "bytes": 341118
+   },
+   "hand": {
+    "type": "VARCHAR",
+    "bytes": 387
+   },
+   "hasAlternativeDeckLimit": {
+    "type": "BIGINT",
+    "bytes": 454576
+   },
+   "hasContentWarning": {
+    "type": "BIGINT",
+    "bytes": 454576
+   },
+   "hasFoil": {
+    "type": "BIGINT",
+    "bytes": 454576
+   },
+   "hasNonFoil": {
+    "type": "BIGINT",
+    "bytes": 454576
+   },
+   "isAlternative": {
+    "type": "BIGINT",
+    "bytes": 454576
+   },
+   "isFullArt": {
+    "type": "BIGINT",
+    "bytes": 454576
+   },
+   "isOnlineOnly": {
+    "type": "BIGINT",
+    "bytes": 454576
+   },
+   "isOversized": {
+    "type": "BIGINT",
+    "bytes": 454576
+   },
+   "isPromo": {
+    "type": "BIGINT",
+    "bytes": 454576
+   },
+   "isReprint": {
+    "type": "BIGINT",
+    "bytes": 454576
+   },
+   "isReserved": {
+    "type": "BIGINT",
+    "bytes": 454576
+   },
+   "isStarter": {
+    "type": "BIGINT",
+    "bytes": 454576
+   },
+   "isStorySpotlight": {
+    "type": "BIGINT",
+    "bytes": 454576
+   },
+   "isTextless": {
+    "type": "BIGINT",
+    "bytes": 454576
+   },
+   "isTimeshifted": {
+    "type": "BIGINT",
+    "bytes": 454576
+   },
+   "keywords": {
+    "type": "VARCHAR",
+    "bytes": 229962
+   },
+   "layout": {
+    "type": "VARCHAR",
+    "bytes": 457402
+   },
+   "leadershipSkills": {
+    "type": "VARCHAR",
+    "bytes": 220884
+   },
+   "life": {
+    "type": "VARCHAR",
+    "bytes": 416
+   },
+   "loyalty": {
+    "type": "VARCHAR",
+    "bytes": 2495
+   },
+   "manaCost": {
+    "type": "VARCHAR",
+    "bytes": 422948
+   },
+   "mcmId": {
+    "type": "VARCHAR",
+    "bytes": 361123
+   },
+   "mcmMetaId": {
+    "type": "VARCHAR",
+    "bytes": 265479
+   },
+   "mtgArenaId": {
+    "type": "VARCHAR",
+    "bytes": 40923
+   },
+   "mtgjsonV4Id": {
+    "type": "VARCHAR",
+    "bytes": 2159236
+   },
+   "mtgoFoilId": {
+    "type": "VARCHAR",
+    "bytes": 169565
+   },
+   "mtgoId": {
+    "type": "VARCHAR",
+    "bytes": 223788
+   },
+   "multiverseId": {
+    "type": "VARCHAR",
+    "bytes": 316929
+   },
+   "name": {
+    "type": "VARCHAR",
+    "bytes": 953488
+   },
+   "number": {
+    "type": "VARCHAR",
+    "bytes": 268926
+   },
+   "originalReleaseDate": {
+    "type": "VARCHAR",
+    "bytes": 22932
+   },
+   "originalText": {
+    "type": "VARCHAR",
+    "bytes": 5301153
+   },
+   "originalType": {
+    "type": "VARCHAR",
+    "bytes": 761251
+   },
+   "otherFaceIds": {
+    "type": "VARCHAR",
+    "bytes": 53389
+   },
+   "power": {
+    "type": "VARCHAR",
+    "bytes": 78819
+   },
+   "printings": {
+    "type": "VARCHAR",
+    "bytes": 2011424
+   },
+   "promoTypes": {
+    "type": "VARCHAR",
+    "bytes": 141325
+   },
+   "purchaseUrls": {
+    "type": "VARCHAR",
+    "bytes": 9913440
+   },
+   "rarity": {
+    "type": "VARCHAR",
+    "bytes": 449826
+   },
+   "scryfallId": {
+    "type": "VARCHAR",
+    "bytes": 2159236
+   },
+   "scryfallIllustrationId": {
+    "type": "VARCHAR",
+    "bytes": 2159160
+   },
+   "scryfallOracleId": {
+    "type": "VARCHAR",
+    "bytes": 2159236
+   },
+   "setCode": {
+    "type": "VARCHAR",
+    "bytes": 291522
+   },
+   "side": {
+    "type": "VARCHAR",
+    "bytes": 4101
+   },
+   "subtypes": {
+    "type": "VARCHAR",
+    "bytes": 366217
+   },
+   "supertypes": {
+    "type": "VARCHAR",
+    "bytes": 72242
+   },
+   "tcgplayerProductId": {
+    "type": "VARCHAR",
+    "bytes": 365219
+   },
+   "text": {
+    "type": "VARCHAR",
+    "bytes": 7181987
+   },
+   "toughness": {
+    "type": "VARCHAR",
+    "bytes": 78849
+   },
+   "type": {
+    "type": "VARCHAR",
+    "bytes": 1101897
+   },
+   "types": {
+    "type": "VARCHAR",
+    "bytes": 567496
+   },
+   "uuid": {
+    "type": "VARCHAR",
+    "bytes": 2159236
+   },
+   "variations": {
+    "type": "VARCHAR",
+    "bytes": 720217
+   },
+   "watermark": {
+    "type": "VARCHAR",
+    "bytes": 39480
+   }
+  },
+  "bytes": 58322492
+ },
+ "foreign_data": {
+  "rows": 229186,
+  "columns": {
+   "id": {
+    "type": "BIGINT",
+    "bytes": 1833488
+   },
+   "flavorText": {
+    "type": "VARCHAR",
+    "bytes": 14484661
+   },
+   "language": {
+    "type": "VARCHAR",
+    "bytes": 2688155
+   },
+   "multiverseid": {
+    "type": "BIGINT",
+    "bytes": 1526144
+   },
+   "name": {
+    "type": "VARCHAR",
+    "bytes": 4842286
+   },
+   "text": {
+    "type": "VARCHAR",
+    "bytes": 35650495
+   },
+   "type": {
+    "type": "VARCHAR",
+    "bytes": 4673249
+   },
+   "uuid": {
+    "type": "VARCHAR",
+    "bytes": 8709068
+   }
+  },
+  "bytes": 74407546
+ },
+ "legalities": {
+  "rows": 427907,
+  "columns": {
+   "id": {
+    "type": "BIGINT",
+    "bytes": 3423256
+   },
+   "format": {
+    "type": "VARCHAR",
+    "bytes": 3685223
+   },
+   "status": {
+    "type": "VARCHAR",
+    "bytes": 3000842
+   },
+   "uuid": {
+    "type": "VARCHAR",
+    "bytes": 16260466
+   }
+  },
+  "bytes": 26369787
+ },
+ "rulings": {
+  "rows": 87769,
+  "columns": {
+   "id": {
+    "type": "BIGINT",
+    "bytes": 702152
+   },
+   "date": {
+    "type": "VARCHAR",
+    "bytes": 1053228
+   },
+   "text": {
+    "type": "VARCHAR",
+    "bytes": 15699143
+   },
+   "uuid": {
+    "type": "VARCHAR",
+    "bytes": 3335222
+   }
+  },
+  "bytes": 20789745
+ },
+ "set_translations": {
+  "rows": 1210,
+  "columns": {
+   "id": {
+    "type": "BIGINT",
+    "bytes": 9680
+   },
+   "language": {
+    "type": "VARCHAR",
+    "bytes": 14883
+   },
+   "setCode": {
+    "type": "VARCHAR",
+    "bytes": 6050
+   },
+   "translation": {
+    "type": "VARCHAR",
+    "bytes": 19896
+   }
+  },
+  "bytes": 50509
+ },
+ "sets": {
+  "rows": 551,
+  "columns": {
+   "id": {
+    "type": "BIGINT",
+    "bytes": 4408
+   },
+   "baseSetSize": {
+    "type": "BIGINT",
+    "bytes": 4408
+   },
+   "block": {
+    "type": "VARCHAR",
+    "bytes": 3561
+   },
+   "booster": {
+    "type": "VARCHAR",
+    "bytes": 35466
+   },
+   "code": {
+    "type": "VARCHAR",
+    "bytes": 3024
+   },
+   "isFoilOnly": {
+    "type": "BIGINT",
+    "bytes": 4408
+   },
+   "isForeignOnly": {
+    "type": "BIGINT",
+    "bytes": 4408
+   },
+   "isNonFoilOnly": {
+    "type": "BIGINT",
+    "bytes": 4408
+   },
+   "isOnlineOnly": {
+    "type": "BIGINT",
+    "bytes": 4408
+   },
+   "isPartialPreview": {
+    "type": "BIGINT",
+    "bytes": 4408
+   },
+   "keyruneCode": {
+    "type": "VARCHAR",
+    "bytes": 3062
+   },
+   "mcmId": {
+    "type": "BIGINT",
+    "bytes": 1608
+   },
+   "mcmIdExtras": {
+    "type": "BIGINT",
+    "bytes": 80
+   },
+   "mcmName": {
+    "type": "VARCHAR",
+    "bytes": 3632
+   },
+   "mtgoCode": {
+    "type": "VARCHAR",
+    "bytes": 789
+   },
+   "name": {
+    "type": "VARCHAR",
+    "bytes": 11759
+   },
+   "parentCode": {
+    "type": "VARCHAR",
+    "bytes": 771
+   },
+   "releaseDate": {
+    "type": "VARCHAR",
+    "bytes": 6612
+   },
+   "tcgplayerGroupId": {
+    "type": "BIGINT",
+    "bytes": 2080
+   },
+   "totalSetSize": {
+    "type": "BIGINT",
+    "bytes": 4408
+   },
+   "type": {
+    "type": "VARCHAR",
+    "bytes": 4881
+   }
+  },
+  "bytes": 112589
+ }
+}

@@ -1,0 +1,242 @@
+{
+ "attendance": {
+  "rows": 326,
+  "columns": {
+   "link_to_event": {
+    "type": "VARCHAR",
+    "bytes": 6194
+   },
+   "link_to_member": {
+    "type": "VARCHAR",
+    "bytes": 6194
+   }
+  },
+  "bytes": 12388
+ },
+ "budget": {
+  "rows": 52,
+  "columns": {
+   "budget_id": {
+    "type": "VARCHAR",
+    "bytes": 988
+   },
+   "category": {
+    "type": "VARCHAR",
+    "bytes": 540
+   },
+   "spent": {
+    "type": "DOUBLE",
+    "bytes": 416
+   },
+   "remaining": {
+    "type": "DOUBLE",
+    "bytes": 416
+   },
+   "amount": {
+    "type": "BIGINT",
+    "bytes": 416
+   },
+   "event_status": {
+    "type": "VARCHAR",
+    "bytes": 384
+   },
+   "link_to_event": {
+    "type": "VARCHAR",
+    "bytes": 988
+   }
+  },
+  "bytes": 4148
+ },
+ "event": {
+  "rows": 42,
+  "columns": {
+   "event_id": {
+    "type": "VARCHAR",
+    "bytes": 798
+   },
+   "event_name": {
+    "type": "VARCHAR",
+    "bytes": 783
+   },
+   "event_date": {
+    "type": "VARCHAR",
+    "bytes": 882
+   },
+   "type": {
+    "type": "VARCHAR",
+    "bytes": 443
+   },
+   "notes": {
+    "type": "VARCHAR",
+    "bytes": 1089
+   },
+   "location": {
+    "type": "VARCHAR",
+    "bytes": 543
+   },
+   "status": {
+    "type": "VARCHAR",
+    "bytes": 332
+   }
+  },
+  "bytes": 4870
+ },
+ "expense": {
+  "rows": 32,
+  "columns": {
+   "expense_id": {
+    "type": "VARCHAR",
+    "bytes": 608
+   },
+   "expense_description": {
+    "type": "VARCHAR",
+    "bytes": 444
+   },
+   "expense_date": {
+    "type": "VARCHAR",
+    "bytes": 384
+   },
+   "cost": {
+    "type": "DOUBLE",
+    "bytes": 256
+   },
+   "approved": {
+    "type": "VARCHAR",
+    "bytes": 186
+   },
+   "link_to_member": {
+    "type": "VARCHAR",
+    "bytes": 608
+   },
+   "link_to_budget": {
+    "type": "VARCHAR",
+    "bytes": 608
+   }
+  },
+  "bytes": 3094
+ },
+ "income": {
+  "rows": 36,
+  "columns": {
+   "income_id": {
+    "type": "VARCHAR",
+    "bytes": 684
+   },
+   "date_received": {
+    "type": "VARCHAR",
+    "bytes": 432
+   },
+   "amount": {
+    "type": "BIGINT",
+    "bytes": 288
+   },
+   "source": {
+    "type": "VARCHAR",
+    "bytes": 245
+   },
+   "notes": {
+    "type": "VARCHAR",
+    "bytes": 156
+   },
+   "link_to_member": {
+    "type": "VARCHAR",
+    "bytes": 627
+   }
+  },
+  "bytes": 2432
+ },
+ "major": {
+  "rows": 113,
+  "columns": {
+   "major_id": {
+    "type": "VARCHAR",
+    "bytes": 2147
+   },
+   "major_name": {
+    "type": "VARCHAR",
+    "bytes": 2501
+   },
+   "department": {
+    "type": "VARCHAR",
+    "bytes": 4649
+   },
+   "college": {
+    "type": "VARCHAR",
+    "bytes": 4079
+   }
+  },
+  "bytes": 13376
+ },
+ "member": {
+  "rows": 33,
+  "columns": {
+   "member_id": {
+    "type": "VARCHAR",
+    "bytes": 627
+   },
+   "first_name": {
+    "type": "VARCHAR",
+    "bytes": 252
+   },
+   "last_name": {
+    "type": "VARCHAR",
+    "bytes": 275
+   },
+   "email": {
+    "type": "VARCHAR",
+    "bytes": 755
+   },
+   "position": {
+    "type": "VARCHAR",
+    "bytes": 287
+   },
+   "t_shirt_size": {
+    "type": "VARCHAR",
+    "bytes": 257
+   },
+   "phone": {
+    "type": "VARCHAR",
+    "bytes": 466
+   },
+   "zip": {
+    "type": "BIGINT",
+    "bytes": 264
+   },
+   "link_to_major": {
+    "type": "VARCHAR",
+    "bytes": 608
+   }
+  },
+  "bytes": 3791
+ },
+ "zip_code": {
+  "rows": 41877,
+  "columns": {
+   "zip_code": {
+    "type": "BIGINT",
+    "bytes": 335016
+   },
+   "type": {
+    "type": "VARCHAR",
+    "bytes": 394962
+   },
+   "city": {
+    "type": "VARCHAR",
+    "bytes": 444395
+   },
+   "county": {
+    "type": "VARCHAR",
+    "bytes": 682690
+   },
+   "state": {
+    "type": "VARCHAR",
+    "bytes": 438287
+   },
+   "short_state": {
+    "type": "VARCHAR",
+    "bytes": 167508
+   }
+  },
+  "bytes": 2462858
+ }
+}

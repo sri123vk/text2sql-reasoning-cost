@@ -1,0 +1,840 @@
+{
+ "Country": {
+  "rows": 11,
+  "columns": {
+   "id": {
+    "type": "BIGINT",
+    "bytes": 88
+   },
+   "name": {
+    "type": "VARCHAR",
+    "bytes": 103
+   }
+  },
+  "bytes": 191
+ },
+ "League": {
+  "rows": 11,
+  "columns": {
+   "id": {
+    "type": "BIGINT",
+    "bytes": 88
+   },
+   "country_id": {
+    "type": "BIGINT",
+    "bytes": 88
+   },
+   "name": {
+    "type": "VARCHAR",
+    "bytes": 240
+   }
+  },
+  "bytes": 416
+ },
+ "Match": {
+  "rows": 25979,
+  "columns": {
+   "id": {
+    "type": "BIGINT",
+    "bytes": 207832
+   },
+   "country_id": {
+    "type": "BIGINT",
+    "bytes": 207832
+   },
+   "league_id": {
+    "type": "BIGINT",
+    "bytes": 207832
+   },
+   "season": {
+    "type": "VARCHAR",
+    "bytes": 285769
+   },
+   "stage": {
+    "type": "BIGINT",
+    "bytes": 207832
+   },
+   "date": {
+    "type": "VARCHAR",
+    "bytes": 545559
+   },
+   "match_api_id": {
+    "type": "BIGINT",
+    "bytes": 207832
+   },
+   "home_team_api_id": {
+    "type": "BIGINT",
+    "bytes": 207832
+   },
+   "away_team_api_id": {
+    "type": "BIGINT",
+    "bytes": 207832
+   },
+   "home_team_goal": {
+    "type": "BIGINT",
+    "bytes": 207832
+   },
+   "away_team_goal": {
+    "type": "BIGINT",
+    "bytes": 207832
+   },
+   "home_player_X1": {
+    "type": "BIGINT",
+    "bytes": 193264
+   },
+   "home_player_X2": {
+    "type": "BIGINT",
+    "bytes": 193264
+   },
+   "home_player_X3": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "home_player_X4": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "home_player_X5": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "home_player_X6": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "home_player_X7": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "home_player_X8": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "home_player_X9": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "home_player_X10": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "home_player_X11": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "away_player_X1": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "away_player_X2": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "away_player_X3": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "away_player_X4": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "away_player_X5": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "away_player_X6": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "away_player_X7": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "away_player_X8": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "away_player_X9": {
+    "type": "BIGINT",
+    "bytes": 193168
+   },
+   "away_player_X10": {
+    "type": "BIGINT",
+    "bytes": 193168
+   },
+   "away_player_X11": {
+    "type": "BIGINT",
+    "bytes": 193120
+   },
+   "home_player_Y1": {
+    "type": "BIGINT",
+    "bytes": 193264
+   },
+   "home_player_Y2": {
+    "type": "BIGINT",
+    "bytes": 193264
+   },
+   "home_player_Y3": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "home_player_Y4": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "home_player_Y5": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "home_player_Y6": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "home_player_Y7": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "home_player_Y8": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "home_player_Y9": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "home_player_Y10": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "home_player_Y11": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "away_player_Y1": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "away_player_Y2": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "away_player_Y3": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "away_player_Y4": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "away_player_Y5": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "away_player_Y6": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "away_player_Y7": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "away_player_Y8": {
+    "type": "BIGINT",
+    "bytes": 193176
+   },
+   "away_player_Y9": {
+    "type": "BIGINT",
+    "bytes": 193168
+   },
+   "away_player_Y10": {
+    "type": "BIGINT",
+    "bytes": 193168
+   },
+   "away_player_Y11": {
+    "type": "BIGINT",
+    "bytes": 193120
+   },
+   "home_player_1": {
+    "type": "BIGINT",
+    "bytes": 198040
+   },
+   "home_player_2": {
+    "type": "BIGINT",
+    "bytes": 197312
+   },
+   "home_player_3": {
+    "type": "BIGINT",
+    "bytes": 197584
+   },
+   "home_player_4": {
+    "type": "BIGINT",
+    "bytes": 197248
+   },
+   "home_player_5": {
+    "type": "BIGINT",
+    "bytes": 197304
+   },
+   "home_player_6": {
+    "type": "BIGINT",
+    "bytes": 197232
+   },
+   "home_player_7": {
+    "type": "BIGINT",
+    "bytes": 198016
+   },
+   "home_player_8": {
+    "type": "BIGINT",
+    "bytes": 197360
+   },
+   "home_player_9": {
+    "type": "BIGINT",
+    "bytes": 197648
+   },
+   "home_player_10": {
+    "type": "BIGINT",
+    "bytes": 196344
+   },
+   "home_player_11": {
+    "type": "BIGINT",
+    "bytes": 195392
+   },
+   "away_player_1": {
+    "type": "BIGINT",
+    "bytes": 197960
+   },
+   "away_player_2": {
+    "type": "BIGINT",
+    "bytes": 197608
+   },
+   "away_player_3": {
+    "type": "BIGINT",
+    "bytes": 197488
+   },
+   "away_player_4": {
+    "type": "BIGINT",
+    "bytes": 197264
+   },
+   "away_player_5": {
+    "type": "BIGINT",
+    "bytes": 197152
+   },
+   "away_player_6": {
+    "type": "BIGINT",
+    "bytes": 197328
+   },
+   "away_player_7": {
+    "type": "BIGINT",
+    "bytes": 197952
+   },
+   "away_player_8": {
+    "type": "BIGINT",
+    "bytes": 197104
+   },
+   "away_player_9": {
+    "type": "BIGINT",
+    "bytes": 197208
+   },
+   "away_player_10": {
+    "type": "BIGINT",
+    "bytes": 196304
+   },
+   "away_player_11": {
+    "type": "BIGINT",
+    "bytes": 195400
+   },
+   "goal": {
+    "type": "VARCHAR",
+    "bytes": 13221809
+   },
+   "shoton": {
+    "type": "VARCHAR",
+    "bytes": 27010277
+   },
+   "shotoff": {
+    "type": "VARCHAR",
+    "bytes": 27477669
+   },
+   "foulcommit": {
+    "type": "VARCHAR",
+    "bytes": 69141068
+   },
+   "card": {
+    "type": "VARCHAR",
+    "bytes": 17656404
+   },
+   "cross": {
+    "type": "VARCHAR",
+    "bytes": 79468217
+   },
+   "corner": {
+    "type": "VARCHAR",
+    "bytes": 25359375
+   },
+   "possession": {
+    "type": "VARCHAR",
+    "bytes": 9750919
+   },
+   "B365H": {
+    "type": "DOUBLE",
+    "bytes": 180736
+   },
+   "B365D": {
+    "type": "DOUBLE",
+    "bytes": 180736
+   },
+   "B365A": {
+    "type": "DOUBLE",
+    "bytes": 180736
+   },
+   "BWH": {
+    "type": "DOUBLE",
+    "bytes": 180600
+   },
+   "BWD": {
+    "type": "DOUBLE",
+    "bytes": 180600
+   },
+   "BWA": {
+    "type": "DOUBLE",
+    "bytes": 180600
+   },
+   "IWH": {
+    "type": "DOUBLE",
+    "bytes": 180160
+   },
+   "IWD": {
+    "type": "DOUBLE",
+    "bytes": 180160
+   },
+   "IWA": {
+    "type": "DOUBLE",
+    "bytes": 180160
+   },
+   "LBH": {
+    "type": "DOUBLE",
+    "bytes": 180448
+   },
+   "LBD": {
+    "type": "DOUBLE",
+    "bytes": 180448
+   },
+   "LBA": {
+    "type": "DOUBLE",
+    "bytes": 180448
+   },
+   "PSH": {
+    "type": "DOUBLE",
+    "bytes": 89344
+   },
+   "PSD": {
+    "type": "DOUBLE",
+    "bytes": 89344
+   },
+   "PSA": {
+    "type": "DOUBLE",
+    "bytes": 89344
+   },
+   "WHH": {
+    "type": "DOUBLE",
+    "bytes": 180568
+   },
+   "WHD": {
+    "type": "DOUBLE",
+    "bytes": 180568
+   },
+   "WHA": {
+    "type": "DOUBLE",
+    "bytes": 180568
+   },
+   "SJH": {
+    "type": "DOUBLE",
+    "bytes": 136776
+   },
+   "SJD": {
+    "type": "DOUBLE",
+    "bytes": 136776
+   },
+   "SJA": {
+    "type": "DOUBLE",
+    "bytes": 136776
+   },
+   "VCH": {
+    "type": "DOUBLE",
+    "bytes": 180544
+   },
+   "VCD": {
+    "type": "DOUBLE",
+    "bytes": 180544
+   },
+   "VCA": {
+    "type": "DOUBLE",
+    "bytes": 180544
+   },
+   "GBH": {
+    "type": "DOUBLE",
+    "bytes": 113296
+   },
+   "GBD": {
+    "type": "DOUBLE",
+    "bytes": 113296
+   },
+   "GBA": {
+    "type": "DOUBLE",
+    "bytes": 113296
+   },
+   "BSH": {
+    "type": "DOUBLE",
+    "bytes": 113288
+   },
+   "BSD": {
+    "type": "DOUBLE",
+    "bytes": 113288
+   },
+   "BSA": {
+    "type": "DOUBLE",
+    "bytes": 113288
+   }
+  },
+  "bytes": 289233034
+ },
+ "Player": {
+  "rows": 11060,
+  "columns": {
+   "id": {
+    "type": "BIGINT",
+    "bytes": 88480
+   },
+   "player_api_id": {
+    "type": "BIGINT",
+    "bytes": 88480
+   },
+   "player_name": {
+    "type": "VARCHAR",
+    "bytes": 172419
+   },
+   "player_fifa_api_id": {
+    "type": "BIGINT",
+    "bytes": 88480
+   },
+   "birthday": {
+    "type": "VARCHAR",
+    "bytes": 232260
+   },
+   "height": {
+    "type": "DOUBLE",
+    "bytes": 88480
+   },
+   "weight": {
+    "type": "BIGINT",
+    "bytes": 88480
+   }
+  },
+  "bytes": 847079
+ },
+ "Player_Attributes": {
+  "rows": 183978,
+  "columns": {
+   "id": {
+    "type": "BIGINT",
+    "bytes": 1471824
+   },
+   "player_fifa_api_id": {
+    "type": "BIGINT",
+    "bytes": 1471824
+   },
+   "player_api_id": {
+    "type": "BIGINT",
+    "bytes": 1471824
+   },
+   "date": {
+    "type": "VARCHAR",
+    "bytes": 3863538
+   },
+   "overall_rating": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "potential": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "preferred_foot": {
+    "type": "VARCHAR",
+    "bytes": 1237261
+   },
+   "attacking_work_rate": {
+    "type": "VARCHAR",
+    "bytes": 1325533
+   },
+   "defensive_work_rate": {
+    "type": "VARCHAR",
+    "bytes": 1326099
+   },
+   "crossing": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "finishing": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "heading_accuracy": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "short_passing": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "volleys": {
+    "type": "BIGINT",
+    "bytes": 1450120
+   },
+   "dribbling": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "curve": {
+    "type": "BIGINT",
+    "bytes": 1450120
+   },
+   "free_kick_accuracy": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "long_passing": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "ball_control": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "acceleration": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "sprint_speed": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "agility": {
+    "type": "BIGINT",
+    "bytes": 1450120
+   },
+   "reactions": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "balance": {
+    "type": "BIGINT",
+    "bytes": 1450120
+   },
+   "shot_power": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "jumping": {
+    "type": "BIGINT",
+    "bytes": 1450120
+   },
+   "stamina": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "strength": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "long_shots": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "aggression": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "interceptions": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "positioning": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "vision": {
+    "type": "BIGINT",
+    "bytes": 1450120
+   },
+   "penalties": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "marking": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "standing_tackle": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "sliding_tackle": {
+    "type": "BIGINT",
+    "bytes": 1450120
+   },
+   "gk_diving": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "gk_handling": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "gk_kicking": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "gk_positioning": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   },
+   "gk_reflexes": {
+    "type": "BIGINT",
+    "bytes": 1465136
+   }
+  },
+  "bytes": 63342551
+ },
+ "Team": {
+  "rows": 299,
+  "columns": {
+   "id": {
+    "type": "BIGINT",
+    "bytes": 2392
+   },
+   "team_api_id": {
+    "type": "BIGINT",
+    "bytes": 2392
+   },
+   "team_fifa_api_id": {
+    "type": "BIGINT",
+    "bytes": 2304
+   },
+   "team_long_name": {
+    "type": "VARCHAR",
+    "bytes": 4393
+   },
+   "team_short_name": {
+    "type": "VARCHAR",
+    "bytes": 1492
+   }
+  },
+  "bytes": 12973
+ },
+ "Team_Attributes": {
+  "rows": 1458,
+  "columns": {
+   "id": {
+    "type": "BIGINT",
+    "bytes": 11664
+   },
+   "team_fifa_api_id": {
+    "type": "BIGINT",
+    "bytes": 11664
+   },
+   "team_api_id": {
+    "type": "BIGINT",
+    "bytes": 11664
+   },
+   "date": {
+    "type": "VARCHAR",
+    "bytes": 30618
+   },
+   "buildUpPlaySpeed": {
+    "type": "BIGINT",
+    "bytes": 11664
+   },
+   "buildUpPlaySpeedClass": {
+    "type": "VARCHAR",
+    "bytes": 13484
+   },
+   "buildUpPlayDribbling": {
+    "type": "BIGINT",
+    "bytes": 3912
+   },
+   "buildUpPlayDribblingClass": {
+    "type": "VARCHAR",
+    "bytes": 11622
+   },
+   "buildUpPlayPassing": {
+    "type": "BIGINT",
+    "bytes": 11664
+   },
+   "buildUpPlayPassingClass": {
+    "type": "VARCHAR",
+    "bytes": 10112
+   },
+   "buildUpPlayPositioningClass": {
+    "type": "VARCHAR",
+    "bytes": 16038
+   },
+   "chanceCreationPassing": {
+    "type": "BIGINT",
+    "bytes": 11664
+   },
+   "chanceCreationPassingClass": {
+    "type": "VARCHAR",
+    "bytes": 11381
+   },
+   "chanceCreationCrossing": {
+    "type": "BIGINT",
+    "bytes": 11664
+   },
+   "chanceCreationCrossingClass": {
+    "type": "VARCHAR",
+    "bytes": 11242
+   },
+   "chanceCreationShooting": {
+    "type": "BIGINT",
+    "bytes": 11664
+   },
+   "chanceCreationShootingClass": {
+    "type": "VARCHAR",
+    "bytes": 11270
+   },
+   "chanceCreationPositioningClass": {
+    "type": "VARCHAR",
+    "bytes": 16038
+   },
+   "defencePressure": {
+    "type": "BIGINT",
+    "bytes": 11664
+   },
+   "defencePressureClass": {
+    "type": "VARCHAR",
+    "bytes": 11234
+   },
+   "defenceAggression": {
+    "type": "BIGINT",
+    "bytes": 11664
+   },
+   "defenceAggressionClass": {
+    "type": "VARCHAR",
+    "bytes": 10475
+   },
+   "defenceTeamWidth": {
+    "type": "BIGINT",
+    "bytes": 11664
+   },
+   "defenceTeamWidthClass": {
+    "type": "VARCHAR",
+    "bytes": 11442
+   },
+   "defenceDefenderLineClass": {
+    "type": "VARCHAR",
+    "bytes": 10878
+   }
+  },
+  "bytes": 308050
+ }
+}

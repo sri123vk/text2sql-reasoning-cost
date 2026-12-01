@@ -1,0 +1,456 @@
+{
+ "circuits": {
+  "rows": 72,
+  "columns": {
+   "circuitId": {
+    "type": "BIGINT",
+    "bytes": 576
+   },
+   "circuitRef": {
+    "type": "VARCHAR",
+    "bytes": 718
+   },
+   "name": {
+    "type": "VARCHAR",
+    "bytes": 1525
+   },
+   "location": {
+    "type": "VARCHAR",
+    "bytes": 773
+   },
+   "country": {
+    "type": "VARCHAR",
+    "bytes": 564
+   },
+   "lat": {
+    "type": "DOUBLE",
+    "bytes": 576
+   },
+   "lng": {
+    "type": "DOUBLE",
+    "bytes": 576
+   },
+   "alt": {
+    "type": "BIGINT",
+    "bytes": 0
+   },
+   "url": {
+    "type": "VARCHAR",
+    "bytes": 3717
+   }
+  },
+  "bytes": 9025
+ },
+ "constructorResults": {
+  "rows": 11082,
+  "columns": {
+   "constructorResultsId": {
+    "type": "BIGINT",
+    "bytes": 88656
+   },
+   "raceId": {
+    "type": "BIGINT",
+    "bytes": 88656
+   },
+   "constructorId": {
+    "type": "BIGINT",
+    "bytes": 88656
+   },
+   "points": {
+    "type": "DOUBLE",
+    "bytes": 88656
+   },
+   "status": {
+    "type": "VARCHAR",
+    "bytes": 51
+   }
+  },
+  "bytes": 354675
+ },
+ "constructorStandings": {
+  "rows": 11836,
+  "columns": {
+   "constructorStandingsId": {
+    "type": "BIGINT",
+    "bytes": 94688
+   },
+   "raceId": {
+    "type": "BIGINT",
+    "bytes": 94688
+   },
+   "constructorId": {
+    "type": "BIGINT",
+    "bytes": 94688
+   },
+   "points": {
+    "type": "DOUBLE",
+    "bytes": 94688
+   },
+   "position": {
+    "type": "BIGINT",
+    "bytes": 94688
+   },
+   "positionText": {
+    "type": "VARCHAR",
+    "bytes": 39229
+   },
+   "wins": {
+    "type": "BIGINT",
+    "bytes": 94688
+   }
+  },
+  "bytes": 607357
+ },
+ "constructors": {
+  "rows": 208,
+  "columns": {
+   "constructorId": {
+    "type": "BIGINT",
+    "bytes": 1664
+   },
+   "constructorRef": {
+    "type": "VARCHAR",
+    "bytes": 1993
+   },
+   "name": {
+    "type": "VARCHAR",
+    "bytes": 2070
+   },
+   "nationality": {
+    "type": "VARCHAR",
+    "bytes": 1919
+   },
+   "url": {
+    "type": "VARCHAR",
+    "bytes": 9482
+   }
+  },
+  "bytes": 17128
+ },
+ "driverStandings": {
+  "rows": 31578,
+  "columns": {
+   "driverStandingsId": {
+    "type": "BIGINT",
+    "bytes": 252624
+   },
+   "raceId": {
+    "type": "BIGINT",
+    "bytes": 252624
+   },
+   "driverId": {
+    "type": "BIGINT",
+    "bytes": 252624
+   },
+   "points": {
+    "type": "DOUBLE",
+    "bytes": 252624
+   },
+   "position": {
+    "type": "BIGINT",
+    "bytes": 252624
+   },
+   "positionText": {
+    "type": "VARCHAR",
+    "bytes": 117606
+   },
+   "wins": {
+    "type": "BIGINT",
+    "bytes": 252624
+   }
+  },
+  "bytes": 1633350
+ },
+ "drivers": {
+  "rows": 840,
+  "columns": {
+   "driverId": {
+    "type": "BIGINT",
+    "bytes": 6720
+   },
+   "driverRef": {
+    "type": "VARCHAR",
+    "bytes": 7651
+   },
+   "number": {
+    "type": "BIGINT",
+    "bytes": 288
+   },
+   "code": {
+    "type": "VARCHAR",
+    "bytes": 415
+   },
+   "forename": {
+    "type": "VARCHAR",
+    "bytes": 6263
+   },
+   "surname": {
+    "type": "VARCHAR",
+    "bytes": 7518
+   },
+   "dob": {
+    "type": "VARCHAR",
+    "bytes": 10068
+   },
+   "nationality": {
+    "type": "VARCHAR",
+    "bytes": 7985
+   },
+   "url": {
+    "type": "VARCHAR",
+    "bytes": 38725
+   }
+  },
+  "bytes": 85633
+ },
+ "lapTimes": {
+  "rows": 420369,
+  "columns": {
+   "raceId": {
+    "type": "BIGINT",
+    "bytes": 3362952
+   },
+   "driverId": {
+    "type": "BIGINT",
+    "bytes": 3362952
+   },
+   "lap": {
+    "type": "BIGINT",
+    "bytes": 3362952
+   },
+   "position": {
+    "type": "BIGINT",
+    "bytes": 3362952
+   },
+   "time": {
+    "type": "VARCHAR",
+    "bytes": 4204056
+   },
+   "milliseconds": {
+    "type": "BIGINT",
+    "bytes": 3362952
+   }
+  },
+  "bytes": 21018816
+ },
+ "pitStops": {
+  "rows": 6070,
+  "columns": {
+   "raceId": {
+    "type": "BIGINT",
+    "bytes": 48560
+   },
+   "driverId": {
+    "type": "BIGINT",
+    "bytes": 48560
+   },
+   "stop": {
+    "type": "BIGINT",
+    "bytes": 48560
+   },
+   "lap": {
+    "type": "BIGINT",
+    "bytes": 48560
+   },
+   "time": {
+    "type": "VARCHAR",
+    "bytes": 60700
+   },
+   "duration": {
+    "type": "VARCHAR",
+    "bytes": 48936
+   },
+   "milliseconds": {
+    "type": "BIGINT",
+    "bytes": 48560
+   }
+  },
+  "bytes": 352436
+ },
+ "qualifying": {
+  "rows": 7397,
+  "columns": {
+   "qualifyId": {
+    "type": "BIGINT",
+    "bytes": 59176
+   },
+   "raceId": {
+    "type": "BIGINT",
+    "bytes": 59176
+   },
+   "driverId": {
+    "type": "BIGINT",
+    "bytes": 59176
+   },
+   "constructorId": {
+    "type": "BIGINT",
+    "bytes": 59176
+   },
+   "number": {
+    "type": "BIGINT",
+    "bytes": 59176
+   },
+   "position": {
+    "type": "BIGINT",
+    "bytes": 59176
+   },
+   "q1": {
+    "type": "VARCHAR",
+    "bytes": 72800
+   },
+   "q2": {
+    "type": "VARCHAR",
+    "bytes": 35716
+   },
+   "q3": {
+    "type": "VARCHAR",
+    "bytes": 21236
+   }
+  },
+  "bytes": 484808
+ },
+ "races": {
+  "rows": 976,
+  "columns": {
+   "raceId": {
+    "type": "BIGINT",
+    "bytes": 7808
+   },
+   "year": {
+    "type": "BIGINT",
+    "bytes": 7808
+   },
+   "round": {
+    "type": "BIGINT",
+    "bytes": 7808
+   },
+   "circuitId": {
+    "type": "BIGINT",
+    "bytes": 7808
+   },
+   "name": {
+    "type": "VARCHAR",
+    "bytes": 20347
+   },
+   "date": {
+    "type": "VARCHAR",
+    "bytes": 11712
+   },
+   "time": {
+    "type": "VARCHAR",
+    "bytes": 2450
+   },
+   "url": {
+    "type": "VARCHAR",
+    "bytes": 53582
+   }
+  },
+  "bytes": 119323
+ },
+ "results": {
+  "rows": 23657,
+  "columns": {
+   "resultId": {
+    "type": "BIGINT",
+    "bytes": 189256
+   },
+   "raceId": {
+    "type": "BIGINT",
+    "bytes": 189256
+   },
+   "driverId": {
+    "type": "BIGINT",
+    "bytes": 189256
+   },
+   "constructorId": {
+    "type": "BIGINT",
+    "bytes": 189256
+   },
+   "number": {
+    "type": "BIGINT",
+    "bytes": 189208
+   },
+   "grid": {
+    "type": "BIGINT",
+    "bytes": 189256
+   },
+   "position": {
+    "type": "BIGINT",
+    "bytes": 105032
+   },
+   "positionText": {
+    "type": "VARCHAR",
+    "bytes": 75493
+   },
+   "positionOrder": {
+    "type": "BIGINT",
+    "bytes": 189256
+   },
+   "points": {
+    "type": "DOUBLE",
+    "bytes": 189256
+   },
+   "laps": {
+    "type": "BIGINT",
+    "bytes": 189256
+   },
+   "time": {
+    "type": "VARCHAR",
+    "bytes": 57920
+   },
+   "milliseconds": {
+    "type": "BIGINT",
+    "bytes": 47680
+   },
+   "fastestLap": {
+    "type": "BIGINT",
+    "bytes": 42144
+   },
+   "rank": {
+    "type": "BIGINT",
+    "bytes": 43288
+   },
+   "fastestLapTime": {
+    "type": "VARCHAR",
+    "bytes": 52680
+   },
+   "fastestLapSpeed": {
+    "type": "VARCHAR",
+    "bytes": 47410
+   },
+   "statusId": {
+    "type": "BIGINT",
+    "bytes": 189256
+   }
+  },
+  "bytes": 2364159
+ },
+ "seasons": {
+  "rows": 68,
+  "columns": {
+   "year": {
+    "type": "BIGINT",
+    "bytes": 544
+   },
+   "url": {
+    "type": "VARCHAR",
+    "bytes": 3674
+   }
+  },
+  "bytes": 4218
+ },
+ "status": {
+  "rows": 134,
+  "columns": {
+   "statusId": {
+    "type": "BIGINT",
+    "bytes": 1072
+   },
+   "status": {
+    "type": "VARCHAR",
+    "bytes": 1479
+   }
+  },
+  "bytes": 2551
+ }
+}

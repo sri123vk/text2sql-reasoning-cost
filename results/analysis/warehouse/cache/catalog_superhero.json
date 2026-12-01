@@ -1,0 +1,186 @@
+{
+ "alignment": {
+  "rows": 4,
+  "columns": {
+   "id": {
+    "type": "BIGINT",
+    "bytes": 32
+   },
+   "alignment": {
+    "type": "VARCHAR",
+    "bytes": 25
+   }
+  },
+  "bytes": 57
+ },
+ "attribute": {
+  "rows": 6,
+  "columns": {
+   "id": {
+    "type": "BIGINT",
+    "bytes": 48
+   },
+   "attribute_name": {
+    "type": "VARCHAR",
+    "bytes": 58
+   }
+  },
+  "bytes": 106
+ },
+ "colour": {
+  "rows": 35,
+  "columns": {
+   "id": {
+    "type": "BIGINT",
+    "bytes": 280
+   },
+   "colour": {
+    "type": "VARCHAR",
+    "bytes": 328
+   }
+  },
+  "bytes": 608
+ },
+ "gender": {
+  "rows": 3,
+  "columns": {
+   "id": {
+    "type": "BIGINT",
+    "bytes": 24
+   },
+   "gender": {
+    "type": "VARCHAR",
+    "bytes": 19
+   }
+  },
+  "bytes": 43
+ },
+ "hero_attribute": {
+  "rows": 3738,
+  "columns": {
+   "hero_id": {
+    "type": "BIGINT",
+    "bytes": 29904
+   },
+   "attribute_id": {
+    "type": "BIGINT",
+    "bytes": 29904
+   },
+   "attribute_value": {
+    "type": "BIGINT",
+    "bytes": 29904
+   }
+  },
+  "bytes": 89712
+ },
+ "hero_power": {
+  "rows": 5825,
+  "columns": {
+   "hero_id": {
+    "type": "BIGINT",
+    "bytes": 46600
+   },
+   "power_id": {
+    "type": "BIGINT",
+    "bytes": 46600
+   }
+  },
+  "bytes": 93200
+ },
+ "publisher": {
+  "rows": 25,
+  "columns": {
+   "id": {
+    "type": "BIGINT",
+    "bytes": 200
+   },
+   "publisher_name": {
+    "type": "VARCHAR",
+    "bytes": 327
+   }
+  },
+  "bytes": 527
+ },
+ "race": {
+  "rows": 61,
+  "columns": {
+   "id": {
+    "type": "BIGINT",
+    "bytes": 488
+   },
+   "race": {
+    "type": "VARCHAR",
+    "bytes": 678
+   }
+  },
+  "bytes": 1166
+ },
+ "superhero": {
+  "rows": 750,
+  "columns": {
+   "id": {
+    "type": "BIGINT",
+    "bytes": 6000
+   },
+   "superhero_name": {
+    "type": "VARCHAR",
+    "bytes": 8383
+   },
+   "full_name": {
+    "type": "VARCHAR",
+    "bytes": 8994
+   },
+   "gender_id": {
+    "type": "BIGINT",
+    "bytes": 6000
+   },
+   "eye_colour_id": {
+    "type": "BIGINT",
+    "bytes": 6000
+   },
+   "hair_colour_id": {
+    "type": "BIGINT",
+    "bytes": 6000
+   },
+   "skin_colour_id": {
+    "type": "BIGINT",
+    "bytes": 6000
+   },
+   "race_id": {
+    "type": "BIGINT",
+    "bytes": 5968
+   },
+   "publisher_id": {
+    "type": "BIGINT",
+    "bytes": 5976
+   },
+   "alignment_id": {
+    "type": "BIGINT",
+    "bytes": 5952
+   },
+   "height_cm": {
+    "type": "BIGINT",
+    "bytes": 5536
+   },
+   "weight_kg": {
+    "type": "BIGINT",
+    "bytes": 5488
+   }
+  },
+  "bytes": 76297
+ },
+ "superpower": {
+  "rows": 167,
+  "columns": {
+   "id": {
+    "type": "BIGINT",
+    "bytes": 1336
+   },
+   "power_name": {
+    "type": "VARCHAR",
+    "bytes": 2613
+   }
+  },
+  "bytes": 3949
+ }
+}

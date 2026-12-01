@@ -1,0 +1,334 @@
+{
+ "badges": {
+  "rows": 79851,
+  "columns": {
+   "Id": {
+    "type": "BIGINT",
+    "bytes": 638808
+   },
+   "UserId": {
+    "type": "BIGINT",
+    "bytes": 638808
+   },
+   "Name": {
+    "type": "VARCHAR",
+    "bytes": 885733
+   },
+   "Date": {
+    "type": "VARCHAR",
+    "bytes": 1836573
+   }
+  },
+  "bytes": 3999922
+ },
+ "comments": {
+  "rows": 174285,
+  "columns": {
+   "Id": {
+    "type": "BIGINT",
+    "bytes": 1394280
+   },
+   "PostId": {
+    "type": "BIGINT",
+    "bytes": 1394280
+   },
+   "Score": {
+    "type": "BIGINT",
+    "bytes": 1394280
+   },
+   "Text": {
+    "type": "VARCHAR",
+    "bytes": 40364787
+   },
+   "CreationDate": {
+    "type": "VARCHAR",
+    "bytes": 4008555
+   },
+   "UserId": {
+    "type": "BIGINT",
+    "bytes": 1371600
+   },
+   "UserDisplayName": {
+    "type": "VARCHAR",
+    "bytes": 29305
+   }
+  },
+  "bytes": 49957087
+ },
+ "postHistory": {
+  "rows": 303155,
+  "columns": {
+   "Id": {
+    "type": "BIGINT",
+    "bytes": 2425240
+   },
+   "PostHistoryTypeId": {
+    "type": "BIGINT",
+    "bytes": 2425240
+   },
+   "PostId": {
+    "type": "BIGINT",
+    "bytes": 2425240
+   },
+   "RevisionGUID": {
+    "type": "VARCHAR",
+    "bytes": 11519890
+   },
+   "CreationDate": {
+    "type": "VARCHAR",
+    "bytes": 6972565
+   },
+   "UserId": {
+    "type": "BIGINT",
+    "bytes": 2254632
+   },
+   "Text": {
+    "type": "VARCHAR",
+    "bytes": 199536241
+   },
+   "Comment": {
+    "type": "VARCHAR",
+    "bytes": 4775063
+   },
+   "UserDisplayName": {
+    "type": "VARCHAR",
+    "bytes": 646190
+   }
+  },
+  "bytes": 232980301
+ },
+ "postLinks": {
+  "rows": 11102,
+  "columns": {
+   "Id": {
+    "type": "BIGINT",
+    "bytes": 88816
+   },
+   "CreationDate": {
+    "type": "VARCHAR",
+    "bytes": 255346
+   },
+   "PostId": {
+    "type": "BIGINT",
+    "bytes": 88816
+   },
+   "RelatedPostId": {
+    "type": "BIGINT",
+    "bytes": 88816
+   },
+   "LinkTypeId": {
+    "type": "BIGINT",
+    "bytes": 88816
+   }
+  },
+  "bytes": 610610
+ },
+ "posts": {
+  "rows": 91966,
+  "columns": {
+   "Id": {
+    "type": "BIGINT",
+    "bytes": 735728
+   },
+   "PostTypeId": {
+    "type": "BIGINT",
+    "bytes": 735728
+   },
+   "AcceptedAnswerId": {
+    "type": "BIGINT",
+    "bytes": 117576
+   },
+   "CreaionDate": {
+    "type": "VARCHAR",
+    "bytes": 2115218
+   },
+   "Score": {
+    "type": "BIGINT",
+    "bytes": 735728
+   },
+   "ViewCount": {
+    "type": "BIGINT",
+    "bytes": 343296
+   },
+   "Body": {
+    "type": "VARCHAR",
+    "bytes": 103739687
+   },
+   "OwnerUserId": {
+    "type": "BIGINT",
+    "bytes": 724592
+   },
+   "LasActivityDate": {
+    "type": "VARCHAR",
+    "bytes": 2115218
+   },
+   "Title": {
+    "type": "VARCHAR",
+    "bytes": 2546887
+   },
+   "Tags": {
+    "type": "VARCHAR",
+    "bytes": 1642381
+   },
+   "AnswerCount": {
+    "type": "BIGINT",
+    "bytes": 343296
+   },
+   "CommentCount": {
+    "type": "BIGINT",
+    "bytes": 735728
+   },
+   "FavoriteCount": {
+    "type": "BIGINT",
+    "bytes": 105944
+   },
+   "LastEditorUserId": {
+    "type": "BIGINT",
+    "bytes": 356840
+   },
+   "LastEditDate": {
+    "type": "VARCHAR",
+    "bytes": 1035736
+   },
+   "CommunityOwnedDate": {
+    "type": "VARCHAR",
+    "bytes": 56741
+   },
+   "ParentId": {
+    "type": "BIGINT",
+    "bytes": 382040
+   },
+   "ClosedDate": {
+    "type": "VARCHAR",
+    "bytes": 37030
+   },
+   "OwnerDisplayName": {
+    "type": "VARCHAR",
+    "bytes": 25298
+   },
+   "LastEditorDisplayName": {
+    "type": "VARCHAR",
+    "bytes": 4759
+   }
+  },
+  "bytes": 118635451
+ },
+ "tags": {
+  "rows": 1032,
+  "columns": {
+   "Id": {
+    "type": "BIGINT",
+    "bytes": 8256
+   },
+   "TagName": {
+    "type": "VARCHAR",
+    "bytes": 13911
+   },
+   "Count": {
+    "type": "BIGINT",
+    "bytes": 8256
+   },
+   "ExcerptPostId": {
+    "type": "BIGINT",
+    "bytes": 4768
+   },
+   "WikiPostId": {
+    "type": "BIGINT",
+    "bytes": 4768
+   }
+  },
+  "bytes": 39959
+ },
+ "users": {
+  "rows": 40325,
+  "columns": {
+   "Id": {
+    "type": "BIGINT",
+    "bytes": 322600
+   },
+   "Reputation": {
+    "type": "BIGINT",
+    "bytes": 322600
+   },
+   "CreationDate": {
+    "type": "VARCHAR",
+    "bytes": 927475
+   },
+   "DisplayName": {
+    "type": "VARCHAR",
+    "bytes": 426170
+   },
+   "LastAccessDate": {
+    "type": "VARCHAR",
+    "bytes": 927475
+   },
+   "WebsiteUrl": {
+    "type": "VARCHAR",
+    "bytes": 237486
+   },
+   "Location": {
+    "type": "VARCHAR",
+    "bytes": 178906
+   },
+   "AboutMe": {
+    "type": "VARCHAR",
+    "bytes": 2078664
+   },
+   "Views": {
+    "type": "BIGINT",
+    "bytes": 322600
+   },
+   "UpVotes": {
+    "type": "BIGINT",
+    "bytes": 322600
+   },
+   "DownVotes": {
+    "type": "BIGINT",
+    "bytes": 322600
+   },
+   "AccountId": {
+    "type": "BIGINT",
+    "bytes": 322600
+   },
+   "Age": {
+    "type": "BIGINT",
+    "bytes": 66544
+   },
+   "ProfileImageUrl": {
+    "type": "VARCHAR",
+    "bytes": 1244822
+   }
+  },
+  "bytes": 8023142
+ },
+ "votes": {
+  "rows": 38930,
+  "columns": {
+   "Id": {
+    "type": "BIGINT",
+    "bytes": 311440
+   },
+   "PostId": {
+    "type": "BIGINT",
+    "bytes": 311440
+   },
+   "VoteTypeId": {
+    "type": "BIGINT",
+    "bytes": 311440
+   },
+   "CreationDate": {
+    "type": "VARCHAR",
+    "bytes": 467160
+   },
+   "UserId": {
+    "type": "BIGINT",
+    "bytes": 27400
+   },
+   "BountyAmount": {
+    "type": "BIGINT",
+    "bytes": 808
+   }
+  },
+  "bytes": 1429688
+ }
+}
