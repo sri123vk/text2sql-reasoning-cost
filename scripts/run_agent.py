@@ -63,6 +63,8 @@ def parse_args(argv=None):
     p.add_argument("--memory-load-dir", default=None)
     p.add_argument("--memory-kinds", default="tables,schema,values,join,failure")
     p.add_argument("--branch-k", type=int, default=4, help="candidates per branched step")
+    p.add_argument("--singleflight-ttl", type=float, default=30.0,
+                   help="singleflight_memo: seconds a finished tool result is served to other agents")
     p.add_argument("--ugt-tau-run", type=float, default=0.95)
     p.add_argument("--ugt-tau-explore", type=float, default=0.8)
     p.add_argument("--ugt-tau-submit", type=float, default=0.9)

@@ -478,6 +478,10 @@ def build_mechanisms(names, out_dir, args):
         elif n in ("semantic_cache", "workflow_memory"):
             from .baselines import SemanticCache, WorkflowMemory
             mechs.append(SemanticCache() if n == "semantic_cache" else WorkflowMemory())
+        elif n in ("singleflight", "singleflight_memo"):
+            from .singleflight import SingleFlight
+            mechs.append(SingleFlight(mode="memo" if n == "singleflight_memo" else "dedup",
+                                      ttl_s=getattr(args, "singleflight_ttl", 30.0)))
         elif n == "plan_cache":
             from .reasoning_mechs import PlanCache
             mechs.append(PlanCache(os.path.join(out_dir, "plans")))
