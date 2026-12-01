@@ -65,5 +65,57 @@ This is a database-systems answer to an LLM cost problem. Measured in thinking t
 3. **New benchmark and models (budget decision):** Spider 2.0-Lite adapter; a 32B model on a larger GPU; an API model.
 4. **Write-up:** workshop paper with C4/C5 as the headline.
 
+## All three sets of suggestions, item by item
+
+Status key: **done**, **partial**, **running** (no-GPU analysis in progress), **planned-L4** (short L4 session, ~$3), **budget** (needs a bigger GPU, API spend or a new benchmark), **writing**.
+
+### Set 1
+| Suggestion | Status | Where / plan |
+|---|---|---|
+| 1a. Multiple seeds | partial | Repeats by question order: baseline ×3, combo_ngram ×2, ugt_echo ×3 (v5). The two best configs ×3: planned-L4. |
+| 1a. Two GPU models | budget | L4 only so far. Second GPU: an A100 or T4 session. |
+| 1b. CIs for all comparisons, including combo | done / running | Paired bootstrap on every table (results/v4, results/v5). Holm, McNemar, TOST and database-cluster bootstrap are running. combo vs baseline is now +7.7 [+2, +13] in v5. |
+| 1c. Ablation inside the combo (singles and pairs) | partial | Singles exist (v3). The three pairs (short+loop, short+mem, loop+mem): planned-L4. |
+| 2. Reuse taxonomy by scope | writing | A table in the paper. Mechanisms and open questions per scope are listed in the Contributions table above. |
+| 3. Database execution cost (BigQuery/Snowflake bytes) | planned (no GPU) | Simulate bytes scanned from DuckDB plans for every executed query in the traces; give a two-sided cost (LLM + warehouse) per config. |
+| A. Learned loop stopping (small router, marginal gain vs. cost) | partial | Training-free versions done: loop_stop, UGT. A learned stop/route classifier, trained on design traces from logprob/step features, is a new item. |
+| B. Cross-agent reasoning market with freshness | partial | Shared fact board done (scope 3, 8 agents). Freshness and invalidation on the board, and hit-rate/cost/accuracy under concurrency: planned-L4. |
+| C. Compressing reasoning traces | partial | mask_obs (breaks the cache), short/typed/no thoughts, UGT: measured. Which trace parts are compressible without hurting SQL correctness (by step role): running in the C1 analysis. |
+| D. Accuracy–cost Pareto and "reasoning elasticity of accuracy" | running / budget | The frontier and elasticity for the 7B are running. Across model sizes (0.5B router, 7B, 32B/70B): budget. |
+| E. Hybrid LLM + warehouse cost optimization | planned (no GPU) | Same as item 3, plus picking per question the config that minimizes total cost. |
+
+### Set 2
+| Suggestion | Status | Where / plan |
+|---|---|---|
+| Fill the TBD tables | done | results.md has v3, v4 and v5 complete. |
+| 1. Cost model that predicts savings in advance and checks the prediction | running | Latency model (~62 ms per output token, R² 0.98), tokens by step role and question position. Next: predict each mechanism's saving from the baseline traces and compare with the measured runs. |
+| 2. Memory correct under database changes | done / running | `rr/maintained_memory.py`, `bird_meta/changes_v1.json`, evo runs (results.md v4). Staleness rate and the safety metric are running. DuckDB catalog and row-count signatures: next. |
+| 3. Policy for reuse / verify / re-explore, with regret and Pareto | partial | UGT and submit_gate are the training-free versions. A learned reuse/verify/re-explore policy is new. |
+| 4. KV-level reuse | partial | db_memory_prefix (cached per database), cache-friendly layouts (append vs. grouped), prefix-hit metrics in every run, shared prefixes across 8 agents (scope 3). Comparison with SGLang RadixAttention: budget (another serving stack). |
+| 5. Scope 3 as a coordination problem; inject wrong facts | planned-L4 | Wrong-fact injection on the shared board (rate of poisoned facts vs. spread and accuracy), with verification on and off. |
+| Generality: 3 models, Spider 2.0 / BIRD-Interact | budget | — |
+| Baselines: schema linking up front (CHESS/DIN-SQL), Agent Workflow Memory, reflection memory | partial | Schema up front and cached schema done (v3, v5). AWM/trajectory retrieval: plan_cache is the closest (no gain). AWM-style and reflection memory: planned-L4 (2 runs). |
+| Stats: seeds, noise floor, equivalence test | partial / running | Noise floor (baseline_rep, three baseline orders) done. TOST is running. |
+| Ablations: memory size, question order, learning curves by position | partial / running | Order: v5 o1/o2. Learning curves by position: running (break-even curves). Memory-size sweep (budget 1k/2k/4k/8k chars): planned-L4. |
+| Failure analysis: when memory hurts | partial | Found: poisoned join fact, stale facts, anchoring on echoed answers (v5 echo), over-selected columns. A written taxonomy with counts: writing. |
+| Suggested order (TBDs, cost model, v5 benchmark, models, write-up) | following | This plan follows that order. |
+
+### Set 3
+C1–C6 are covered in the Contributions table at the top. Remaining items:
+
+| Suggestion | Status | Where / plan |
+|---|---|---|
+| Baselines: verbatim cards, AgentSM-style retrieval, ReasoningBank, plan caching, semantic cache, Ada-SQL | partial | Plan caching done (no gain); trajectory echo is close to verbatim retrieval (hurt accuracy). Semantic cache and ReasoningBank-style memory: planned-L4. Ada-SQL: check the paper, then budget. |
+| Zipf workload of repeated and new questions | planned (no GPU to build, L4 to run) | A sampler over the BIRD questions with paraphrased repeats; measures cache value under realistic repetition. |
+| Safety metric: stale or wrong answers per 10k queries | running | Evo runs. |
+| 3+ seeds, Pareto plots of accuracy vs. $ vs. latency, per-component ablation | partial / running | — |
+| Open models on vLLM plus one frontier API model | partial / budget | vLLM done (7B); API model: budget. |
+| Repo upgrades: per-step JSONL with tokens, DuckDB backend, drift harness | done | — |
+| Repo upgrades: config-driven experiments | partial | Run lists in `chtc/*.txt` plus CLI flags. |
+| Repo upgrades: recorded LLM calls for exact replay | planned | — |
+| Repo upgrades: one script for all plots | running | `scripts/analysis/make_all.py` |
+| Repo upgrades: small CI benchmark | partial | Toy databases plus the mock LLM tests exist; add a CI workflow. |
+| Repo upgrades: README written as a paper artifact | planned | — |
+
 ## Caveat on cited work
 The suggestions mention papers ("Crystallization", AgentSM, "Reasoning Contraction", KVComm, TokenDance, BIRD-Interact numbers). Check each title, venue and figure against the actual paper before citing; some came from search snippets only.
