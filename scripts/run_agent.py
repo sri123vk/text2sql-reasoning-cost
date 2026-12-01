@@ -63,6 +63,8 @@ def parse_args(argv=None):
     p.add_argument("--memory-load-dir", default=None)
     p.add_argument("--memory-kinds", default="tables,schema,values,join,failure")
     p.add_argument("--branch-k", type=int, default=4, help="candidates per branched step")
+    p.add_argument("--record-llm", action="store_true", help="write every LLM call to <out>/llm_calls.jsonl")
+    p.add_argument("--replay-llm", default=None, help="serve LLM calls from this llm_calls.jsonl (no server)")
     p.add_argument("--learned-stop-model", default="results/analysis/learned_stop/model.json")
     p.add_argument("--learned-stop-value", type=float, default=None,
                    help="learned_stop: LLM seconds one correct answer is worth (default: the model's)")
@@ -236,6 +238,8 @@ def main(argv=None):
     else:
         llm = OpenAICompatLLM(args.base_url, args.model, temperature=args.temperature,
                               max_tokens=args.max_tokens, seed=args.seed)
+    from rr.replay import wrap as wrap_llm  # --record-llm / --replay-llm (exact replay needs --db-threads 1)
+    llm = wrap_llm(llm, args, args.out)
     mechs = build_mechanisms(args.mechanisms, args.out, args)
     write_lock = threading.Lock()
     counter = {"n": len(done), "errors": 0, "in_a_row": 0}
