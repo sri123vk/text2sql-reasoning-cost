@@ -1,0 +1,9 @@
+group,a,b,acc_a,acc_b,diff_pts,agreement,discordant,mcnemar_p,llm_s_a,llm_s_b,group_acc_range_pts,group_llm_s_range
+v5/v5_baseline,v5/v5_baseline,v5/v5_baseline_o1,0.423333,0.453333,-3,0.916667,25,0.107752,37.9352,37.2462,3,0.688971
+v5/v5_baseline,v5/v5_baseline,v5/v5_baseline_o2,0.423333,0.43,-0.666667,0.933333,20,0.823803,37.9352,37.322,3,0.688971
+v5/v5_baseline,v5/v5_baseline_o1,v5/v5_baseline_o2,0.453333,0.43,2.33333,0.916667,25,0.229523,37.2462,37.322,3,0.688971
+v5/v5_combo_ngram,v5/v5_combo_ngram,v5/v5_combo_ngram_o1,0.5,0.5,0,0.806667,58,1,13.2273,13.3746,0,0.147337
+v5/v5_ugt_echo_ngram,v5/v5_ugt_echo_ngram,v5/v5_ugt_echo_ngram_o1,0.373333,0.486667,-11.3333,0.673333,98,0.000769883,11.8297,12.1702,11.3333,1.53167
+v5/v5_ugt_echo_ngram,v5/v5_ugt_echo_ngram,v5/v5_ugt_echo_ngram_o2,0.373333,0.476667,-10.3333,0.663333,101,0.00265379,11.8297,10.6386,11.3333,1.53167
+v5/v5_ugt_echo_ngram,v5/v5_ugt_echo_ngram_o1,v5/v5_ugt_echo_ngram_o2,0.486667,0.476667,1,0.75,75,0.817554,12.1702,10.6386,11.3333,1.53167
+v3/baseline,v3/baseline,v3/baseline_rep,0.433333,0.436667,-0.333333,0.91,27,1,38.3077,38.6291,0.333333,0.321403

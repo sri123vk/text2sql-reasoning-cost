@@ -1,0 +1,13 @@
+pair,kind,memory_run,reference_run,breakeven_question_pooled,breakeven_question_median_db,dbs_never_breaking_even,n_dbs,max_deficit_s_per_db,first_question_extra_s,first_question_extra_prompt_tok,total_saving_s_per_db,mean_saving_s_per_q
+v3 db_memory (text),clean,v3/db_memory,v3/baseline,1,6,1,11,0,-2.64273,-846,260.252,7.19289
+v3 db_memory_prefix (KV),clean,v3/db_memory_prefix,v3/baseline,1,2,1,11,0,-2.70205,-842.273,353.648,9.77419
+"v3 db_memory, no evidence",clean,v3/db_memory_noev,v3/baseline_noev,3,2,3,11,49.8054,49.8054,7102.18,238.067,6.57974
+evo refresh (changing DB),clean,v4/evo_refresh,v4/evo_nomem,2,5,0,11,0.338736,0.338736,-542.727,410.02,11.3322
+evo stale (changing DB),clean,v4/evo_stale,v4/evo_nomem,3,19,5,11,53.3374,53.3374,6103.73,61.9204,1.71137
+evo flush (changing DB),clean,v4/evo_flush,v4/evo_nomem,2,6,3,11,0.645618,0.645618,-592.818,182.21,5.03595
+evo invalidate (changing DB),clean,v4/evo_invalidate,v4/evo_nomem,1,2,2,11,0,-2.27013,-1684.27,283.293,7.8297
+v5 memory vs full-schema prefix,clean,v5/v5_combo_ngram,v5/v5_schema_combo_ngram,7,8,0,11,4.18169,3.38468,539.364,46.4356,1.2834
+v4 combo (whole config),config,v4/v4_combo,v4/v4_baseline,1,1,0,11,0,-10.8471,-1472.27,714.191,19.739
+v5 mem_ngram (whole config),config,v5/v5_mem_ngram,v5/v5_baseline,1,1,0,11,0,-12.3338,706.091,1042.28,28.8068
+v5 ugt_ngram (whole config),config,v5/v5_ugt_ngram,v5/v5_baseline,1,1,0,11,0,-18.5616,2558.27,982.996,27.1682
+v5 nothink_mem_ngram (whole config),config,v5/v5_nothink_mem_ngram,v5/v5_baseline,1,1,0,11,0,-20.0983,206,1170.6,32.3533

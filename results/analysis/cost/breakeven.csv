@@ -1,0 +1,601 @@
+pair,kind,position,n_dbs,mean_cum_saving_s
+v3 db_memory (text),clean,1,11,2.64273
+v3 db_memory (text),clean,2,11,22.5943
+v3 db_memory (text),clean,3,11,27.1718
+v3 db_memory (text),clean,4,11,19.6425
+v3 db_memory (text),clean,5,11,24.1778
+v3 db_memory (text),clean,6,11,37.4986
+v3 db_memory (text),clean,7,11,43.6345
+v3 db_memory (text),clean,8,11,41.3343
+v3 db_memory (text),clean,9,11,41.824
+v3 db_memory (text),clean,10,11,52.5194
+v3 db_memory (text),clean,11,11,71.8033
+v3 db_memory (text),clean,12,11,73.2137
+v3 db_memory (text),clean,13,11,67.5412
+v3 db_memory (text),clean,14,11,66.1057
+v3 db_memory (text),clean,15,11,90.4229
+v3 db_memory (text),clean,16,11,96.4976
+v3 db_memory (text),clean,17,11,117.912
+v3 db_memory (text),clean,18,11,121.706
+v3 db_memory (text),clean,19,11,123.749
+v3 db_memory (text),clean,20,11,118.23
+v3 db_memory (text),clean,21,11,130.451
+v3 db_memory (text),clean,22,11,129.568
+v3 db_memory (text),clean,23,11,143.39
+v3 db_memory (text),clean,24,11,146.496
+v3 db_memory (text),clean,25,11,153.971
+v3 db_memory (text),clean,26,11,177.369
+v3 db_memory (text),clean,27,11,177.708
+v3 db_memory (text),clean,28,11,184.01
+v3 db_memory (text),clean,29,11,192.607
+v3 db_memory (text),clean,30,11,191.878
+v3 db_memory (text),clean,31,11,175.231
+v3 db_memory (text),clean,32,11,189.77
+v3 db_memory (text),clean,33,11,192.43
+v3 db_memory (text),clean,34,11,195.143
+v3 db_memory (text),clean,35,11,215.424
+v3 db_memory (text),clean,36,11,209.802
+v3 db_memory (text),clean,37,11,217.115
+v3 db_memory (text),clean,38,11,221.289
+v3 db_memory (text),clean,39,11,231.12
+v3 db_memory (text),clean,40,11,233.124
+v3 db_memory (text),clean,41,11,249.332
+v3 db_memory (text),clean,42,11,252.882
+v3 db_memory (text),clean,43,11,253.811
+v3 db_memory (text),clean,44,11,261.207
+v3 db_memory (text),clean,45,11,261.218
+v3 db_memory (text),clean,46,11,259.597
+v3 db_memory (text),clean,47,11,253.055
+v3 db_memory (text),clean,48,11,259.561
+v3 db_memory (text),clean,49,11,260.234
+v3 db_memory (text),clean,50,11,260.252
+v3 db_memory_prefix (KV),clean,1,11,2.70205
+v3 db_memory_prefix (KV),clean,2,11,20.6743
+v3 db_memory_prefix (KV),clean,3,11,32.4592
+v3 db_memory_prefix (KV),clean,4,11,48.3102
+v3 db_memory_prefix (KV),clean,5,11,68.5814
+v3 db_memory_prefix (KV),clean,6,11,86.312
+v3 db_memory_prefix (KV),clean,7,11,43.734
+v3 db_memory_prefix (KV),clean,8,11,23.8278
+v3 db_memory_prefix (KV),clean,9,11,35.1503
+v3 db_memory_prefix (KV),clean,10,11,52.3135
+v3 db_memory_prefix (KV),clean,11,11,54.0576
+v3 db_memory_prefix (KV),clean,12,11,65.2331
+v3 db_memory_prefix (KV),clean,13,11,72.6471
+v3 db_memory_prefix (KV),clean,14,11,85.5044
+v3 db_memory_prefix (KV),clean,15,11,111.326
+v3 db_memory_prefix (KV),clean,16,11,130.472
+v3 db_memory_prefix (KV),clean,17,11,149.869
+v3 db_memory_prefix (KV),clean,18,11,165.104
+v3 db_memory_prefix (KV),clean,19,11,175.703
+v3 db_memory_prefix (KV),clean,20,11,187.652
+v3 db_memory_prefix (KV),clean,21,11,195.999
+v3 db_memory_prefix (KV),clean,22,11,197.265
+v3 db_memory_prefix (KV),clean,23,11,208.965
+v3 db_memory_prefix (KV),clean,24,11,214.097
+v3 db_memory_prefix (KV),clean,25,11,225.88
+v3 db_memory_prefix (KV),clean,26,11,241.898
+v3 db_memory_prefix (KV),clean,27,11,244.443
+v3 db_memory_prefix (KV),clean,28,11,242.495
+v3 db_memory_prefix (KV),clean,29,11,254.46
+v3 db_memory_prefix (KV),clean,30,11,262.782
+v3 db_memory_prefix (KV),clean,31,11,252.117
+v3 db_memory_prefix (KV),clean,32,11,265.4
+v3 db_memory_prefix (KV),clean,33,11,261.746
+v3 db_memory_prefix (KV),clean,34,11,266.675
+v3 db_memory_prefix (KV),clean,35,11,286.047
+v3 db_memory_prefix (KV),clean,36,11,281.684
+v3 db_memory_prefix (KV),clean,37,11,299.052
+v3 db_memory_prefix (KV),clean,38,11,303.872
+v3 db_memory_prefix (KV),clean,39,11,317.919
+v3 db_memory_prefix (KV),clean,40,11,320.141
+v3 db_memory_prefix (KV),clean,41,11,329.25
+v3 db_memory_prefix (KV),clean,42,11,331.394
+v3 db_memory_prefix (KV),clean,43,11,332.157
+v3 db_memory_prefix (KV),clean,44,11,337.553
+v3 db_memory_prefix (KV),clean,45,11,338.608
+v3 db_memory_prefix (KV),clean,46,11,339.901
+v3 db_memory_prefix (KV),clean,47,11,341.921
+v3 db_memory_prefix (KV),clean,48,11,350.139
+v3 db_memory_prefix (KV),clean,49,11,352.322
+v3 db_memory_prefix (KV),clean,50,11,353.648
+"v3 db_memory, no evidence",clean,1,11,-49.8054
+"v3 db_memory, no evidence",clean,2,11,-45.4785
+"v3 db_memory, no evidence",clean,3,11,19.4102
+"v3 db_memory, no evidence",clean,4,11,18.8825
+"v3 db_memory, no evidence",clean,5,11,32.403
+"v3 db_memory, no evidence",clean,6,11,39.8943
+"v3 db_memory, no evidence",clean,7,11,66.5833
+"v3 db_memory, no evidence",clean,8,11,75.327
+"v3 db_memory, no evidence",clean,9,11,83.724
+"v3 db_memory, no evidence",clean,10,11,73.0209
+"v3 db_memory, no evidence",clean,11,11,94.6992
+"v3 db_memory, no evidence",clean,12,11,108.821
+"v3 db_memory, no evidence",clean,13,11,62.6934
+"v3 db_memory, no evidence",clean,14,11,70.7246
+"v3 db_memory, no evidence",clean,15,11,79.7702
+"v3 db_memory, no evidence",clean,16,11,87.3468
+"v3 db_memory, no evidence",clean,17,11,97.7949
+"v3 db_memory, no evidence",clean,18,11,114.297
+"v3 db_memory, no evidence",clean,19,11,122.213
+"v3 db_memory, no evidence",clean,20,11,124.045
+"v3 db_memory, no evidence",clean,21,11,140.852
+"v3 db_memory, no evidence",clean,22,11,145.113
+"v3 db_memory, no evidence",clean,23,11,170.769
+"v3 db_memory, no evidence",clean,24,11,178.97
+"v3 db_memory, no evidence",clean,25,11,164.792
+"v3 db_memory, no evidence",clean,26,11,168.55
+"v3 db_memory, no evidence",clean,27,11,179.772
+"v3 db_memory, no evidence",clean,28,11,212.836
+"v3 db_memory, no evidence",clean,29,11,220.789
+"v3 db_memory, no evidence",clean,30,11,226.881
+"v3 db_memory, no evidence",clean,31,11,236.027
+"v3 db_memory, no evidence",clean,32,11,236.774
+"v3 db_memory, no evidence",clean,33,11,230.747
+"v3 db_memory, no evidence",clean,34,11,229.968
+"v3 db_memory, no evidence",clean,35,11,235.121
+"v3 db_memory, no evidence",clean,36,11,233.807
+"v3 db_memory, no evidence",clean,37,11,234.724
+"v3 db_memory, no evidence",clean,38,11,228.489
+"v3 db_memory, no evidence",clean,39,11,222.605
+"v3 db_memory, no evidence",clean,40,11,227.91
+"v3 db_memory, no evidence",clean,41,11,237.413
+"v3 db_memory, no evidence",clean,42,11,237.533
+"v3 db_memory, no evidence",clean,43,11,236.533
+"v3 db_memory, no evidence",clean,44,11,229.121
+"v3 db_memory, no evidence",clean,45,11,229.361
+"v3 db_memory, no evidence",clean,46,11,231.64
+"v3 db_memory, no evidence",clean,47,11,225.181
+"v3 db_memory, no evidence",clean,48,11,230.715
+"v3 db_memory, no evidence",clean,49,11,231.232
+"v3 db_memory, no evidence",clean,50,11,238.067
+evo refresh (changing DB),clean,1,11,-0.338736
+evo refresh (changing DB),clean,2,11,4.87558
+evo refresh (changing DB),clean,3,11,74.9073
+evo refresh (changing DB),clean,4,11,69.0925
+evo refresh (changing DB),clean,5,11,89.335
+evo refresh (changing DB),clean,6,11,99.1264
+evo refresh (changing DB),clean,7,11,106.815
+evo refresh (changing DB),clean,8,11,119.767
+evo refresh (changing DB),clean,9,11,134.61
+evo refresh (changing DB),clean,10,11,137.854
+evo refresh (changing DB),clean,11,11,161.918
+evo refresh (changing DB),clean,12,11,179.284
+evo refresh (changing DB),clean,13,11,193.599
+evo refresh (changing DB),clean,14,11,196.95
+evo refresh (changing DB),clean,15,11,231.532
+evo refresh (changing DB),clean,16,11,226.161
+evo refresh (changing DB),clean,17,11,220.575
+evo refresh (changing DB),clean,18,11,227.663
+evo refresh (changing DB),clean,19,11,279.168
+evo refresh (changing DB),clean,20,11,283.362
+evo refresh (changing DB),clean,21,11,297.216
+evo refresh (changing DB),clean,22,11,299.427
+evo refresh (changing DB),clean,23,11,319.527
+evo refresh (changing DB),clean,24,11,330.754
+evo refresh (changing DB),clean,25,11,338.191
+evo refresh (changing DB),clean,26,11,339.044
+evo refresh (changing DB),clean,27,11,351.556
+evo refresh (changing DB),clean,28,11,359.779
+evo refresh (changing DB),clean,29,11,354.999
+evo refresh (changing DB),clean,30,11,359.331
+evo refresh (changing DB),clean,31,11,363.971
+evo refresh (changing DB),clean,32,11,364.365
+evo refresh (changing DB),clean,33,11,365.233
+evo refresh (changing DB),clean,34,11,359.41
+evo refresh (changing DB),clean,35,11,371.03
+evo refresh (changing DB),clean,36,11,386.298
+evo refresh (changing DB),clean,37,11,396.812
+evo refresh (changing DB),clean,38,11,388.098
+evo refresh (changing DB),clean,39,11,393.322
+evo refresh (changing DB),clean,40,11,396.762
+evo refresh (changing DB),clean,41,11,401.659
+evo refresh (changing DB),clean,42,11,394.208
+evo refresh (changing DB),clean,43,11,400.18
+evo refresh (changing DB),clean,44,11,403.409
+evo refresh (changing DB),clean,45,11,405.258
+evo refresh (changing DB),clean,46,11,411.196
+evo refresh (changing DB),clean,47,11,411.37
+evo refresh (changing DB),clean,48,11,413.721
+evo refresh (changing DB),clean,49,11,406.191
+evo refresh (changing DB),clean,50,11,410.02
+evo stale (changing DB),clean,1,11,-53.3374
+evo stale (changing DB),clean,2,11,-43.005
+evo stale (changing DB),clean,3,11,26.7927
+evo stale (changing DB),clean,4,11,29.3513
+evo stale (changing DB),clean,5,11,49.0464
+evo stale (changing DB),clean,6,11,46.7544
+evo stale (changing DB),clean,7,11,39.6334
+evo stale (changing DB),clean,8,11,48.0503
+evo stale (changing DB),clean,9,11,46.6154
+evo stale (changing DB),clean,10,11,57.6192
+evo stale (changing DB),clean,11,11,65.0809
+evo stale (changing DB),clean,12,11,75.0857
+evo stale (changing DB),clean,13,11,84.4539
+evo stale (changing DB),clean,14,11,98.4984
+evo stale (changing DB),clean,15,11,135.197
+evo stale (changing DB),clean,16,11,122.237
+evo stale (changing DB),clean,17,11,125.233
+evo stale (changing DB),clean,18,11,126.417
+evo stale (changing DB),clean,19,11,172.167
+evo stale (changing DB),clean,20,11,180.869
+evo stale (changing DB),clean,21,11,156.335
+evo stale (changing DB),clean,22,11,167.315
+evo stale (changing DB),clean,23,11,181.793
+evo stale (changing DB),clean,24,11,192.138
+evo stale (changing DB),clean,25,11,188.303
+evo stale (changing DB),clean,26,11,161.752
+evo stale (changing DB),clean,27,11,162.942
+evo stale (changing DB),clean,28,11,169.433
+evo stale (changing DB),clean,29,11,166.941
+evo stale (changing DB),clean,30,11,171.309
+evo stale (changing DB),clean,31,11,176.367
+evo stale (changing DB),clean,32,11,175.704
+evo stale (changing DB),clean,33,11,147.199
+evo stale (changing DB),clean,34,11,126.262
+evo stale (changing DB),clean,35,11,126.462
+evo stale (changing DB),clean,36,11,115.187
+evo stale (changing DB),clean,37,11,122.84
+evo stale (changing DB),clean,38,11,106.665
+evo stale (changing DB),clean,39,11,105.969
+evo stale (changing DB),clean,40,11,103.254
+evo stale (changing DB),clean,41,11,103.753
+evo stale (changing DB),clean,42,11,93.8775
+evo stale (changing DB),clean,43,11,80.3488
+evo stale (changing DB),clean,44,11,77.1436
+evo stale (changing DB),clean,45,11,71.4367
+evo stale (changing DB),clean,46,11,74.0095
+evo stale (changing DB),clean,47,11,67.1745
+evo stale (changing DB),clean,48,11,63.5807
+evo stale (changing DB),clean,49,11,60.4312
+evo stale (changing DB),clean,50,11,61.9204
+evo flush (changing DB),clean,1,11,-0.645618
+evo flush (changing DB),clean,2,11,3.85714
+evo flush (changing DB),clean,3,11,71.1737
+evo flush (changing DB),clean,4,11,73.449
+evo flush (changing DB),clean,5,11,86.5761
+evo flush (changing DB),clean,6,11,85.6745
+evo flush (changing DB),clean,7,11,86.435
+evo flush (changing DB),clean,8,11,79.9414
+evo flush (changing DB),clean,9,11,79.8442
+evo flush (changing DB),clean,10,11,89.9636
+evo flush (changing DB),clean,11,11,106.44
+evo flush (changing DB),clean,12,11,109.77
+evo flush (changing DB),clean,13,11,108.117
+evo flush (changing DB),clean,14,11,122.81
+evo flush (changing DB),clean,15,11,150.855
+evo flush (changing DB),clean,16,11,145.518
+evo flush (changing DB),clean,17,11,152.144
+evo flush (changing DB),clean,18,11,151.757
+evo flush (changing DB),clean,19,11,205.115
+evo flush (changing DB),clean,20,11,198.396
+evo flush (changing DB),clean,21,11,203.703
+evo flush (changing DB),clean,22,11,175.093
+evo flush (changing DB),clean,23,11,192.055
+evo flush (changing DB),clean,24,11,176.456
+evo flush (changing DB),clean,25,11,186.659
+evo flush (changing DB),clean,26,11,180.154
+evo flush (changing DB),clean,27,11,188.779
+evo flush (changing DB),clean,28,11,178.202
+evo flush (changing DB),clean,29,11,174.975
+evo flush (changing DB),clean,30,11,183.892
+evo flush (changing DB),clean,31,11,192.934
+evo flush (changing DB),clean,32,11,193.846
+evo flush (changing DB),clean,33,11,182.92
+evo flush (changing DB),clean,34,11,171.407
+evo flush (changing DB),clean,35,11,185.6
+evo flush (changing DB),clean,36,11,190.315
+evo flush (changing DB),clean,37,11,189.753
+evo flush (changing DB),clean,38,11,175.387
+evo flush (changing DB),clean,39,11,180.357
+evo flush (changing DB),clean,40,11,180.418
+evo flush (changing DB),clean,41,11,186.76
+evo flush (changing DB),clean,42,11,186.806
+evo flush (changing DB),clean,43,11,181.465
+evo flush (changing DB),clean,44,11,184.002
+evo flush (changing DB),clean,45,11,182.705
+evo flush (changing DB),clean,46,11,187.346
+evo flush (changing DB),clean,47,11,180.046
+evo flush (changing DB),clean,48,11,180.137
+evo flush (changing DB),clean,49,11,180.596
+evo flush (changing DB),clean,50,11,182.21
+evo invalidate (changing DB),clean,1,11,2.27013
+evo invalidate (changing DB),clean,2,11,9.1881
+evo invalidate (changing DB),clean,3,11,77.8629
+evo invalidate (changing DB),clean,4,11,77.5836
+evo invalidate (changing DB),clean,5,11,97.9495
+evo invalidate (changing DB),clean,6,11,105.895
+evo invalidate (changing DB),clean,7,11,100.358
+evo invalidate (changing DB),clean,8,11,88.7537
+evo invalidate (changing DB),clean,9,11,94.968
+evo invalidate (changing DB),clean,10,11,103.037
+evo invalidate (changing DB),clean,11,11,118.04
+evo invalidate (changing DB),clean,12,11,109.971
+evo invalidate (changing DB),clean,13,11,123.952
+evo invalidate (changing DB),clean,14,11,132.647
+evo invalidate (changing DB),clean,15,11,160.393
+evo invalidate (changing DB),clean,16,11,160.694
+evo invalidate (changing DB),clean,17,11,172.134
+evo invalidate (changing DB),clean,18,11,170.427
+evo invalidate (changing DB),clean,19,11,227.562
+evo invalidate (changing DB),clean,20,11,213.956
+evo invalidate (changing DB),clean,21,11,223.414
+evo invalidate (changing DB),clean,22,11,230.992
+evo invalidate (changing DB),clean,23,11,254.669
+evo invalidate (changing DB),clean,24,11,242.107
+evo invalidate (changing DB),clean,25,11,243.094
+evo invalidate (changing DB),clean,26,11,236.954
+evo invalidate (changing DB),clean,27,11,238.058
+evo invalidate (changing DB),clean,28,11,248.613
+evo invalidate (changing DB),clean,29,11,236.567
+evo invalidate (changing DB),clean,30,11,249.137
+evo invalidate (changing DB),clean,31,11,261.797
+evo invalidate (changing DB),clean,32,11,263.362
+evo invalidate (changing DB),clean,33,11,257.48
+evo invalidate (changing DB),clean,34,11,250.878
+evo invalidate (changing DB),clean,35,11,261.783
+evo invalidate (changing DB),clean,36,11,269.319
+evo invalidate (changing DB),clean,37,11,269.245
+evo invalidate (changing DB),clean,38,11,266.656
+evo invalidate (changing DB),clean,39,11,264.306
+evo invalidate (changing DB),clean,40,11,265.38
+evo invalidate (changing DB),clean,41,11,268.539
+evo invalidate (changing DB),clean,42,11,264.151
+evo invalidate (changing DB),clean,43,11,266.13
+evo invalidate (changing DB),clean,44,11,268.068
+evo invalidate (changing DB),clean,45,11,270.119
+evo invalidate (changing DB),clean,46,11,279.103
+evo invalidate (changing DB),clean,47,11,278.155
+evo invalidate (changing DB),clean,48,11,280.434
+evo invalidate (changing DB),clean,49,11,281.571
+evo invalidate (changing DB),clean,50,11,283.293
+v5 memory vs full-schema prefix,clean,1,11,-3.38468
+v5 memory vs full-schema prefix,clean,2,11,-4.18169
+v5 memory vs full-schema prefix,clean,3,11,-2.91937
+v5 memory vs full-schema prefix,clean,4,11,-1.70313
+v5 memory vs full-schema prefix,clean,5,11,-1.33255
+v5 memory vs full-schema prefix,clean,6,11,-0.418755
+v5 memory vs full-schema prefix,clean,7,11,2.40535
+v5 memory vs full-schema prefix,clean,8,11,5.78345
+v5 memory vs full-schema prefix,clean,9,11,7.55035
+v5 memory vs full-schema prefix,clean,10,11,12.7464
+v5 memory vs full-schema prefix,clean,11,11,14.9852
+v5 memory vs full-schema prefix,clean,12,11,18.1338
+v5 memory vs full-schema prefix,clean,13,11,19.8085
+v5 memory vs full-schema prefix,clean,14,11,19.4414
+v5 memory vs full-schema prefix,clean,15,11,14.8359
+v5 memory vs full-schema prefix,clean,16,11,21.3566
+v5 memory vs full-schema prefix,clean,17,11,22.7654
+v5 memory vs full-schema prefix,clean,18,11,23.5713
+v5 memory vs full-schema prefix,clean,19,11,24.7453
+v5 memory vs full-schema prefix,clean,20,11,27.1104
+v5 memory vs full-schema prefix,clean,21,11,28.9195
+v5 memory vs full-schema prefix,clean,22,11,31.9003
+v5 memory vs full-schema prefix,clean,23,11,32.8743
+v5 memory vs full-schema prefix,clean,24,11,34.5682
+v5 memory vs full-schema prefix,clean,25,11,39.0778
+v5 memory vs full-schema prefix,clean,26,11,38.693
+v5 memory vs full-schema prefix,clean,27,11,38.6243
+v5 memory vs full-schema prefix,clean,28,11,39.0568
+v5 memory vs full-schema prefix,clean,29,11,38.6382
+v5 memory vs full-schema prefix,clean,30,11,38.0397
+v5 memory vs full-schema prefix,clean,31,11,38.5295
+v5 memory vs full-schema prefix,clean,32,11,36.4928
+v5 memory vs full-schema prefix,clean,33,11,37.3559
+v5 memory vs full-schema prefix,clean,34,11,37.8354
+v5 memory vs full-schema prefix,clean,35,11,38.4532
+v5 memory vs full-schema prefix,clean,36,11,40.3255
+v5 memory vs full-schema prefix,clean,37,11,41.3266
+v5 memory vs full-schema prefix,clean,38,11,43.2311
+v5 memory vs full-schema prefix,clean,39,11,45.7017
+v5 memory vs full-schema prefix,clean,40,11,45.204
+v5 memory vs full-schema prefix,clean,41,11,44.3826
+v5 memory vs full-schema prefix,clean,42,11,44.7035
+v5 memory vs full-schema prefix,clean,43,11,43.3588
+v5 memory vs full-schema prefix,clean,44,11,42.98
+v5 memory vs full-schema prefix,clean,45,11,43.3723
+v5 memory vs full-schema prefix,clean,46,11,44.7002
+v5 memory vs full-schema prefix,clean,47,11,45.4052
+v5 memory vs full-schema prefix,clean,48,11,44.9937
+v5 memory vs full-schema prefix,clean,49,11,45.9053
+v5 memory vs full-schema prefix,clean,50,11,46.4356
+v4 combo (whole config),config,1,11,10.8471
+v4 combo (whole config),config,2,11,50.1372
+v4 combo (whole config),config,3,11,76.7444
+v4 combo (whole config),config,4,11,94.3569
+v4 combo (whole config),config,5,11,116.535
+v4 combo (whole config),config,6,11,138.627
+v4 combo (whole config),config,7,11,164.869
+v4 combo (whole config),config,8,11,180.595
+v4 combo (whole config),config,9,11,205.966
+v4 combo (whole config),config,10,11,223.813
+v4 combo (whole config),config,11,11,236.41
+v4 combo (whole config),config,12,11,260.017
+v4 combo (whole config),config,13,11,284.434
+v4 combo (whole config),config,14,11,298.379
+v4 combo (whole config),config,15,11,332.876
+v4 combo (whole config),config,16,11,359.664
+v4 combo (whole config),config,17,11,385.407
+v4 combo (whole config),config,18,11,397.302
+v4 combo (whole config),config,19,11,415.354
+v4 combo (whole config),config,20,11,426.783
+v4 combo (whole config),config,21,11,443.456
+v4 combo (whole config),config,22,11,454.526
+v4 combo (whole config),config,23,11,485.031
+v4 combo (whole config),config,24,11,493.898
+v4 combo (whole config),config,25,11,510.993
+v4 combo (whole config),config,26,11,530.035
+v4 combo (whole config),config,27,11,544.732
+v4 combo (whole config),config,28,11,556.078
+v4 combo (whole config),config,29,11,568.896
+v4 combo (whole config),config,30,11,583.549
+v4 combo (whole config),config,31,11,593.866
+v4 combo (whole config),config,32,11,613.559
+v4 combo (whole config),config,33,11,621.052
+v4 combo (whole config),config,34,11,630.817
+v4 combo (whole config),config,35,11,645.724
+v4 combo (whole config),config,36,11,653.337
+v4 combo (whole config),config,37,11,666.235
+v4 combo (whole config),config,38,11,669.988
+v4 combo (whole config),config,39,11,676.926
+v4 combo (whole config),config,40,11,676.998
+v4 combo (whole config),config,41,11,684.091
+v4 combo (whole config),config,42,11,687.886
+v4 combo (whole config),config,43,11,687.337
+v4 combo (whole config),config,44,11,693.751
+v4 combo (whole config),config,45,11,696.412
+v4 combo (whole config),config,46,11,699.698
+v4 combo (whole config),config,47,11,701.716
+v4 combo (whole config),config,48,11,708.82
+v4 combo (whole config),config,49,11,712.137
+v4 combo (whole config),config,50,11,714.191
+v5 mem_ngram (whole config),config,1,11,12.3338
+v5 mem_ngram (whole config),config,2,11,48.4328
+v5 mem_ngram (whole config),config,3,11,88.3171
+v5 mem_ngram (whole config),config,4,11,122.144
+v5 mem_ngram (whole config),config,5,11,157.512
+v5 mem_ngram (whole config),config,6,11,186.149
+v5 mem_ngram (whole config),config,7,11,222.641
+v5 mem_ngram (whole config),config,8,11,244.671
+v5 mem_ngram (whole config),config,9,11,276.162
+v5 mem_ngram (whole config),config,10,11,299.294
+v5 mem_ngram (whole config),config,11,11,335.716
+v5 mem_ngram (whole config),config,12,11,366.171
+v5 mem_ngram (whole config),config,13,11,396.107
+v5 mem_ngram (whole config),config,14,11,419.957
+v5 mem_ngram (whole config),config,15,11,467.051
+v5 mem_ngram (whole config),config,16,11,497.254
+v5 mem_ngram (whole config),config,17,11,524.133
+v5 mem_ngram (whole config),config,18,11,551.765
+v5 mem_ngram (whole config),config,19,11,578.129
+v5 mem_ngram (whole config),config,20,11,598.931
+v5 mem_ngram (whole config),config,21,11,624.688
+v5 mem_ngram (whole config),config,22,11,639.17
+v5 mem_ngram (whole config),config,23,11,675.592
+v5 mem_ngram (whole config),config,24,11,686.612
+v5 mem_ngram (whole config),config,25,11,708.525
+v5 mem_ngram (whole config),config,26,11,734.806
+v5 mem_ngram (whole config),config,27,11,752.857
+v5 mem_ngram (whole config),config,28,11,776.296
+v5 mem_ngram (whole config),config,29,11,800.118
+v5 mem_ngram (whole config),config,30,11,819.291
+v5 mem_ngram (whole config),config,31,11,840.49
+v5 mem_ngram (whole config),config,32,11,861.374
+v5 mem_ngram (whole config),config,33,11,873.363
+v5 mem_ngram (whole config),config,34,11,885.063
+v5 mem_ngram (whole config),config,35,11,912.472
+v5 mem_ngram (whole config),config,36,11,925.831
+v5 mem_ngram (whole config),config,37,11,954.191
+v5 mem_ngram (whole config),config,38,11,959.882
+v5 mem_ngram (whole config),config,39,11,974.89
+v5 mem_ngram (whole config),config,40,11,981.914
+v5 mem_ngram (whole config),config,41,11,999.258
+v5 mem_ngram (whole config),config,42,11,1004.9
+v5 mem_ngram (whole config),config,43,11,1009.16
+v5 mem_ngram (whole config),config,44,11,1018.04
+v5 mem_ngram (whole config),config,45,11,1021.12
+v5 mem_ngram (whole config),config,46,11,1026.27
+v5 mem_ngram (whole config),config,47,11,1031.03
+v5 mem_ngram (whole config),config,48,11,1037.08
+v5 mem_ngram (whole config),config,49,11,1040.76
+v5 mem_ngram (whole config),config,50,11,1042.28
+v5 ugt_ngram (whole config),config,1,11,18.5616
+v5 ugt_ngram (whole config),config,2,11,54.6236
+v5 ugt_ngram (whole config),config,3,11,93.3172
+v5 ugt_ngram (whole config),config,4,11,125.797
+v5 ugt_ngram (whole config),config,5,11,159.395
+v5 ugt_ngram (whole config),config,6,11,186.341
+v5 ugt_ngram (whole config),config,7,11,219.233
+v5 ugt_ngram (whole config),config,8,11,239.746
+v5 ugt_ngram (whole config),config,9,11,270.298
+v5 ugt_ngram (whole config),config,10,11,291.944
+v5 ugt_ngram (whole config),config,11,11,326.252
+v5 ugt_ngram (whole config),config,12,11,354.775
+v5 ugt_ngram (whole config),config,13,11,383.915
+v5 ugt_ngram (whole config),config,14,11,405.897
+v5 ugt_ngram (whole config),config,15,11,451.155
+v5 ugt_ngram (whole config),config,16,11,478.089
+v5 ugt_ngram (whole config),config,17,11,502.809
+v5 ugt_ngram (whole config),config,18,11,529.125
+v5 ugt_ngram (whole config),config,19,11,552.898
+v5 ugt_ngram (whole config),config,20,11,570.225
+v5 ugt_ngram (whole config),config,21,11,594.096
+v5 ugt_ngram (whole config),config,22,11,604.849
+v5 ugt_ngram (whole config),config,23,11,637.604
+v5 ugt_ngram (whole config),config,24,11,649.571
+v5 ugt_ngram (whole config),config,25,11,668.528
+v5 ugt_ngram (whole config),config,26,11,693.456
+v5 ugt_ngram (whole config),config,27,11,712.192
+v5 ugt_ngram (whole config),config,28,11,735.733
+v5 ugt_ngram (whole config),config,29,11,756.099
+v5 ugt_ngram (whole config),config,30,11,772.131
+v5 ugt_ngram (whole config),config,31,11,791.899
+v5 ugt_ngram (whole config),config,32,11,811.649
+v5 ugt_ngram (whole config),config,33,11,822.155
+v5 ugt_ngram (whole config),config,34,11,834.916
+v5 ugt_ngram (whole config),config,35,11,862.001
+v5 ugt_ngram (whole config),config,36,11,872.656
+v5 ugt_ngram (whole config),config,37,11,900.361
+v5 ugt_ngram (whole config),config,38,11,906.258
+v5 ugt_ngram (whole config),config,39,11,920.731
+v5 ugt_ngram (whole config),config,40,11,926.42
+v5 ugt_ngram (whole config),config,41,11,943.566
+v5 ugt_ngram (whole config),config,42,11,949.092
+v5 ugt_ngram (whole config),config,43,11,952.737
+v5 ugt_ngram (whole config),config,44,11,961.419
+v5 ugt_ngram (whole config),config,45,11,965.272
+v5 ugt_ngram (whole config),config,46,11,969.74
+v5 ugt_ngram (whole config),config,47,11,972.879
+v5 ugt_ngram (whole config),config,48,11,978.113
+v5 ugt_ngram (whole config),config,49,11,981.631
+v5 ugt_ngram (whole config),config,50,11,982.996
+v5 nothink_mem_ngram (whole config),config,1,11,20.0983
+v5 nothink_mem_ngram (whole config),config,2,11,62.8004
+v5 nothink_mem_ngram (whole config),config,3,11,105.865
+v5 nothink_mem_ngram (whole config),config,4,11,143.342
+v5 nothink_mem_ngram (whole config),config,5,11,183.822
+v5 nothink_mem_ngram (whole config),config,6,11,217.38
+v5 nothink_mem_ngram (whole config),config,7,11,260.064
+v5 nothink_mem_ngram (whole config),config,8,11,285.293
+v5 nothink_mem_ngram (whole config),config,9,11,320.114
+v5 nothink_mem_ngram (whole config),config,10,11,345.283
+v5 nothink_mem_ngram (whole config),config,11,11,383.097
+v5 nothink_mem_ngram (whole config),config,12,11,415.498
+v5 nothink_mem_ngram (whole config),config,13,11,448.624
+v5 nothink_mem_ngram (whole config),config,14,11,475.919
+v5 nothink_mem_ngram (whole config),config,15,11,525.876
+v5 nothink_mem_ngram (whole config),config,16,11,559.571
+v5 nothink_mem_ngram (whole config),config,17,11,588.957
+v5 nothink_mem_ngram (whole config),config,18,11,620.636
+v5 nothink_mem_ngram (whole config),config,19,11,648.388
+v5 nothink_mem_ngram (whole config),config,20,11,670.714
+v5 nothink_mem_ngram (whole config),config,21,11,699.416
+v5 nothink_mem_ngram (whole config),config,22,11,715.545
+v5 nothink_mem_ngram (whole config),config,23,11,754.278
+v5 nothink_mem_ngram (whole config),config,24,11,770.243
+v5 nothink_mem_ngram (whole config),config,25,11,794.995
+v5 nothink_mem_ngram (whole config),config,26,11,822.929
+v5 nothink_mem_ngram (whole config),config,27,11,845.725
+v5 nothink_mem_ngram (whole config),config,28,11,871.949
+v5 nothink_mem_ngram (whole config),config,29,11,898.577
+v5 nothink_mem_ngram (whole config),config,30,11,921.074
+v5 nothink_mem_ngram (whole config),config,31,11,945.591
+v5 nothink_mem_ngram (whole config),config,32,11,968.39
+v5 nothink_mem_ngram (whole config),config,33,11,983.048
+v5 nothink_mem_ngram (whole config),config,34,11,998.356
+v5 nothink_mem_ngram (whole config),config,35,11,1027.52
+v5 nothink_mem_ngram (whole config),config,36,11,1042.07
+v5 nothink_mem_ngram (whole config),config,37,11,1072.01
+v5 nothink_mem_ngram (whole config),config,38,11,1079.01
+v5 nothink_mem_ngram (whole config),config,39,11,1095.65
+v5 nothink_mem_ngram (whole config),config,40,11,1103.4
+v5 nothink_mem_ngram (whole config),config,41,11,1122.37
+v5 nothink_mem_ngram (whole config),config,42,11,1128.98
+v5 nothink_mem_ngram (whole config),config,43,11,1133.98
+v5 nothink_mem_ngram (whole config),config,44,11,1144.05
+v5 nothink_mem_ngram (whole config),config,45,11,1148.7
+v5 nothink_mem_ngram (whole config),config,46,11,1153.78
+v5 nothink_mem_ngram (whole config),config,47,11,1158.67
+v5 nothink_mem_ngram (whole config),config,48,11,1164.58
+v5 nothink_mem_ngram (whole config),config,49,11,1168.84
+v5 nothink_mem_ngram (whole config),config,50,11,1170.6

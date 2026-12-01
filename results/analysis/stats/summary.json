@@ -1,0 +1,41 @@
+{
+ "n_comparisons": 98,
+ "n_sig_raw": 25,
+ "n_sig_holm": 3,
+ "sig_holm": [
+  [
+   "v5/v5_typed_ugt_echo_ngram",
+   "v5/v5_combo_ngram",
+   -15.7,
+   0.00018803644652817816
+  ],
+  [
+   "v5/v5_ugt_echo_ngram",
+   "v5/v5_combo_ngram",
+   -12.7,
+   0.010667579539836766
+  ],
+  [
+   "v5/v5_ugt_ngram",
+   "v5/v5_baseline",
+   13.0,
+   0.0016427756279384302
+  ]
+ ],
+ "n_equivalent_iid": 3,
+ "equivalent_iid": [
+  [
+   "v4/v4_combo_branch",
+   "v4/v4_combo"
+  ],
+  [
+   "v4/v4_combo_ngram",
+   "v4/v4_combo"
+  ],
+  [
+   "v4/v4_combo_submit_draft",
+   "v4/v4_combo"
+  ]
+ ],
+ "margin_pts": 3.0
+}

@@ -1,0 +1,6 @@
+run,policy,layout,changes,facts_before_per_change,affected_per_change,refreshed_per_change,dropped_per_change,unchanged_per_change,maint_ms_per_change,maint_s_total,llm_s_total_run,maint_share_of_llm_time
+v4/evo_stale,none,append,96,12.6562,2.77083,0,0,0,0.415104,0.03985,16306.9,2.44375e-06
+v4/evo_flush,flush,append,96,6.98958,1.48958,0,6.98958,0,0.221979,0.02131,14983.7,1.42221e-06
+v4/evo_invalidate,invalidate,append,96,10.4583,1.88542,0,1.88542,0,0.373542,0.03586,13871.8,2.5851e-06
+v4/evo_refresh,refresh,append,96,12.25,2.54167,0.302083,0.21875,2.02083,10.3503,0.99363,12477.8,7.96319e-05
+v4/evo_refresh_grouped,refresh,grouped,96,12.4479,2.59375,0.3125,0.28125,2,9.57115,0.91883,13689,6.71219e-05

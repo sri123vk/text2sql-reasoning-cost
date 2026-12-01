@@ -341,3 +341,26 @@ def tokenizer():
     os.environ.setdefault("HF_HUB_OFFLINE", "1")
     from tokenizers import Tokenizer
     return Tokenizer.from_pretrained("Qwen/Qwen2.5-Coder-7B-Instruct")
+
+
+@functools.lru_cache(maxsize=1)
+def _tok():
+    return tokenizer()
+
+
+@functools.lru_cache(maxsize=None)
+def step_thought_tokens(key):
+    """(qid, step index) -> Qwen tokens in the step's Thought text (0 if none)."""
+    items = [((r["question_id"], i), s.get("thought") or "") for r in load(key) for i, s in enumerate(r["steps"])]
+    texts = [t for _, t in items]
+    enc = _tok().encode_batch(texts, add_special_tokens=False) if texts else []
+    return {k: (len(e.ids) if t else 0) for (k, t), e in zip(items, enc)}
+
+
+@functools.lru_cache(maxsize=None)
+def thought_tokens(key):
+    """qid -> Qwen tokens spent on Thought text in the whole question."""
+    out = defaultdict(int)
+    for (q, _), n in step_thought_tokens(key).items():
+        out[q] += n
+    return dict(out)
