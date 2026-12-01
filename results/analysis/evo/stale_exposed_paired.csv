@@ -1,0 +1,13 @@
+split,run,n_questions,accuracy,stale_minus_run_pts,mcnemar_p_vs_stale
+heldout,v4/evo_nomem,226,0.274336,-2.21239,0.551484
+heldout,v4/evo_stale,226,0.252212,,
+heldout,v4/evo_flush,226,0.300885,-4.86726,0.108129
+heldout,v4/evo_invalidate,226,0.318584,-6.63717,0.0315395
+heldout,v4/evo_refresh,226,0.318584,-6.63717,0.0166738
+heldout,v4/evo_refresh_grouped,226,0.30531,-5.30973,0.0501025
+all,v4/evo_nomem,301,0.269103,-1.66113,0.583132
+all,v4/evo_stale,301,0.252492,,
+all,v4/evo_flush,301,0.289037,-3.65449,0.152408
+all,v4/evo_invalidate,301,0.299003,-4.65116,0.0594634
+all,v4/evo_refresh,301,0.30897,-5.64784,0.0115078
+all,v4/evo_refresh_grouped,301,0.299003,-4.65116,0.0384773
