@@ -482,6 +482,12 @@ def build_mechanisms(names, out_dir, args):
             from .singleflight import SingleFlight
             mechs.append(SingleFlight(mode="memo" if n == "singleflight_memo" else "dedup",
                                       ttl_s=getattr(args, "singleflight_ttl", 30.0)))
+        elif n == "interpretive_memory":
+            from .interpretive_memory import build as build_interp
+            mechs.append(build_interp(out_dir, args))
+        elif n in ("reflection_memory", "reasoning_bank"):
+            from .reflection_baselines import build as build_reflect
+            mechs.append(build_reflect(n, out_dir, args))
         elif n == "plan_cache":
             from .reasoning_mechs import PlanCache
             mechs.append(PlanCache(os.path.join(out_dir, "plans")))
