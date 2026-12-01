@@ -199,8 +199,13 @@ python scripts/run_agent.py ... --db-threads 1 --replay-llm runs/x/llm_calls.jso
 
 `tests/test_replay.py` records three mock conditions on the toy data and replays them. The
 conditions are the baseline, combo, and memory_v5 + UGT with echo; the last makes probe calls
-with `top_logprobs`. The test asserts identical trajectories. Recorded files hold the full
-prompts, about 10–40 KB per question.
+with `top_logprobs`. The test asserts identical trajectories.
+
+Recorded files hold every call's full prompt:
+- size: about 4 bytes per prompt token summed over the question's calls, i.e. roughly 40 KB
+  per question for the baseline (9.3k prompt tokens per question) and 15–20 MB per 398-question
+  run;
+- compression: they compress well with gzip, because consecutive calls share their prefix.
 
 ## 8. CI benchmark (CPU, under 2 minutes)
 
@@ -224,8 +229,9 @@ The benchmark does five things:
    - online scoring against the rewritten gold.
 5. Runs `characterize.py` and `failure_taxonomy.py` on the toy runs.
 
-`.github/workflows/ci.yml` runs it on every push (Python 3.12, `duckdb` and `sqlglot` from
-`requirements.lock`). The mock LLM reads gold SQL, so these numbers only show that the
+The GitHub Actions workflow is kept at `docs/ci_workflow.yml.example`. To run it on every
+push, copy it to `.github/workflows/ci.yml`; it uses Python 3.12 and `duckdb` and `sqlglot`
+from `requirements.lock`. The mock LLM reads gold SQL, so these numbers only show that the
 pipeline works.
 
 ## 9. Known caveats
