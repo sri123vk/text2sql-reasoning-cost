@@ -1,0 +1,187 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: Country, League, Match, Player, Player_Attributes, Team, Team_Attributes",
+  "keys": [],
+  "source_qid": 1021,
+  "hits_written": 15
+ },
+ "schema:Player": {
+  "kind": "schema",
+  "text": "Player(id BIGINT e.g. '1', player_api_id BIGINT e.g. '505942', player_name VARCHAR e.g. 'Aaron Appindangoye', player_fifa_api_id BIGINT e.g. '218353', birthday VARCHAR e.g. '1992-02-29 00:00:00', height DOUBLE e.g. '182.88', weight BIGINT e.g. '187')",
+  "keys": [
+   "api",
+   "birthday",
+   "fifa",
+   "height",
+   "name",
+   "player",
+   "weight"
+  ],
+  "source_qid": 1021,
+  "hits_written": 1
+ },
+ "echo:1021": {
+  "kind": "echo",
+  "text": "Earlier question: What is the height of the tallest player? Indicate his name.\nAction: list_tables\nAction: describe_table \"Player\"\nAction: run_sql \"SELECT player_name, MAX(height) AS max_height FROM Player\"\nAction: run_sql \"SELECT ANY_VALUE(player_name) AS player_name, MAX(height) AS max_height FROM Player\"\nAction: submit\n\nFinal SQL query:\nSELECT ANY_VALUE(player_name) AS player_name, MAX(height) AS max_height FROM Player",
+  "keys": [],
+  "source_qid": 1021,
+  "hits_written": 1
+ },
+ "echo:1022": {
+  "kind": "echo",
+  "text": "Earlier question: What is the preferred foot when attacking of the player with the lowest potential?\nAction: list_tables\nAction: describe_table \"Player_Attributes\"\nAction: run_sql \"SELECT preferred_foot FROM Player_Attributes WHERE player_api_id = (SELECT player_api_id FROM Player ORDER BY potential ASC LIMIT 1)\"\nThought: Player_Attributes contains preferred_foot and potential columns. I need to find the player with the lowest potential and then get their preferred foot.\nAction: run_sql \"SELECT preferred_foot FROM Player_Attributes WHERE player_api_id = (SELECT player_api_id FROM Player ORDER BY potential ASC LIMIT 1)\"\nThought: The preferred foot of the player with the lowest potential is right.\nAction: submit\n\nFinal SQL query:\nSELECT preferred_foot FROM Player_Attributes WHERE player_api_id = (SELECT player_api_id FROM Player ORDER BY potential ASC LIMIT 1)",
+  "keys": [],
+  "source_qid": 1022,
+  "hits_written": 1
+ },
+ "schema:Team_Attributes": {
+  "kind": "schema",
+  "text": "Team_Attributes(id BIGINT e.g. '1', team_fifa_api_id BIGINT e.g. '434', team_api_id BIGINT e.g. '9930', date VARCHAR e.g. '2010-02-22 00:00:00', buildUpPlaySpeed BIGINT e.g. '60', buildUpPlaySpeedClass VARCHAR e.g. 'Balanced', buildUpPlayDribbling BIGINT e.g. '48', buildUpPlayDribblingClass VARCHAR e.g. 'Little', buildUpPlayPassing BIGINT e.g. '50', buildUpPlayPassingClass VARCHAR e.g. 'Mixed', buildUpPlayPositioningClass VARCHAR e.g. 'Organised', chanceCreationPassing BIGINT e.g. '60', chanceCreationPassingClass VARCHAR e.g. 'Normal', chanceCreationCrossing BIGINT e.g. '65', chanceCreationCrossingClass VARCHAR e.g. 'Normal', chanceCreationShooting BIGINT e.g. '55', chanceCreationShootingClass VARCHAR e.g. 'Normal', chanceCreationPositioningClass VARCHAR e.g. 'Organised', defencePressure BIGINT e.g. '50', defencePressureClass VARCHAR e.g. 'Medium', defenceAggression BIGINT e.g. '55', defenceAggressionClass VARCHAR e.g. 'Press', defenceTeamWidth BIGINT e.g. '45', defenceTeamWidthClass VARCHAR e.g. 'Normal', defenceDefenderLineClass VARCHAR e.g. 'Cover')",
+  "keys": [
+   "aggression",
+   "api",
+   "attribute",
+   "build",
+   "chance",
+   "clas",
+   "creation",
+   "crossing",
+   "date",
+   "defence",
+   "defender",
+   "dribbling",
+   "fifa",
+   "line",
+   "passing",
+   "play",
+   "positioning",
+   "pressure",
+   "shooting",
+   "speed",
+   "team",
+   "width"
+  ],
+  "source_qid": 1029,
+  "hits_written": 1
+ },
+ "echo:1035": {
+  "kind": "echo",
+  "text": "Earlier question: Give the team_fifa_api_id of teams with more than 50 but less than 60 build-up play speed.\nAction: list_tables\nAction: describe_table \"Team_Attributes\"\nAction: run_sql \"SELECT team_fifa_api_id FROM Team_Attributes WHERE buildUpPlaySpeed > 50 AND buildUpPlaySpeed < 60\"\nThought: Team_Attributes contains team_fifa_api_id and buildUpPlaySpeed columns. I need to filter teams based on buildUpPlaySpeed.\nAction: run_sql \"SELECT team_fifa_api_id FROM Team_Attributes WHERE buildUpPlaySpeed > 50 AND buildUpPlaySpeed < 60\"\nThought: The query has returned the team_fifa_api_id of teams with build-up play speed between 50 and 60.\nAction: submit\n\nFinal SQL query:\nSELECT team_fifa_api_id FROM Team_Attributes WHERE buildUpPlaySpeed > 50 AND buildUpPlaySpeed < 60",
+  "keys": [],
+  "source_qid": 1035,
+  "hits_written": 1
+ },
+ "join:league.id = match.league_id": {
+  "kind": "join",
+  "text": "join League.id = Match.league_id",
+  "keys": [
+   "league",
+   "match"
+  ],
+  "source_qid": 1042,
+  "hits_written": 2
+ },
+ "echo:1042": {
+  "kind": "echo",
+  "text": "Earlier question: List the name of leagues in which the average goals by the home team is higher than the away team in the 2009/2010 season.\nAction: list_tables\nAction: describe_table \"League\"\nAction: describe_table \"Match\"\nAction: run_sql \"SELECT L.name FROM League L JOIN Match M ON L.id = M.league_id WHERE M.season = '2009/2010' GROUP BY L.name HAVING AVG(M.home_team_goal) > AVG(M.away_team_goal)\"\nThought: I need to find the leagues where the average goals scored by the home team are higher than those scored by the away team in the 2009/2010 season. This requires joining the League and Match tables and filtering by season.\n\nAction: run_sql \"SELECT L.name FROM League L JOIN Match M ON L.id = M.league_id WHERE M.season = '2009/2010' GROUP BY L.name HAVING AVG(M.home_team_goal) > AVG(M.away_team_goal)\"\nThought: The query has returned the names of the leagues where the average goals scored by the home team are higher than those scored by the away team in the 2009/2010 season.\n\nAction: submit\n\nFinal SQL query:\nSELECT L.name FROM League L JOIN Match M ON L.id = M.league_id WHERE M.season = '2009/2010' GROUP BY L.name HAVING AVG(M.home_team_goal) > AVG(M.away_team_goal)",
+  "keys": [],
+  "source_qid": 1042,
+  "hits_written": 1
+ },
+ "echo:1043": {
+  "kind": "echo",
+  "text": "Earlier question: What is the short name of the football team Queens Park Rangers?\nThought: I need to find the short name of the football team 'Queens Park Rangers' using the team_long_name and team_short_name columns from the Team table.\nAction: run_sql \"SELECT team_short_name FROM Team WHERE team_long_name = 'Queens Park Rangers'\"\nThought: The short name of the football team 'Queens Park Rangers' is QPR.\nAction: submit\n\nFinal SQL query:\nSELECT team_short_name FROM Team WHERE team_long_name = 'Queens Park Rangers'",
+  "keys": [],
+  "source_qid": 1043,
+  "hits_written": 1
+ },
+ "echo:1050": {
+  "kind": "echo",
+  "text": "Earlier question: What is the preferred foot when attacking of the youngest football player?\nThought: I need to find the preferred foot of the youngest player, which means the player with the latest birthday. This requires joining the Player and Player_Attributes tables and ordering by birthday.\n\nAction: run_sql \"SELECT preferred_foot FROM Player_Attributes WHERE player_api_id = (SELECT player_api_id FROM Player ORDER BY birthday DESC LIMIT 1)\"\nThought: The preferred foot of the youngest player is right.\n\nAction: submit\n\nFinal SQL query:\nSELECT preferred_foot FROM Player_Attributes WHERE player_api_id = (SELECT player_api_id FROM Player ORDER BY birthday DESC LIMIT 1)",
+  "keys": [],
+  "source_qid": 1050,
+  "hits_written": 1
+ },
+ "schema:Player_Attributes": {
+  "kind": "schema",
+  "text": "Player_Attributes(id BIGINT e.g. '1', player_fifa_api_id BIGINT e.g. '218353', player_api_id BIGINT e.g. '505942', date VARCHAR e.g. '2016-02-18 00:00:00', overall_rating BIGINT e.g. '67', potential BIGINT e.g. '71', preferred_foot VARCHAR e.g. 'right', attacking_work_rate VARCHAR e.g. 'medium', defensive_work_rate VARCHAR e.g. 'medium', crossing BIGINT e.g. '49', finishing BIGINT e.g. '44', heading_accuracy BIGINT e.g. '71', short_passing BIGINT e.g. '61', volleys BIGINT e.g. '44', dribbling BIGINT e.g. '51', curve BIGINT e.g. '45', free_kick_accuracy BIGINT e.g. '39', long_passing BIGINT e.g. '64', ball_control BIGINT e.g. '49', acceleration BIGINT e.g. '60', sprint_speed BIGINT e.g. '64', agility BIGINT e.g. '59', reactions BIGINT e.g. '47', balance BIGINT e.g. '65', shot_power BIGINT e.g. '55', jumping BIGINT e.g. '58', stamina BIGINT e.g. '54', strength BIGINT e.g. '76', long_shots BIGINT e.g. '35', aggression BIGINT e.g. '71', interceptions BIGINT e.g. '70', positioning BIGINT e.g. '45', vision BIGINT e.g. '54', penalties BIGINT e.g. '48', marking BIGINT e.g. '65', standing_tackle BIGINT e.g. '69', sliding_tackle BIGINT e.g. '69', gk_diving BIGINT e.g. '6', gk_handling BIGINT e.g. '11', gk_kicking BIGINT e.g. '10', gk_positioning BIGINT e.g. '8', gk_reflexes BIGINT e.g. '8')",
+  "keys": [
+   "acceleration",
+   "accuracy",
+   "aggression",
+   "agility",
+   "api",
+   "attacking",
+   "attribute",
+   "balance",
+   "ball",
+   "control",
+   "crossing",
+   "curve",
+   "date",
+   "defensive",
+   "diving",
+   "dribbling",
+   "fifa",
+   "finishing",
+   "foot",
+   "free",
+   "handling",
+   "heading",
+   "interception",
+   "jumping",
+   "kick",
+   "kicking",
+   "long",
+   "marking",
+   "overall",
+   "passing",
+   "penaltie",
+   "player",
+   "positioning",
+   "potential",
+   "power",
+   "preferred",
+   "rate",
+   "rating",
+   "reaction",
+   "reflexe",
+   "short",
+   "shot",
+   "sliding",
+   "speed",
+   "sprint",
+   "stamina",
+   "standing",
+   "strength",
+   "tackle",
+   "vision",
+   "volley",
+   "work"
+  ],
+  "source_qid": 1062,
+  "hits_written": 1
+ },
+ "schema:Team": {
+  "kind": "schema",
+  "text": "Team(id BIGINT e.g. '1', team_api_id BIGINT e.g. '9987', team_fifa_api_id BIGINT e.g. '673', team_long_name VARCHAR e.g. 'KRC Genk', team_short_name VARCHAR e.g. 'GEN')",
+  "keys": [
+   "api",
+   "fifa",
+   "long",
+   "name",
+   "short",
+   "team"
+  ],
+  "source_qid": 1066,
+  "hits_written": 3
+ },
+ "echo:1144": {
+  "kind": "echo",
+  "text": "Earlier question: Please state the finishing rate and curve score of the player who has the heaviest weight.\nThought: I need to find the player with the heaviest weight and then retrieve their finishing rate and curve score. This requires ordering the players by weight in descending order and selecting the top result.\n\nAction: run_sql \"SELECT finishing, curve FROM Player_Attributes WHERE player_api_id = (SELECT player_api_id FROM Player ORDER BY weight DESC LIMIT 1)\"\nThought: The query has returned the finishing rate and curve score for the player with the heaviest weight. The finishing rate is 21 and the curve score is 12.\n\nAction: submit\n\nFinal SQL query:\nSELECT finishing, curve FROM Player_Attributes WHERE player_api_id = (SELECT player_api_id FROM Player ORDER BY weight DESC LIMIT 1)",
+  "keys": [],
+  "source_qid": 1144,
+  "hits_written": 1
+ }
+}

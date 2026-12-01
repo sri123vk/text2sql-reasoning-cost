@@ -1,0 +1,200 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: frpm, satscores, schools",
+  "keys": [],
+  "source_qid": 4,
+  "hits_written": 5
+ },
+ "schema:schools": {
+  "kind": "schema",
+  "text": "schools(CDSCode VARCHAR, NCESDist VARCHAR, NCESSchool VARCHAR, StatusType VARCHAR, County VARCHAR, District VARCHAR, School VARCHAR, Street VARCHAR, StreetAbr VARCHAR, schools_City VARCHAR, Zip VARCHAR, State VARCHAR, MailStreet VARCHAR, MailStrAbr VARCHAR, MailCity VARCHAR, MailZip VARCHAR, MailState VARCHAR, Phone VARCHAR, Ext VARCHAR, Website VARCHAR, OpenDate VARCHAR, ClosedDate VARCHAR, Charter BIGINT, CharterNum VARCHAR, FundingType VARCHAR, DOC VARCHAR, DOCType VARCHAR, SOC VARCHAR, SOCType VARCHAR, EdOpsCode VARCHAR, EdOpsName VARCHAR, EILCode VARCHAR, EILName VARCHAR, GSoffered VARCHAR, GSserved VARCHAR, Virtual VARCHAR, Magnet BIGINT, Latitude DOUBLE, Longitude DOUBLE, AdmFName1 VARCHAR, AdmLName1 VARCHAR, AdmEmail1 VARCHAR, AdmFName2 VARCHAR, AdmLName2 VARCHAR, AdmEmail2 VARCHAR, AdmFName3 VARCHAR, AdmLName3 VARCHAR, AdmEmail3 VARCHAR, LastUpdate VARCHAR)",
+  "keys": [
+   "abr",
+   "adm",
+   "cdscode",
+   "charter",
+   "city",
+   "closed",
+   "code",
+   "county",
+   "date",
+   "district",
+   "doc",
+   "doctype",
+   "eilcode",
+   "eilname",
+   "email1",
+   "email2",
+   "email3",
+   "ext",
+   "fname1",
+   "fname2",
+   "fname3",
+   "funding",
+   "gsoffered",
+   "gsserved",
+   "last",
+   "latitude",
+   "lname1",
+   "lname2",
+   "lname3",
+   "longitude",
+   "magnet",
+   "mail",
+   "name",
+   "ncesdist",
+   "ncesschool",
+   "num",
+   "open",
+   "ops",
+   "phone",
+   "school",
+   "soc",
+   "soctype",
+   "state",
+   "statu",
+   "str",
+   "street",
+   "type",
+   "update",
+   "virtual",
+   "website",
+   "zip"
+  ],
+  "source_qid": 4,
+  "hits_written": 11,
+  "refreshed": 1
+ },
+ "schema:frpm": {
+  "kind": "schema",
+  "text": "frpm(CDSCode VARCHAR, \"Academic Year\" VARCHAR, \"County Code\" VARCHAR, \"District Code\" BIGINT, \"School Code\" VARCHAR, \"County Name\" VARCHAR, \"District Name\" VARCHAR, \"School Name\" VARCHAR, \"District Type\" VARCHAR, \"School Type\" VARCHAR, \"Educational Option Type\" VARCHAR, \"NSLP Provision Status\" VARCHAR, \"Charter School (Y/N)\" BIGINT, \"Charter School Number\" VARCHAR, \"Charter Funding Type\" VARCHAR, IRC BIGINT, \"Low Grade\" VARCHAR, \"High Grade\" VARCHAR, \"Enrollment (K-12)\" DOUBLE, \"Free Meal Count (K-12)\" DOUBLE, \"Percent (%) Eligible Free (K-12)\" DOUBLE, \"FRPM Count (K-12)\" DOUBLE, \"Percent (%) Eligible FRPM (K-12)\" DOUBLE, \"Enrollment (Ages 5-17)\" DOUBLE, \"Free Meal Count (Ages 5-17)\" DOUBLE, \"Percent (%) Eligible Free (Ages 5-17)\" DOUBLE, \"FRPM Count (Ages 5-17)\" DOUBLE, \"Percent (%) Eligible FRPM (Ages 5-17)\" DOUBLE, \"2013-14 CALPADS Fall 1 Certification Status\" BIGINT)",
+  "keys": [
+   "2013",
+   "academic",
+   "age",
+   "calpad",
+   "cdscode",
+   "certification",
+   "charter",
+   "code",
+   "count",
+   "county",
+   "district",
+   "educational",
+   "eligible",
+   "enrollment",
+   "fall",
+   "free",
+   "frpm",
+   "funding",
+   "grade",
+   "high",
+   "irc",
+   "low",
+   "meal",
+   "name",
+   "nslp",
+   "number",
+   "option",
+   "percent",
+   "provision",
+   "school",
+   "statu",
+   "type",
+   "year"
+  ],
+  "source_qid": 8,
+  "hits_written": 11
+ },
+ "schema:satscores": {
+  "kind": "schema",
+  "text": "satscores(cds VARCHAR, rtype VARCHAR, sname VARCHAR, dname VARCHAR, cname VARCHAR, enroll12 BIGINT, NumTstTakr BIGINT, AvgScrRead BIGINT, AvgScrMath BIGINT, AvgScrWrite BIGINT, NumGE1500 BIGINT)",
+  "keys": [
+   "avg",
+   "cds",
+   "cname",
+   "dname",
+   "enroll12",
+   "ge1500",
+   "math",
+   "num",
+   "read",
+   "rtype",
+   "satscore",
+   "scr",
+   "sname",
+   "takr",
+   "tst",
+   "write"
+  ],
+  "source_qid": 8,
+  "hits_written": 5
+ },
+ "failure:school_name": {
+  "kind": "failure",
+  "text": "no column named 'School_Name' exists in this database",
+  "keys": [
+   "name",
+   "school"
+  ],
+  "source_qid": 8,
+  "hits_written": 12
+ },
+ "join:frpm.school name = satscores.sname": {
+  "kind": "join",
+  "text": "join frpm.School Name = satscores.sname",
+  "keys": [
+   "frpm",
+   "name",
+   "satscore",
+   "school",
+   "sname"
+  ],
+  "source_qid": 10,
+  "hits_written": 10
+ },
+ "join:frpm.cdscode = schools.cdscode": {
+  "kind": "join",
+  "text": "join frpm.CDSCode = schools.CDSCode",
+  "keys": [
+   "cdscode",
+   "frpm",
+   "school"
+  ],
+  "source_qid": 19,
+  "hits_written": 20
+ },
+ "join:satscores.sname = schools.school": {
+  "kind": "join",
+  "text": "join satscores.sname = schools.School",
+  "keys": [
+   "satscore",
+   "school",
+   "sname"
+  ],
+  "source_qid": 22,
+  "hits_written": 6
+ },
+ "failure:mailingstate": {
+  "kind": "failure",
+  "text": "no column named 'MailingState' exists in this database",
+  "keys": [
+   "mailing",
+   "state"
+  ],
+  "source_qid": 56,
+  "hits_written": 1
+ },
+ "failure:charter_school_number": {
+  "kind": "failure",
+  "text": "no column named 'Charter_School_Number' exists in this database",
+  "keys": [
+   "charter",
+   "number",
+   "school"
+  ],
+  "source_qid": 63,
+  "hits_written": 1
+ }
+}

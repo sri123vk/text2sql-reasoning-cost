@@ -1,0 +1,213 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: account, card, client, disp, district, loan, order, trans",
+  "keys": [],
+  "source_qid": 92,
+  "hits_written": 25
+ },
+ "schema:district": {
+  "kind": "schema",
+  "text": "district(district_id BIGINT e.g. '1', A2 VARCHAR e.g. 'Hl.m. Praha', A3 VARCHAR e.g. 'Prague', A4 VARCHAR e.g. '1204953', A5 VARCHAR e.g. '0', A6 VARCHAR e.g. '0', A7 VARCHAR e.g. '0', A8 BIGINT e.g. '1', A9 BIGINT e.g. '1', A10 DOUBLE e.g. '100.0', A11 BIGINT e.g. '12541', A12 DOUBLE e.g. '0.2', A13 DOUBLE e.g. '0.43', A14 BIGINT e.g. '167', A15 BIGINT e.g. '85677', A16 BIGINT e.g. '99107')",
+  "keys": [
+   "a10",
+   "a11",
+   "a12",
+   "a13",
+   "a14",
+   "a15",
+   "a16",
+   "district"
+  ],
+  "source_qid": 92,
+  "hits_written": 6
+ },
+ "echo:92": {
+  "kind": "echo",
+  "text": "Earlier question: List out the no. of districts that have female average salary is more than 6000 but less than 10000?\nAction: list_tables\nAction: describe_table \"district\"\nThought: tables=<district>; cols=<A11>; filter=<A11 > 6000 AND A11 < 10000>; next=<count the number of districts that meet the criteria>\nAction: run_sql \"SELECT COUNT(*) FROM district WHERE A11 > 6000 AND A11 < 10000\"\nThought: tables=<district>; cols=<A11>; filter=<A11 > 6000 AND A11 < 10000>; next=<submit the final SQL query>\nAction: submit \"SELECT COUNT(*) FROM district WHERE A11 > 6000 AND A11 < 10000\"",
+  "keys": [],
+  "source_qid": 92,
+  "hits_written": 1
+ },
+ "schema:client": {
+  "kind": "schema",
+  "text": "client(client_id BIGINT e.g. '1', gender VARCHAR e.g. 'F', birth_date VARCHAR e.g. '1970-12-13', district_id BIGINT e.g. '18')",
+  "keys": [
+   "birth",
+   "client",
+   "date",
+   "district",
+   "gender"
+  ],
+  "source_qid": 93,
+  "hits_written": 11
+ },
+ "loc:a11": {
+  "kind": "loc",
+  "text": "column A11 is in table(s) district",
+  "keys": [
+   "a11"
+  ],
+  "source_qid": 93,
+  "hits_written": 1
+ },
+ "schema:account": {
+  "kind": "schema",
+  "text": "account(account_id BIGINT e.g. '1', district_id BIGINT e.g. '18', frequency VARCHAR e.g. 'POPLATEK MESICNE', date VARCHAR e.g. '1995-03-24')",
+  "keys": [
+   "account",
+   "date",
+   "district",
+   "frequency"
+  ],
+  "source_qid": 95,
+  "hits_written": 5
+ },
+ "schema:trans": {
+  "kind": "schema",
+  "text": "trans(trans_id BIGINT e.g. '1', account_id BIGINT e.g. '1', date VARCHAR e.g. '1995-03-24', type VARCHAR e.g. 'PRIJEM', operation VARCHAR e.g. 'VKLAD', amount BIGINT e.g. '1000', balance BIGINT e.g. '1000', k_symbol VARCHAR, bank VARCHAR e.g. 'AB', account BIGINT e.g. '41403269')",
+  "keys": [
+   "account",
+   "amount",
+   "balance",
+   "bank",
+   "date",
+   "operation",
+   "symbol",
+   "tran",
+   "type"
+  ],
+  "source_qid": 108,
+  "hits_written": 5
+ },
+ "schema:loan": {
+  "kind": "schema",
+  "text": "loan(loan_id BIGINT e.g. '4959', account_id BIGINT e.g. '2', date VARCHAR e.g. '1994-01-05', amount BIGINT e.g. '80952', duration BIGINT e.g. '24', payments DOUBLE e.g. '3373.0', status VARCHAR e.g. 'A')",
+  "keys": [
+   "account",
+   "amount",
+   "date",
+   "duration",
+   "loan",
+   "payment",
+   "statu"
+  ],
+  "source_qid": 118,
+  "hits_written": 1
+ },
+ "join:account.district_id = district.district_id": {
+  "kind": "join",
+  "text": "join account.district_id = district.district_id",
+  "keys": [
+   "account",
+   "district"
+  ],
+  "source_qid": 119,
+  "hits_written": 9
+ },
+ "echo:119": {
+  "kind": "echo",
+  "text": "Earlier question: For accounts in 1993 with statement issued after transaction, list the account ID, district name and district region.\nAction: list_tables\nAction: describe_table \"account\"\nThought: tables=<account>; cols=<account_id, district_id>; filter=<date LIKE '1993%'>; next=<find transactions and statements for these accounts>\nAction: run_sql \"SELECT account_id, district_id FROM account WHERE date LIKE '1993%'\"\nThought: tables=<account, trans>; cols=<account_id, date>; filter=<date LIKE '1993%'>; next=<find transactions and statements for these accounts>\nAction: run_sql \"SELECT account_id, date FROM trans WHERE date LIKE '1993%'\"\nThought: tables=<account, trans, district>; cols=<account_id, date, A2, A3>; filter=<date LIKE '1993%' AND type = 'POPLATEK PO OBRATU'>; next=<join tables to get district name and region>\nAction: run_sql \"SELECT a.account_id, d.A2 AS district_name, d.A3 AS district_region FROM account a JOIN trans t ON a.account_id = t.account_id JOIN district d ON a.district_id = d.district_id WHERE t.date LIKE '1993%' AND t.type = 'POPLATEK PO OBRATU'\"\nThought: tables=<account, trans, district>; cols=<account_id, date, A2, A3>; filter=<date LIKE '1993%' AND type = 'POPLATEK PO OBRATU'>; next=<submit the final SQL query>\nAction: submit \"SELECT a.account_id, d.A2 AS district_name, d.A3 AS district_region FROM account a JOIN trans t ON a.account_id = t.account_id JOIN district d ON a.district_id = d.district_id WHERE t.date LIKE '1993%' AND t.type = 'POPLATEK PO OBRATU'\"\nThought: tables=<account, card, client, disp, district, loan, order, trans>; next=<describe the district table to find the required columns>\nAction: describe_table \"district\"\nThought: tables=<account, card, client, disp, district, loan, order, trans>; district columns=<A2, A3, A11>; next=<find accounts with statements issued after transactions in 1993>\nAction: run_sql \"SELECT account_id FROM account WHERE date LIKE '1993%' AND frequency = 'POPLATEK PO OBRATU'\"\nThought: tables=<account, card, client, disp, district, loan, order, trans>; district columns=<A2, A3, A11>; next=<join account with district to get district name and region>\nAction: run_sql \"SELECT a.account_id, d.A2 AS district_name, d.A3 AS district_region FROM account a JOIN district d ON a.district_id = d.district_id WHERE a.account_id IN (SELECT account_id FROM account WHERE date LIKE '1993%' AND frequency = 'POPLATEK PO OBRATU')\"\nThought: tables=<account, card, client, disp, district, loan, order, trans>; district columns=<A2, A3, A11>; next=<submit the final SQL query>\nAction: submit \"SELECT a.account_id, d.A2 AS district_name, d.A3 AS district_region FROM account a JOIN district d ON a.district_id = d.district_id WHERE a.account_id IN (SELECT account_id FROM account WHERE date LIKE '1993%' AND frequency = 'POPLATEK PO OBRATU')\"",
+  "keys": [],
+  "source_qid": 119,
+  "hits_written": 1
+ },
+ "echo:121": {
+  "kind": "echo",
+  "text": "Earlier question: List account ID and account opening date for accounts from 'Prachatice'.\nThought: tables=<account, district>; district columns=<A2>; next=<find accounts from 'Prachatice' and get their IDs and opening dates>\nAction: run_sql \"SELECT a.account_id, a.date FROM account a JOIN district d ON a.district_id = d.district_id WHERE d.A2 = 'Prachatice'\"\nThought: tables=<account, district>; district columns=<A2>; next=<submit the final SQL query>\nAction: submit \"SELECT a.account_id, a.date FROM account a JOIN district d ON a.district_id = d.district_id WHERE d.A2 = 'Prachatice'\"",
+  "keys": [],
+  "source_qid": 121,
+  "hits_written": 1
+ },
+ "join:account.account_id = loan.account_id": {
+  "kind": "join",
+  "text": "join account.account_id = loan.account_id",
+  "keys": [
+   "account",
+   "loan"
+  ],
+  "source_qid": 125,
+  "hits_written": 3
+ },
+ "echo:125": {
+  "kind": "echo",
+  "text": "Earlier question: For loans contracts which are still running where client are in debt, list the district of the and the state the percentage unemployment rate increment from year 1995 to 1996.\nAction: list_tables\nAction: describe_table \"district\"\nThought: tables=<account, card, client, disp, district, loan, order, trans>; district columns=<A2, A3, A12, A13>; next=<find loans that are still running and clients are in debt>\nAction: run_sql \"SELECT l.loan_id, l.account_id, l.status FROM loan l WHERE l.status = 'D'\"\nThought: tables=<account, card, client, disp, district, loan, order, trans>; district columns=<A2, A3, A12, A13>; next=<join loan with account and district to get district name and unemployment rates>\nAction: run_sql \"SELECT l.loan_id, a.account_id, d.A2 AS district_name, d.A3 AS district_region, d.A12 AS unemployment_rate_1995, d.A13 AS unemployment_rate_1996 FROM loan l JOIN account a ON l.account_id = a.account_id JOIN district d ON a.district_id = d.district_id WHERE l.status = 'D'\"\nThought: tables=<account, card, client, disp, district, loan, order, trans>; district columns=<A2, A3, A12, A13>; next=<calculate the unemployment rate increment percentage>\nAction: run_sql \"SELECT l.loan_id, a.account_id, d.A2 AS district_name, d.A3 AS district_region, d.A12 AS unemployment_rate_1995, d.A13 AS unemployment_rate_1996, ((d.A13 - d.A12) / d.A12) * 100 AS unemployment_rate_increment FROM loan l JOIN account a ON l.account_id = a.account_id JOIN district d ON a.district_id = d.district_id WHERE l.status = 'D'\"\nThought: tables=<account, card, client, disp, district, loan, order, trans>; district columns=<A2, A3, A12, A13>; next=<submit the final SQL query>\nAction: submit \"SELECT l.loan_id, a.account_id, d.A2 AS district_name, d.A3 AS district_region, d.A12 AS unemployment_rate_1995, d.A13 AS unemployment_rate_1996, ((d.A13 - d.A12) / d.A12) * 100 AS unemployment_rate_increment FROM loan l JOIN account a ON l.account_id = a.account_id JOIN district d ON a.district_id = d.district_id WHERE l.status = 'D'\"\nThought: tables=<account, card, client, disp, district, loan, order, trans>; next=<describe the district table to find the required columns>\nAction: describe_table \"district\"\nThought: tables=<account, card, client, disp, district, loan, order, trans>; district columns=<A2, A3, A12, A13>; next=<find loans that are still running and clients are in debt>\nAction: run_sql \"SELECT l.loan_id, l.account_id, l.status FROM loan l WHERE l.status = 'D'\"\nAction: run_sql \"SELECT l.loan_id, a.account_id, d.A2 AS district_name, d.A3 AS district_region, d.A12 AS unemployment_rate_1995, d.A13 AS unemployment_rate_1996 FROM loan l JOIN account a ON l.account_id = a.account_id JOIN district d ON a.district_id = d.district_id WHERE l.status = 'D'\"\nThought: tables=<account, card, client, disp, district, loan, order, trans>; district columns=<A2, A3, A12, A13>; next=<calculate the unemployment rate increment percentage>\nAction: run_sql \"SELECT l.loan_id, a.account_id, d.A2 AS district_name, d.A3 AS district_region, d.A12 AS unemployment_rate_1995, d.A13 AS unemployment_rate_1996, ((d.A13 - d.A12) / d.A12) * 100 AS unemployment_rate_increment FROM loan l JOIN account a ON l.account_id = a.account_id JOIN district d ON a.district_id = d.district_id WHERE l.status = 'D'\"\nThought: tables=<account, card, client, disp, district, loan, order, trans>; district columns=<A2, A3, A12, A13>; next=<submit the final SQL query>\nAction: submit \"SELECT l.loan_id, a.account_id, d.A2 AS district_name, d.A3 AS district_region, d.A12 AS unemployment_rate_1995, d.A13 AS unemployment_rate_1996, ((d.A13 - d.A12) / d.A12) * 100 AS unemployment_rate_increment FROM loan l JOIN account a ON l.account_id = a.account_id JOIN district d ON a.district_id = d.district_id WHERE l.status = 'D'\"",
+  "keys": [],
+  "source_qid": 125,
+  "hits_written": 1
+ },
+ "loc:client_id": {
+  "kind": "loc",
+  "text": "column client_id is in table(s) client, disp",
+  "keys": [
+   "client"
+  ],
+  "source_qid": 132,
+  "hits_written": 1
+ },
+ "echo:140": {
+  "kind": "echo",
+  "text": "Earlier question: How many accounts are there in the district of \"Pisek\"?\nThought: tables=<account, district>; district columns=<A2>; next=<find accounts in 'Pisek' and count them>\nAction: run_sql \"SELECT COUNT(*) FROM account a JOIN district d ON a.district_id = d.district_id WHERE d.A2 = 'Pisek'\"\nThought: tables=<account, district>; district columns=<A2>; next=<submit the final SQL query>\nAction: submit \"SELECT COUNT(*) FROM account a JOIN district d ON a.district_id = d.district_id WHERE d.A2 = 'Pisek'\"",
+  "keys": [],
+  "source_qid": 140,
+  "hits_written": 1
+ },
+ "schema:card": {
+  "kind": "schema",
+  "text": "card(card_id BIGINT e.g. '1', disp_id BIGINT e.g. '9', type VARCHAR e.g. 'gold', issued VARCHAR e.g. '1998-10-16')",
+  "keys": [
+   "card",
+   "disp",
+   "issued",
+   "type"
+  ],
+  "source_qid": 143,
+  "hits_written": 1
+ },
+ "schema:disp": {
+  "kind": "schema",
+  "text": "disp(disp_id BIGINT e.g. '1', client_id BIGINT e.g. '1', account_id BIGINT e.g. '1', type VARCHAR e.g. 'OWNER')",
+  "keys": [
+   "account",
+   "client",
+   "disp",
+   "type"
+  ],
+  "source_qid": 175,
+  "hits_written": 1
+ },
+ "join:account.account_id = disp.account_id": {
+  "kind": "join",
+  "text": "join account.account_id = disp.account_id",
+  "keys": [
+   "account",
+   "disp"
+  ],
+  "source_qid": 175,
+  "hits_written": 2
+ },
+ "echo:175": {
+  "kind": "echo",
+  "text": "Earlier question: How many accounts have an owner disposition and request for a statement to be generated upon a transaction?\nAction: list_tables\nAction: describe_table \"account\"\nThought: tables=<account>; cols=<account_id, district_id, frequency>; filter=<frequency = 'POPLATEK PO OBRATU'>; next=<find accounts with owner disposition and statement issued after transactions>\nAction: run_sql \"SELECT account_id FROM account WHERE frequency = 'POPLATEK PO OBRATU'\"\nThought: tables=<account, disp>; cols=<account_id, disp_id>; filter=<disp_id IS NOT NULL>; next=<join accounts with dispositions to find owner dispositions>\nAction: run_sql \"SELECT a.account_id FROM account a JOIN disp d ON a.account_id = d.account_id WHERE a.frequency = 'POPLATEK PO OBRATU' AND d.disp_id IS NOT NULL\"\nThought: tables=<account, disp>; cols=<account_id, disp_id>; filter=<disp_id IS NOT NULL>; next=<submit the final SQL query>\nAction: submit \"SELECT a.account_id FROM account a JOIN disp d ON a.account_id = d.account_id WHERE a.frequency = 'POPLATEK PO OBRATU' AND d.disp_id IS NOT NULL\"\nThought: tables=<account, card, client, disp, district, loan, order, trans>; next=<describe the disp table to find the required columns>\nAction: describe_table \"disp\"\nThought: tables=<account, card, client, disp, district, loan, order, trans>; disp columns=<disp_id, client_id, account_id, type>; filter=<type = 'OWNER'>; next=<join accounts with dispositions to find owner dispositions>\nAction: run_sql \"SELECT a.account_id FROM account a JOIN disp d ON a.account_id = d.account_id WHERE a.frequency = 'POPLATEK PO OBRATU' AND d.type = 'OWNER'\"\nThought: tables=<account, card, client, disp, district, loan, order, trans>; disp columns=<disp_id, client_id, account_id, type>; filter=<type = 'OWNER'>; next=<submit the final SQL query>\nAction: submit \"SELECT a.account_id FROM account a JOIN disp d ON a.account_id = d.account_id WHERE a.frequency = 'POPLATEK PO OBRATU' AND d.type = 'OWNER'\"",
+  "keys": [],
+  "source_qid": 175,
+  "hits_written": 1
+ },
+ "join:client.district_id = district.district_id": {
+  "kind": "join",
+  "text": "join client.district_id = district.district_id",
+  "keys": [
+   "client",
+   "district"
+  ],
+  "source_qid": 190,
+  "hits_written": 2
+ },
+ "echo:190": {
+  "kind": "echo",
+  "text": "Earlier question: How many clients who were born in 1920 stay in east Bohemia?\nThought: tables=<client, district>; district columns=<A3>; next=<find clients born in 1920 and check if they stay in east Bohemia>\nAction: run_sql \"SELECT COUNT(*) FROM client c JOIN district d ON c.district_id = d.district_id WHERE c.birth_date LIKE '1920%' AND d.A3 = 'east Bohemia'\"\nThought: tables=<client, district>; district columns=<A3>; next=<submit the final SQL query>\nAction: submit \"SELECT COUNT(*) FROM client c JOIN district d ON c.district_id = d.district_id WHERE c.birth_date LIKE '1920%' AND d.A3 = 'east Bohemia'\"",
+  "keys": [],
+  "source_qid": 190,
+  "hits_written": 1
+ }
+}

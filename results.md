@@ -188,3 +188,88 @@ Reading:
   (20 design questions: all submitted, memory block present from question 2).
 - GPU VM only (no effect on outputs at temperature 0):
   VLLM_USE_FLASHINFER_SAMPLER=0, because the FlashInfer sampler needs nvcc.
+
+---
+
+## v4 (2026-11-29/30): reasoning-side mechanisms, speculative decoding, evolving databases
+
+Same VM type (one L4, vLLM 0.31.0), same 398 questions, code `ae08d6a` (post-hoc `v4_best*`,
+`v4_no_thoughts_ngram`: same code, added 2026-11-30 after seeing the v4 results). Full tables:
+`results/v4/compare_vs_baseline.md`, `compare_vs_combo.md`, `compare_evolving.md`. Heldout 300,
+paired bootstrap 95% CI; LLM s = sum of per-call latency per question with 8 databases in parallel.
+
+| Condition | EX | LLM s/q | vs baseline |
+|---|---|---|---|
+| v4_baseline | 43.3% | 37.8 | – |
+| v4_combo (short_thoughts+loop_stop+db_memory_prefix) | 49.0% | 18.9 | −50% |
+| v4_baseline_ngram (vLLM n-gram speculative decoding) | 44.7% | 25.8 | −32% |
+| v4_combo_ngram | 49.0% | 12.9 | −66% |
+| v4_adaptive_thoughts | 49.3% (+6.0 [+1,+11]) | 22.0 | −42% |
+| v4_no_thoughts | 44.3% | 15.2* | −60% |
+| v4_no_thoughts_ngram | 45.0% | 13.8 | −64% |
+| v4_combo_gate (combo+submit_gate) | 50.0% | 14.6 | −61% |
+| v4_combo_trust (combo+trust_memory) | 53.7% | 16.5 | −56% |
+| v4_combo_think_sql | 50.7% | 16.4 | −57% |
+| v4_best (combo+gate+trust+think_sql, post-hoc) | 51.3% | 12.2 | −68% |
+| v4_best_ngram (post-hoc) | 49.7% | 9.3 | −75% |
+| submit_draft, branch_on_error, plan_cache, loop_stop_strict | no gain | | |
+| v4_all_ngram | crashed: vLLM died (prompt_logprobs with speculative decoding) | | |
+
+*inflated by one runaway query (see the review below); about 12.5 s without it.
+
+Evolving databases (no evidence, 96 changes, answers scored when given; vs `evo_nomem` 27.0%, 39.8 s):
+stale memory (never updated) 25.3%, 42.5 s (+2.8 s, no saving); flush 30.0%, 37.0 s;
+invalidate 31.7%, 35.9 s; **refresh 31.3%, 31.3 s (−8.5 s [−12.2, −5.0], −2.3 steps)**;
+refresh with grouped layout 31.0%, 36.0 s. Accuracy differences are within noise; the time
+saving of incremental refresh is significant, and memory that is not maintained saves nothing.
+
+### Review of v4 (independent analysis of the v4 data, 2026-11-30)
+- LLM time is ~62 ms x output tokens (R^2 0.98): report tokens next to time. N-gram speedup depends
+  on batch: 1.74x with one database active, 1.41x at 8; the -32% is an 8-way-batch number.
+- branch_on_error counts the slowest of 4 candidates as the step time but generates +33% tokens;
+  submit_draft re-prefills the whole prompt (vLLM does not read the prefix cache for prompt-logprob
+  requests), slowing every other request ~16%. Both are dropped.
+- v4_no_thoughts: q710 re-ran a timing-out query 15 times (DuckDB interrupt ignored, 3,197 s DB
+  time) and starved the VM's CPUs. Fixed in v5 (a query that timed out is not re-run).
+- Memory bug: `join badges.UserId = users.AccountId` (returns rows, but wrong) sat in the
+  codebase_community prefix for 35/38 heldout questions in combo/gate/ngram; all 7 predictions
+  using it were wrong. trust_memory's +4.7 EX is mostly this database (its trajectories never
+  stored the fact), i.e. path dependence, not the instruction. Fixed in v5 (key-join check).
+- think_before_sql: 0% compliance (thoughts were not dropped); its gain is a prompt side effect.
+- ~29 accuracy tests: ~1.5 false positives expected at alpha 0.05; no accuracy gain over combo is
+  significant by McNemar; noise is clustered by database (memory), so iid CIs are optimistic.
+- Some thresholds (loop_stop_strict, submit_mechs design) were motivated by heldout v3 traces:
+  disclosed here; v5 calibrates UGT on the design split only.
+
+## v5 (2026-11-30/12-01): fixes from the review, uncertainty-gated thinking, repeats
+
+Code `51e2202`. Harness changes from v4: a query that already timed out is not re-run;
+`facts_injected` logged. New: `db_memory_v5` (key-join check, example values in schema facts,
+column-location facts from binder errors, optional echo of earlier turns), `ugt` (think only when
+a 1-token next-action probe is uncertain), `typed_thoughts`. UGT thresholds calibrated on the 98
+design questions only (`results/v5/v5_ugt_probe/taus.json`: run_sql and describe 0.85 at 96-97%
+agreement; list_tables and submit never gated). Tables: `results/v5/compare_vs_baseline.md`,
+`compare_vs_combo_ngram.md`.
+
+| Condition | EX | LLM s/q | vs v5_baseline |
+|---|---|---|---|
+| v5_baseline (3 orders: 42.3 / 45.3 / 43.0%) | 42.3% | 37.9 | – |
+| v5_combo_ngram (2 orders: 50.0 / 50.0%) | 50.0% (+7.7 [+2,+13]) | 13.2 | −65% |
+| v5_schema_combo_ngram (fair reference: full schema cached) | 47.7% | 14.4 | −62% |
+| v5_mem_ngram (fixed memory + trust + gate) | 51.0% (+8.7 [+3,+14]) | 10.1 | −73% |
+| **v5_ugt_ngram** (fixed memory + trust + UGT) | **55.3% (+13.0 [+7,+19])** | 11.5 | −70% |
+| **v5_nothink_mem_ngram** (no thoughts + fixed memory + trust) | **50.0% (+7.7 [+2,+13])** | **6.3** | **−83%** |
+| v5_ugt_echo_ngram (3 orders: 37.3 / 48.7 / 47.7%) | 37.3% | 11.8 | −69% |
+| v5_ugt_echo (no speculation) | 38.7% | 26.2 | −31% |
+| v5_typed_ugt_echo_ngram | 34.3% (−8.0) | 16.2 | −57% |
+
+Reading:
+- The thinking-free agent with verified memory is the cheapest configuration (6.3 s, −83%) and is
+  as accurate as the combo; uncertainty-gated thinking is the most accurate (55.3%). Both beat the
+  fair cached-schema reference on time and accuracy.
+- Echoing earlier turns into the prompt hurts accuracy and is unstable across orders
+  (37-49%): the model anchors on earlier answers. Typed thoughts hurt accuracy. Both negative.
+- Repeats: baseline 42.3-45.3% across three orders (noise ~3 points); combo_ngram identical
+  across two orders (50.0%, 13.2/13.4 s). Single-run accuracy differences below ~4 points
+  should not be claimed; the time savings are far outside the noise.
+- v5_ugt_ngram and v5_nothink_mem_ngram ran once each (one order): repeat before final claims.

@@ -1,0 +1,537 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: cards, foreign_data, legalities, rulings, set_translations, sets",
+  "keys": [],
+  "source_qid": 340,
+  "hits_written": 1
+ },
+ "schema:cards": {
+  "kind": "schema",
+  "text": "cards(id BIGINT e.g. '1', artist VARCHAR e.g. 'Pete Venters', asciiName VARCHAR, availability VARCHAR e.g. 'mtgo,paper', borderColor VARCHAR e.g. 'black', cardKingdomFoilId VARCHAR e.g. '123094', cardKingdomId VARCHAR e.g. '122719', colorIdentity VARCHAR e.g. 'W', colorIndicator VARCHAR, colors VARCHAR e.g. 'W', convertedManaCost DOUBLE e.g. '7.0', duelDeck VARCHAR, edhrecRank BIGINT e.g. '15650', faceConvertedManaCost DOUBLE, faceName VARCHAR, flavorName VARCHAR, flavorText VARCHAR e.g. 'Every tear shed is a dro...', frameEffects VARCHAR, frameVersion VARCHAR e.g. '2003', hand VARCHAR, hasAlternativeDeckLimit BIGINT e.g. '0', hasContentWarning BIGINT e.g. '0', hasFoil BIGINT e.g. '0', hasNonFoil BIGINT e.g. '1', isAlternative BIGINT e.g. '0', isFullArt BIGINT e.g. '0', isOnlineOnly BIGINT e.g. '0', isOversized BIGINT e.g. '0', isPromo BIGINT e.g. '0', isReprint BIGINT e.g. '1', isReserved BIGINT e.g. '0', isStarter BIGINT e.g. '0', isStorySpotlight BIGINT e.g. '0', isTextless BIGINT e.g. '0', isTimeshifted BIGINT e.g. '0', keywords VARCHAR e.g. 'First strike', layout VARCHAR e.g. 'normal', leadershipSkills VARCHAR e.g. \"{'brawl': False, 'comman...\", life VARCHAR, loyalty VARCHAR, manaCost VARCHAR e.g. '{5}{W}{W}', mcmId VARCHAR e.g. '16165', mcmMetaId VARCHAR e.g. '156', mtgArenaId VARCHAR, mtgjsonV4Id VARCHAR e.g. 'ad41be73-582f-58ed-abd4-...', mtgoFoilId VARCHAR e.g. '27501', mtgoId VARCHAR e.g. '27500', multiverseId VARCHAR e.g. '130550', name VARCHAR e.g. \"Ancestor's Chosen\", number VARCHAR e.g. '1', originalReleaseDate VARCHAR, originalText VARCHAR e.g. 'First strike (This creat...', originalType VARCHAR e.g. 'Creature - Human Cleric', otherFaceIds VARCHAR, power VARCHAR e.g. '4', printings VARCHAR e.g. '10E,JUD,UMA', promoTypes VARCHAR, purchaseUrls VARCHAR e.g. \"{'cardKingdom': 'https:/...\", rarity VARCHAR e.g. 'uncommon', scryfallId VARCHAR e.g. '7a5cd03c-4227-4551-aa4b-...', scryfallIllustrationId VARCHAR e.g. 'be2f7173-c8b7-4172-a388-...', scryfallOracleId VARCHAR e.g. 'fc2ccab7-cab1-4463-b73d-...', setCode VARCHAR e.g. '10E', side VARCHAR, subtypes VARCHAR e.g. 'Human,Cleric', supertypes VARCHAR e.g. 'Legendary', tcgplayerProductId VARCHAR e.g. '15032', text VARCHAR e.g. 'First strike (This creat...', toughness VARCHAR e.g. '4', type VARCHAR e.g. 'Creature \u2014 Human Cleric', types VARCHAR e.g. 'Creature', uuid VARCHAR e.g. '5f8287b1-5bb6-5f4c-ad17-...', variations VARCHAR e.g. 'b7c19924-b4bf-56fc-aa73-...', watermark VARCHAR)",
+  "keys": [
+   "alternative",
+   "arena",
+   "art",
+   "artist",
+   "ascii",
+   "availability",
+   "border",
+   "card",
+   "code",
+   "color",
+   "content",
+   "converted",
+   "cost",
+   "date",
+   "deck",
+   "duel",
+   "edhrec",
+   "effect",
+   "face",
+   "flavor",
+   "foil",
+   "frame",
+   "full",
+   "hand",
+   "has",
+   "identity",
+   "ids",
+   "illustration",
+   "indicator",
+   "keyword",
+   "kingdom",
+   "layout",
+   "leadership",
+   "life",
+   "limit",
+   "loyalty",
+   "mana",
+   "mcm",
+   "meta",
+   "mtg",
+   "mtgjson",
+   "mtgo",
+   "multiverse",
+   "name",
+   "non",
+   "number",
+   "online",
+   "only",
+   "oracle",
+   "original",
+   "other",
+   "oversized",
+   "power",
+   "printing",
+   "product",
+   "promo",
+   "purchase",
+   "rank",
+   "rarity",
+   "release",
+   "reprint",
+   "reserved",
+   "scryfall",
+   "set",
+   "side",
+   "skill",
+   "spotlight",
+   "starter",
+   "story",
+   "subtype",
+   "supertype",
+   "tcgplayer",
+   "text",
+   "textles",
+   "timeshifted",
+   "toughnes",
+   "type",
+   "url",
+   "uuid",
+   "v4id",
+   "variation",
+   "version",
+   "warning",
+   "watermark"
+  ],
+  "source_qid": 340,
+  "hits_written": 6
+ },
+ "echo:340": {
+  "kind": "echo",
+  "text": "Earlier question: Which are the cards that have incredibly powerful foils.\nThought: I need to find cards with both cardKingdomFoilId and cardKingdomId not null.\nAction: list_tables\nAction: describe_table \"cards\"\nAction: run_sql \"SELECT name FROM cards WHERE cardKingdomFoilId IS NOT NULL AND cardKingdomId IS NOT NULL\"\nThought: The query returned a list of card names that have both cardKingdomFoilId and cardKingdomId not null.\nAction: submit\n\nFinal SQL Query: SELECT name FROM cards WHERE cardKingdomFoilId IS NOT NULL AND cardKingdomId IS NOT NULL",
+  "keys": [],
+  "source_qid": 340,
+  "hits_written": 1
+ },
+ "loc:language": {
+  "kind": "loc",
+  "text": "column language is in table(s) foreign_data, set_translations",
+  "keys": [
+   "language"
+  ],
+  "source_qid": 480,
+  "hits_written": 1
+ },
+ "echo:480": {
+  "kind": "echo",
+  "text": "Earlier question: What is the Italian flavor text of the card \"Ancestor's Chosen\"?\nAction: run_sql \"SELECT flavorText FROM cards WHERE name = 'Ancestor''s Chosen' AND language = 'Italian'\"\nThought: The error indicates that the \"language\" column does not exist in the \"cards\" table. I need to find the correct column that contains the language information.\nAction: describe_table \"cards\"\nAction: run_sql \"SELECT flavorText FROM cards WHERE name = 'Ancestor''s Chosen'\"\nThought: The query returned the flavor text for the card \"Ancestor's Chosen\".\nAction: submit\n\nFinal SQL Query: SELECT flavorText FROM cards WHERE name = 'Ancestor''s Chosen'",
+  "keys": [],
+  "source_qid": 480,
+  "hits_written": 1
+ },
+ "schema:sets": {
+  "kind": "schema",
+  "text": "sets(id BIGINT e.g. '1', baseSetSize BIGINT e.g. '383', block VARCHAR e.g. 'Core Set', booster VARCHAR e.g. \"{'default': {'boosters':...\", code VARCHAR e.g. '10E', isFoilOnly BIGINT e.g. '0', isForeignOnly BIGINT e.g. '0', isNonFoilOnly BIGINT e.g. '0', isOnlineOnly BIGINT e.g. '0', isPartialPreview BIGINT e.g. '0', keyruneCode VARCHAR e.g. '10E', mcmId BIGINT e.g. '74', mcmIdExtras BIGINT e.g. '3209', mcmName VARCHAR e.g. 'Tenth Edition', mtgoCode VARCHAR e.g. '10E', name VARCHAR e.g. 'Tenth Edition', parentCode VARCHAR e.g. 'JMP', releaseDate VARCHAR e.g. '2007-07-13', tcgplayerGroupId BIGINT e.g. '1', totalSetSize BIGINT e.g. '508', type VARCHAR e.g. 'core')",
+  "keys": [
+   "base",
+   "block",
+   "booster",
+   "code",
+   "date",
+   "extra",
+   "foil",
+   "foreign",
+   "group",
+   "keyrune",
+   "mcm",
+   "mtgo",
+   "name",
+   "non",
+   "online",
+   "only",
+   "parent",
+   "partial",
+   "preview",
+   "release",
+   "set",
+   "size",
+   "tcgplayer",
+   "total",
+   "type"
+  ],
+  "source_qid": 360,
+  "hits_written": 4
+ },
+ "schema:set_translations": {
+  "kind": "schema",
+  "text": "set_translations(id BIGINT e.g. '1', language VARCHAR e.g. 'Chinese Simplified', setCode VARCHAR e.g. '10E', translation VARCHAR e.g. '\u6838\u5fc3\u7cfb\u5217\u7b2c\u5341\u7248')",
+  "keys": [
+   "code",
+   "language",
+   "set",
+   "translation"
+  ],
+  "source_qid": 360,
+  "hits_written": 2
+ },
+ "loc:status": {
+  "kind": "loc",
+  "text": "column status is in table(s) legalities",
+  "keys": [
+   "statu"
+  ],
+  "source_qid": 517,
+  "hits_written": 1
+ },
+ "schema:legalities": {
+  "kind": "schema",
+  "text": "legalities(id BIGINT e.g. '1', format VARCHAR e.g. 'commander', status VARCHAR e.g. 'Legal', uuid VARCHAR e.g. '5f8287b1-5bb6-5f4c-ad17-...')",
+  "keys": [
+   "format",
+   "legalitie",
+   "statu",
+   "uuid"
+  ],
+  "source_qid": 517,
+  "hits_written": 4
+ },
+ "failure:legality": {
+  "kind": "failure",
+  "text": "no column named 'legality' exists in this database",
+  "keys": [
+   "legality"
+  ],
+  "source_qid": 517,
+  "hits_written": 1
+ },
+ "failure:card_id": {
+  "kind": "failure",
+  "text": "no column named 'card_id' exists in this database",
+  "keys": [
+   "card"
+  ],
+  "source_qid": 517,
+  "hits_written": 3
+ },
+ "echo:355": {
+  "kind": "echo",
+  "text": "Earlier question: What is the keyword found on card 'Angel of Mercy'?\nAction: run_sql \"SELECT keywords FROM cards WHERE name = 'Angel of Mercy'\"\nThought: The keyword 'Flying' is listed multiple times, indicating it is a common keyword for the card 'Angel of Mercy'.\nAction: submit\n\nFinal SQL Query: SELECT keywords FROM cards WHERE name = 'Angel of Mercy'",
+  "keys": [],
+  "source_qid": 355,
+  "hits_written": 1
+ },
+ "echo:508": {
+  "kind": "echo",
+  "text": "Earlier question: What are the available printing types of the cards that doesn't have a text box created by Aleksi Briclot?\nAction: run_sql \"SELECT DISTINCT availability FROM cards WHERE artist = 'Aleksi Briclot' AND isTextless = 1\"\nThought: The query returned the availability types for cards created by Aleksi Briclot and that are textless. The available printing types are 'mtgo' and 'paper'.\nAction: submit\n\nFinal SQL Query: SELECT DISTINCT availability FROM cards WHERE artist = 'Aleksi Briclot' AND isTextless = 1",
+  "keys": [],
+  "source_qid": 508,
+  "hits_written": 1
+ },
+ "echo:504": {
+  "kind": "echo",
+  "text": "Earlier question: How many cards are there in the set 'World Championship Decks 2004' with the converted mana cost as '3'.\nAction: run_sql \"SELECT COUNT(*) FROM cards WHERE setCode = 'WC04' AND convertedManaCost = 3\"\nThought: The query returned the count of cards in the set 'World Championship Decks 2004' with a converted mana cost of 3.\nAction: submit\n\nFinal SQL Query: SELECT COUNT(*) FROM cards WHERE setCode = 'WC04' AND convertedManaCost = 3",
+  "keys": [],
+  "source_qid": 504,
+  "hits_written": 1
+ },
+ "echo:499": {
+  "kind": "echo",
+  "text": "Earlier question: How many translations of the name of the set \"Tenth Edition\"?\nAction: run_sql \"SELECT COUNT(*) FROM set_translations WHERE setCode = '10E' AND translation IS NOT NULL\"\nThought: The query returned the count of translations for the set \"Tenth Edition\" where the translation is not NULL.\nAction: submit\n\nFinal SQL Query: SELECT COUNT(*) FROM set_translations WHERE setCode = '10E' AND translation IS NOT NULL",
+  "keys": [],
+  "source_qid": 499,
+  "hits_written": 1
+ },
+ "schema:foreign_data": {
+  "kind": "schema",
+  "text": "foreign_data(id BIGINT e.g. '1', flavorText VARCHAR e.g. '\u201eEs ist der Wille aller,...', language VARCHAR e.g. 'German', multiverseid BIGINT e.g. '148411', name VARCHAR e.g. 'Ausgew\u00e4hlter der Ahnfrau', text VARCHAR e.g. 'Erstschlag (Diese Kreatu...', type VARCHAR e.g. 'Kreatur \u2014 Mensch, Klerik...', uuid VARCHAR e.g. '5f8287b1-5bb6-5f4c-ad17-...')",
+  "keys": [
+   "data",
+   "flavor",
+   "foreign",
+   "language",
+   "multiverseid",
+   "name",
+   "text",
+   "type",
+   "uuid"
+  ],
+  "source_qid": 384,
+  "hits_written": 1
+ },
+ "echo:510": {
+  "kind": "echo",
+  "text": "Earlier question: Among the cards that doesn't have multiple faces on the same card, who is the illustrator of the card art that has the highest cost of converted mana?\nAction: run_sql \"SELECT artist FROM cards WHERE side IS NULL ORDER BY convertedManaCost DESC LIMIT 1\"\nFinal SQL Query: SELECT artist FROM cards WHERE side IS NULL ORDER BY convertedManaCost DESC LIMIT 1",
+  "keys": [],
+  "source_qid": 510,
+  "hits_written": 1
+ },
+ "echo:453": {
+  "kind": "echo",
+  "text": "Earlier question: What's the unconverted mana cost of the card \"Ancestor's Chosen\"?\nAction: run_sql \"SELECT convertedManaCost FROM cards WHERE name = 'Ancestor''s Chosen'\"\nThought: The unconverted mana cost of the card \"Ancestor's Chosen\" is 7.0.\nAction: submit\n\nFinal SQL Query: SELECT convertedManaCost FROM cards WHERE name = 'Ancestor''s Chosen'",
+  "keys": [],
+  "source_qid": 453,
+  "hits_written": 1
+ },
+ "echo:423": {
+  "kind": "echo",
+  "text": "Earlier question: Please provide the ids of top three powerful pairs of Kingdom Foil and Kingdom Cards sorted by Kingdom Foil id in alphabetical order.\nThought: I need to find cards with both cardKingdomFoilId and cardKingdomId not null, then sort them by cardKingdomFoilId in alphabetical order and limit the result to the top three.\n\nAction: run_sql \"SELECT id FROM cards WHERE cardKingdomFoilId IS NOT NULL AND cardKingdomId IS NOT NULL ORDER BY cardKingdomFoilId ASC LIMIT 3\"\nThought: The query returned the ids of the top three powerful pairs of Kingdom Foil and Kingdom Cards sorted by Kingdom Foil id in alphabetical order.\n\nFinal SQL Query: SELECT id FROM cards WHERE cardKingdomFoilId IS NOT NULL AND cardKingdomId IS NOT NULL ORDER BY cardKingdomFoilId ASC LIMIT 3",
+  "keys": [],
+  "source_qid": 423,
+  "hits_written": 1
+ },
+ "join:cards.uuid = legalities.uuid": {
+  "kind": "join",
+  "text": "join cards.uuid = legalities.uuid",
+  "keys": [
+   "card",
+   "legalitie",
+   "uuid"
+  ],
+  "source_qid": 522,
+  "hits_written": 8
+ },
+ "echo:522": {
+  "kind": "echo",
+  "text": "Earlier question: Which cards are ranked 1st on EDHRec? List all of the cards name and its banned play format.\nAction: run_sql \"SELECT name, format FROM cards JOIN legalities ON cards.uuid = legalities.uuid WHERE edhrecRank = 1 AND status = 'Banned'\"\nThought: The query returned the names and formats of cards ranked 1st on EDHRec and banned in various formats. The card \"Sol Ring\" is listed multiple times because it is banned in multiple formats.\n\nAction: submit\n\nFinal SQL Query: SELECT name, format FROM cards JOIN legalities ON cards.uuid = legalities.uuid WHERE edhrecRank = 1 AND status = 'Banned'",
+  "keys": [],
+  "source_qid": 522,
+  "hits_written": 1
+ },
+ "echo:415": {
+  "kind": "echo",
+  "text": "Earlier question: What percentage of cards with format commander and legal status do not have a content warning?\nAction: run_sql \"SELECT CAST(SUM(CASE WHEN hasContentWarning = 0 THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM cards JOIN legalities ON cards.uuid = legalities.uuid WHERE format = 'commander' AND status = 'Legal'\"\nThought: The query returned that 100.0% of cards with format 'commander' and legal status do not have a content warning.\n\nFinal SQL Query: SELECT CAST(SUM(CASE WHEN hasContentWarning = 0 THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM cards JOIN legalities ON cards.uuid = legalities.uuid WHERE format = 'commander' AND status = 'Legal'",
+  "keys": [],
+  "source_qid": 415,
+  "hits_written": 1
+ },
+ "echo:475": {
+  "kind": "echo",
+  "text": "Earlier question: How many cards in the set Coldsnap have a black border color?\nAction: run_sql \"SELECT COUNT(*) FROM cards WHERE setCode = 'Coldsnap' AND borderColor = 'black'\"\nThought: The count of cards in the set 'Coldsnap' with a black border color is 0.\nAction: submit\n\nFinal SQL Query: SELECT COUNT(*) FROM cards WHERE setCode = 'Coldsnap' AND borderColor = 'black'",
+  "keys": [],
+  "source_qid": 475,
+  "hits_written": 1
+ },
+ "join:cards.setcode = sets.code": {
+  "kind": "join",
+  "text": "join cards.setCode = sets.code",
+  "keys": [
+   "card",
+   "code",
+   "set"
+  ],
+  "source_qid": 470,
+  "hits_written": 2
+ },
+ "echo:470": {
+  "kind": "echo",
+  "text": "Earlier question: When was the set of cards with \"Ancestor's Chosen\" released?\nAction: run_sql \"SELECT T1.releaseDate FROM sets AS T1 JOIN cards AS T2 ON T1.code = T2.setCode WHERE T2.name = 'Ancestor''s Chosen'\"\nThought: The query returned the release dates for the set containing the card \"Ancestor's Chosen\". The release date is 2007-07-13.\n\nAction: submit\n\nFinal SQL Query: SELECT T1.releaseDate FROM sets AS T1 JOIN cards AS T2 ON T1.code = T2.setCode WHERE T2.name = 'Ancestor''s Chosen'",
+  "keys": [],
+  "source_qid": 470,
+  "hits_written": 1
+ },
+ "echo:394": {
+  "kind": "echo",
+  "text": "Earlier question: How many white bordered cards are powerful?\nAction: run_sql \"SELECT COUNT(*) FROM cards WHERE borderColor = 'white' AND cardKingdomFoilId IS NOT NULL AND cardKingdomId IS NOT NULL\"\nThought: The query returned the count of white bordered cards that are powerful.\nAction: submit\n\nFinal SQL Query: SELECT COUNT(*) FROM cards WHERE borderColor = 'white' AND cardKingdomFoilId IS NOT NULL AND cardKingdomId IS NOT NULL",
+  "keys": [],
+  "source_qid": 394,
+  "hits_written": 1
+ },
+ "echo:451": {
+  "kind": "echo",
+  "text": "Earlier question: How many cards available in paper have a positive starting maximum hand size?\nAction: run_sql \"SELECT COUNT(*) FROM cards WHERE availability LIKE '%paper%' AND hand = '3'\"\nThought: The query returned the count of cards available in paper with a positive starting maximum hand size.\nAction: submit\n\nFinal SQL Query: SELECT COUNT(*) FROM cards WHERE availability LIKE '%paper%' AND hand = '3'",
+  "keys": [],
+  "source_qid": 451,
+  "hits_written": 1
+ },
+ "echo:490": {
+  "kind": "echo",
+  "text": "Earlier question: For the set which had 'SS2' as the code, what is its magic card market id?\nAction: run_sql \"SELECT mcmId FROM sets WHERE code = 'SS2'\"\nFinal SQL Query: SELECT mcmId FROM sets WHERE code = 'SS2'",
+  "keys": [],
+  "source_qid": 490,
+  "hits_written": 1
+ },
+ "echo:358": {
+  "kind": "echo",
+  "text": "Earlier question: What is the border color of card \"Ancestor's Chosen\"?\nAction: run_sql \"SELECT borderColor FROM cards WHERE name = 'Ancestor''s Chosen'\"\nThought: The border color of the card \"Ancestor's Chosen\" is black.\nAction: submit\n\nFinal SQL Query: SELECT borderColor FROM cards WHERE name = 'Ancestor''s Chosen'",
+  "keys": [],
+  "source_qid": 358,
+  "hits_written": 1
+ },
+ "echo:437": {
+  "kind": "echo",
+  "text": "Earlier question: Among black card borders, which card has full artwork?\nAction: run_sql \"SELECT name FROM cards WHERE borderColor = 'black' AND isFullArt = 1\"\nThought: The query returned a list of card names with black borders and full artwork. The first few cards are Plains, Island, Swamp, Mountain, and Forest.\n\nFinal SQL Query: SELECT name FROM cards WHERE borderColor = 'black' AND isFullArt = 1",
+  "keys": [],
+  "source_qid": 437,
+  "hits_written": 1
+ },
+ "failure:rulingtext": {
+  "kind": "failure",
+  "text": "no column named 'rulingText' exists in this database",
+  "keys": [
+   "ruling",
+   "text"
+  ],
+  "source_qid": 409,
+  "hits_written": 1
+ },
+ "loc:format": {
+  "kind": "loc",
+  "text": "column format is in table(s) legalities",
+  "keys": [
+   "format"
+  ],
+  "source_qid": 409,
+  "hits_written": 1
+ },
+ "echo:409": {
+  "kind": "echo",
+  "text": "Earlier question: Indicates the number of cards with pre-modern format, ruling text \"This is a triggered mana ability.\" that do not have multiple faces.\nAction: run_sql \"SELECT COUNT(*) FROM cards JOIN legalities ON cards.uuid = legalities.uuid WHERE format = 'premodern' AND rulingText = 'This is a triggered mana ability.' AND side IS NULL\"\nThought: The error indicates that the \"rulingText\" column does not exist in the \"cards\" table. I need to find the correct column that contains the ruling text information.\nAction: describe_table \"cards\"\nAction: run_sql \"SELECT COUNT(*) FROM cards JOIN legalities ON cards.uuid = legalities.uuid WHERE format = 'premodern' AND originalText LIKE '%This is a triggered mana ability.%' AND side IS NULL\"\nAction: run_sql \"SELECT COUNT(*) FROM cards WHERE format = 'premodern' AND originalText LIKE '%This is a triggered mana ability.%' AND side IS NULL\"\nThought: The error indicates that the \"format\" column does not exist in the \"cards\" table. I need to find the correct column that contains the format information.\nAction: describe_table \"legalities\"\nAction: run_sql \"SELECT COUNT(*) FROM cards JOIN legalities ON cards.uuid = legalities.uuid WHERE format = 'premodern' AND originalText LIKE '%This is a triggered mana ability.%' AND side IS NULL\"\nAction: run_sql \"SELECT COUNT(*) FROM cards JOIN legalities ON cards.uuid = legalities.uuid WHERE format = 'premodern' AND originalText LIKE '%This is a triggered mana ability.%' AND side IS NULL\"\nThought: The query returned a count of 0, indicating that there are no cards that match the specified criteria.\nAction: submit\n\nFinal SQL Query: SELECT COUNT(*) FROM cards JOIN legalities ON cards.uuid = legalities.uuid WHERE format = 'premodern' AND originalText LIKE '%This is a triggered mana ability.%' AND side IS NULL",
+  "keys": [],
+  "source_qid": 409,
+  "hits_written": 1
+ },
+ "schema:rulings": {
+  "kind": "schema",
+  "text": "rulings(id BIGINT e.g. '1', date VARCHAR e.g. '2007-07-15', text VARCHAR e.g. 'You draw the card when B...', uuid VARCHAR e.g. '6d268c95-c176-5766-9a46-...')",
+  "keys": [
+   "date",
+   "ruling",
+   "text",
+   "uuid"
+  ],
+  "source_qid": 527,
+  "hits_written": 1
+ },
+ "join:cards.uuid = rulings.uuid": {
+  "kind": "join",
+  "text": "join cards.uuid = rulings.uuid",
+  "keys": [
+   "card",
+   "ruling",
+   "uuid"
+  ],
+  "source_qid": 527,
+  "hits_written": 2
+ },
+ "echo:527": {
+  "kind": "echo",
+  "text": "Earlier question: What are the rulings for the card named and designed by Kev Walker? List them in descending order of dates.\nAction: run_sql \"SELECT text FROM rulings JOIN cards ON rulings.card_id = cards.id WHERE artist = 'Kev Walker' ORDER BY date DESC\"\nThought: The error indicates that the \"rulings\" table does not have a column named \"card_id\". I need to find the correct column that contains the card ID information.\nAction: describe_table \"rulings\"\nAction: run_sql \"SELECT text FROM rulings JOIN cards ON rulings.card_id = cards.id WHERE artist = 'Kev Walker' ORDER BY date DESC\"\nAction: run_sql \"SELECT text FROM rulings JOIN cards ON rulings.uuid = cards.uuid WHERE artist = 'Kev Walker' ORDER BY date DESC\"\nThought: The error indicates that the column name \"text\" is ambiguous. I need to specify the table name for the \"text\" column.\nAction: run_sql \"SELECT rulings.text FROM rulings JOIN cards ON rulings.uuid = cards.uuid WHERE artist = 'Kev Walker' ORDER BY date DESC\"\nThought: The query returned the rulings for the card named and designed by Kev Walker, listed in descending order of dates.\nAction: submit\n\nFinal SQL Query: SELECT rulings.text FROM rulings JOIN cards ON rulings.uuid = cards.uuid WHERE artist = 'Kev Walker' ORDER BY date DESC",
+  "keys": [],
+  "source_qid": 527,
+  "hits_written": 1
+ },
+ "loc:isforeignonly": {
+  "kind": "loc",
+  "text": "column isForeignOnly is in table(s) sets",
+  "keys": [
+   "foreign",
+   "only"
+  ],
+  "source_qid": 473,
+  "hits_written": 1
+ },
+ "echo:473": {
+  "kind": "echo",
+  "text": "Earlier question: Is the set of cards with Adarkar Valkyrie only available outside the United States?\nAction: run_sql \"SELECT isForeignOnly FROM cards WHERE name = 'Adarkar Valkyrie'\"\nThought: The column \"isForeignOnly\" does not exist in the \"cards\" table. I need to find the correct column that indicates whether a card is only available outside the United States.\n\nAction: describe_table \"cards\"\nAction: run_sql \"SELECT isOnlineOnly FROM cards WHERE name = 'Adarkar Valkyrie'\"\nThought: The query returned 0 for all rows, indicating that the card \"Adarkar Valkyrie\" is not only available outside the United States.\n\nAction: submit\n\nFinal SQL Query: SELECT isOnlineOnly FROM cards WHERE name = 'Adarkar Valkyrie'",
+  "keys": [],
+  "source_qid": 473,
+  "hits_written": 1
+ },
+ "echo:374": {
+  "kind": "echo",
+  "text": "Earlier question: How many black border cards are only available on mtgo?\nAction: run_sql \"SELECT COUNT(*) FROM cards WHERE borderColor = 'black' AND availability = 'mtgo'\"\nThought: The query returned the count of black border cards that are only available on mtgo.\nAction: submit\n\nFinal SQL Query: SELECT COUNT(*) FROM cards WHERE borderColor = 'black' AND availability = 'mtgo'",
+  "keys": [],
+  "source_qid": 374,
+  "hits_written": 1
+ },
+ "echo:521": {
+  "kind": "echo",
+  "text": "Earlier question: Among the cards whose version of frame style is 1997, what is the status of the card illustrated by D. Alexander Gregory in legacy play format that has sensitive content or Wizards of the Coast?\nAction: run_sql \"SELECT status FROM cards JOIN legalities ON cards.uuid = legalities.uuid WHERE frameVersion = '1997' AND artist = 'D. Alexander Gregory' AND hasContentWarning = 1 AND format = 'legacy'\"\nThought: The status of the card illustrated by D. Alexander Gregory in legacy play format that has sensitive content is 'Banned'.\n\nFinal SQL Query: SELECT status FROM cards JOIN legalities ON cards.uuid = legalities.uuid WHERE frameVersion = '1997' AND artist = 'D. Alexander Gregory' AND hasContentWarning = 1 AND format = 'legacy'",
+  "keys": [],
+  "source_qid": 521,
+  "hits_written": 1
+ },
+ "join:set_translations.setcode = sets.code": {
+  "kind": "join",
+  "text": "join set_translations.setCode = sets.code",
+  "keys": [
+   "code",
+   "set",
+   "translation"
+  ],
+  "source_qid": 497,
+  "hits_written": 4
+ },
+ "echo:497": {
+  "kind": "echo",
+  "text": "Earlier question: List the expansion type of the set \"Huiti\u00e8me \u00e9dition\".\nAction: run_sql \"SELECT T1.type FROM sets AS T1 JOIN set_translations AS T2 ON T1.code = T2.setCode WHERE T2.translation = 'Huiti\u00e8me \u00e9dition'\"\nFinal SQL Query: SELECT T1.type FROM sets AS T1 JOIN set_translations AS T2 ON T1.code = T2.setCode WHERE T2.translation = 'Huiti\u00e8me \u00e9dition'",
+  "keys": [],
+  "source_qid": 497,
+  "hits_written": 1
+ },
+ "echo:341": {
+  "kind": "echo",
+  "text": "Earlier question: What are the borderless cards available without powerful foils?\nAction: run_sql \"SELECT name FROM cards WHERE borderColor = 'borderless' AND (cardKingdomFoilId IS NULL OR cardKingdomId IS NULL)\"\nThought: The query returned a list of card names that are borderless and do not have powerful foils.\nAction: submit\n\nFinal SQL Query: SELECT name FROM cards WHERE borderColor = 'borderless' AND (cardKingdomFoilId IS NULL OR cardKingdomId IS NULL)",
+  "keys": [],
+  "source_qid": 341,
+  "hits_written": 1
+ },
+ "echo:395": {
+  "kind": "echo",
+  "text": "Earlier question: How many cards designed by UDON and available in mtgo print type has a starting maximum hand size of -1?\nAction: run_sql \"SELECT COUNT(*) FROM cards WHERE artist = 'UDON' AND availability = 'mtgo' AND hand = -1\"\nThought: The query returned the count of cards designed by UDON and available in mtgo print type with a starting maximum hand size of -1. The count is 17.\n\nFinal SQL Query: SELECT COUNT(*) FROM cards WHERE artist = 'UDON' AND availability = 'mtgo' AND hand = -1",
+  "keys": [],
+  "source_qid": 395,
+  "hits_written": 1
+ },
+ "echo:396": {
+  "kind": "echo",
+  "text": "Earlier question: How many cards with a 1993 frame version and available on paper have a sensitive content warning?\nAction: run_sql \"SELECT COUNT(*) FROM cards WHERE frameVersion = '1993' AND availability = 'paper' AND hasContentWarning = 1\"\nThought: The query returned the count of cards with a 1993 frame version, available on paper, and a sensitive content warning.\nAction: submit\n\nFinal SQL Query: SELECT COUNT(*) FROM cards WHERE frameVersion = '1993' AND availability = 'paper' AND hasContentWarning = 1",
+  "keys": [],
+  "source_qid": 396,
+  "hits_written": 1
+ },
+ "echo:382": {
+  "kind": "echo",
+  "text": "Earlier question: What are the cards that only available in paper and Japanese language?\nThought: I need to find cards that are available in paper and have a Japanese translation. This requires joining the `cards` table with the `set_translations` table to filter by language.\n\nAction: run_sql \"SELECT DISTINCT c.name FROM cards c JOIN set_translations st ON c.setCode = st.setCode WHERE c.availability = 'paper' AND st.language = 'Japanese'\"\nThought: The query returned a list of card names that are available in paper and have a Japanese translation.\n\nAction: submit\n\nFinal SQL Query: SELECT DISTINCT c.name FROM cards c JOIN set_translations st ON c.setCode = st.setCode WHERE c.availability = 'paper' AND st.language = 'Japanese'",
+  "keys": [],
+  "source_qid": 382,
+  "hits_written": 1
+ },
+ "echo:474": {
+  "kind": "echo",
+  "text": "Earlier question: Among the sets of cards that have an Italian translation, how many of them have a base set number of under 100?\nAction: run_sql \"SELECT COUNT(*) FROM sets JOIN set_translations ON sets.code = set_translations.setCode WHERE language = 'Italian' AND baseSetSize < 100 AND translation IS NOT NULL\"\nThought: The query returned the count of sets that have an Italian translation and a base set number of under 100.\nAction: submit\n\nFinal SQL Query: SELECT COUNT(*) FROM sets JOIN set_translations ON sets.code = set_translations.setCode WHERE language = 'Italian' AND baseSetSize < 100 AND translation IS NOT NULL",
+  "keys": [],
+  "source_qid": 474,
+  "hits_written": 1
+ },
+ "echo:458": {
+  "kind": "echo",
+  "text": "Earlier question: How many artists have designed a card with a black border color and is available in both \"arena\" and \"mtgo\" printing type?\nAction: run_sql \"SELECT COUNT(DISTINCT artist) FROM cards WHERE borderColor = 'black' AND availability LIKE '%arena,mtgo%'\"\nFinal SQL Query: SELECT COUNT(DISTINCT artist) FROM cards WHERE borderColor = 'black' AND availability LIKE '%arena,mtgo%'",
+  "keys": [],
+  "source_qid": 458,
+  "hits_written": 1
+ },
+ "loc:setcode": {
+  "kind": "loc",
+  "text": "column setCode is in table(s) cards, set_translations",
+  "keys": [
+   "code",
+   "set"
+  ],
+  "source_qid": 443,
+  "hits_written": 1
+ },
+ "echo:443": {
+  "kind": "echo",
+  "text": "Earlier question: Give the code of sets have expansion type of 'expansion'?\nThought: I need to find the set codes of sets that have an expansion type of 'expansion'.\nAction: run_sql \"SELECT setCode FROM sets WHERE type = 'expansion'\"\nThought: The error indicates that the \"setCode\" column is not found in the \"sets\" table. I need to use the correct column name.\nAction: describe_table \"sets\"\nAction: run_sql \"SELECT code FROM sets WHERE type = 'expansion'\"\nThought: The query returned the codes of sets that have an expansion type of 'expansion'.\nAction: submit\n\nFinal SQL Query: SELECT code FROM sets WHERE type = 'expansion'",
+  "keys": [],
+  "source_qid": 443,
+  "hits_written": 1
+ },
+ "echo:462": {
+  "kind": "echo",
+  "text": "Earlier question: What's the Italian name of the set of cards with \"Ancestor's Chosen\" is in?\nAction: run_sql \"SELECT T2.translation FROM cards AS T1 JOIN set_translations AS T2 ON T1.setCode = T2.setCode WHERE T1.name = 'Ancestor''s Chosen' AND T2.language = 'Italian'\"\nThought: The Italian translation of the set name \"Tenth Edition\" is \"Set Base Decima Edizione\".\nAction: submit\n\nFinal SQL Query: SELECT T2.translation FROM cards AS T1 JOIN set_translations AS T2 ON T1.setCode = T2.setCode WHERE T1.name = 'Ancestor''s Chosen' AND T2.language = 'Italian'",
+  "keys": [],
+  "source_qid": 462,
+  "hits_written": 1
+ },
+ "echo:441": {
+  "kind": "echo",
+  "text": "Earlier question: State the set code of the set with release date of 07/13/2007?\nAction: run_sql \"SELECT code FROM sets WHERE releaseDate = '2007-07-13'\"\nThought: The query returned two set codes for the release date '2007-07-13'. This indicates there are two sets with the same release date.\n\nAction: submit\n\nFinal SQL Query: SELECT code FROM sets WHERE releaseDate = '2007-07-13'",
+  "keys": [],
+  "source_qid": 441,
+  "hits_written": 1
+ }
+}

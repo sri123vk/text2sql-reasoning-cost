@@ -1,0 +1,32 @@
+{
+ "tau_run": 0.85,
+ "tau_explore": 0.85,
+ "tau_submit": 1.01,
+ "rule": "agreement>=0.95, min_n=20, design split",
+ "per_action": {
+  "list_tables": {
+   "probes": 36,
+   "tau": 1.01,
+   "gated": 0,
+   "agreement": null
+  },
+  "describe_table": {
+   "probes": 98,
+   "tau": 0.85,
+   "gated": 31,
+   "agreement": 0.968
+  },
+  "run_sql": {
+   "probes": 72,
+   "tau": 0.85,
+   "gated": 28,
+   "agreement": 0.964
+  },
+  "submit": {
+   "probes": 125,
+   "tau": 1.01,
+   "gated": 0,
+   "agreement": null
+  }
+ }
+}

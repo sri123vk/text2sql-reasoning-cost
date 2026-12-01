@@ -1,0 +1,108 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: badges, comments, postHistory, postLinks, posts, tags, users, votes",
+  "keys": [],
+  "source_qid": 708,
+  "hits_written": 1
+ },
+ "schema:comments": {
+  "kind": "schema",
+  "text": "comments(Id BIGINT, PostId BIGINT, Score BIGINT, Text VARCHAR, CreationDate VARCHAR, UserId BIGINT, UserDisplayName VARCHAR)",
+  "keys": [
+   "comment",
+   "creation",
+   "date",
+   "display",
+   "name",
+   "post",
+   "score",
+   "text",
+   "user"
+  ],
+  "source_qid": 708,
+  "hits_written": 3
+ },
+ "schema:users": {
+  "kind": "schema",
+  "text": "users(Id BIGINT, Reputation BIGINT, CreationDate VARCHAR, DisplayName VARCHAR, LastAccessDate VARCHAR, WebsiteUrl VARCHAR, Location VARCHAR, AboutMe VARCHAR, Views BIGINT, UpVotes BIGINT, DownVotes BIGINT, AccountId BIGINT, Age BIGINT, ProfileImageUrl VARCHAR)",
+  "keys": [
+   "about",
+   "acces",
+   "account",
+   "age",
+   "creation",
+   "date",
+   "display",
+   "down",
+   "image",
+   "last",
+   "location",
+   "name",
+   "profile",
+   "reputation",
+   "url",
+   "user",
+   "view",
+   "vote",
+   "website"
+  ],
+  "source_qid": 708,
+  "hits_written": 2
+ },
+ "join:comments.userid = users.id": {
+  "kind": "join",
+  "text": "join comments.UserId = users.Id",
+  "keys": [
+   "comment",
+   "user"
+  ],
+  "source_qid": 708,
+  "hits_written": 4
+ },
+ "schema:posts": {
+  "kind": "schema",
+  "text": "posts(posts_posts_posts_posts_Id BIGINT, PostTypeId BIGINT, AcceptedAnswerId BIGINT, CreaionDate VARCHAR, Score BIGINT, ViewCount BIGINT, Body VARCHAR, OwnerUserId BIGINT, LasActivityDate VARCHAR, Title VARCHAR, Tags VARCHAR, AnswerCount BIGINT, CommentCount BIGINT, FavoriteCount BIGINT, LastEditorUserId BIGINT, LastEditDate VARCHAR, CommunityOwnedDate VARCHAR, ParentId BIGINT, ClosedDate VARCHAR, OwnerDisplayName VARCHAR, LastEditorDisplayName VARCHAR)",
+  "keys": [
+   "accepted",
+   "activity",
+   "answer",
+   "body",
+   "closed",
+   "comment",
+   "community",
+   "count",
+   "creaion",
+   "date",
+   "display",
+   "edit",
+   "editor",
+   "favorite",
+   "las",
+   "last",
+   "name",
+   "owned",
+   "owner",
+   "parent",
+   "post",
+   "score",
+   "tag",
+   "title",
+   "type",
+   "user",
+   "view"
+  ],
+  "source_qid": 710,
+  "hits_written": 1
+ },
+ "join:comments.postid = posts.posts_posts_posts_posts_id": {
+  "kind": "join",
+  "text": "join comments.PostId = posts.posts_posts_posts_posts_Id",
+  "keys": [
+   "comment",
+   "post"
+  ],
+  "source_qid": 710,
+  "hits_written": 2
+ }
+}

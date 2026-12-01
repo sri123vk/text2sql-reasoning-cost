@@ -1,0 +1,129 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: atom, bond, connected, molecule",
+  "keys": [],
+  "source_qid": 204,
+  "hits_written": 5
+ },
+ "schema:molecule": {
+  "kind": "schema",
+  "text": "molecule(molecule_id VARCHAR e.g. 'TR000', label VARCHAR e.g. '+')",
+  "keys": [
+   "label",
+   "molecule"
+  ],
+  "source_qid": 204,
+  "hits_written": 5
+ },
+ "loc:atom_id": {
+  "kind": "loc",
+  "text": "column atom_id is in table(s) atom, connected",
+  "keys": [
+   "atom"
+  ],
+  "source_qid": 207,
+  "hits_written": 1
+ },
+ "schema:bond": {
+  "kind": "schema",
+  "text": "bond(bond_id VARCHAR e.g. 'TR000_1_2', molecule_id VARCHAR e.g. 'TR000', bond_type VARCHAR e.g. '-')",
+  "keys": [
+   "bond",
+   "molecule",
+   "type"
+  ],
+  "source_qid": 207,
+  "hits_written": 4
+ },
+ "loc:bond_id": {
+  "kind": "loc",
+  "text": "column bond_id is in table(s) bond, connected",
+  "keys": [
+   "bond"
+  ],
+  "source_qid": 207,
+  "hits_written": 1
+ },
+ "schema:atom": {
+  "kind": "schema",
+  "text": "atom(atom_id VARCHAR e.g. 'TR000_1', molecule_id VARCHAR e.g. 'TR000', element VARCHAR e.g. 'cl')",
+  "keys": [
+   "atom",
+   "element",
+   "molecule"
+  ],
+  "source_qid": 207,
+  "hits_written": 11
+ },
+ "loc:label": {
+  "kind": "loc",
+  "text": "column label is in table(s) molecule",
+  "keys": [
+   "label"
+  ],
+  "source_qid": 208,
+  "hits_written": 1
+ },
+ "failure:atom1_id": {
+  "kind": "failure",
+  "text": "no column named 'atom1_id' exists in this database",
+  "keys": [
+   "atom1"
+  ],
+  "source_qid": 221,
+  "hits_written": 2
+ },
+ "schema:connected": {
+  "kind": "schema",
+  "text": "connected(atom_id VARCHAR e.g. 'TR000_1', atom_id2 VARCHAR e.g. 'TR000_2', bond_id VARCHAR e.g. 'TR000_1_2')",
+  "keys": [
+   "atom",
+   "bond",
+   "connected",
+   "id2"
+  ],
+  "source_qid": 235,
+  "hits_written": 3
+ },
+ "join:bond.bond_id = connected.bond_id": {
+  "kind": "join",
+  "text": "join bond.bond_id = connected.bond_id",
+  "keys": [
+   "bond",
+   "connected"
+  ],
+  "source_qid": 236,
+  "hits_written": 13
+ },
+ "join:atom.atom_id = connected.atom_id": {
+  "kind": "join",
+  "text": "join atom.atom_id = connected.atom_id",
+  "keys": [
+   "atom",
+   "connected"
+  ],
+  "source_qid": 249,
+  "hits_written": 17
+ },
+ "failure:count": {
+  "kind": "failure",
+  "text": "no column named 'count' exists in this database",
+  "keys": [
+   "count"
+  ],
+  "source_qid": 251,
+  "hits_written": 2
+ },
+ "join:atom.atom_id = connected.atom_id2": {
+  "kind": "join",
+  "text": "join atom.atom_id = connected.atom_id2",
+  "keys": [
+   "atom",
+   "connected",
+   "id2"
+  ],
+  "source_qid": 305,
+  "hits_written": 2
+ }
+}

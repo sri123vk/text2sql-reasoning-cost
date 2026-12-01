@@ -1,0 +1,209 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: badges, comments, postHistory, postLinks, posts, tags, users, votes",
+  "keys": [],
+  "source_qid": 535,
+  "hits_written": 5
+ },
+ "schema:users": {
+  "kind": "schema",
+  "text": "users(Id BIGINT, Reputation BIGINT, CreationDate VARCHAR, DisplayName VARCHAR, LastAccessDate VARCHAR, WebsiteUrl VARCHAR, Location VARCHAR, AboutMe VARCHAR, Views BIGINT, UpVotes BIGINT, DownVotes BIGINT, AccountId BIGINT, Age BIGINT, ProfileImageUrl VARCHAR)",
+  "keys": [
+   "about",
+   "acces",
+   "account",
+   "age",
+   "creation",
+   "date",
+   "display",
+   "down",
+   "image",
+   "last",
+   "location",
+   "name",
+   "profile",
+   "reputation",
+   "url",
+   "user",
+   "view",
+   "vote",
+   "website"
+  ],
+  "source_qid": 535,
+  "hits_written": 11
+ },
+ "schema:votes": {
+  "kind": "schema",
+  "text": "votes(Id BIGINT, PostId BIGINT, VoteTypeId BIGINT, CreationDate VARCHAR, UserId BIGINT, BountyAmount BIGINT)",
+  "keys": [
+   "amount",
+   "bounty",
+   "creation",
+   "date",
+   "post",
+   "type",
+   "user",
+   "vote"
+  ],
+  "source_qid": 535,
+  "hits_written": 1
+ },
+ "schema:posts": {
+  "kind": "schema",
+  "text": "posts(Id BIGINT, PostTypeId BIGINT, AcceptedAnswerId BIGINT, CreaionDate VARCHAR, Score BIGINT, ViewCount BIGINT, Body VARCHAR, OwnerUserId BIGINT, LasActivityDate VARCHAR, Title VARCHAR, Tags VARCHAR, AnswerCount BIGINT, CommentCount BIGINT, FavoriteCount BIGINT, LastEditorUserId BIGINT, LastEditDate VARCHAR, CommunityOwnedDate VARCHAR, ParentId BIGINT, ClosedDate VARCHAR, OwnerDisplayName VARCHAR, LastEditorDisplayName VARCHAR)",
+  "keys": [
+   "accepted",
+   "activity",
+   "answer",
+   "body",
+   "closed",
+   "comment",
+   "community",
+   "count",
+   "creaion",
+   "date",
+   "display",
+   "edit",
+   "editor",
+   "favorite",
+   "las",
+   "last",
+   "name",
+   "owned",
+   "owner",
+   "parent",
+   "post",
+   "score",
+   "tag",
+   "title",
+   "type",
+   "user",
+   "view"
+  ],
+  "source_qid": 539,
+  "hits_written": 11
+ },
+ "schema:badges": {
+  "kind": "schema",
+  "text": "badges(Id BIGINT, UserId BIGINT, Name VARCHAR, Date VARCHAR)",
+  "keys": [
+   "badge",
+   "date",
+   "name",
+   "user"
+  ],
+  "source_qid": 551,
+  "hits_written": 8
+ },
+ "join:badges.userid = users.accountid": {
+  "kind": "join",
+  "text": "join badges.UserId = users.AccountId",
+  "keys": [
+   "account",
+   "badge",
+   "user"
+  ],
+  "source_qid": 551,
+  "hits_written": 8
+ },
+ "join:comments.postid = posts.id": {
+  "kind": "join",
+  "text": "join comments.PostId = posts.Id",
+  "keys": [
+   "comment",
+   "post"
+  ],
+  "source_qid": 564,
+  "hits_written": 11
+ },
+ "schema:comments": {
+  "kind": "schema",
+  "text": "comments(Id BIGINT, PostId BIGINT, Score BIGINT, Text VARCHAR, CreationDate VARCHAR, UserId BIGINT, UserDisplayName VARCHAR)",
+  "keys": [
+   "comment",
+   "creation",
+   "date",
+   "display",
+   "name",
+   "post",
+   "score",
+   "text",
+   "user"
+  ],
+  "source_qid": 565,
+  "hits_written": 3
+ },
+ "join:users.id = votes.userid": {
+  "kind": "join",
+  "text": "join users.Id = votes.UserId",
+  "keys": [
+   "user",
+   "vote"
+  ],
+  "source_qid": 568,
+  "hits_written": 3
+ },
+ "join:posts.owneruserid = users.id": {
+  "kind": "join",
+  "text": "join posts.OwnerUserId = users.Id",
+  "keys": [
+   "owner",
+   "post",
+   "user"
+  ],
+  "source_qid": 594,
+  "hits_written": 6
+ },
+ "join:posthistory.postid = posts.id": {
+  "kind": "join",
+  "text": "join postHistory.PostId = posts.Id",
+  "keys": [
+   "history",
+   "post"
+  ],
+  "source_qid": 595,
+  "hits_written": 2
+ },
+ "join:comments.postid = posthistory.postid": {
+  "kind": "join",
+  "text": "join comments.PostId = postHistory.PostId",
+  "keys": [
+   "comment",
+   "history",
+   "post"
+  ],
+  "source_qid": 599,
+  "hits_written": 1
+ },
+ "join:postlinks.postid = posts.id": {
+  "kind": "join",
+  "text": "join postLinks.PostId = posts.Id",
+  "keys": [
+   "link",
+   "post"
+  ],
+  "source_qid": 655,
+  "hits_written": 2
+ },
+ "join:posts.id = votes.postid": {
+  "kind": "join",
+  "text": "join posts.Id = votes.PostId",
+  "keys": [
+   "post",
+   "vote"
+  ],
+  "source_qid": 666,
+  "hits_written": 2
+ },
+ "join:comments.userid = users.id": {
+  "kind": "join",
+  "text": "join comments.UserId = users.Id",
+  "keys": [
+   "comment",
+   "user"
+  ],
+  "source_qid": 705,
+  "hits_written": 5
+ }
+}

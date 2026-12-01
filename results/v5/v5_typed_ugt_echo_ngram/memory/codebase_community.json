@@ -1,0 +1,381 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: badges, comments, postHistory, postLinks, posts, tags, users, votes",
+  "keys": [],
+  "source_qid": 535,
+  "hits_written": 4
+ },
+ "schema:users": {
+  "kind": "schema",
+  "text": "users(Id BIGINT e.g. '-1', Reputation BIGINT e.g. '1', CreationDate VARCHAR e.g. '2010-07-19 06:55:26.0', DisplayName VARCHAR e.g. 'Community', LastAccessDate VARCHAR e.g. '2010-07-19 06:55:26.0', WebsiteUrl VARCHAR e.g. 'http://meta.stackexchang...', Location VARCHAR e.g. 'on the server farm', AboutMe VARCHAR e.g. \"<p>Hi, I'm not really a ...\", Views BIGINT e.g. '0', UpVotes BIGINT e.g. '5007', DownVotes BIGINT e.g. '1920', AccountId BIGINT e.g. '-1', Age BIGINT e.g. '37', ProfileImageUrl VARCHAR e.g. 'http://i.stack.imgur.com...')",
+  "keys": [
+   "about",
+   "acces",
+   "account",
+   "age",
+   "creation",
+   "date",
+   "display",
+   "down",
+   "image",
+   "last",
+   "location",
+   "name",
+   "profile",
+   "reputation",
+   "url",
+   "user",
+   "view",
+   "vote",
+   "website"
+  ],
+  "source_qid": 535,
+  "hits_written": 3
+ },
+ "echo:535": {
+  "kind": "echo",
+  "text": "Earlier question: Among the users who have more than 100 upvotes, how many of them have more then 1 downvotes?\nAction: list_tables\nAction: describe_table \"users\"\nThought: tables=users; cols=Id, Reputation, CreationDate, DisplayName, LastAccessDate, WebsiteUrl, Location, AboutMe, Views, UpVotes, DownVotes, AccountId, Age, ProfileImageUrl; filter=UpVotes > 100 AND DownVotes > 1; next=run_sql to count users meeting the criteria\nAction: run_sql \"SELECT COUNT(Id) FROM users WHERE UpVotes > 100 AND DownVotes > 1\"\nThought: tables=users; cols=Id, Reputation, CreationDate, DisplayName, LastAccessDate, WebsiteUrl, Location, AboutMe, Views, UpVotes, DownVotes, AccountId, Age, ProfileImageUrl; filter=UpVotes > 100 AND DownVotes > 1; next=submit the final SQL query\nAction: submit \"SELECT COUNT(Id) FROM users WHERE UpVotes > 100 AND DownVotes > 1\"",
+  "keys": [],
+  "source_qid": 535,
+  "hits_written": 1
+ },
+ "schema:posts": {
+  "kind": "schema",
+  "text": "posts(Id BIGINT e.g. '1', PostTypeId BIGINT e.g. '1', AcceptedAnswerId BIGINT e.g. '15', CreaionDate VARCHAR e.g. '2010-07-19 19:12:12.0', Score BIGINT e.g. '23', ViewCount BIGINT e.g. '1278', Body VARCHAR e.g. '<p>How should I elicit p...', OwnerUserId BIGINT e.g. '8', LasActivityDate VARCHAR e.g. '2010-09-15 21:08:26.0', Title VARCHAR e.g. 'Eliciting priors from ex...', Tags VARCHAR e.g. '<bayesian><prior><elicit...', AnswerCount BIGINT e.g. '5', CommentCount BIGINT e.g. '1', FavoriteCount BIGINT e.g. '14', LastEditorUserId BIGINT e.g. '88', LastEditDate VARCHAR e.g. '2010-08-07 17:56:44.0', CommunityOwnedDate VARCHAR e.g. '2010-07-19 19:13:28.0', ParentId BIGINT e.g. '3', ClosedDate VARCHAR e.g. '2010-07-19 20:19:46.0', OwnerDisplayName VARCHAR e.g. 'user28', LastEditorDisplayName VARCHAR)",
+  "keys": [
+   "accepted",
+   "activity",
+   "answer",
+   "body",
+   "closed",
+   "comment",
+   "community",
+   "count",
+   "creaion",
+   "date",
+   "display",
+   "edit",
+   "editor",
+   "favorite",
+   "las",
+   "last",
+   "name",
+   "owned",
+   "owner",
+   "parent",
+   "post",
+   "score",
+   "tag",
+   "title",
+   "type",
+   "user",
+   "view"
+  ],
+  "source_qid": 539,
+  "hits_written": 1
+ },
+ "join:posts.owneruserid = users.id": {
+  "kind": "join",
+  "text": "join posts.OwnerUserId = users.Id",
+  "keys": [
+   "owner",
+   "post",
+   "user"
+  ],
+  "source_qid": 541,
+  "hits_written": 11
+ },
+ "echo:541": {
+  "kind": "echo",
+  "text": "Earlier question: What is the display name of the user who is the owner of the most valuable post?\nThought: tables=posts, users; cols=posts.Id, posts.FavoriteCount, users.DisplayName; filter=posts.FavoriteCount = (SELECT MAX(FavoriteCount) FROM posts); next=run_sql to find the display name of the user who owns the post with the most favorites\nAction: run_sql \"SELECT users.DisplayName FROM posts JOIN users ON posts.OwnerUserId = users.Id WHERE posts.FavoriteCount = (SELECT MAX(FavoriteCount) FROM posts)\"\nThought: tables=posts, users; cols=posts.Id, posts.FavoriteCount, users.DisplayName; filter=posts.FavoriteCount = (SELECT MAX(FavoriteCount) FROM posts); next=submit the final SQL query\nAction: submit \"SELECT users.DisplayName FROM posts JOIN users ON posts.OwnerUserId = users.Id WHERE posts.FavoriteCount = (SELECT MAX(FavoriteCount) FROM posts)\"",
+  "keys": [],
+  "source_qid": 541,
+  "hits_written": 1
+ },
+ "echo:555": {
+  "kind": "echo",
+  "text": "Earlier question: What is the average score of the posts owned by the user csgillespie?\nThought: tables=posts, users; cols=posts.Id, posts.Score, users.DisplayName; filter=users.DisplayName = 'csgillespie'; next=run_sql to find the average score of posts owned by 'csgillespie'\nAction: run_sql \"SELECT AVG(posts.Score) FROM posts JOIN users ON posts.OwnerUserId = users.Id WHERE users.DisplayName = 'csgillespie'\"\nThought: tables=posts, users; cols=posts.Id, posts.Score, users.DisplayName; filter=users.DisplayName = 'csgillespie'; next=submit the final SQL query\nAction: submit \"SELECT AVG(posts.Score) FROM posts JOIN users ON posts.OwnerUserId = users.Id WHERE users.DisplayName = 'csgillespie'\"",
+  "keys": [],
+  "source_qid": 555,
+  "hits_written": 1
+ },
+ "echo:560": {
+  "kind": "echo",
+  "text": "Earlier question: Give the number of \"Revival\" badges.\nThought: tables=badges; cols=Id, Name; filter=Name = 'Revival'; next=run_sql to count the number of 'Revival' badges\nAction: run_sql \"SELECT COUNT(Id) FROM badges WHERE Name = 'Revival'\"\nThought: tables=badges; cols=Id, Name; filter=Name = 'Revival'; next=submit the final SQL query\nAction: submit \"SELECT COUNT(Id) FROM badges WHERE Name = 'Revival'\"",
+  "keys": [],
+  "source_qid": 560,
+  "hits_written": 1
+ },
+ "join:comments.postid = posts.id": {
+  "kind": "join",
+  "text": "join comments.PostId = posts.Id",
+  "keys": [
+   "comment",
+   "post"
+  ],
+  "source_qid": 565,
+  "hits_written": 2
+ },
+ "echo:565": {
+  "kind": "echo",
+  "text": "Earlier question: User No.23853 gave a comment to a post at 9:08:18 on 2013/7/12, was that post well-finished?\nThought: tables=comments, posts; cols=comments.UserId, comments.CreationDate, posts.ClosedDate; filter=comments.UserId = '23853' AND comments.CreationDate = '2013-07-12 09:08:18.0'; next=run_sql to check if the post is well-finished\nAction: run_sql \"SELECT posts.ClosedDate IS NULL AS is_well_finished FROM comments JOIN posts ON comments.PostId = posts.Id WHERE comments.UserId = '23853' AND comments.CreationDate = '2013-07-12 09:08:18.0'\"\nThought: tables=comments, posts; cols=comments.UserId, comments.CreationDate, posts.ClosedDate; filter=comments.UserId = '23853' AND comments.CreationDate = '2013-07-12 09:08:18.0'; next=submit the final SQL query\nAction: submit \"SELECT posts.ClosedDate IS NULL AS is_well_finished FROM comments JOIN posts ON comments.PostId = posts.Id WHERE comments.UserId = '23853' AND comments.CreationDate = '2013-07-12 09:08:18.0'\"",
+  "keys": [],
+  "source_qid": 565,
+  "hits_written": 1
+ },
+ "join:users.id = votes.userid": {
+  "kind": "join",
+  "text": "join users.Id = votes.UserId",
+  "keys": [
+   "user",
+   "vote"
+  ],
+  "source_qid": 568,
+  "hits_written": 2
+ },
+ "echo:568": {
+  "kind": "echo",
+  "text": "Earlier question: Provide the display name of the user who made the vote No.6347.\nThought: tables=votes, users; cols=votes.Id, votes.UserId, users.DisplayName; filter=votes.Id = '6347'; next=run_sql to find the display name of the user who made vote No.6347\nAction: run_sql \"SELECT users.DisplayName FROM votes JOIN users ON votes.UserId = users.Id WHERE votes.Id = '6347'\"\nThought: tables=votes, users; cols=votes.Id, votes.UserId, users.DisplayName; filter=votes.Id = '6347'; next=submit the final SQL query\nAction: submit \"SELECT users.DisplayName FROM votes JOIN users ON votes.UserId = users.Id WHERE votes.Id = '6347'\"",
+  "keys": [],
+  "source_qid": 568,
+  "hits_written": 1
+ },
+ "failure:userbadges": {
+  "kind": "failure",
+  "text": "no table named 'userBadges' exists in this database",
+  "keys": [
+   "badge",
+   "user"
+  ],
+  "source_qid": 570,
+  "hits_written": 1
+ },
+ "join:badges.userid = users.id": {
+  "kind": "join",
+  "text": "join badges.UserId = users.Id",
+  "keys": [
+   "badge",
+   "user"
+  ],
+  "source_qid": 570,
+  "hits_written": 11
+ },
+ "echo:570": {
+  "kind": "echo",
+  "text": "Earlier question: For the user whose display name is \"DatEpicCoderGuyWhoPrograms\", what is his/her badge's name?\nThought: tables=users, badges, userBadges; cols=users.Id, users.DisplayName, badges.Name; filter=users.DisplayName = 'DatEpicCoderGuyWhoPrograms'; next=run_sql to find the badge name for the user\nAction: run_sql \"SELECT badges.Name FROM users JOIN userBadges ON users.Id = userBadges.UserId JOIN badges ON userBadges.BadgeId = badges.Id WHERE users.DisplayName = 'DatEpicCoderGuyWhoPrograms'\"\nThought: tables=users, badges; cols=users.Id, users.DisplayName, badges.Name; filter=users.DisplayName = 'DatEpicCoderGuyWhoPrograms'; next=run_sql to find the badge name for the user using the correct table name\nAction: run_sql \"SELECT badges.Name FROM users JOIN badges ON users.Id = badges.UserId WHERE users.DisplayName = 'DatEpicCoderGuyWhoPrograms'\"\nThought: tables=users, badges; cols=users.Id, users.DisplayName, badges.Name; filter=users.DisplayName = 'DatEpicCoderGuyWhoPrograms'; next=submit the final SQL query\nAction: submit \"SELECT badges.Name FROM users JOIN badges ON users.Id = badges.UserId WHERE users.DisplayName = 'DatEpicCoderGuyWhoPrograms'\"",
+  "keys": [],
+  "source_qid": 570,
+  "hits_written": 1
+ },
+ "failure:posttags": {
+  "kind": "failure",
+  "text": "no table named 'postTags' exists in this database",
+  "keys": [
+   "post",
+   "tag"
+  ],
+  "source_qid": 587,
+  "hits_written": 5
+ },
+ "echo:592": {
+  "kind": "echo",
+  "text": "Earlier question: How many users are awarded with more than 5 badges?\nThought: tables=badges; cols=UserId, Name; filter=Count(Name) > 5; next=run_sql to count users with more than 5 badges\nAction: run_sql \"SELECT COUNT(UserId) FROM badges GROUP BY UserId HAVING COUNT(Name) > 5\"\nThought: tables=badges; cols=UserId, Name; filter=Count(Name) > 5; next=submit the final SQL query\nAction: submit \"SELECT COUNT(UserId) FROM badges GROUP BY UserId HAVING COUNT(Name) > 5\"",
+  "keys": [],
+  "source_qid": 592,
+  "hits_written": 1
+ },
+ "echo:594": {
+  "kind": "echo",
+  "text": "Earlier question: Which user created post ID 1 and what is the reputation of this user?\nThought: tables=posts, users; cols=posts.Id, posts.OwnerUserId, users.Reputation; filter=posts.Id = '1'; next=run_sql to find the user who created post ID 1 and their reputation\nAction: run_sql \"SELECT users.DisplayName, users.Reputation FROM posts JOIN users ON posts.OwnerUserId = users.Id WHERE posts.Id = '1'\"\nThought: tables=posts, users; cols=posts.Id, posts.OwnerUserId, users.Reputation; filter=posts.Id = '1'; next=submit the final SQL query\nAction: submit \"SELECT users.DisplayName, users.Reputation FROM posts JOIN users ON posts.OwnerUserId = users.Id WHERE posts.Id = '1'\"",
+  "keys": [],
+  "source_qid": 594,
+  "hits_written": 1
+ },
+ "loc:views": {
+  "kind": "loc",
+  "text": "column Views is in table(s) users",
+  "keys": [
+   "view"
+  ],
+  "source_qid": 595,
+  "hits_written": 1
+ },
+ "echo:599": {
+  "kind": "echo",
+  "text": "Earlier question: What are the post history type IDs for post ID 3720 and how many unique users have commented on the post?\nThought: tables=postHistory, comments; cols=postHistory.PostId, postHistory.PostHistoryTypeId, comments.PostId, comments.UserId; filter=postHistory.PostId = 3720 AND comments.PostId = 3720; next=run_sql to find the post history type IDs and count unique users who commented on the post\nAction: run_sql \"SELECT postHistory.PostHistoryTypeId, COUNT(DISTINCT comments.UserId) AS unique_commenters FROM postHistory JOIN comments ON postHistory.PostId = comments.PostId WHERE postHistory.PostId = 3720 AND comments.PostId = 3720 GROUP BY postHistory.PostHistoryTypeId\"\nThought: tables=postHistory, comments; cols=postHistory.PostId, postHistory.PostHistoryTypeId, comments.PostId, comments.UserId; filter=postHistory.PostId = 3720 AND comments.PostId = 3720; next=submit the final SQL query\nAction: submit \"SELECT postHistory.PostHistoryTypeId, COUNT(DISTINCT comments.UserId) AS unique_commenters FROM postHistory JOIN comments ON postHistory.PostId = comments.PostId WHERE postHistory.PostId = 3720 AND comments.PostId = 3720 GROUP BY postHistory.PostHistoryTypeId\"",
+  "keys": [],
+  "source_qid": 599,
+  "hits_written": 1
+ },
+ "echo:614": {
+  "kind": "echo",
+  "text": "Earlier question: Among the users who obtained the \"Teacher\" badge, calculate their percentage of users\nThought: tables=badges, users; cols=badges.Id, badges.Name, users.Id; filter=badges.Name = 'Teacher'; next=run_sql to calculate the percentage of users who obtained the \"Teacher\" badge\nAction: run_sql \"SELECT CAST(SUM(CASE WHEN badges.Name = 'Teacher' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(users.Id) AS percentage FROM badges JOIN users ON badges.UserId = users.Id\"\nThought: tables=badges, users; cols=badges.Id, badges.Name, users.Id; filter=badges.Name = 'Teacher'; next=submit the final SQL query\nAction: submit \"SELECT CAST(SUM(CASE WHEN badges.Name = 'Teacher' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(users.Id) AS percentage FROM badges JOIN users ON badges.UserId = users.Id\"",
+  "keys": [],
+  "source_qid": 614,
+  "hits_written": 1
+ },
+ "echo:618": {
+  "kind": "echo",
+  "text": "Earlier question: List out the age of users who located in Vienna, Austria obtained the badge?\nThought: tables=users, badges; cols=users.Age, users.Location, badges.Name; filter=users.Location = 'Vienna, Austria'; next=run_sql to find the age of users located in Vienna, Austria who have obtained a badge\nAction: run_sql \"SELECT users.Age, badges.Name FROM users JOIN badges ON users.Id = badges.UserId WHERE users.Location = 'Vienna, Austria'\"\nThought: tables=users, badges; cols=users.Age, users.Location, badges.Name; filter=users.Location = 'Vienna, Austria'; next=submit the final SQL query\nAction: submit \"SELECT users.Age, badges.Name FROM users JOIN badges ON users.Id = badges.UserId WHERE users.Location = 'Vienna, Austria'\"",
+  "keys": [],
+  "source_qid": 618,
+  "hits_written": 1
+ },
+ "echo:622": {
+  "kind": "echo",
+  "text": "Earlier question: State the name of badge that the user whose display name is \"Sharpie\" obtained.\nThought: tables=users, badges; cols=users.Id, users.DisplayName, badges.Name; filter=users.DisplayName = 'Sharpie'; next=run_sql to find the badge name for the user\nAction: run_sql \"SELECT badges.Name FROM users JOIN badges ON users.Id = badges.UserId WHERE users.DisplayName = 'Sharpie'\"\nThought: tables=users, badges; cols=users.Id, users.DisplayName, badges.Name; filter=users.DisplayName = 'Sharpie'; next=submit the final SQL query\nAction: submit \"SELECT badges.Name FROM users JOIN badges ON users.Id = badges.UserId WHERE users.DisplayName = 'Sharpie'\"",
+  "keys": [],
+  "source_qid": 622,
+  "hits_written": 1
+ },
+ "echo:639": {
+  "kind": "echo",
+  "text": "Earlier question: Based on posts posted by Community, calculate the percentage of posts that use the R language.\nThought: tables=posts, users, tags; cols=posts.Id, posts.Tags, users.DisplayName, tags.TagName; filter=users.DisplayName = 'Community'; next=run_sql to calculate the percentage of posts that use the R language\nAction: run_sql \"SELECT CAST(SUM(CASE WHEN tags.TagName = 'r' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(posts.Id) AS percentage FROM posts JOIN users ON posts.OwnerUserId = users.Id JOIN postTags ON posts.Id = postTags.PostId JOIN tags ON postTags.TagId = tags.Id WHERE users.DisplayName = 'Community'\"\nThought: tables=posts, users, tags; cols=posts.Id, posts.Tags, users.DisplayName, tags.TagName; filter=users.DisplayName = 'Community'; next=run_sql to calculate the percentage of posts that use the R language using the correct table name\nAction: run_sql \"SELECT CAST(SUM(CASE WHEN tags.TagName = 'r' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(posts.Id) AS percentage FROM posts JOIN users ON posts.OwnerUserId = users.Id JOIN tags ON posts.Tags LIKE '%r%' WHERE users.DisplayName = 'Community'\"\nThought: tables=posts, users, tags; cols=posts.Id, posts.Tags, users.DisplayName, tags.TagName; filter=users.DisplayName = 'Community'; next=submit the final SQL query\nAction: submit \"SELECT CAST(SUM(CASE WHEN tags.TagName = 'r' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(posts.Id) AS percentage FROM posts JOIN users ON posts.OwnerUserId = users.Id JOIN tags ON posts.Tags LIKE '%r%' WHERE users.DisplayName = 'Community'\"",
+  "keys": [],
+  "source_qid": 639,
+  "hits_written": 1
+ },
+ "schema:badges": {
+  "kind": "schema",
+  "text": "badges(Id BIGINT e.g. '1', UserId BIGINT e.g. '5', Name VARCHAR e.g. 'Teacher', Date VARCHAR e.g. '2010-07-19 19:39:07.0')",
+  "keys": [
+   "badge",
+   "date",
+   "name",
+   "user"
+  ],
+  "source_qid": 641,
+  "hits_written": 3
+ },
+ "echo:642": {
+  "kind": "echo",
+  "text": "Earlier question: How many posts were created on 21st July, 2010?\nThought: tables=posts; cols=Id, CreationDate; filter=CreationDate BETWEEN '2010-07-21 00:00:00' AND '2010-07-21 23:59:59'; next=run_sql to count the number of posts created on 21st July, 2010\nAction: run_sql \"SELECT COUNT(Id) FROM posts WHERE CreationDate BETWEEN '2010-07-21 00:00:00' AND '2010-07-21 23:59:59'\"\nThought: tables=posts; cols=Id, CreaionDate; filter=CreationDate BETWEEN '2010-07-21 00:00:00' AND '2010-07-21 23:59:59'; next=run_sql to count the number of posts created on 21st July, 2010 using the correct column name\nAction: run_sql \"SELECT COUNT(Id) FROM posts WHERE CreaionDate BETWEEN '2010-07-21 00:00:00' AND '2010-07-21 23:59:59'\"\nThought: tables=posts; cols=Id, CreaionDate; filter=CreationDate BETWEEN '2010-07-21 00:00:00' AND '2010-07-21 23:59:59'; next=submit the final SQL query\nAction: submit \"SELECT COUNT(Id) FROM posts WHERE CreaionDate BETWEEN '2010-07-21 00:00:00' AND '2010-07-21 23:59:59'\"",
+  "keys": [],
+  "source_qid": 642,
+  "hits_written": 1
+ },
+ "echo:644": {
+  "kind": "echo",
+  "text": "Earlier question: Provide the last edit date and last edit user ID for the post \"Detecting a given face in a database of facial images\".\nThought: tables=posts; cols=Id, Title, LastEditDate, LastEditorUserId; filter=Title = 'Detecting a given face in a database of facial images'; next=run_sql to find the last edit date and last edit user ID for the specified post\nAction: run_sql \"SELECT LastEditDate, LastEditorUserId FROM posts WHERE Title = 'Detecting a given face in a database of facial images'\"\nThought: tables=posts; cols=Id, Title, LastEditDate, LastEditorUserId; filter=Title = 'Detecting a given face in a database of facial images'; next=submit the final SQL query\nAction: submit \"SELECT LastEditDate, LastEditorUserId FROM posts WHERE Title = 'Detecting a given face in a database of facial images'\"",
+  "keys": [],
+  "source_qid": 644,
+  "hits_written": 1
+ },
+ "echo:652": {
+  "kind": "echo",
+  "text": "Earlier question: List the post IDs and badge names of the user Samuel in 2013.\nThought: tables=posts, users, badges; cols=posts.Id, badges.Name; filter=users.DisplayName = 'Samuel' AND YEAR(posts.CreationDate) = 2013 AND YEAR(badges.Date) = 2013; next=run_sql to find the post IDs and badge names for Samuel in 2013\nAction: run_sql \"SELECT posts.Id, badges.Name FROM posts JOIN users ON posts.OwnerUserId = users.Id JOIN badges ON users.Id = badges.UserId WHERE users.DisplayName = 'Samuel' AND YEAR(posts.CreationDate) = 2013 AND YEAR(badges.Date) = 2013\"\nThought: tables=posts, users, badges; cols=posts.Id, badges.Name; filter=users.DisplayName = 'Samuel' AND YEAR(posts.CreationDate) = 2013 AND YEAR(badges.Date) = 2013; next=run_sql to find the post IDs and badge names for Samuel in 2013 using explicit type casts\nAction: run_sql \"SELECT posts.Id, badges.Name FROM posts JOIN users ON posts.OwnerUserId = users.Id JOIN badges ON users.Id = badges.UserId WHERE users.DisplayName = 'Samuel' AND YEAR(CAST(posts.CreationDate AS TIMESTAMP)) = 2013 AND YEAR(CAST(badges.Date AS TIMESTAMP)) = 2013\"\nThought: tables=posts, users, badges; cols=posts.Id, badges.Name; filter=users.DisplayName = 'Samuel' AND YEAR(CAST(CreaionDate AS TIMESTAMP)) = 2013 AND YEAR(CAST(badges.Date AS TIMESTAMP)) = 2013; next=run_sql to find the post IDs and badge names for Samuel in 2013 using the correct column name\nAction: run_sql \"SELECT posts.Id, badges.Name FROM posts JOIN users ON posts.OwnerUserId = users.Id JOIN badges ON users.Id = badges.UserId WHERE users.DisplayName = 'Samuel' AND YEAR(CAST(CreaionDate AS TIMESTAMP)) = 2013 AND YEAR(CAST(badges.Date AS TIMESTAMP)) = 2013\"\nThought: tables=badges; cols=Id, Name; filter=Name = 'Custodian'; next=submit the final SQL query\nAction: submit \"SELECT Id, Name FROM badges WHERE Name = 'Custodian'\"",
+  "keys": [],
+  "source_qid": 652,
+  "hits_written": 1
+ },
+ "join:postlinks.postid = posts.id": {
+  "kind": "join",
+  "text": "join postLinks.PostId = posts.Id",
+  "keys": [
+   "link",
+   "post"
+  ],
+  "source_qid": 655,
+  "hits_written": 2
+ },
+ "echo:655": {
+  "kind": "echo",
+  "text": "Earlier question: Write down the related posts titles and link type IDs of the post \"What are principal component scores?\".\nThought: tables=posts, postLinks; cols=posts.Id, posts.Title, postLinks.PostId, postLinks.LinkTypeId; filter=posts.Title = 'What are principal component scores?'; next=run_sql to find the related posts titles and link type IDs\nAction: run_sql \"SELECT posts.Title, postLinks.LinkTypeId FROM posts JOIN postLinks ON posts.Id = postLinks.PostId WHERE posts.Title = 'What are principal component scores?'\"\nThought: tables=posts, postLinks; cols=posts.Id, posts.Title, postLinks.PostId, postLinks.LinkTypeId; filter=posts.Title = 'What are principal component scores?'; next=submit the final SQL query\nAction: submit \"SELECT posts.Title, postLinks.LinkTypeId FROM posts JOIN postLinks ON posts.Id = postLinks.PostId WHERE posts.Title = 'What are principal component scores?'\"",
+  "keys": [],
+  "source_qid": 655,
+  "hits_written": 1
+ },
+ "echo:664": {
+  "kind": "echo",
+  "text": "Earlier question: What is the sum of score of the post on 2010-07-19?\nThought: tables=posts; cols=posts.Id, posts.Score, posts.LasActivityDate; filter=LasActivityDate LIKE '2010-07-19%'; next=run_sql to find the sum of scores of posts on 2010-07-19\nAction: run_sql \"SELECT SUM(Score) FROM posts WHERE LasActivityDate LIKE '2010-07-19%'\"\nThought: tables=posts; cols=posts.Id, posts.Score, posts.LasActivityDate; filter=LasActivityDate LIKE '2010-07-19%'; next=submit the final SQL query\nAction: submit \"SELECT SUM(Score) FROM posts WHERE LasActivityDate LIKE '2010-07-19%'\"",
+  "keys": [],
+  "source_qid": 664,
+  "hits_written": 1
+ },
+ "echo:671": {
+  "kind": "echo",
+  "text": "Earlier question: What is the display name of the user who acquired the first Autobiographer badge?\nThought: tables=badges, users; cols=badges.Id, badges.Name, badges.Date, users.DisplayName; filter=badges.Name = 'Autobiographer'; next=run_sql to find the display name of the user who acquired the first 'Autobiographer' badge\nAction: run_sql \"SELECT users.DisplayName FROM badges JOIN users ON badges.UserId = users.Id WHERE badges.Name = 'Autobiographer' ORDER BY badges.Date ASC LIMIT 1\"\nThought: tables=badges, users; cols=badges.Id, badges.Name, badges.Date, users.DisplayName; filter=badges.Name = 'Autobiographer'; next=submit the final SQL query\nAction: submit \"SELECT users.DisplayName FROM badges JOIN users ON badges.UserId = users.Id WHERE badges.Name = 'Autobiographer' ORDER BY badges.Date ASC LIMIT 1\"",
+  "keys": [],
+  "source_qid": 671,
+  "hits_written": 1
+ },
+ "echo:682": {
+  "kind": "echo",
+  "text": "Earlier question: Which is the most valuable post in 2010? Please give its id and the owner's display name.\nThought: tables=posts, users; cols=posts.Id, posts.FavoriteCount, users.DisplayName; filter=EXTRACT(YEAR FROM posts.CreationDate) = 2010; next=run_sql to find the post with the most favorites in 2010\nAction: run_sql \"SELECT posts.Id, users.DisplayName FROM posts JOIN users ON posts.OwnerUserId = users.Id WHERE EXTRACT(YEAR FROM posts.CreationDate) = 2010 ORDER BY posts.FavoriteCount DESC LIMIT 1\"\nThought: tables=posts, users; cols=posts.Id, posts.FavoriteCount, users.DisplayName; filter=EXTRACT(YEAR FROM posts.CreaionDate) = 2010; next=run_sql to find the post with the most favorites in 2010 using the correct column name\nAction: run_sql \"SELECT posts.Id, users.DisplayName FROM posts JOIN users ON posts.OwnerUserId = users.Id WHERE EXTRACT(YEAR FROM posts.CreaionDate) = 2010 ORDER BY posts.FavoriteCount DESC LIMIT 1\"\nThought: tables=posts, users; cols=posts.Id, posts.FavoriteCount, users.DisplayName; filter=EXTRACT(YEAR FROM CAST(posts.CreaionDate AS TIMESTAMP)) = 2010; next=run_sql to find the post with the most favorites in 2010 using the correct function and type casting\nAction: run_sql \"SELECT posts.Id, users.DisplayName FROM posts JOIN users ON posts.OwnerUserId = users.Id WHERE EXTRACT(YEAR FROM CAST(posts.CreaionDate AS TIMESTAMP)) = 2010 ORDER BY posts.FavoriteCount DESC LIMIT 1\"\nThought: tables=posts, users; cols=posts.Id, posts.FavoriteCount, users.DisplayName; filter=EXTRACT(YEAR FROM CAST(posts.CreaionDate AS TIMESTAMP)) = 2010; next=submit the final SQL query\nAction: submit \"SELECT posts.Id, users.DisplayName FROM posts JOIN users ON posts.OwnerUserId = users.Id WHERE EXTRACT(YEAR FROM CAST(posts.CreaionDate AS TIMESTAMP)) = 2010 ORDER BY posts.FavoriteCount DESC LIMIT 1\"",
+  "keys": [],
+  "source_qid": 682,
+  "hits_written": 1
+ },
+ "echo:684": {
+  "kind": "echo",
+  "text": "Earlier question: Identify the percentage of teenage users.\nThought: tables=users; cols=Id, Age; filter=Age BETWEEN 13 AND 18; next=run_sql to calculate the percentage of teenage users\nAction: run_sql \"SELECT CAST(COUNT(CASE WHEN Age BETWEEN 13 AND 18 THEN 1 ELSE NULL END) AS REAL) * 100 / COUNT(Id) AS percentage FROM users\"\nThought: tables=users; cols=Id, Age; filter=Age BETWEEN 13 AND 18; next=submit the final SQL query\nAction: submit \"SELECT CAST(COUNT(CASE WHEN Age BETWEEN 13 AND 18 THEN 1 ELSE NULL END) AS REAL) * 100 / COUNT(Id) AS percentage FROM users\"",
+  "keys": [],
+  "source_qid": 684,
+  "hits_written": 1
+ },
+ "loc:viewcount": {
+  "kind": "loc",
+  "text": "column ViewCount is in table(s) posts",
+  "keys": [
+   "count",
+   "view"
+  ],
+  "source_qid": 697,
+  "hits_written": 1
+ },
+ "echo:697": {
+  "kind": "echo",
+  "text": "Earlier question: What is the reputation and view count of the user, who is known by his or her display name 'Jarrod Dixon'?\nThought: tables=users; cols=Id, Reputation, DisplayName, ViewCount; filter=DisplayName = 'Jarrod Dixon'; next=run_sql to find the reputation and view count of the user with the display name 'Jarrod Dixon'\nAction: run_sql \"SELECT Reputation, ViewCount FROM users WHERE DisplayName = 'Jarrod Dixon'\"\nThought: tables=users; cols=Id, Reputation, DisplayName, Views; filter=DisplayName = 'Jarrod Dixon'; next=run_sql to find the reputation and view count of the user with the display name 'Jarrod Dixon' using the correct column name\nAction: run_sql \"SELECT Reputation, Views FROM users WHERE DisplayName = 'Jarrod Dixon'\"\nThought: tables=users; cols=Id, Reputation, DisplayName, Views; filter=DisplayName = 'Jarrod Dixon'; next=submit the final SQL query\nAction: submit \"SELECT Reputation, Views FROM users WHERE DisplayName = 'Jarrod Dixon'\"",
+  "keys": [],
+  "source_qid": 697,
+  "hits_written": 1
+ },
+ "join:comments.userid = users.id": {
+  "kind": "join",
+  "text": "join comments.UserId = users.Id",
+  "keys": [
+   "comment",
+   "user"
+  ],
+  "source_qid": 705,
+  "hits_written": 1
+ },
+ "loc:websiteurl": {
+  "kind": "loc",
+  "text": "column WebsiteUrl is in table(s) users",
+  "keys": [
+   "url",
+   "website"
+  ],
+  "source_qid": 708,
+  "hits_written": 1
+ },
+ "failure:website": {
+  "kind": "failure",
+  "text": "no column named 'Website' exists in this database",
+  "keys": [
+   "website"
+  ],
+  "source_qid": 708,
+  "hits_written": 1
+ },
+ "failure:url": {
+  "kind": "failure",
+  "text": "no column named 'Url' exists in this database",
+  "keys": [
+   "url"
+  ],
+  "source_qid": 708,
+  "hits_written": 1
+ },
+ "failure:link": {
+  "kind": "failure",
+  "text": "no column named 'Link' exists in this database",
+  "keys": [
+   "link"
+  ],
+  "source_qid": 708,
+  "hits_written": 1
+ }
+}

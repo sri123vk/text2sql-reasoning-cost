@@ -1,0 +1,83 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: atom, bond, connected, molecule",
+  "keys": [],
+  "source_qid": 204,
+  "hits_written": 7
+ },
+ "schema:molecule": {
+  "kind": "schema",
+  "text": "molecule(molecule_id VARCHAR, molecule_label VARCHAR)",
+  "keys": [
+   "label",
+   "molecule"
+  ],
+  "source_qid": 204,
+  "hits_written": 17,
+  "refreshed": 1
+ },
+ "schema:bond": {
+  "kind": "schema",
+  "text": "bond(bond_id VARCHAR, molecule_id VARCHAR, bond_bond_type VARCHAR)",
+  "keys": [
+   "bond",
+   "molecule",
+   "type"
+  ],
+  "source_qid": 207,
+  "hits_written": 23,
+  "refreshed": 1
+ },
+ "schema:atom": {
+  "kind": "schema",
+  "text": "atom(atom_id VARCHAR, atom_atom_molecule_id VARCHAR, element VARCHAR)",
+  "keys": [
+   "atom",
+   "element",
+   "molecule"
+  ],
+  "source_qid": 207,
+  "hits_written": 22,
+  "refreshed": 2
+ },
+ "failure:atom1_id": {
+  "kind": "failure",
+  "text": "no column named 'atom1_id' exists in this database",
+  "keys": [
+   "atom1"
+  ],
+  "source_qid": 207,
+  "hits_written": 1
+ },
+ "failure:carcinogenic": {
+  "kind": "failure",
+  "text": "no column named 'carcinogenic' exists in this database",
+  "keys": [
+   "carcinogenic"
+  ],
+  "source_qid": 237,
+  "hits_written": 1
+ },
+ "join:bond.molecule_id = molecule.molecule_id": {
+  "kind": "join",
+  "text": "join bond.molecule_id = molecule.molecule_id",
+  "keys": [
+   "bond",
+   "molecule"
+  ],
+  "source_qid": 237,
+  "hits_written": 14
+ },
+ "join:atom.atom_atom_molecule_id = bond.molecule_id": {
+  "kind": "join",
+  "text": "join atom.atom_atom_molecule_id = bond.molecule_id",
+  "keys": [
+   "atom",
+   "bond",
+   "molecule"
+  ],
+  "source_qid": 305,
+  "hits_written": 8
+ }
+}

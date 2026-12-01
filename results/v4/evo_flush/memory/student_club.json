@@ -1,0 +1,52 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: attendance, budget, event, expense, income, major, member, zip_code",
+  "keys": [],
+  "source_qid": 1466,
+  "hits_written": 2
+ },
+ "schema:member": {
+  "kind": "schema",
+  "text": "member(member_id VARCHAR, first_name VARCHAR, member_member_member_member_last_name VARCHAR, email VARCHAR, \"position\" VARCHAR, t_shirt_size VARCHAR, phone VARCHAR, zip BIGINT, link_to_major VARCHAR)",
+  "keys": [
+   "email",
+   "first",
+   "last",
+   "link",
+   "major",
+   "member",
+   "name",
+   "phone",
+   "position",
+   "shirt",
+   "size",
+   "zip"
+  ],
+  "source_qid": 1466,
+  "hits_written": 2
+ },
+ "schema:major": {
+  "kind": "schema",
+  "text": "major(major_id VARCHAR, major_name VARCHAR, department VARCHAR, college VARCHAR)",
+  "keys": [
+   "college",
+   "department",
+   "major",
+   "name"
+  ],
+  "source_qid": 1466,
+  "hits_written": 2
+ },
+ "join:major.major_id = member.link_to_major": {
+  "kind": "join",
+  "text": "join major.major_id = member.link_to_major",
+  "keys": [
+   "link",
+   "major",
+   "member"
+  ],
+  "source_qid": 1466,
+  "hits_written": 2
+ }
+}

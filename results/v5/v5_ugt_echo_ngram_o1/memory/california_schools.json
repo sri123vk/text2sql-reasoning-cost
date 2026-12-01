@@ -1,0 +1,370 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: frpm, satscores, schools",
+  "keys": [],
+  "source_qid": 81,
+  "hits_written": 3
+ },
+ "schema:schools": {
+  "kind": "schema",
+  "text": "schools(CDSCode VARCHAR e.g. '01100170000000', NCESDist VARCHAR e.g. '0691051', NCESSchool VARCHAR e.g. '10546', StatusType VARCHAR e.g. 'Active', County VARCHAR e.g. 'Alameda', District VARCHAR e.g. 'Alameda County Office of...', School VARCHAR e.g. 'FAME Public Charter', Street VARCHAR e.g. '313 West Winton Avenue', StreetAbr VARCHAR e.g. '313 West Winton Ave.', City VARCHAR e.g. 'Hayward', Zip VARCHAR e.g. '94544-1136', State VARCHAR e.g. 'CA', MailStreet VARCHAR e.g. '313 West Winton Avenue', MailStrAbr VARCHAR e.g. '313 West Winton Ave.', MailCity VARCHAR e.g. 'Hayward', MailZip VARCHAR e.g. '94544-1136', MailState VARCHAR e.g. 'CA', Phone VARCHAR e.g. '(510) 887-0152', Ext VARCHAR, Website VARCHAR e.g. 'www.acoe.org', OpenDate VARCHAR e.g. '2005-08-29', ClosedDate VARCHAR e.g. '2015-07-31', Charter BIGINT e.g. '1', CharterNum VARCHAR e.g. '0728', FundingType VARCHAR e.g. 'Directly funded', DOC VARCHAR e.g. '00', DOCType VARCHAR e.g. 'County Office of Educati...', SOC VARCHAR e.g. '65', SOCType VARCHAR e.g. 'K-12 Schools (Public)', EdOpsCode VARCHAR e.g. 'TRAD', EdOpsName VARCHAR e.g. 'Traditional', EILCode VARCHAR e.g. 'ELEMHIGH', EILName VARCHAR e.g. 'Elementary-High Combinat...', GSoffered VARCHAR e.g. 'K-12', GSserved VARCHAR e.g. 'K-12', Virtual VARCHAR e.g. 'P', Magnet BIGINT e.g. '0', Latitude DOUBLE e.g. '37.658212', Longitude DOUBLE e.g. '-122.09713', AdmFName1 VARCHAR e.g. 'L Karen', AdmLName1 VARCHAR e.g. 'Monroe', AdmEmail1 VARCHAR e.g. 'lkmonroe@acoe.org', AdmFName2 VARCHAR e.g. 'Sau-Lim (Lance)', AdmLName2 VARCHAR e.g. 'Tsang', AdmEmail2 VARCHAR e.g. 'stsang@unityhigh.org', AdmFName3 VARCHAR, AdmLName3 VARCHAR, AdmEmail3 VARCHAR, LastUpdate VARCHAR e.g. '2015-06-23')",
+  "keys": [
+   "abr",
+   "adm",
+   "cdscode",
+   "charter",
+   "city",
+   "closed",
+   "code",
+   "county",
+   "date",
+   "district",
+   "doc",
+   "doctype",
+   "eilcode",
+   "eilname",
+   "email1",
+   "email2",
+   "email3",
+   "ext",
+   "fname1",
+   "fname2",
+   "fname3",
+   "funding",
+   "gsoffered",
+   "gsserved",
+   "last",
+   "latitude",
+   "lname1",
+   "lname2",
+   "lname3",
+   "longitude",
+   "magnet",
+   "mail",
+   "name",
+   "ncesdist",
+   "ncesschool",
+   "num",
+   "open",
+   "ops",
+   "phone",
+   "school",
+   "soc",
+   "soctype",
+   "state",
+   "statu",
+   "str",
+   "street",
+   "type",
+   "update",
+   "virtual",
+   "website",
+   "zip"
+  ],
+  "source_qid": 81,
+  "hits_written": 7
+ },
+ "echo:81": {
+  "kind": "echo",
+  "text": "Earlier question: In which city can you find the school in the state of California with the lowest latitude coordinates and what is its lowest grade? Indicate the school name.\nAction: list_tables\nAction: describe_table \"schools\"\nAction: run_sql \"SELECT City, MIN(Latitude) AS MinLatitude, MIN(GSoffered) AS MinGrade FROM schools WHERE State = 'CA' GROUP BY City ORDER BY MinLatitude ASC LIMIT 1\"\nAction: submit\n\nSELECT City, MIN(Latitude) AS MinLatitude, MIN(GSoffered) AS MinGrade FROM schools WHERE State = 'CA' GROUP BY City ORDER BY MinLatitude ASC LIMIT 1",
+  "keys": [],
+  "source_qid": 81,
+  "hits_written": 1
+ },
+ "failure:schoolid": {
+  "kind": "failure",
+  "text": "no column named 'SchoolID' exists in this database",
+  "keys": [
+   "school"
+  ],
+  "source_qid": 19,
+  "hits_written": 1
+ },
+ "schema:satscores": {
+  "kind": "schema",
+  "text": "satscores(cds VARCHAR e.g. '1100170000000', rtype VARCHAR e.g. 'D', sname VARCHAR e.g. 'FAME Public Charter', dname VARCHAR e.g. 'Alameda County Office of...', cname VARCHAR e.g. 'Alameda', enroll12 BIGINT e.g. '398', NumTstTakr BIGINT e.g. '88', AvgScrRead BIGINT e.g. '418', AvgScrMath BIGINT e.g. '418', AvgScrWrite BIGINT e.g. '417', NumGE1500 BIGINT e.g. '14')",
+  "keys": [
+   "avg",
+   "cds",
+   "cname",
+   "dname",
+   "enroll12",
+   "ge1500",
+   "math",
+   "num",
+   "read",
+   "rtype",
+   "satscore",
+   "scr",
+   "sname",
+   "takr",
+   "tst",
+   "write"
+  ],
+  "source_qid": 19,
+  "hits_written": 3
+ },
+ "loc:cds": {
+  "kind": "loc",
+  "text": "column cds is in table(s) satscores",
+  "keys": [
+   "cds"
+  ],
+  "source_qid": 35,
+  "hits_written": 1
+ },
+ "schema:frpm": {
+  "kind": "schema",
+  "text": "frpm(CDSCode VARCHAR e.g. '01100170109835', \"Academic Year\" VARCHAR e.g. '2014-2015', \"County Code\" VARCHAR e.g. '01', \"District Code\" BIGINT e.g. '10017', \"School Code\" VARCHAR e.g. '0109835', \"County Name\" VARCHAR e.g. 'Alameda', \"District Name\" VARCHAR e.g. 'Alameda County Office of...', \"School Name\" VARCHAR e.g. 'FAME Public Charter', \"District Type\" VARCHAR e.g. 'County Office of Educati...', \"School Type\" VARCHAR e.g. 'K-12 Schools (Public)', \"Educational Option Type\" VARCHAR e.g. 'Traditional', \"NSLP Provision Status\" VARCHAR e.g. 'Breakfast Provision 2', \"Charter School (Y/N)\" BIGINT e.g. '1', \"Charter School Number\" VARCHAR e.g. '0728', \"Charter Funding Type\" VARCHAR e.g. 'Directly funded', IRC BIGINT e.g. '1', \"Low Grade\" VARCHAR e.g. 'K', \"High Grade\" VARCHAR e.g. '12', \"Enrollment (K-12)\" DOUBLE e.g. '1087.0', \"Free Meal Count (K-12)\" DOUBLE e.g. '565.0', \"Percent (%) Eligible Free (K-12)\" DOUBLE e.g. '0.519779208831647', \"FRPM Count (K-12)\" DOUBLE e.g. '715.0', \"Percent (%) Eligible FRPM (K-12)\" DOUBLE e.g. '0.657773689052438', \"Enrollment (Ages 5-17)\" DOUBLE e.g. '1070.0', \"Free Meal Count (Ages 5-17)\" DOUBLE e.g. '553.0', \"Percent (%) Eligible Free (Ages 5-17)\" DOUBLE e.g. '0.516822429906542', \"FRPM Count (Ages 5-17)\" DOUBLE e.g. '702.0', \"Percent (%) Eligible FRPM (Ages 5-17)\" DOUBLE e.g. '0.65607476635514', \"2013-14 CALPADS Fall 1 Certification Status\" BIGINT e.g. '1')",
+  "keys": [
+   "2013",
+   "academic",
+   "age",
+   "calpad",
+   "cdscode",
+   "certification",
+   "charter",
+   "code",
+   "count",
+   "county",
+   "district",
+   "educational",
+   "eligible",
+   "enrollment",
+   "fall",
+   "free",
+   "frpm",
+   "funding",
+   "grade",
+   "high",
+   "irc",
+   "low",
+   "meal",
+   "name",
+   "nslp",
+   "number",
+   "option",
+   "percent",
+   "provision",
+   "school",
+   "statu",
+   "type",
+   "year"
+  ],
+  "source_qid": 35,
+  "hits_written": 7
+ },
+ "loc:charter": {
+  "kind": "loc",
+  "text": "column Charter is in table(s) schools",
+  "keys": [
+   "charter"
+  ],
+  "source_qid": 35,
+  "hits_written": 1
+ },
+ "failure:adminemail1": {
+  "kind": "failure",
+  "text": "no column named 'AdminEmail1' exists in this database",
+  "keys": [
+   "admin",
+   "email1"
+  ],
+  "source_qid": 35,
+  "hits_written": 1
+ },
+ "failure:enrollment": {
+  "kind": "failure",
+  "text": "no column named 'Enrollment' exists in this database",
+  "keys": [
+   "enrollment"
+  ],
+  "source_qid": 35,
+  "hits_written": 2
+ },
+ "join:frpm.cdscode = schools.cdscode": {
+  "kind": "join",
+  "text": "join frpm.CDSCode = schools.CDSCode",
+  "keys": [
+   "cdscode",
+   "frpm",
+   "school"
+  ],
+  "source_qid": 35,
+  "hits_written": 14
+ },
+ "echo:35": {
+  "kind": "echo",
+  "text": "Earlier question: What is the administrator's email address of the chartered school with the fewest students enrolled in grades 1 through 12?\nAction: list_tables\nAction: describe_table \"frpm\"\nAction: run_sql \"SELECT T1.AdminEmail1 FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.cds WHERE T2.Charter = 1 ORDER BY T2.Enrollment ASC LIMIT 1\"\nAction: submit\nAction: describe_table \"schools\"\nAction: run_sql \"SELECT T1.AdminEmail1 FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.cds WHERE T2.Charter = 1 ORDER BY T2.Enrollment ASC LIMIT 1\"\nAction: submit\nAction: run_sql \"SELECT T1.AdminEmail1 FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.cds WHERE T2.Charter = 1 ORDER BY T2.Enrollment ASC LIMIT 1\"\nAction: submit\nAction: describe_table \"frpm\"\nAction: run_sql \"SELECT T1.AdminEmail1 FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.Charter = 1 ORDER BY T2.Enrollment ASC LIMIT 1\"\nAction: submit\nAction: run_sql \"SELECT T1.AdminEmail1 FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.Charter = 1 ORDER BY T2.Enrollment ASC LIMIT 1\"\nAction: submit\nAction: run_sql \"SELECT T1.AdminEmail1 FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.`Charter School (Y/N)` = 1 ORDER BY T2.Enrollment ASC LIMIT 1\"\nAction: submit\nAction: run_sql \"SELECT T1.AdmEmail1 FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.`Charter School (Y/N)` = 1 ORDER BY T2.Enrollment ASC LIMIT 1\"\nAction: submit\nAction: run_sql \"SELECT T1.AdmEmail1 FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.`Charter School (Y/N)` = 1 ORDER BY T2.`Enrollment (K-12)` ASC LIMIT 1\"\nAction: submit\nAction: submit\n\nSELECT T1.AdmEmail1 FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.`Charter School (Y/N)` = 1 ORDER BY T2.`Enrollment (K-12)` ASC LIMIT 1",
+  "keys": [],
+  "source_qid": 35,
+  "hits_written": 1
+ },
+ "failure:mailingstreet": {
+  "kind": "failure",
+  "text": "no column named 'MailingStreet' exists in this database",
+  "keys": [
+   "mailing",
+   "street"
+  ],
+  "source_qid": 73,
+  "hits_written": 1
+ },
+ "echo:73": {
+  "kind": "echo",
+  "text": "Earlier question: What is the free or reduced price meal count for ages 5 to 17 in the Youth Authority School with a mailing street address of PO Box 1040?\nThought: I need to find the school with the specified mailing address and then retrieve the free or reduced price meal count for ages 5 to 17.\nAction: run_sql \"SELECT T2.`Free Meal Count (Ages 5-17)` FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T1.MailingStreet = 'PO Box 1040'\"\nThought: The column name is actually \"MailStreet\", not \"MailingStreet\". I'll correct the query.\nAction: run_sql \"SELECT T2.`Free Meal Count (Ages 5-17)` FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T1.MailStreet = 'PO Box 1040'\"\nThought: The query has been executed successfully, and the result is the free or reduced price meal count for ages 5 to 17 at the Youth Authority School with the specified mailing address.\nAction: submit\n\nSELECT T2.`Free Meal Count (Ages 5-17)` FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T1.MailStreet = 'PO Box 1040'",
+  "keys": [],
+  "source_qid": 73,
+  "hits_written": 1
+ },
+ "loc:charternum": {
+  "kind": "loc",
+  "text": "column CharterNum is in table(s) schools",
+  "keys": [
+   "charter",
+   "num"
+  ],
+  "source_qid": 86,
+  "hits_written": 1
+ },
+ "join:satscores.cds = schools.cdscode": {
+  "kind": "join",
+  "text": "join satscores.cds = schools.CDSCode",
+  "keys": [
+   "cds",
+   "cdscode",
+   "satscore",
+   "school"
+  ],
+  "source_qid": 40,
+  "hits_written": 12
+ },
+ "echo:40": {
+  "kind": "echo",
+  "text": "Earlier question: What is the telephone number for the school with the lowest average score in reading in Fresno Unified?\nThought: I need to find the school in Fresno Unified with the lowest average reading score and then retrieve its telephone number.\nAction: run_sql \"SELECT T1.Phone FROM schools AS T1 JOIN satscores AS T2 ON T1.CDSCode = T2.cds WHERE T1.District = 'Fresno Unified' ORDER BY T2.AvgScrRead ASC LIMIT 1\"\nAction: submit\nThought: The query has been executed successfully, and the result is the telephone number for the school with the lowest average score in reading in Fresno Unified.\nAction: submit\n\nSELECT T1.Phone FROM schools AS T1 JOIN satscores AS T2 ON T1.CDSCode = T2.cds WHERE T1.District = 'Fresno Unified' ORDER BY T2.AvgScrRead ASC LIMIT 1",
+  "keys": [],
+  "source_qid": 40,
+  "hits_written": 1
+ },
+ "echo:47": {
+  "kind": "echo",
+  "text": "Earlier question: What is the monthly average number of schools that opened in Alameda County under the jurisdiction of the Elementary School District in 1980?\nThought: I need to find the number of schools that opened in Alameda County under the jurisdiction of the Elementary School District in 1980 and then calculate the monthly average.\nAction: run_sql \"SELECT COUNT(*) AS TotalSchoolsOpened FROM schools WHERE County = 'Alameda' AND DOC = 52 AND OpenDate LIKE '1980%'\"\nAction: run_sql \"SELECT COUNT(*) / 12 AS MonthlyAverage FROM (SELECT COUNT(*) AS TotalSchoolsOpened FROM schools WHERE County = 'Alameda' AND DOC = 52 AND OpenDate LIKE '1980%')\"\nAction: submit\n\nSELECT COUNT(*) / 12 AS MonthlyAverage FROM (SELECT COUNT(*) AS TotalSchoolsOpened FROM schools WHERE County = 'Alameda' AND DOC = 52 AND OpenDate LIKE '1980%')\nThought: The total number of schools that opened in Alameda County under the jurisdiction of the Elementary School District in 1980 is 17. To find the monthly average, I need to divide this number by 12.\nAction: run_sql \"SELECT 17 / 12 AS MonthlyAverage\"\nAction: submit\n\nSELECT 17 / 12 AS MonthlyAverage\nThought: The monthly average number of schools that opened in Alameda County under the jurisdiction of the Elementary School District in 1980 is approximately 1.42.\nAction: submit\n\nSELECT 17 / 12 AS MonthlyAverage",
+  "keys": [],
+  "source_qid": 47,
+  "hits_written": 1
+ },
+ "echo:4": {
+  "kind": "echo",
+  "text": "Earlier question: Please list the phone numbers of the direct charter-funded schools that are opened after 2000/1/1.\nThought: I need to find the phone numbers of schools that are both charter-funded and opened after January 1, 2000. I'll join the `schools` and `frpm` tables on the `CDSCode` column and filter the results based on the given conditions.\n\nAction: run_sql \"SELECT T1.Phone FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.`Charter School (Y/N)` = 1 AND T1.OpenDate > '2000-01-01'\"\n\nAction: submit\nThought: The query has been executed successfully, and the result is the phone numbers of the direct charter-funded schools that are opened after January 1, 2000.\n\nAction: submit\n\nSELECT T1.Phone FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.`Charter School (Y/N)` = 1 AND T1.OpenDate > '2000-01-01'",
+  "keys": [],
+  "source_qid": 4,
+  "hits_written": 1
+ },
+ "loc:gsoffered": {
+  "kind": "loc",
+  "text": "column GSoffered is in table(s) schools",
+  "keys": [
+   "gsoffered"
+  ],
+  "source_qid": 29,
+  "hits_written": 1
+ },
+ "failure:frpm": {
+  "kind": "failure",
+  "text": "no column named 'FRPM' exists in this database",
+  "keys": [
+   "frpm"
+  ],
+  "source_qid": 8,
+  "hits_written": 3
+ },
+ "loc:numtsttakr": {
+  "kind": "loc",
+  "text": "column NumTstTakr is in table(s) satscores",
+  "keys": [
+   "num",
+   "takr",
+   "tst"
+  ],
+  "source_qid": 8,
+  "hits_written": 1
+ },
+ "echo:83": {
+  "kind": "echo",
+  "text": "Earlier question: Of the schools that offers a magnet program serving a grade span of Kindergarten to 8th grade, how many offers Multiple Provision Types? List the number of cities that offers a Kindergarten to 8th grade span and indicate how many schools are there serving such grade span for each city.\nThought: I need to find schools that offer a magnet program serving a grade span of Kindergarten to 8th grade and have multiple provision types. Then, I need to count the number of such schools and group them by city.\n\nAction: run_sql \"SELECT T1.City, COUNT(*) AS NumberOfSchools FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T1.GSoffered = 'K-8' AND T1.Magnet = 1 AND T2.`NSLP Provision Status` = 'Multiple Provision Types' GROUP BY T1.City\"\n\nAction: submit\nThought: The query has been executed successfully, and the result shows that there is 1 school in Adelanto that offers a magnet program serving a grade span of Kindergarten to 8th grade and has multiple provision types.\n\nAction: submit\n\nSELECT T1.City, COUNT(*) AS NumberOfSchools FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T1.GSoffered = 'K-8' AND T1.Magnet = 1 AND T2.`NSLP Provision Status` = 'Multiple Provision Types' GROUP BY T1.City",
+  "keys": [],
+  "source_qid": 83,
+  "hits_written": 1
+ },
+ "echo:45": {
+  "kind": "echo",
+  "text": "Earlier question: What is the average writing score of each of the schools managed by Ricci Ulrich? List the schools and the corresponding average writing scores.\nThought: I need to find the schools managed by Ricci Ulrich and then calculate the average writing score for each of these schools.\nAction: run_sql \"SELECT T1.School, AVG(T2.AvgScrWrite) AS AvgWritingScore FROM schools AS T1 JOIN satscores AS T2 ON T1.CDSCode = T2.cds WHERE T1.AdmFName1 = 'Ricci' AND T1.AdmLName1 = 'Ulrich' GROUP BY T1.School\"\nAction: submit\n\nSELECT T1.School, AVG(T2.AvgScrWrite) AS AvgWritingScore FROM schools AS T1 JOIN satscores AS T2 ON T1.CDSCode = T2.cds WHERE T1.AdmFName1 = 'Ricci' AND T1.AdmLName1 = 'Ulrich' GROUP BY T1.School\nThought: The query has been executed successfully, and the result is the average writing score for the school managed by Ricci Ulrich.\nAction: submit\n\nSELECT T1.School, AVG(T2.AvgScrWrite) AS AvgWritingScore FROM schools AS T1 JOIN satscores AS T2 ON T1.CDSCode = T2.cds WHERE T1.AdmFName1 = 'Ricci' AND T1.AdmLName1 = 'Ulrich' GROUP BY T1.School",
+  "keys": [],
+  "source_qid": 45,
+  "hits_written": 1
+ },
+ "echo:22": {
+  "kind": "echo",
+  "text": "Earlier question: Which school in Contra Costa has the highest number of test takers?\nThought: I need to find the school in Contra Costa with the highest number of test takers and then retrieve its name.\nAction: run_sql \"SELECT T1.School FROM schools AS T1 JOIN satscores AS T2 ON T1.CDSCode = T2.cds WHERE T1.County = 'Contra Costa' ORDER BY T2.NumTstTakr DESC LIMIT 1\"\nAction: submit\nThought: The query did not return any results, which means there might be an issue with the join or the filter conditions.\nAction: run_sql \"SELECT T1.School, T2.NumTstTakr FROM schools AS T1 JOIN satscores AS T2 ON T1.CDSCode = T2.cds WHERE T1.County = 'Contra Costa' ORDER BY T2.NumTstTakr DESC LIMIT 10\"\nAction: submit\nThought: The query still did not return any results, indicating that there might be no schools in Contra Costa with test taker data.\nAction: run_sql \"SELECT COUNT(*) FROM satscores WHERE cds IN (SELECT CDSCode FROM schools WHERE County = 'Contra Costa')\"\nAction: submit\nThought: There are no test taker records for schools in Contra Costa.\nAction: submit\n\nSELECT 'No test taker records found for schools in Contra Costa' AS Result",
+  "keys": [],
+  "source_qid": 22,
+  "hits_written": 1
+ },
+ "echo:39": {
+  "kind": "echo",
+  "text": "Earlier question: What is the average number of test takers from Fresno schools that opened between 1/1/1980 and 12/31/1980?\nThought: I need to find the average number of test takers from Fresno schools that opened in 1980. This requires joining the `schools` table with the `satscores` table and filtering by the year 1980.\n\nAction: run_sql \"SELECT AVG(T2.NumTstTakr) AS AverageTestTakers FROM schools AS T1 JOIN satscores AS T2 ON T1.CDSCode = T2.cds WHERE T1.OpenDate LIKE '1980%'\"\n\nAction: submit\nThought: The average number of test takers from Fresno schools that opened between 1/1/1980 and 12/31/1980 is approximately 160.21.\n\nAction: submit\n\nSELECT AVG(T2.NumTstTakr) AS AverageTestTakers FROM schools AS T1 JOIN satscores AS T2 ON T1.CDSCode = T2.cds WHERE T1.OpenDate LIKE '1980%'",
+  "keys": [],
+  "source_qid": 39,
+  "hits_written": 1
+ },
+ "echo:63": {
+  "kind": "echo",
+  "text": "Earlier question: In chartered schools with charter number 00D2, what are the names of all the administrators? Include the name of the school and the city to which it belongs\nThought: I need to find the names of administrators in chartered schools with charter number 00D2. This requires joining the `schools` table with the `frpm` table to get the administrator details and filtering by the charter number.\n\nAction: run_sql \"SELECT T1.School, T1.City, T1.AdmFName1, T1.AdmLName1, T1.AdmFName2, T1.AdmLName2, T1.AdmFName3, T1.AdmLName3 FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.Charter = 1 AND T2.CharterNum = '00D2'\"\n\nAction: submit\nThought: The error indicates that the column \"Charter\" does not exist in the `frpm` table. I need to use the correct column name for filtering chartered schools.\n\nAction: describe_table \"frpm\"\n\nAction: run_sql \"SELECT T1.School, T1.City, T1.AdmFName1, T1.AdmLName1, T1.AdmFName2, T1.AdmLName2, T1.AdmFName3, T1.AdmLName3 FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.`Charter School (Y/N)` = 1 AND T2.CharterNum = '00D2'\"\n\nAction: submit\nAction: run_sql \"SELECT T1.School, T1.City, T1.AdmFName1, T1.AdmLName1, T1.AdmFName2, T1.AdmLName2, T1.AdmFName3, T1.AdmLName3 FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.`Charter School (Y/N)` = 1 AND T2.CharterNum = '00D2'\"\n\nAction: submit\nThought: The error indicates that the column \"CharterNum\" does not exist in the `frpm` table. I need to use the correct column name for filtering by the charter number.\n\nAction: describe_table \"schools\"\n\nAction: run_sql \"SELECT T1.School, T1.City, T1.AdmFName1, T1.AdmLName1, T1.AdmFName2, T1.AdmLName2, T1.AdmFName3, T1.AdmLName3 FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.`Charter School (Y/N)` = 1 AND T1.CharterNum = '00D2'\"\n\nAction: submit\nAction: run_sql \"SELECT T1.School, T1.City, T1.AdmFName1, T1.AdmLName1, T1.AdmFName2, T1.AdmLName2, T1.AdmFName3, T1.AdmLName3 FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.`Charter School (Y/N)` = 1 AND T1.CharterNum = '00D2'\"\n\nAction: submit\nThought: The query has been executed successfully, and the result is the names of administrators in chartered schools with charter number 00D2, along with the school names and cities to which they belong.\n\nAction: submit\n\nSELECT T1.School, T1.City, T1.AdmFName1, T1.AdmLName1, T1.AdmFName2, T1.AdmLName2, T1.AdmFName3, T1.AdmLName3 FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.`Charter School (Y/N)` = 1 AND T1.CharterNum = '00D2'",
+  "keys": [],
+  "source_qid": 63,
+  "hits_written": 1
+ },
+ "echo:53": {
+  "kind": "echo",
+  "text": "Earlier question: How many test takers are there at the school/s whose mailing city address is in Fresno?\nThought: I need to find the number of test takers at schools in Fresno and then sum up the test takers for all those schools.\nAction: run_sql \"SELECT SUM(T2.NumTstTakr) AS TotalTestTakers FROM schools AS T1 JOIN satscores AS T2 ON T1.CDSCode = T2.cds WHERE T1.City = 'Fresno'\"\nAction: submit\n\nSELECT SUM(T2.NumTstTakr) AS TotalTestTakers FROM schools AS T1 JOIN satscores AS T2 ON T1.CDSCode = T2.cds WHERE T1.City = 'Fresno'\nThought: The total number of test takers at schools in Fresno is 6071.\nAction: submit\n\nSELECT SUM(T2.NumTstTakr) AS TotalTestTakers FROM schools AS T1 JOIN satscores AS T2 ON T1.CDSCode = T2.cds WHERE T1.City = 'Fresno'",
+  "keys": [],
+  "source_qid": 53,
+  "hits_written": 1
+ },
+ "echo:56": {
+  "kind": "echo",
+  "text": "Earlier question: Of all the schools with a mailing state address in California, how many are active in San Joaquin city?\nThought: I need to count the number of active schools in San Joaquin city with a mailing state address in California. I'll join the `schools` table with the `frpm` table to get the necessary information.\n\nAction: run_sql \"SELECT COUNT(*) FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T1.State = 'CA' AND T1.City = 'San Joaquin' AND T1.StatusType = 'Active'\"\n\nAction: submit\nThought: The query returned a count of 1, indicating there is 1 school that meets the criteria.\n\nAction: submit\n\nSELECT COUNT(*) FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T1.State = 'CA' AND T1.City = 'San Joaquin' AND T1.StatusType = 'Active'",
+  "keys": [],
+  "source_qid": 56,
+  "hits_written": 1
+ },
+ "echo:11": {
+  "kind": "echo",
+  "text": "Earlier question: Please list the codes of the schools with a total enrollment of over 500.\nThought: I need to find the schools with a total enrollment of over 500. The total enrollment can be calculated by summing `Enrollment (K-12)` and `Enrollment (Ages 5-17)`.\nAction: run_sql \"SELECT CDSCode FROM frpm WHERE `Enrollment (K-12)` + `Enrollment (Ages 5-17)` > 500\"\nAction: submit\n\nSELECT CDSCode FROM frpm WHERE `Enrollment (K-12)` + `Enrollment (Ages 5-17)` > 500\nThought: The query has been executed successfully, and the result is the list of CDS codes for schools with a total enrollment of over 500.\nAction: submit\n\nSELECT CDSCode FROM frpm WHERE `Enrollment (K-12)` + `Enrollment (Ages 5-17)` > 500",
+  "keys": [],
+  "source_qid": 11,
+  "hits_written": 1
+ },
+ "echo:10": {
+  "kind": "echo",
+  "text": "Earlier question: For the school with the highest average score in Reading in the SAT test, what is its FRPM count for students aged 5-17?\nThought: I need to find the school with the highest average reading score in the SAT test and then retrieve its FRPM count for students aged 5-17.\nAction: run_sql \"SELECT T2.`FRPM Count (Ages 5-17)` FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode JOIN satscores AS T3 ON T1.CDSCode = T3.cds ORDER BY T3.AvgScrRead DESC LIMIT 1\"\nAction: submit\nThought: The school with the highest average score in Reading in the SAT test has an FRPM count of 136.0 for students aged 5-17.\nAction: submit\n\nSELECT T2.`FRPM Count (Ages 5-17)` FROM schools AS T1 JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode JOIN satscores AS T3 ON T1.CDSCode = T3.cds ORDER BY T3.AvgScrRead DESC LIMIT 1",
+  "keys": [],
+  "source_qid": 10,
+  "hits_written": 1
+ },
+ "echo:66": {
+  "kind": "echo",
+  "text": "Earlier question: Between 1/1/2000 to 12/31/2005, how many directly funded schools opened in the county of Stanislaus?\nThought: I need to count the number of schools that opened between 2000 and 2005, are directly funded, and are located in Stanislaus County.\nAction: run_sql \"SELECT COUNT(*) FROM schools WHERE FundingType = 'Directly Funded' AND County = 'Stanislaus' AND OpenDate BETWEEN '2000-01-01' AND '2005-12-31'\"\nAction: submit\n\nSELECT COUNT(*) FROM schools WHERE FundingType = 'Directly Funded' AND County = 'Stanislaus' AND OpenDate BETWEEN '2000-01-01' AND '2005-12-31'\nThought: The count of directly funded schools opened in Stanislaus County between 2000 and 2005 is 0.\nAction: submit\n\nSELECT COUNT(*) FROM schools WHERE FundingType = 'Directly Funded' AND County = 'Stanislaus' AND OpenDate BETWEEN '2000-01-01' AND '2005-12-31'",
+  "keys": [],
+  "source_qid": 66,
+  "hits_written": 1
+ },
+ "echo:16": {
+  "kind": "echo",
+  "text": "Earlier question: How many schools in merged Alameda have number of test takers less than 100?\nThought: I need to find the number of schools in Alameda County with fewer than 100 test takers. I'll join the `schools` and `satscores` tables on the `CDSCode` column and filter by the conditions given.\n\nAction: run_sql \"SELECT COUNT(*) FROM schools AS T1 JOIN satscores AS T2 ON T1.CDSCode = T2.cds WHERE T1.County = 'Alameda' AND T2.NumTstTakr < 100\"\n\nAction: submit\nThought: The query returned 0 rows, indicating that there are no schools in Alameda County with fewer than 100 test takers.\n\nAction: submit\n\nSELECT COUNT(*) FROM schools AS T1 JOIN satscores AS T2 ON T1.CDSCode = T2.cds WHERE T1.County = 'Alameda' AND T2.NumTstTakr < 100",
+  "keys": [],
+  "source_qid": 16,
+  "hits_written": 1
+ }
+}

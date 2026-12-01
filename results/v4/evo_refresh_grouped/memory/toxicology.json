@@ -1,0 +1,97 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: atom, bond, connected, molecule",
+  "keys": [],
+  "source_qid": 204,
+  "hits_written": 8
+ },
+ "schema:molecule": {
+  "kind": "schema",
+  "text": "molecule(molecule_id VARCHAR, molecule_label VARCHAR)",
+  "keys": [
+   "label",
+   "molecule"
+  ],
+  "source_qid": 204,
+  "hits_written": 16,
+  "refreshed": 1
+ },
+ "schema:bond": {
+  "kind": "schema",
+  "text": "bond(bond_id VARCHAR, molecule_id VARCHAR, bond_bond_type VARCHAR)",
+  "keys": [
+   "bond",
+   "molecule",
+   "type"
+  ],
+  "source_qid": 207,
+  "hits_written": 25,
+  "refreshed": 1
+ },
+ "schema:atom": {
+  "kind": "schema",
+  "text": "atom(atom_id VARCHAR, atom_atom_molecule_id VARCHAR, element VARCHAR)",
+  "keys": [
+   "atom",
+   "element",
+   "molecule"
+  ],
+  "source_qid": 207,
+  "hits_written": 21,
+  "refreshed": 2
+ },
+ "join:carcinogenic_molecules.molecule_id = molecules_with_fluorine.molecule_id": {
+  "kind": "join",
+  "text": "join carcinogenic_molecules.molecule_id = molecules_with_fluorine.molecule_id",
+  "keys": [
+   "carcinogenic",
+   "fluorine",
+   "molecule",
+   "with"
+  ],
+  "source_qid": 218,
+  "hits_written": 1
+ },
+ "failure:carcinogenic_molecules": {
+  "kind": "failure",
+  "text": "no table named 'carcinogenic_molecules' exists in this database",
+  "keys": [
+   "carcinogenic",
+   "molecule"
+  ],
+  "source_qid": 261,
+  "hits_written": 5
+ },
+ "join:bond.molecule_id = molecule.molecule_id": {
+  "kind": "join",
+  "text": "join bond.molecule_id = molecule.molecule_id",
+  "keys": [
+   "bond",
+   "molecule"
+  ],
+  "source_qid": 261,
+  "hits_written": 11
+ },
+ "join:atom.atom_atom_molecule_id = bond.molecule_id": {
+  "kind": "join",
+  "text": "join atom.atom_atom_molecule_id = bond.molecule_id",
+  "keys": [
+   "atom",
+   "bond",
+   "molecule"
+  ],
+  "source_qid": 305,
+  "hits_written": 5
+ },
+ "join:atom.atom_atom_molecule_id = molecule.molecule_id": {
+  "kind": "join",
+  "text": "join atom.atom_atom_molecule_id = molecule.molecule_id",
+  "keys": [
+   "atom",
+   "molecule"
+  ],
+  "source_qid": 315,
+  "hits_written": 3
+ }
+}

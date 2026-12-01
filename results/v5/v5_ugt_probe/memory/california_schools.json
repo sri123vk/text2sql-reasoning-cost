@@ -1,0 +1,214 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: frpm, satscores, schools",
+  "keys": [],
+  "source_qid": 11,
+  "hits_written": 3
+ },
+ "schema:schools": {
+  "kind": "schema",
+  "text": "schools(CDSCode VARCHAR e.g. '01100170000000', NCESDist VARCHAR e.g. '0691051', NCESSchool VARCHAR e.g. '10546', StatusType VARCHAR e.g. 'Active', County VARCHAR e.g. 'Alameda', District VARCHAR e.g. 'Alameda County Office of...', School VARCHAR e.g. 'FAME Public Charter', Street VARCHAR e.g. '313 West Winton Avenue', StreetAbr VARCHAR e.g. '313 West Winton Ave.', City VARCHAR e.g. 'Hayward', Zip VARCHAR e.g. '94544-1136', State VARCHAR e.g. 'CA', MailStreet VARCHAR e.g. '313 West Winton Avenue', MailStrAbr VARCHAR e.g. '313 West Winton Ave.', MailCity VARCHAR e.g. 'Hayward', MailZip VARCHAR e.g. '94544-1136', MailState VARCHAR e.g. 'CA', Phone VARCHAR e.g. '(510) 887-0152', Ext VARCHAR, Website VARCHAR e.g. 'www.acoe.org', OpenDate VARCHAR e.g. '2005-08-29', ClosedDate VARCHAR e.g. '2015-07-31', Charter BIGINT e.g. '1', CharterNum VARCHAR e.g. '0728', FundingType VARCHAR e.g. 'Directly funded', DOC VARCHAR e.g. '00', DOCType VARCHAR e.g. 'County Office of Educati...', SOC VARCHAR e.g. '65', SOCType VARCHAR e.g. 'K-12 Schools (Public)', EdOpsCode VARCHAR e.g. 'TRAD', EdOpsName VARCHAR e.g. 'Traditional', EILCode VARCHAR e.g. 'ELEMHIGH', EILName VARCHAR e.g. 'Elementary-High Combinat...', GSoffered VARCHAR e.g. 'K-12', GSserved VARCHAR e.g. 'K-12', Virtual VARCHAR e.g. 'P', Magnet BIGINT e.g. '0', Latitude DOUBLE e.g. '37.658212', Longitude DOUBLE e.g. '-122.09713', AdmFName1 VARCHAR e.g. 'L Karen', AdmLName1 VARCHAR e.g. 'Monroe', AdmEmail1 VARCHAR e.g. 'lkmonroe@acoe.org', AdmFName2 VARCHAR e.g. 'Sau-Lim (Lance)', AdmLName2 VARCHAR e.g. 'Tsang', AdmEmail2 VARCHAR e.g. 'stsang@unityhigh.org', AdmFName3 VARCHAR, AdmLName3 VARCHAR, AdmEmail3 VARCHAR, LastUpdate VARCHAR e.g. '2015-06-23')",
+  "keys": [
+   "abr",
+   "adm",
+   "cdscode",
+   "charter",
+   "city",
+   "closed",
+   "code",
+   "county",
+   "date",
+   "district",
+   "doc",
+   "doctype",
+   "eilcode",
+   "eilname",
+   "email1",
+   "email2",
+   "email3",
+   "ext",
+   "fname1",
+   "fname2",
+   "fname3",
+   "funding",
+   "gsoffered",
+   "gsserved",
+   "last",
+   "latitude",
+   "lname1",
+   "lname2",
+   "lname3",
+   "longitude",
+   "magnet",
+   "mail",
+   "name",
+   "ncesdist",
+   "ncesschool",
+   "num",
+   "open",
+   "ops",
+   "phone",
+   "school",
+   "soc",
+   "soctype",
+   "state",
+   "statu",
+   "str",
+   "street",
+   "type",
+   "update",
+   "virtual",
+   "website",
+   "zip"
+  ],
+  "source_qid": 11,
+  "hits_written": 4
+ },
+ "failure:enrollment_k_12": {
+  "kind": "failure",
+  "text": "no column named 'Enrollment_K_12' exists in this database",
+  "keys": [
+   "enrollment"
+  ],
+  "source_qid": 11,
+  "hits_written": 1
+ },
+ "schema:satscores": {
+  "kind": "schema",
+  "text": "satscores(cds VARCHAR e.g. '1100170000000', rtype VARCHAR e.g. 'D', sname VARCHAR e.g. 'FAME Public Charter', dname VARCHAR e.g. 'Alameda County Office of...', cname VARCHAR e.g. 'Alameda', enroll12 BIGINT e.g. '398', NumTstTakr BIGINT e.g. '88', AvgScrRead BIGINT e.g. '418', AvgScrMath BIGINT e.g. '418', AvgScrWrite BIGINT e.g. '417', NumGE1500 BIGINT e.g. '14')",
+  "keys": [
+   "avg",
+   "cds",
+   "cname",
+   "dname",
+   "enroll12",
+   "ge1500",
+   "math",
+   "num",
+   "read",
+   "rtype",
+   "satscore",
+   "scr",
+   "sname",
+   "takr",
+   "tst",
+   "write"
+  ],
+  "source_qid": 39,
+  "hits_written": 1
+ },
+ "join:satscores.cds = schools.cdscode": {
+  "kind": "join",
+  "text": "join satscores.cds = schools.CDSCode",
+  "keys": [
+   "cds",
+   "cdscode",
+   "satscore",
+   "school"
+  ],
+  "source_qid": 39,
+  "hits_written": 5
+ },
+ "schema:frpm": {
+  "kind": "schema",
+  "text": "frpm(CDSCode VARCHAR e.g. '01100170109835', \"Academic Year\" VARCHAR e.g. '2014-2015', \"County Code\" VARCHAR e.g. '01', \"District Code\" BIGINT e.g. '10017', \"School Code\" VARCHAR e.g. '0109835', \"County Name\" VARCHAR e.g. 'Alameda', \"District Name\" VARCHAR e.g. 'Alameda County Office of...', \"School Name\" VARCHAR e.g. 'FAME Public Charter', \"District Type\" VARCHAR e.g. 'County Office of Educati...', \"School Type\" VARCHAR e.g. 'K-12 Schools (Public)', \"Educational Option Type\" VARCHAR e.g. 'Traditional', \"NSLP Provision Status\" VARCHAR e.g. 'Breakfast Provision 2', \"Charter School (Y/N)\" BIGINT e.g. '1', \"Charter School Number\" VARCHAR e.g. '0728', \"Charter Funding Type\" VARCHAR e.g. 'Directly funded', IRC BIGINT e.g. '1', \"Low Grade\" VARCHAR e.g. 'K', \"High Grade\" VARCHAR e.g. '12', \"Enrollment (K-12)\" DOUBLE e.g. '1087.0', \"Free Meal Count (K-12)\" DOUBLE e.g. '565.0', \"Percent (%) Eligible Free (K-12)\" DOUBLE e.g. '0.519779208831647', \"FRPM Count (K-12)\" DOUBLE e.g. '715.0', \"Percent (%) Eligible FRPM (K-12)\" DOUBLE e.g. '0.657773689052438', \"Enrollment (Ages 5-17)\" DOUBLE e.g. '1070.0', \"Free Meal Count (Ages 5-17)\" DOUBLE e.g. '553.0', \"Percent (%) Eligible Free (Ages 5-17)\" DOUBLE e.g. '0.516822429906542', \"FRPM Count (Ages 5-17)\" DOUBLE e.g. '702.0', \"Percent (%) Eligible FRPM (Ages 5-17)\" DOUBLE e.g. '0.65607476635514', \"2013-14 CALPADS Fall 1 Certification Status\" BIGINT e.g. '1')",
+  "keys": [
+   "2013",
+   "academic",
+   "age",
+   "calpad",
+   "cdscode",
+   "certification",
+   "charter",
+   "code",
+   "count",
+   "county",
+   "district",
+   "educational",
+   "eligible",
+   "enrollment",
+   "fall",
+   "free",
+   "frpm",
+   "funding",
+   "grade",
+   "high",
+   "irc",
+   "low",
+   "meal",
+   "name",
+   "nslp",
+   "number",
+   "option",
+   "percent",
+   "provision",
+   "school",
+   "statu",
+   "type",
+   "year"
+  ],
+  "source_qid": 73,
+  "hits_written": 1
+ },
+ "failure:free_meal_count_ages_5_17": {
+  "kind": "failure",
+  "text": "no column named 'Free_Meal_Count_Ages_5_17' exists in this database",
+  "keys": [
+   "age",
+   "count",
+   "free",
+   "meal"
+  ],
+  "source_qid": 73,
+  "hits_written": 1
+ },
+ "join:frpm.cdscode = schools.cdscode": {
+  "kind": "join",
+  "text": "join frpm.CDSCode = schools.CDSCode",
+  "keys": [
+   "cdscode",
+   "frpm",
+   "school"
+  ],
+  "source_qid": 73,
+  "hits_written": 4
+ },
+ "failure:lowestgrade": {
+  "kind": "failure",
+  "text": "no column named 'LowestGrade' exists in this database",
+  "keys": [
+   "grade",
+   "lowest"
+  ],
+  "source_qid": 81,
+  "hits_written": 1
+ },
+ "loc:district": {
+  "kind": "loc",
+  "text": "column District is in table(s) schools",
+  "keys": [
+   "district"
+  ],
+  "source_qid": 86,
+  "hits_written": 1
+ },
+ "loc:county": {
+  "kind": "loc",
+  "text": "column County is in table(s) schools",
+  "keys": [
+   "county"
+  ],
+  "source_qid": 86,
+  "hits_written": 1
+ },
+ "loc:school": {
+  "kind": "loc",
+  "text": "column School is in table(s) schools",
+  "keys": [
+   "school"
+  ],
+  "source_qid": 86,
+  "hits_written": 1
+ }
+}
