@@ -1,0 +1,25 @@
+# name, mechanisms, prefix_cache(1|0), evidence(yes|no)[, spec(none|ngram|suffix)[, extra agent args]]
+# v7-train (master agenda X1): trajectory corpus on BIRD train (69 databases, disjoint from dev).
+# Task files from scripts/prepare_bird_train.sh (docs/train_corpus.md). Run with BIRD_DIR=bird_train:
+#   source ~/rr-venv/bin/activate
+#   BIRD_DIR=bird_train RUNS_DIR=runs_v7_train HF_HOME=~/hf VLLM_USE_FLASHINFER_SAMPLER=0 POWEROFF=1 \
+#     bash reasonreuse/scripts/run_all.sh reasonreuse/chtc/runs_v7_train.txt
+# Every run records its LLM calls (--record-llm -> llm_calls.jsonl) for replay and distillation.
+# Never tune on dev: these runs are for learning (train_design) and calibration (train_calib) only.
+# Ordered by priority; estimated L4 hours in brackets (docs/train_corpus.md, section 5).
+#
+# 1. greedy reference trajectories over the whole corpus (both splits), combo + verified memory
+#    + n-gram decoding [~5-8 h]
+v7t_mem_ngram, short_thoughts+loop_stop+db_memory_v5+trust_memory, 1, yes, ngram, --record-llm
+# 2. UGT probe on train_calib: always think, log the next-action probe -> CRC / LTT thresholds on
+#    ~2.5k questions instead of the 98 design questions [~2-3 h]
+v7t_ugt_probe_calib, short_thoughts+loop_stop+db_memory_v5+trust_memory+ugt_probe, 1, yes, ngram, --split train_calib --record-llm
+# 3. K = 4 sampled trajectories (temperature 0.7, one seed per sample) on the stratified
+#    train_design subset subset_k4.json: self-distillation targets (TT5), continuation values for
+#    the learned stop (TT3), best-of-K headroom [~1.3-2 h each]
+v7t_mem_ngram_t07_s1, short_thoughts+loop_stop+db_memory_v5+trust_memory, 1, yes, ngram, --tasks bird_train/subset_k4.json --temperature 0.7 --seed 1 --record-llm
+v7t_mem_ngram_t07_s2, short_thoughts+loop_stop+db_memory_v5+trust_memory, 1, yes, ngram, --tasks bird_train/subset_k4.json --temperature 0.7 --seed 2 --record-llm
+v7t_mem_ngram_t07_s3, short_thoughts+loop_stop+db_memory_v5+trust_memory, 1, yes, ngram, --tasks bird_train/subset_k4.json --temperature 0.7 --seed 3 --record-llm
+v7t_mem_ngram_t07_s4, short_thoughts+loop_stop+db_memory_v5+trust_memory, 1, yes, ngram, --tasks bird_train/subset_k4.json --temperature 0.7 --seed 4 --record-llm
+# 4. optional: thinking-free policy on the same subset (terse targets for TT5) [~1 h]
+# v7t_nothink_mem_ngram_k4, no_thoughts+loop_stop+db_memory_v5+trust_memory, 1, yes, ngram, --tasks bird_train/subset_k4.json --record-llm
