@@ -1,0 +1,4 @@
+v8_d_ugt, short_thoughts+loop_stop+db_memory_v5+trust_memory+ugt, 1, yes, ngram, --split design --ugt-taus-file runs_v5/v5_ugt_probe/taus.json
+v8_d_ugt_ctlstop_s1000, controller+short_thoughts+loop_stop+db_memory_v5+trust_memory+ugt, 1, yes, ngram, --split design --ugt-taus-file runs_v5/v5_ugt_probe/taus.json --controller-scale 1000 --controller-arms stop,sql_think
+v8_d_ctlfull_s1, short_thoughts+loop_stop+db_memory_v5+trust_memory+controller, 1, yes, ngram, --split design --controller-scale 1
+v8_d_ctlfull_s1000, short_thoughts+loop_stop+db_memory_v5+trust_memory+controller, 1, yes, ngram, --split design --controller-scale 1000
