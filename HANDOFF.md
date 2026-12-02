@@ -1,4 +1,4 @@
-# Handoff (updated 2026-12-01, late)
+﻿# Handoff (updated 2026-12-01, late)
 
 > **Start here:**
 > - `docs/FULL_REPORT.md`: the whole project from the proposal to now, with every result.
@@ -13,6 +13,47 @@
 > - UGT: 51.0%.
 
 Branch: `maintained-memory` (not yet merged into `master`). Everything below is in this branch.
+
+## Two-GPU handoff
+
+| GPU | Run order |
+|---|---|
+| Teammate | Run fresh v7 first. Complete the six order-0 conditions, then orders 1 and 2. Run Idea 1 (transactional reasoning memory) as a separate batch. |
+| Our `rr-v4` | Finish v6 and s6, then run Ideas 2 (reasoning graph), 3 and 6 (shared cost-aware controller), and 5 (speculative reasoning reuse). Advance the controller to held-out runs after its design-phase gate. |
+| Idea 4 (scheduler) | For the deadline, use our GPU for three matched 64-agent runs: `sched_fcfs_barrier_n64`, `sched_fcfs_steal_n64`, and `sched_aff_las_len_n64`. Run the full sweep and overload stress tests separately. See the [scheduler manifest](chtc/runs_v8_sched.txt). |
+
+This is the agreed split. The live v8 launcher was staged with Idea 1 and the full scheduler blocks A/B. Update those stages before they start to avoid duplicate work. For Idea 1, transfer the working-tree transactional bundle staged on `rr-v4` to the teammate’s VM. It includes `chtc/runs_v8_txn.txt`, `rr/txn_memory.py`, and the concurrent runner and change-stream generator. Use the manifest’s input preparation and launch commands. Read execution accuracy from its snapshot-aware `run_summary.json`.
+
+### What fresh v7 tests
+
+Earlier versions reused the original BIRD question subset during development. Fresh v7 tests whether the speed and accuracy findings carry over to **400 previously unused, parity-passing BIRD questions**. It keeps Qwen2.5-Coder-7B-Instruct and the serving settings fixed. It evaluates six frozen configurations in three seeded, per-database question orders, for **18 GPU conditions**:
+
+1. Plain baseline
+2. N-gram baseline
+3. Short reasoning + loop stop + prefix memory with n-gram
+4. Verified memory with submit gating and n-gram
+5. Uncertainty-gated thinking with verified memory and n-gram
+6. No thinking with verified memory and n-gram
+
+Use matched n-gram baselines to isolate agent changes. Compare uncertainty-gated thinking against the verified-memory arm to estimate the incremental gain. Report output tokens, LLM seconds, and execution accuracy with paired and database-cluster intervals. Follow the preregistered rules for noninferiority, equivalence, Holm correction, and corrected-gold sensitivity. Freeze the analysis and dry-run it on v5 before inspecting v7 accuracy. Order 0 is an interim batch. Use all three orders for confirmatory claims and keep the fresh questions out of tuning. Qwen3 and verified-memory database-change tests have separate v7 manifests. [Preregistration](docs/preregistration_v7.md) · [Frozen run list](chtc/runs_v7_fresh.txt)
+
+### Launch fresh v7 on the teammate’s VM
+
+Run from the directory containing the checkout named `reasonreuse/` and the BIRD inputs `bird/duckdb/` and `bird/parity.json`. Activate the vLLM environment with DuckDB 2.0.0, set `HF_HOME` to the model cache if needed, and use a persistent terminal such as tmux.
+
+```bash
+mkdir -p runs_v5/v5_ugt_probe
+cp reasonreuse/bird_meta/fresh_v7.json bird/fresh_v7.json
+cp reasonreuse/results/v5/v5_ugt_probe/taus.json runs_v5/v5_ugt_probe/taus.json
+
+grep '^v7_.*_o0,' reasonreuse/chtc/runs_v7_fresh.txt > /tmp/rr_v7_o0.txt
+RUNS_DIR=runs_v7_fresh POWEROFF=0 bash reasonreuse/scripts/run_all.sh /tmp/rr_v7_o0.txt > run_v7_fresh_o0.log 2>&1
+
+grep -E '^v7_.*_o[12],' reasonreuse/chtc/runs_v7_fresh.txt > /tmp/rr_v7_o12.txt
+RUNS_DIR=runs_v7_fresh POWEROFF=0 bash reasonreuse/scripts/run_all.sh /tmp/rr_v7_o12.txt > run_v7_fresh_o12.log 2>&1
+```
+
+Expect six condition directories after order 0 and 18 after all orders. Keep both logs, all run directories, and GPU and serving metadata. Run all matched arms on the same machine. Monitor completion without inspecting accuracy until the analysis is frozen.
 
 ## What's new since the first handoff
 - **Analysis layer:** `python scripts/analysis/make_all.py` regenerates `results/analysis/` (REPORT.md, CSVs, plots), from the existing v3/v4/v5 data with no GPU. It covers:
@@ -103,3 +144,4 @@ Branch: `maintained-memory` (not yet merged into `master`). Everything below is 
 - **Next GPU session should do:**
   - repeats of the two best configs, at 2 more question orders each;
   - single-worker (batch-1) latency for the headline configs.
+
