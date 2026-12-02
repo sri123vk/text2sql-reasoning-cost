@@ -1,0 +1,40 @@
+# name, mechanisms, prefix_cache(1|0), evidence(yes|no)[, spec(none|ngram|suffix)[, extra agent args]]
+# v8: cost-aware per-step controller (rr/controller.py; docs/design/controller.md). Model:
+# results/analysis/controller/model.json, trained offline on the DESIGN split only
+# (scripts/train_controller.py). Needs the 'controller' registration and the --controller-* flags
+# (docs/design/controller.md section 7). Catalog for the bytes features and the verify probe cost:
+# results/analysis/warehouse/cache/catalog_<db>.json (committed, so it is in the tarball).
+# Lambda ($^-1; 1/lambda = $ one correct answer is worth): the model's design-split recommendation per
+# data scale unless --controller-lambda is given (1x: 42.17, 1000x: 0.562).
+#
+# Two controller variants:
+#   ctlstop  = stop/commit arm only (--controller-arms stop,sql_think), layered OUTSIDE ugt (listed
+#              first = outermost wrap_llm): its offline value is exact (replay), so this is the
+#              confirmatory arm.
+#   ctlfull  = all learned arms (think / act-without-thought / explore / stop) replacing ugt and
+#              submit_gate (never two thinking gates at once). Its offline value is NOT identified
+#              (no overlap), so these runs are exploratory: they are the first real measurement.
+#
+# Phase A, DESIGN split (98 questions). Promote to phase B only if A's accuracy is within 2 points of
+# v8_d_ugt and the logged arm mix (controller_info.arm per step) is not degenerate.
+v8_d_ugt, short_thoughts+loop_stop+db_memory_v5+trust_memory+ugt, 1, yes, ngram, --split design --ugt-taus-file runs_v5/v5_ugt_probe/taus.json
+v8_d_ugt_ctlstop_s1000, controller+short_thoughts+loop_stop+db_memory_v5+trust_memory+ugt, 1, yes, ngram, --split design --ugt-taus-file runs_v5/v5_ugt_probe/taus.json --controller-scale 1000 --controller-arms stop,sql_think
+v8_d_ctlfull_s1, short_thoughts+loop_stop+db_memory_v5+trust_memory+controller, 1, yes, ngram, --split design --controller-scale 1
+v8_d_ctlfull_s1000, short_thoughts+loop_stop+db_memory_v5+trust_memory+controller, 1, yes, ngram, --split design --controller-scale 1000
+#
+# Phase B, HELDOUT (300 questions). References re-run in the same session so serving conditions match.
+v8_h_ugt, short_thoughts+loop_stop+db_memory_v5+trust_memory+ugt, 1, yes, ngram, --split heldout --ugt-taus-file runs_v5/v5_ugt_probe/taus.json
+v8_h_nothink_mem, no_thoughts+loop_stop+db_memory_v5+trust_memory, 1, yes, ngram, --split heldout
+v8_h_baseline, none, 1, yes, none, --split heldout
+v8_h_ugt_learnedstop, short_thoughts+loop_stop+db_memory_v5+trust_memory+ugt+learned_stop, 1, yes, ngram, --split heldout --ugt-taus-file runs_v5/v5_ugt_probe/taus.json
+# confirmatory: stop/commit controller on top of UGT and of the baseline, lambda x scale
+v8_h_ugt_ctlstop_s1, controller+short_thoughts+loop_stop+db_memory_v5+trust_memory+ugt, 1, yes, ngram, --split heldout --ugt-taus-file runs_v5/v5_ugt_probe/taus.json --controller-scale 1 --controller-arms stop,sql_think
+v8_h_ugt_ctlstop_s1000, controller+short_thoughts+loop_stop+db_memory_v5+trust_memory+ugt, 1, yes, ngram, --split heldout --ugt-taus-file runs_v5/v5_ugt_probe/taus.json --controller-scale 1000 --controller-arms stop,sql_think
+v8_h_ugt_ctlstop_s1000_lamlo, controller+short_thoughts+loop_stop+db_memory_v5+trust_memory+ugt, 1, yes, ngram, --split heldout --ugt-taus-file runs_v5/v5_ugt_probe/taus.json --controller-scale 1000 --controller-arms stop,sql_think --controller-lambda 0.18
+v8_h_ugt_ctlstop_s1000_lamhi, controller+short_thoughts+loop_stop+db_memory_v5+trust_memory+ugt, 1, yes, ngram, --split heldout --ugt-taus-file runs_v5/v5_ugt_probe/taus.json --controller-scale 1000 --controller-arms stop,sql_think --controller-lambda 1.78
+v8_h_baseline_ctlstop_s1000, controller, 1, yes, none, --split heldout --controller-scale 1000 --controller-arms stop,sql_think
+# exploratory: full arm set
+v8_h_ctlfull_s1, short_thoughts+loop_stop+db_memory_v5+trust_memory+controller, 1, yes, ngram, --split heldout --controller-scale 1
+v8_h_ctlfull_s1000, short_thoughts+loop_stop+db_memory_v5+trust_memory+controller, 1, yes, ngram, --split heldout --controller-scale 1000
+# ablation: full arms without the prior-gated modifiers (retrieve / verify)
+v8_h_ctlfull_s1000_noaux, short_thoughts+loop_stop+db_memory_v5+trust_memory+controller, 1, yes, ngram, --split heldout --controller-scale 1000 --controller-no-retrieve --controller-no-verify
