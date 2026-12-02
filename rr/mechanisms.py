@@ -500,6 +500,9 @@ def build_mechanisms(names, out_dir, args):
         elif n in ("spec_reasoning", "spec_reasoning_rel"):
             from .spec_reasoning import build as build_spec
             mechs.append(build_spec(n, out_dir, args, names))
+        elif n == "reasoning_graph":
+            from .reasoning_graph import build as build_graph
+            mechs.append(build_graph(out_dir, args))
         elif n == "plan_cache":
             from .reasoning_mechs import PlanCache
             mechs.append(PlanCache(os.path.join(out_dir, "plans")))

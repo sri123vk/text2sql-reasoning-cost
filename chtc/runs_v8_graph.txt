@@ -1,0 +1,37 @@
+# name, mechanisms, prefix_cache(1|0), evidence(yes|no)[, spec(none|ngram|suffix)[, extra agent args]]
+# v8 reasoning graph (Idea 2, rr/reasoning_graph.py, docs/design/reasoning_graph.md).
+# NEEDS before running: the registration line for 'reasoning_graph' in rr/mechanisms.build_mechanisms and
+# the --graph-* flags in scripts/run_agent.py (see the design doc, section "Registration").
+# Reference = v5_mem_ngram config. In the graph configs db_memory_v5 keeps tables/schema/values/failure
+# (and its loc facts) and the joins come from the graph only (with key side and cardinality), so no
+# join is shown twice: --memory-kinds tables,schema,values,failure --graph-kinds join,interp.
+# The candidate path(s) go into the first user message; the graph block is appended to the system prompt.
+#
+# Group 1: main comparison on the v3-v6 subset (bird/subset.json), three question orders.
+v8_mem_ngram, short_thoughts+loop_stop+db_memory_v5+trust_memory+submit_gate, 1, yes, ngram
+v8_graph_ngram, short_thoughts+loop_stop+db_memory_v5+reasoning_graph+trust_memory+submit_gate, 1, yes, ngram, --memory-kinds tables,schema,values,failure --graph-kinds join,interp
+v8_mem_ngram_o1, short_thoughts+loop_stop+db_memory_v5+trust_memory+submit_gate, 1, yes, ngram, --order-seed 1
+v8_graph_ngram_o1, short_thoughts+loop_stop+db_memory_v5+reasoning_graph+trust_memory+submit_gate, 1, yes, ngram, --memory-kinds tables,schema,values,failure --graph-kinds join,interp --order-seed 1
+v8_mem_ngram_o2, short_thoughts+loop_stop+db_memory_v5+trust_memory+submit_gate, 1, yes, ngram, --order-seed 2
+v8_graph_ngram_o2, short_thoughts+loop_stop+db_memory_v5+reasoning_graph+trust_memory+submit_gate, 1, yes, ngram, --memory-kinds tables,schema,values,failure --graph-kinds join,interp --order-seed 2
+#
+# Group 2: ablations (order 0)
+# block only: verified joins with direction, no composed paths (isolates the composed-fact effect)
+v8_graph_nopaths_ngram, short_thoughts+loop_stop+db_memory_v5+reasoning_graph+trust_memory+submit_gate, 1, yes, ngram, --memory-kinds tables,schema,values,failure --graph-kinds join,interp --graph-max-paths 0
+# paths without the one-row probe
+v8_graph_noprobe_ngram, short_thoughts+loop_stop+db_memory_v5+reasoning_graph+trust_memory+submit_gate, 1, yes, ngram, --memory-kinds tables,schema,values,failure --graph-kinds join,interp --graph-no-probe
+# one candidate only (no alternatives)
+v8_graph_top1_ngram, short_thoughts+loop_stop+db_memory_v5+reasoning_graph+trust_memory+submit_gate, 1, yes, ngram, --memory-kinds tables,schema,values,failure --graph-kinds join,interp --graph-max-paths 1
+# graph without interpretations (relevance from names and values only)
+v8_graph_nointerp_ngram, short_thoughts+loop_stop+db_memory_v5+reasoning_graph+trust_memory+submit_gate, 1, yes, ngram, --memory-kinds tables,schema,values,failure --graph-kinds join --graph-no-interp
+# graph on its own, on top of the plain baseline (no other memory)
+v8_graph_only, reasoning_graph, 1, yes, none, --graph-kinds join,loc,interp
+# with the best v5 configuration (UGT; thresholds from the v5 design split)
+v8_ugt_graph_ngram, short_thoughts+loop_stop+db_memory_v5+reasoning_graph+trust_memory+ugt, 1, yes, ngram, --memory-kinds tables,schema,values,failure --graph-kinds join,interp --ugt-taus-file runs_v5/v5_ugt_probe/taus.json
+#
+# Group 3: evolving database (change stream bird/changes_v1.json, no evidence): dependency-aware
+# maintenance of edges and composed facts. Memory: maintained_memory_v5 refresh in all three; only the
+# graph policy varies.
+evo8_graph_refresh, maintained_memory_v5+reasoning_graph, 1, no, none, --change-stream bird/changes_v1.json --maintain-policy refresh --memory-kinds tables,schema,values,failure --graph-kinds join,interp --graph-policy refresh
+evo8_graph_invalidate, maintained_memory_v5+reasoning_graph, 1, no, none, --change-stream bird/changes_v1.json --maintain-policy refresh --memory-kinds tables,schema,values,failure --graph-kinds join,interp --graph-policy invalidate
+evo8_graph_stale, maintained_memory_v5+reasoning_graph, 1, no, none, --change-stream bird/changes_v1.json --maintain-policy refresh --memory-kinds tables,schema,values,failure --graph-kinds join,interp --graph-policy none
