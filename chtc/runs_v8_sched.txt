@@ -1,0 +1,57 @@
+# v8: Idea 4, reasoning-aware client-side scheduling (rr/sched, docs/design/scheduler.md).
+# One condition per line:   name | VLLM_EXTRA | scripts/run_sched_bench.py arguments
+# Common to every line (the launcher adds them): --tasks bird/subset.json --db-dir bird/duckdb
+#   --model $MODEL --use-evidence --db-threads 2 --split all (398 questions, 11 databases)
+#   --memory shared --placement prefix --publish question --verify on   (scope-3 best config)
+# Server (launcher): vLLM 0.31, Qwen/Qwen2.5-Coder-7B-Instruct, one L4, --enable-prefix-caching
+#   --enable-prompt-tokens-details --max-model-len 32768 --seed 0 --generation-config vllm,
+#   plus the line's VLLM_EXTRA. Restart vLLM for every line (cold prefix cache), as in
+#   scripts/run_scope3.sh. Then: scripts/score.py on each run, and at the end
+#   scripts/analysis/sched_report.py runs_v8/* --out runs_v8/sched.md --csv runs_v8/sched.csv
+# The launcher loop is in docs/design/scheduler.md section 8.
+# Order = priority. Estimated GPU time: block A ~9 h, B ~2 h, C ~3 h, D ~3 h (est., unmeasured).
+#
+# --- A. Main grid: load x policy (closed loop). sched_fcfs_barrier_N is today's setup. -----
+sched_fcfs_barrier_n16     |                              | --agents 16 --driver barrier --policy fcfs
+sched_fcfs_steal_n16       |                              | --agents 16 --driver steal --policy fcfs
+sched_aff_las_len_n16      |                              | --agents 16 --driver steal --policy aff_las_len
+sched_fcfs_barrier_n32     |                              | --agents 32 --driver barrier --policy fcfs
+sched_fcfs_steal_n32       |                              | --agents 32 --driver steal --policy fcfs
+sched_vprio_n32            | --scheduling-policy priority | --agents 32 --driver steal --policy vllm_priority
+sched_las_n32              |                              | --agents 32 --driver steal --policy las
+sched_aff_las_n32          |                              | --agents 32 --driver steal --policy aff_las
+sched_aff_las_len_n32      |                              | --agents 32 --driver steal --policy aff_las_len
+sched_fcfs_barrier_n64     |                              | --agents 64 --driver barrier --policy fcfs
+sched_fcfs_steal_n64       |                              | --agents 64 --driver steal --policy fcfs
+sched_vprio_n64            | --scheduling-policy priority | --agents 64 --driver steal --policy vllm_priority
+sched_las_n64              |                              | --agents 64 --driver steal --policy las
+sched_aff_las_n64          |                              | --agents 64 --driver steal --policy aff_las
+sched_aff_las_len_n64      |                              | --agents 64 --driver steal --policy aff_las_len
+sched_vprio_n16            | --scheduling-policy priority | --agents 16 --driver steal --policy vllm_priority
+sched_las_n16              |                              | --agents 16 --driver steal --policy las
+sched_aff_las_n16          |                              | --agents 16 --driver steal --policy aff_las
+#
+# --- B. Length-aware with real probes: UGT (1-token probes + gated thinking) at N=32. --------
+# taus from runs_v5/v5_ugt_probe/taus.json (copy next to the code, as for runs_v5b.txt).
+sched_ugt_fcfs_n32         |                              | --agents 32 --driver steal --policy fcfs --extra-mechanisms short_thoughts+loop_stop+ugt --ugt-taus-file runs_v5/v5_ugt_probe/taus.json
+sched_ugt_aff_las_n32      |                              | --agents 32 --driver steal --policy aff_las --extra-mechanisms short_thoughts+loop_stop+ugt --ugt-taus-file runs_v5/v5_ugt_probe/taus.json
+sched_ugt_aff_las_len_n32  |                              | --agents 32 --driver steal --policy aff_las_len --extra-mechanisms short_thoughts+loop_stop+ugt --ugt-taus-file runs_v5/v5_ugt_probe/taus.json
+#
+# --- C. Open loop with an SLO (tail latency under offered load). Set RATE_LO/RATE_HI to ~60% --
+# and ~90% of sched_fcfs_steal_n64's measured Q/min before running this block (the launcher
+# substitutes them); --slo-s 180 = about 6x the scope-3 mean question time.
+sched_open_lo_fcfs         |                              | --agents 64 --driver steal --policy fcfs --arrival-rate RATE_LO --slo-s 180
+sched_open_lo_aff_las_len  |                              | --agents 64 --driver steal --policy aff_las_len --arrival-rate RATE_LO --slo-s 180
+sched_open_hi_fcfs         |                              | --agents 64 --driver steal --policy fcfs --arrival-rate RATE_HI --slo-s 180
+sched_open_hi_vprio        | --scheduling-policy priority | --agents 64 --driver steal --policy vllm_priority --arrival-rate RATE_HI --slo-s 180
+sched_open_hi_aff_las_len  |                              | --agents 64 --driver steal --policy aff_las_len --arrival-rate RATE_HI --slo-s 180
+#
+# --- D. Sensitivity at N=64 (only if block A shows a gain for aff_las_len). -----------------
+sched_n64_gd0              |                              | --agents 64 --driver steal --policy aff_las_len --group-delay-s 0
+sched_n64_gd8              |                              | --agents 64 --driver steal --policy aff_las_len --group-delay-s 8
+sched_n64_q16              |                              | --agents 64 --driver steal --policy aff_las_len --las-quantum 16
+sched_n64_q256             |                              | --agents 64 --driver steal --policy aff_las_len --las-quantum 256
+sched_n64_win24            |                              | --agents 64 --driver steal --policy aff_las_len --window 24
+sched_n64_kvbudget         |                              | --agents 64 --driver steal --policy aff_las_len --window 64 --kv-budget-tokens 90000
+sched_fcfs_steal_n64_rep2  |                              | --agents 64 --driver steal --policy fcfs
+sched_aff_las_len_n64_rep2 |                              | --agents 64 --driver steal --policy aff_las_len
