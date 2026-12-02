@@ -1,0 +1,52 @@
+# v8 transactional reasoning memory (rr/txn_memory.py, docs/design/txn_memory.md).
+# One condition per line:  name | scripts/run_concurrent_txn.py arguments
+# 8 agents per database (users workload), heldout questions, the change stream applied
+# CONCURRENTLY by a change-applier thread while the agents reason. No BIRD evidence (--no-evidence
+# overrides the --use-evidence that run_scope3.sh always passes: hints quote literal values that a
+# recode makes wrong). EX = run_summary.json "ex" (each answer scored at the database version its
+# final SQL executed at); the scored.jsonl that run_scope3.sh writes uses version-0 gold: ignore it.
+#
+# Before the session (CPU, ~1 min per database; once):
+#   python3 reasonreuse/scripts/make_concurrent_change_stream.py --tasks bird/subset.json --db-dir bird/duckdb \
+#       --split heldout --period 4 --seed 0 --out bird/changes_conc_p4.json
+#   python3 reasonreuse/scripts/make_concurrent_change_stream.py --tasks bird/subset.json --db-dir bird/duckdb \
+#       --split heldout --period 2 --seed 1 --out bird/changes_conc_p2.json
+# Launch (run_scope3.sh restarts vLLM per condition for a cold prefix cache; reuse it with this runner):
+#   sed 's#scripts/run_concurrent.py#scripts/run_concurrent_txn.py#' reasonreuse/scripts/run_scope3.sh > /tmp/run_txn.sh
+#   RUNS_DIR=runs_v8_txn DBS=codebase_community,card_games,formula_1 bash /tmp/run_txn.sh reasonreuse/chtc/runs_v8_txn.txt
+# A line's own --dbs overrides DBS (argparse: last value wins). Budget: ~10 min per 3-database line,
+# ~30 min per 11-database line (scope 3 pilot rates) => about 6.5 GPU hours for the whole file.
+# Order = priority.
+#
+# --- G1: baselines (3 databases, change every 4 questions started, landing 20 s after the trigger)
+v8_none_rc          | --no-evidence --agents 8 --memory none --change-stream bird/changes_conc_p4.json --change-delay-s 20
+v8_board_rc         | --no-evidence --agents 8 --memory board --verify strict --change-stream bird/changes_conc_p4.json --change-delay-s 20
+v8_maintained_rc    | --no-evidence --agents 8 --memory maintained --maintain-policy refresh --change-stream bird/changes_conc_p4.json --change-delay-s 20
+# --- G2: transactional memory (snapshot per question; CDC refresh inside the commit)
+v8_txn_snap         | --no-evidence --agents 8 --memory txn --change-stream bird/changes_conc_p4.json --change-delay-s 20
+v8_txn_head_ignore  | --no-evidence --agents 8 --memory txn --submit-at head --stale-policy ignore --change-stream bird/changes_conc_p4.json --change-delay-s 20
+v8_txn_head_restart | --no-evidence --agents 8 --memory txn --submit-at head --stale-policy restart --change-stream bird/changes_conc_p4.json --change-delay-s 20
+v8_txn_head_reverify | --no-evidence --agents 8 --memory txn --submit-at head --stale-policy reverify --change-stream bird/changes_conc_p4.json --change-delay-s 20
+v8_txn_head_restart_used | --no-evidence --agents 8 --memory txn --submit-at head --stale-policy restart --stale-scope used --change-stream bird/changes_conc_p4.json --change-delay-s 20
+# --- G3: ablations
+v8_none_snap        | --no-evidence --agents 8 --memory none --isolation snapshot --change-stream bird/changes_conc_p4.json --change-delay-s 20
+v8_board_occ        | --no-evidence --agents 8 --memory board --verify strict --isolation snapshot --submit-at head --stale-policy restart --validate oracle --change-stream bird/changes_conc_p4.json --change-delay-s 20
+v8_txn_invalidate   | --no-evidence --agents 8 --memory txn --maintain-policy invalidate --change-stream bird/changes_conc_p4.json --change-delay-s 20
+v8_txn_nocdc        | --no-evidence --agents 8 --memory txn --maintain-policy none --change-stream bird/changes_conc_p4.json --change-delay-s 20
+v8_txn_grouped      | --no-evidence --agents 8 --memory txn --memory-layout grouped --change-stream bird/changes_conc_p4.json --change-delay-s 20
+v8_txn_extend       | --no-evidence --agents 8 --memory txn --extend-back --change-stream bird/changes_conc_p4.json --change-delay-s 20
+v8_txn_duckdbtxn    | --no-evidence --agents 8 --memory txn --snapshot-mode txn --change-stream bird/changes_conc_p4.json --change-delay-s 20
+v8_txn_nochange     | --no-evidence --agents 8 --memory txn
+v8_board_nochange   | --no-evidence --agents 8 --memory board --verify strict
+# --- G4: higher change rate (a change every 2 questions started)
+v8_p2_board_rc      | --no-evidence --agents 8 --memory board --verify strict --change-stream bird/changes_conc_p2.json --change-delay-s 20
+v8_p2_maintained_rc | --no-evidence --agents 8 --memory maintained --maintain-policy refresh --change-stream bird/changes_conc_p2.json --change-delay-s 20
+v8_p2_txn_snap      | --no-evidence --agents 8 --memory txn --change-stream bird/changes_conc_p2.json --change-delay-s 20
+v8_p2_txn_head_restart | --no-evidence --agents 8 --memory txn --submit-at head --stale-policy restart --change-stream bird/changes_conc_p2.json --change-delay-s 20
+v8_p2_txn_head_reverify | --no-evidence --agents 8 --memory txn --submit-at head --stale-policy reverify --change-stream bird/changes_conc_p2.json --change-delay-s 20
+# --- G5: all 11 databases, one at a time (8 agents each)
+v8_all11_none_rc    | --no-evidence --agents 8 --memory none --change-stream bird/changes_conc_p4.json --change-delay-s 20 --dbs california_schools,card_games,codebase_community,debit_card_specializing,european_football_2,financial,formula_1,student_club,superhero,thrombosis_prediction,toxicology
+v8_all11_board_rc   | --no-evidence --agents 8 --memory board --verify strict --change-stream bird/changes_conc_p4.json --change-delay-s 20 --dbs california_schools,card_games,codebase_community,debit_card_specializing,european_football_2,financial,formula_1,student_club,superhero,thrombosis_prediction,toxicology
+v8_all11_maintained_rc | --no-evidence --agents 8 --memory maintained --maintain-policy refresh --change-stream bird/changes_conc_p4.json --change-delay-s 20 --dbs california_schools,card_games,codebase_community,debit_card_specializing,european_football_2,financial,formula_1,student_club,superhero,thrombosis_prediction,toxicology
+v8_all11_txn_snap   | --no-evidence --agents 8 --memory txn --change-stream bird/changes_conc_p4.json --change-delay-s 20 --dbs california_schools,card_games,codebase_community,debit_card_specializing,european_football_2,financial,formula_1,student_club,superhero,thrombosis_prediction,toxicology
+v8_all11_txn_head_reverify | --no-evidence --agents 8 --memory txn --submit-at head --stale-policy reverify --change-stream bird/changes_conc_p4.json --change-delay-s 20 --dbs california_schools,card_games,codebase_community,debit_card_specializing,european_football_2,financial,formula_1,student_club,superhero,thrombosis_prediction,toxicology
