@@ -1,0 +1,2348 @@
+{
+ "4": {
+  "db_id": "california_schools",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.Phone FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T1.`Charter Funding Type` = 'Directly funded' AND T1.`Charter School (Y/N)` = 1 AND T2.OpenDate > '2000-01-01'",
+  "status": "unchanged"
+ },
+ "22": {
+  "db_id": "california_schools",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT sname FROM satscores WHERE cname = 'Contra Costa' AND sname IS NOT NULL ORDER BY NumTstTakr DESC LIMIT 1",
+  "status": "unchanged"
+ },
+ "29": {
+  "db_id": "california_schools",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.OpenDate FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode ORDER BY T1.`Enrollment (K-12)` DESC LIMIT 1",
+  "status": "unchanged"
+ },
+ "40": {
+  "db_id": "california_schools",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.Phone FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.District = 'Fresno Unified' AND T1.AvgScrRead IS NOT NULL ORDER BY T1.AvgScrRead ASC LIMIT 1",
+  "status": "unchanged"
+ },
+ "47": {
+  "db_id": "california_schools",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT CAST(COUNT(School) AS REAL) / 12 FROM schools WHERE DOC = 52 AND County = 'Alameda' AND strftime('%Y', OpenDate) = '1980'",
+  "status": "unchanged"
+ },
+ "53": {
+  "db_id": "california_schools",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": true,
+  "corrected_sql": "SELECT SUM(T1.NumTstTakr) FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.MailCity = 'Fresno'",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT SUM(T1.NumTstTakr) FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.MailCity = 'Fresno'",
+  "error": null
+ },
+ "56": {
+  "db_id": "california_schools",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(CDSCode) FROM schools WHERE City = 'San Joaquin' AND MailState = 'CA' AND StatusType = 'Active'",
+  "status": "unchanged"
+ },
+ "59": {
+  "db_id": "california_schools",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT Website FROM schools WHERE (AdmFName1 = 'Mike' AND AdmLName1 = 'Larson') OR (AdmFName1 = 'Dante' AND AdmLName1 = 'Alvarez')",
+  "status": "unchanged"
+ },
+ "63": {
+  "db_id": "california_schools",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT AdmFName1, AdmLName1, School, City FROM schools WHERE Charter = 1 AND CharterNum = '00D2'",
+  "status": "unchanged"
+ },
+ "73": {
+  "db_id": "california_schools",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.`FRPM Count (Ages 5-17)` FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.MailStreet = 'PO Box 1040' AND T2.SOCType = 'Youth Authority Facilities'",
+  "status": "unchanged"
+ },
+ "81": {
+  "db_id": "california_schools",
+  "split": "design",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.City, T1.`Low Grade`, T1.`School Name` FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.State = 'CA' ORDER BY T2.Latitude ASC LIMIT 1",
+  "status": "unchanged"
+ },
+ "83": {
+  "db_id": "california_schools",
+  "split": "heldout",
+  "difficulty": "challenging",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.City, COUNT(T2.CDSCode) FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.Magnet = 1 AND T2.GSoffered = 'K-8' AND T1.`NSLP Provision Status` = 'Multiple Provision Types' GROUP BY T2.City",
+  "status": "unchanged"
+ },
+ "86": {
+  "db_id": "california_schools",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT AdmLName1, District, County, School FROM schools WHERE CharterNum = '0040'",
+  "status": "unchanged"
+ },
+ "93": {
+  "db_id": "financial",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": true,
+  "corrected_sql": "SELECT COUNT(T1.client_id)\nFROM client AS T1\nINNER JOIN district AS T2 ON T1.district_id = T2.district_id\nWHERE T1.gender = 'M' AND T2.A3 = 'north Bohemia' AND T2.A11 > 8000;",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT COUNT(T1.client_id)\nFROM client AS T1\nINNER JOIN district AS T2 ON T1.district_id = T2.district_id\nWHERE T1.gender = 'M' AND T2.A3 = 'north Bohemia' AND T2.A11 > 8000;",
+  "error": null
+ },
+ "95": {
+  "db_id": "financial",
+  "split": "design",
+  "difficulty": "moderate",
+  "gold_changed": true,
+  "corrected_sql": "SELECT T1.account_id FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id INNER JOIN client AS T3 ON T2.client_id = T3.client_id INNER JOIN district AS T4 ON T1.district_id = T4.district_id WHERE T3.client_id = ( SELECT T3.client_id FROM client AS T3 INNER JOIN disp AS T2 ON T3.client_id = T2.client_id INNER JOIN account AS T1 ON T2.account_id = T1.account_id INNER JOIN district AS T4 ON T1.district_id = T4.district_id WHERE T3.birth_date = (SELECT MAX(birth_date) FROM client) ORDER BY T4.A11, T3.client_id DESC LIMIT 1)",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT T1.account_id FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id INNER JOIN client AS T3 ON T2.client_id = T3.client_id INNER JOIN district AS T4 ON T1.district_id = T4.district_id WHERE T3.client_id = ( SELECT T3.client_id FROM client AS T3 INNER JOIN disp AS T2 ON T3.client_id = T2.client_id INNER JOIN account AS T1 ON T2.account_id = T1.account_id INNER JOIN district AS T4 ON T1.district_id = T4.district_id WHERE T3.birth_date = (SELECT MAX(birth_date) FROM client) ORDER BY T4.A11, T3.client_id DESC LIMIT 1)",
+  "error": null
+ },
+ "98": {
+  "db_id": "financial",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.account_id FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE STRFTIME('%Y', T1.date) = '1997' AND T2.frequency = 'POPLATEK TYDNE' ORDER BY T1.amount LIMIT 1",
+  "status": "unchanged"
+ },
+ "102": {
+  "db_id": "financial",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT T2.account_id FROM trans AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE STRFTIME('%Y', T2.date) < '1997' AND T1.amount > 3000",
+  "status": "unchanged"
+ },
+ "107": {
+  "db_id": "financial",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.gender FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id ORDER BY T1.A11 DESC, T2.birth_date ASC LIMIT 1",
+  "status": "unchanged"
+ },
+ "108": {
+  "db_id": "financial",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": true,
+  "corrected_sql": "WITH max_loan_account AS (\n    SELECT l.account_id, a.date AS account_open_date\n    FROM loan l\n    JOIN account a ON l.account_id = a.account_id\n    ORDER BY l.amount DESC\n    LIMIT 1\n)\nSELECT t.amount\nFROM trans t\nJOIN max_loan_account m ON t.account_id = m.account_id\nWHERE t.date >= m.account_open_date\nORDER BY t.date ASC\nLIMIT 1",
+  "status": "match_raw",
+  "gold_sql_target": "WITH max_loan_account AS (\n    SELECT l.account_id, a.date AS account_open_date\n    FROM loan l\n    JOIN account a ON l.account_id = a.account_id\n    ORDER BY l.amount DESC\n    LIMIT 1\n)\nSELECT t.amount\nFROM trans t\nJOIN max_loan_account m ON t.account_id = m.account_id\nWHERE t.date >= m.account_open_date\nORDER BY t.date ASC\nLIMIT 1",
+  "error": null
+ },
+ "132": {
+  "db_id": "financial",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT AVG(T4.amount) FROM client AS T1 INNER JOIN disp AS T2 ON T1.client_id = T2.client_id INNER JOIN account AS T3 ON T2.account_id = T3.account_id INNER JOIN loan AS T4 ON T3.account_id = T4.account_id WHERE T1.gender = 'M'",
+  "status": "unchanged"
+ },
+ "165": {
+  "db_id": "financial",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T3.trans_id FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE T1.district_id = 5",
+  "status": "unchanged"
+ },
+ "182": {
+  "db_id": "financial",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(T1.account_id) FROM trans AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id INNER JOIN disp AS T4 ON T2.account_id = T4.account_id INNER JOIN client AS T3 ON T4.client_id = T3.client_id WHERE STRFTIME('%Y', T3.birth_date) BETWEEN '1974' AND '1976' AND T3.gender = 'M' AND T1.amount > 4000 AND T1.k_symbol = 'SIPO'",
+  "status": "unchanged"
+ },
+ "210": {
+  "db_id": "toxicology",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.atom_id, T2.atom_id2 FROM bond AS T1 INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id WHERE T1.bond_type = '-'",
+  "status": "unchanged"
+ },
+ "221": {
+  "db_id": "toxicology",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT SUBSTR(T.bond_id, 1, 7) AS atom_id1 , T.molecule_id || SUBSTR(T.bond_id, 8, 2) AS atom_id2 FROM bond AS T WHERE T.molecule_id = 'TR001' AND T.bond_id = 'TR001_2_6'",
+  "status": "unchanged"
+ },
+ "235": {
+  "db_id": "toxicology",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(DISTINCT T2.molecule_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.label = '+' AND T1.element = 'br'",
+  "status": "unchanged"
+ },
+ "236": {
+  "db_id": "toxicology",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.bond_type, T2.atom_id, T2.atom_id2 FROM bond AS T1 INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id WHERE T2.bond_id = 'TR001_6_9'",
+  "status": "unchanged"
+ },
+ "237": {
+  "db_id": "toxicology",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.molecule_id , IIF(T2.label = '+', 'YES', 'NO') AS flag_carcinogenic FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.atom_id = 'TR001_10'",
+  "status": "unchanged"
+ },
+ "238": {
+  "db_id": "toxicology",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(DISTINCT T.molecule_id) FROM bond AS T WHERE T.bond_type = '#'",
+  "status": "unchanged"
+ },
+ "243": {
+  "db_id": "toxicology",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.bond_id FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T2.bond_id IN ( SELECT T3.bond_id FROM connected AS T3 INNER JOIN atom AS T4 ON T3.atom_id = T4.atom_id WHERE T4.element = 'p' ) AND T1.element = 'n'",
+  "status": "unchanged"
+ },
+ "247": {
+  "db_id": "toxicology",
+  "split": "heldout",
+  "difficulty": "challenging",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT T.element FROM atom AS T WHERE T.element NOT IN ( SELECT DISTINCT T1.element FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id )",
+  "status": "unchanged"
+ },
+ "249": {
+  "db_id": "toxicology",
+  "split": "design",
+  "difficulty": "challenging",
+  "gold_changed": true,
+  "corrected_sql": "SELECT DISTINCT T2.element \nFROM connected AS T1 \nINNER JOIN atom AS T2 ON T2.atom_id IN (T1.atom_id, T1.atom_id2)\nWHERE T1.bond_id = 'TR144_8_19'",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT DISTINCT T2.element \nFROM connected AS T1 \nINNER JOIN atom AS T2 ON T2.atom_id IN (T1.atom_id, T1.atom_id2)\nWHERE T1.bond_id = 'TR144_8_19'",
+  "error": null
+ },
+ "251": {
+  "db_id": "toxicology",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": true,
+  "corrected_sql": "SELECT T2.element\nFROM molecule AS T1 \nINNER JOIN atom AS T2 ON T1.molecule_id = T2.molecule_id \nWHERE T1.label = '+' \nGROUP BY T2.element \nHAVING COUNT(DISTINCT T2.molecule_id) = (\n    SELECT COUNT(DISTINCT T2_inner.molecule_id)\n    FROM molecule AS T1_inner \n    INNER JOIN atom AS T2_inner ON T1_inner.molecule_id = T2_inner.molecule_id \n    WHERE T1_inner.label = '+' \n    GROUP BY T2_inner.element \n    ORDER BY COUNT(DISTINCT T2_inner.molecule_id) \n    LIMIT 1\n)",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT T2.element\nFROM molecule AS T1 \nINNER JOIN atom AS T2 ON T1.molecule_id = T2.molecule_id \nWHERE T1.label = '+' \nGROUP BY T2.element \nHAVING COUNT(DISTINCT T2.molecule_id) = (\n    SELECT COUNT(DISTINCT T2_inner.molecule_id)\n    FROM molecule AS T1_inner \n    INNER JOIN atom AS T2_inner ON T1_inner.molecule_id = T2_inner.molecule_id \n    WHERE T1_inner.label = '+' \n    GROUP BY T2_inner.element \n    ORDER BY COUNT(DISTINCT T2_inner.molecule_id) \n    LIMIT 1\n)",
+  "error": null
+ },
+ "252": {
+  "db_id": "toxicology",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.atom_id, T2.atom_id2 FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T1.element = 'pb'",
+  "status": "unchanged"
+ },
+ "254": {
+  "db_id": "toxicology",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT CAST((SELECT COUNT(T1.atom_id) FROM connected AS T1 INNER JOIN bond AS T2 ON T1.bond_id = T2.bond_id GROUP BY T2.bond_type ORDER BY COUNT(T2.bond_id) DESC LIMIT 1 ) AS REAL) * 100 / ( SELECT COUNT(atom_id) FROM connected )",
+  "status": "unchanged"
+ },
+ "260": {
+  "db_id": "toxicology",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(T1.atom_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id INNER JOIN bond AS T3 ON T2.molecule_id = T3.molecule_id WHERE T3.bond_type = '#' AND T1.element IN ('p', 'br')",
+  "status": "unchanged"
+ },
+ "261": {
+  "db_id": "toxicology",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT T1.bond_id FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.label = '+'",
+  "status": "unchanged"
+ },
+ "269": {
+  "db_id": "toxicology",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(T3.bond_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id INNER JOIN bond AS T3 ON T2.molecule_id = T3.molecule_id WHERE T1.element = 'i'",
+  "status": "unchanged"
+ },
+ "274": {
+  "db_id": "toxicology",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT T.element FROM atom AS T WHERE T.molecule_id = 'TR001'",
+  "status": "unchanged"
+ },
+ "275": {
+  "db_id": "toxicology",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT T.molecule_id FROM bond AS T WHERE T.bond_type = '='",
+  "status": "unchanged"
+ },
+ "276": {
+  "db_id": "toxicology",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.atom_id, T2.atom_id2 FROM bond AS T1 INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id WHERE T1.bond_type = '#'",
+  "status": "unchanged"
+ },
+ "300": {
+  "db_id": "toxicology",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T.atom_id FROM atom AS T WHERE T.molecule_id = 'TR186'",
+  "status": "unchanged"
+ },
+ "303": {
+  "db_id": "toxicology",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(T1.bond_id), T2.label FROM bond AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '=' AND T2.molecule_id = 'TR006' GROUP BY T2.label",
+  "status": "unchanged"
+ },
+ "305": {
+  "db_id": "toxicology",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.bond_id, T2.atom_id, T2.atom_id2 FROM bond AS T1 INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id WHERE T1.bond_type = '-'",
+  "status": "unchanged"
+ },
+ "306": {
+  "db_id": "toxicology",
+  "split": "design",
+  "difficulty": "challenging",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT T1.molecule_id, T2.element FROM bond AS T1 INNER JOIN atom AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.bond_type = '#'",
+  "status": "unchanged"
+ },
+ "312": {
+  "db_id": "toxicology",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT T2.label FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id INNER JOIN bond AS T3 ON T2.molecule_id = T3.molecule_id WHERE T3.bond_id = 'TR001_2_4'",
+  "status": "unchanged"
+ },
+ "315": {
+  "db_id": "toxicology",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT T1.molecule_id FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.element = 'cl' AND T2.label = '+'",
+  "status": "unchanged"
+ },
+ "326": {
+  "db_id": "toxicology",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT T1.molecule_id FROM atom AS T1 INNER JOIN bond AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.element = 's' AND T2.bond_type = '='",
+  "status": "unchanged"
+ },
+ "329": {
+  "db_id": "toxicology",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": true,
+  "corrected_sql": "SELECT T.molecule_id \nFROM ( \n    SELECT T2.molecule_id, COUNT(T1.atom_id) \n    FROM atom AS T1 \n    INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id \n    WHERE T2.label = '+' \n    GROUP BY T2.molecule_id \n    ORDER BY COUNT(T1.atom_id) DESC, T2.molecule_id ASC \n    LIMIT 1 \n) t",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT T.molecule_id \nFROM ( \n    SELECT T2.molecule_id, COUNT(T1.atom_id) \n    FROM atom AS T1 \n    INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id \n    WHERE T2.label = '+' \n    GROUP BY T2.molecule_id \n    ORDER BY COUNT(T1.atom_id) DESC, T2.molecule_id ASC \n    LIMIT 1 \n) t",
+  "error": null
+ },
+ "331": {
+  "db_id": "toxicology",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(T.molecule_id) FROM molecule AS T WHERE T.label = '+'",
+  "status": "unchanged"
+ },
+ "332": {
+  "db_id": "toxicology",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(DISTINCT T.molecule_id) FROM bond AS T WHERE T.molecule_id BETWEEN 'TR004' AND 'TR010' AND T.bond_type = '-'",
+  "status": "unchanged"
+ },
+ "337": {
+  "db_id": "toxicology",
+  "split": "heldout",
+  "difficulty": "challenging",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT T1.element, T2.bond_type FROM atom AS T1 INNER JOIN bond AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.molecule_id = 'TR002'",
+  "status": "unchanged"
+ },
+ "341": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": true,
+  "corrected_sql": "SELECT id FROM cards WHERE borderColor = 'borderless' AND (cardKingdomFoilId IS NULL OR cardKingdomId IS NULL)",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT id FROM cards WHERE borderColor = 'borderless' AND (cardKingdomFoilId IS NULL OR cardKingdomId IS NULL)",
+  "error": null
+ },
+ "355": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT keywords FROM cards WHERE name = 'Angel of Mercy'",
+  "status": "unchanged"
+ },
+ "357": {
+  "db_id": "card_games",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": true,
+  "corrected_sql": "SELECT DISTINCT promoTypes \nFROM cards \nWHERE name = 'Duress' AND promoTypes IS NOT NULL",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT DISTINCT promoTypes \nFROM cards \nWHERE name = 'Duress' AND promoTypes IS NOT NULL",
+  "error": null
+ },
+ "358": {
+  "db_id": "card_games",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT borderColor FROM cards WHERE name = 'Ancestor''s Chosen'",
+  "status": "unchanged"
+ },
+ "366": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.format FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid WHERE T1.name = 'Benalish Knight'",
+  "status": "unchanged"
+ },
+ "374": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(id) FROM cards WHERE availability = 'mtgo' AND borderColor = 'black'",
+  "status": "unchanged"
+ },
+ "378": {
+  "db_id": "card_games",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT id FROM cards WHERE cardKingdomId IS NOT NULL AND cardKingdomFoilId IS NOT NULL",
+  "status": "unchanged"
+ },
+ "381": {
+  "db_id": "card_games",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": true,
+  "corrected_sql": "SELECT T1.artist\nFROM cards AS T1\nINNER JOIN foreign_data AS T2 ON T1.uuid = T2.uuid\nWHERE T2.language = 'Chinese Simplified';",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT T1.artist\nFROM cards AS T1\nINNER JOIN foreign_data AS T2 ON T1.uuid = T2.uuid\nWHERE T2.language = 'Chinese Simplified';",
+  "error": null
+ },
+ "382": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.name FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T1.uuid = T2.uuid WHERE T1.availability = 'paper' AND T2.language = 'Japanese'",
+  "status": "unchanged"
+ },
+ "384": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.uuid, T3.language FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid INNER JOIN foreign_data AS T3 ON T1.uuid = T3.uuid WHERE T2.format = 'legacy'",
+  "status": "unchanged"
+ },
+ "394": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(id) FROM cards WHERE borderColor = 'white' AND cardKingdomId IS NOT NULL AND cardKingdomFoilId IS NOT NULL",
+  "status": "unchanged"
+ },
+ "395": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(id) FROM cards WHERE hAND = '-1' AND artist = 'UDON' AND Availability = 'mtgo'",
+  "status": "unchanged"
+ },
+ "409": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(T1.id) FROM cards AS T1 INNER JOIN legalities AS T2 ON T1.uuid = T2.uuid INNER JOIN rulings AS T3 ON T1.uuid = T3.uuid WHERE T2.format = 'premodern' AND T3.text = 'This is a triggered mana ability.' AND T1.Side IS NULL",
+  "status": "unchanged"
+ },
+ "414": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.language FROM sets AS T1 INNER JOIN set_translations AS T2 ON T1.code = T2.setCode WHERE T1.block = 'Ravnica' AND T1.baseSetSize = 180",
+  "status": "unchanged"
+ },
+ "423": {
+  "db_id": "card_games",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT cardKingdomFoilId, cardKingdomId FROM cards WHERE cardKingdomFoilId IS NOT NULL AND cardKingdomId IS NOT NULL ORDER BY cardKingdomFoilId LIMIT 3",
+  "status": "unchanged"
+ },
+ "430": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": true,
+  "corrected_sql": "SELECT DISTINCT T1.name, T1.id FROM sets AS T1 JOIN set_translations AS T2 ON T1.code = T2.setCode WHERE T1.block = 'Shadowmoor' AND T2.language = 'Italian' ORDER BY T1.name ASC LIMIT 2;",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT DISTINCT T1.name, T1.id FROM sets AS T1 JOIN set_translations AS T2 ON T1.code = T2.setCode WHERE T1.block = 'Shadowmoor' AND T2.language = 'Italian' ORDER BY T1.name ASC LIMIT 2;",
+  "error": null
+ },
+ "437": {
+  "db_id": "card_games",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT id FROM cards WHERE borderColor = 'black' AND isFullArt = 1",
+  "status": "unchanged"
+ },
+ "440": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT language FROM foreign_data WHERE name = 'A Pedra Fellwar'",
+  "status": "unchanged"
+ },
+ "441": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.setCode FROM sets AS T1 INNER JOIN set_translations AS T2 ON T2.setCode = T1.code WHERE T1.releaseDate = '2007-07-13'",
+  "status": "unchanged"
+ },
+ "453": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT manaCost FROM cards WHERE name = 'Ancestor''s Chosen'",
+  "status": "unchanged"
+ },
+ "458": {
+  "db_id": "card_games",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(CASE WHEN availability LIKE '%arena,mtgo%' AND borderColor = 'black' THEN 1 ELSE NULL END) FROM cards",
+  "status": "unchanged"
+ },
+ "459": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT name FROM cards WHERE name IN ('Serra Angel', 'Shrine Keeper') ORDER BY convertedManaCost DESC LIMIT 1",
+  "status": "unchanged"
+ },
+ "462": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": true,
+  "corrected_sql": "SELECT translation \nFROM set_translations \nWHERE setCode IN (SELECT setCode FROM cards WHERE name = 'Ancestor''s Chosen') \n  AND language = 'Italian'\nLIMIT 1;",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT translation \nFROM set_translations \nWHERE setCode IN (SELECT setCode FROM cards WHERE name = 'Ancestor''s Chosen') \n  AND language = 'Italian'\nLIMIT 1;",
+  "error": null
+ },
+ "465": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT IIF(SUM(CASE WHEN T2.language = 'Korean' AND T2.translation IS NOT NULL THEN 1 ELSE 0 END) > 0, 'YES', 'NO') FROM cards AS T1 INNER JOIN set_translations AS T2 ON T2.setCode = T1.setCode WHERE T1.name = 'Ancestor''s Chosen'",
+  "status": "unchanged"
+ },
+ "470": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT T2.releaseDate FROM cards AS T1 INNER JOIN sets AS T2 ON T2.code = T1.setCode WHERE T1.name = 'Ancestor''s Chosen'",
+  "status": "unchanged"
+ },
+ "473": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT IIF(isForeignOnly = 1, 'YES', 'NO') FROM cards AS T1 INNER JOIN sets AS T2 ON T2.code = T1.setCode WHERE T1.name = 'Adarkar Valkyrie'",
+  "status": "unchanged"
+ },
+ "475": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT SUM(CASE WHEN T1.borderColor = 'black' THEN 1 ELSE 0 END) FROM cards AS T1 INNER JOIN sets AS T2 ON T2.code = T1.setCode WHERE T2.name = 'Coldsnap'",
+  "status": "unchanged"
+ },
+ "476": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": true,
+  "corrected_sql": "SELECT T1.name \nFROM cards AS T1 \nINNER JOIN sets AS T2 ON T2.code = T1.setCode \nWHERE T2.name = 'Coldsnap' \nAND T1.convertedManaCost = (\n    SELECT MAX(convertedManaCost) \n    FROM cards T3 \n    INNER JOIN sets T4 ON T4.code = T3.setCode \n    WHERE T4.name = 'Coldsnap'\n)\nORDER BY T1.name ASC;",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT T1.name \nFROM cards AS T1 \nINNER JOIN sets AS T2 ON T2.code = T1.setCode \nWHERE T2.name = 'Coldsnap' \nAND T1.convertedManaCost = (\n    SELECT MAX(convertedManaCost) \n    FROM cards T3 \n    INNER JOIN sets T4 ON T4.code = T3.setCode \n    WHERE T4.name = 'Coldsnap'\n)\nORDER BY T1.name ASC;",
+  "error": null
+ },
+ "490": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT mcmId FROM sets WHERE code = 'SS2'",
+  "status": "unchanged"
+ },
+ "495": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.releaseDate FROM cards AS T1 INNER JOIN sets AS T2 ON T2.code = T1.setCode WHERE T1.name = 'Evacuation'",
+  "status": "unchanged"
+ },
+ "497": {
+  "db_id": "card_games",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT type FROM sets WHERE code IN ( SELECT setCode FROM set_translations WHERE translation = 'Huiti\u00e8me \u00e9dition' )",
+  "status": "unchanged"
+ },
+ "504": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(id) FROM cards WHERE setCode IN ( SELECT code FROM sets WHERE name = 'World Championship Decks 2004' ) AND convertedManaCost = 3",
+  "status": "unchanged"
+ },
+ "508": {
+  "db_id": "card_games",
+  "split": "design",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT availability FROM cards WHERE artist = 'Aleksi Briclot' AND isTextless = 1",
+  "status": "unchanged"
+ },
+ "510": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT artist FROM cards WHERE side IS NULL ORDER BY convertedManaCost DESC LIMIT 1",
+  "status": "unchanged"
+ },
+ "522": {
+  "db_id": "card_games",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.name, T2.format FROM cards AS T1 INNER JOIN legalities AS T2 ON T2.uuid = T1.uuid WHERE T1.edhrecRank = 1 AND T2.status = 'Banned' GROUP BY T1.name, T2.format",
+  "status": "unchanged"
+ },
+ "535": {
+  "db_id": "codebase_community",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(Id) FROM users WHERE Upvotes > 100 AND Downvotes > 1",
+  "status": "unchanged"
+ },
+ "539": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.DisplayName FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T1.Title = 'Eliciting priors from experts'",
+  "status": "unchanged"
+ },
+ "541": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.DisplayName FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id ORDER BY T1.FavoriteCount DESC LIMIT 1",
+  "status": "unchanged"
+ },
+ "549": {
+  "db_id": "codebase_community",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.Body FROM tags AS T1 INNER JOIN posts AS T2 ON T2.Id = T1.ExcerptPostId WHERE T1.TagName = 'bayesian'",
+  "status": "unchanged"
+ },
+ "551": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(T1.Id) FROM badges AS T1 INNER JOIN users AS T2 ON T1.UserId = T2.Id WHERE T2.DisplayName = 'csgillespie'",
+  "status": "unchanged"
+ },
+ "555": {
+  "db_id": "codebase_community",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT AVG(T1.Score) FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T2.DisplayName = 'csgillespie'",
+  "status": "unchanged"
+ },
+ "560": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(Id) FROM badges WHERE Name = 'Revival'",
+  "status": "unchanged"
+ },
+ "565": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": true,
+  "corrected_sql": "SELECT IIF(T2.ClosedDate IS NULL, 'NOT well-finished', 'well-finished') AS resylt\nFROM comments AS T1\nINNER JOIN posts AS T2 ON T1.PostId = T2.Id\nWHERE T1.UserId = 23853 AND T1.CreationDate = '2013-07-12 09:08:18.0';",
+  "status": "match_transpiled",
+  "gold_sql_target": "SELECT CASE WHEN T2.ClosedDate IS NULL THEN 'NOT well-finished' ELSE 'well-finished' END AS resylt FROM comments AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.Id WHERE T1.UserId = 23853 AND T1.CreationDate = '2013-07-12 09:08:18.0'",
+  "error": null
+ },
+ "568": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.DisplayName FROM users AS T1 INNER JOIN votes AS T2 ON T1.Id = T2.UserId WHERE T2.Id = 6347",
+  "status": "unchanged"
+ },
+ "570": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.Name FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId WHERE T1.DisplayName = 'DatEpicCoderGuyWhoPrograms'",
+  "status": "unchanged"
+ },
+ "587": {
+  "db_id": "codebase_community",
+  "split": "design",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT AVG(T2.ViewCount), T2.Title, T1.Text FROM comments AS T1 INNER JOIN posts AS T2 ON T2.Id = T1.PostId  WHERE T2.Tags = '<humor>' GROUP BY T2.Title, T1.Text ",
+  "status": "unchanged"
+ },
+ "591": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": true,
+  "corrected_sql": "SELECT COUNT(DISTINCT UserId) \nFROM badges \nWHERE STRFTIME('%Y', Date) = '2011' \nAND Name = 'Supporter'\nAND UserId IS NOT NULL",
+  "status": "match_transpiled",
+  "gold_sql_target": "SELECT COUNT(DISTINCT UserId) FROM badges WHERE STRFTIME(CAST(Date AS TIMESTAMP), '%Y') = '2011' AND Name = 'Supporter' AND NOT UserId IS NULL",
+  "error": null
+ },
+ "592": {
+  "db_id": "codebase_community",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(UserId) FROM ( SELECT UserId, COUNT(Name) AS num FROM badges GROUP BY UserId ) T WHERE T.num > 5",
+  "status": "unchanged"
+ },
+ "599": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": true,
+  "corrected_sql": "SELECT T1.PostHistoryTypeId,\n       (SELECT COUNT(DISTINCT UserId) FROM comments WHERE PostId = 3720) AS NumberOfUsers\nFROM postHistory AS T1\nWHERE T1.PostId = 3720;",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT T1.PostHistoryTypeId,\n       (SELECT COUNT(DISTINCT UserId) FROM comments WHERE PostId = 3720) AS NumberOfUsers\nFROM postHistory AS T1\nWHERE T1.PostId = 3720;",
+  "error": null
+ },
+ "609": {
+  "db_id": "codebase_community",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(id) FROM posts WHERE Score = 10",
+  "status": "unchanged"
+ },
+ "616": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.Score FROM comments AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.Id WHERE T1.CreationDate = '2010-07-19 19:19:56.0'",
+  "status": "unchanged"
+ },
+ "622": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": true,
+  "corrected_sql": "SELECT DISTINCT T2.Name FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId WHERE T1.DisplayName = 'Sharpie'",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT DISTINCT T2.Name FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId WHERE T1.DisplayName = 'Sharpie'",
+  "error": null
+ },
+ "623": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(T1.Id) FROM users AS T1 INNER JOIN badges AS T2 ON T1.Id = T2.UserId WHERE T1.Age > 65 AND T2.Name = 'Supporter'",
+  "status": "unchanged"
+ },
+ "630": {
+  "db_id": "codebase_community",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T3.Tags FROM users AS T1 INNER JOIN postHistory AS T2 ON T1.Id = T2.UserId INNER JOIN posts AS T3 ON T2.PostId = T3.Id WHERE T1.DisplayName = 'John Salvatier'",
+  "status": "unchanged"
+ },
+ "641": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": true,
+  "corrected_sql": "SELECT COUNT(DISTINCT UserId) FROM badges WHERE Name = 'Commentator' AND STRFTIME('%Y', Date) = '2014'",
+  "status": "match_transpiled",
+  "gold_sql_target": "SELECT COUNT(DISTINCT UserId) FROM badges WHERE Name = 'Commentator' AND STRFTIME(CAST(Date AS TIMESTAMP), '%Y') = '2014'",
+  "error": null
+ },
+ "644": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT LastEditDate, LastEditorUserId FROM posts WHERE Title = 'Detecting a given face in a database of facial images'",
+  "status": "unchanged"
+ },
+ "645": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(Id) FROM comments WHERE UserId = 13 AND Score < 60",
+  "status": "unchanged"
+ },
+ "652": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": true,
+  "corrected_sql": "SELECT T1.PostId, T2.Name FROM postHistory AS T1 INNER JOIN badges AS T2 ON T1.UserId = T2.UserId WHERE T1.UserDisplayName = 'Samuel' AND STRFTIME('%Y', T1.CreationDate) = '2013' AND STRFTIME('%Y', T2.`Date`) = '2013'",
+  "status": "match_transpiled",
+  "gold_sql_target": "SELECT T1.PostId, T2.Name FROM postHistory AS T1 INNER JOIN badges AS T2 ON T1.UserId = T2.UserId WHERE T1.UserDisplayName = 'Samuel' AND STRFTIME(CAST(T1.CreationDate AS TIMESTAMP), '%Y') = '2013' AND STRFTIME(CAST(T2.\"Date\" AS TIMESTAMP), '%Y') = '2013'",
+  "error": null
+ },
+ "655": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T3.Title, T2.LinkTypeId FROM posts AS T1 INNER JOIN postLinks AS T2 ON T1.Id = T2.PostId INNER JOIN posts AS T3 ON T2.RelatedPostId = T3.Id WHERE T1.Title = 'What are principal component scores?'",
+  "status": "unchanged"
+ },
+ "661": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT Age FROM users WHERE Reputation = ( SELECT MAX(Reputation) FROM users )",
+  "status": "unchanged"
+ },
+ "664": {
+  "db_id": "codebase_community",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT SUM(Score) FROM posts WHERE LasActivityDate LIKE '2010-07-19%'",
+  "status": "unchanged"
+ },
+ "666": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.Id FROM votes AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.Id WHERE T1.UserId = 1465 ORDER BY T2.FavoriteCount DESC LIMIT 1",
+  "status": "unchanged"
+ },
+ "671": {
+  "db_id": "codebase_community",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": true,
+  "corrected_sql": "SELECT T1.DisplayName \nFROM users AS T1 \nINNER JOIN badges AS T2 ON T1.Id = T2.UserId \nWHERE T2.`Name` = 'Autobiographer' \nORDER BY T2.Date ASC, T2.Id ASC \nLIMIT 1;",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT T1.DisplayName \nFROM users AS T1 \nINNER JOIN badges AS T2 ON T1.Id = T2.UserId \nWHERE T2.`Name` = 'Autobiographer' \nORDER BY T2.Date ASC, T2.Id ASC \nLIMIT 1;",
+  "error": null
+ },
+ "673": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT AVG(PostId) FROM votes WHERE UserId IN ( SELECT Id FROM users WHERE Age = ( SELECT MAX(Age) FROM users ) )",
+  "status": "unchanged"
+ },
+ "674": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DisplayName FROM users WHERE Reputation = ( SELECT MAX(Reputation) FROM users )",
+  "status": "unchanged"
+ },
+ "678": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.Id, T2.Title FROM users AS T1 INNER JOIN posts AS T2 ON T1.Id = T2.OwnerUserId WHERE T1.DisplayName = 'Harvey Motulsky' ORDER BY T2.ViewCount DESC LIMIT 1",
+  "status": "unchanged"
+ },
+ "681": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.DisplayName FROM users AS T1 INNER JOIN posts AS T2 ON T1.Id = T2.OwnerUserId WHERE STRFTIME('%Y', T2.CreaionDate) = '2011' AND T2.ViewCount > 20000",
+  "status": "unchanged"
+ },
+ "687": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": true,
+  "corrected_sql": "SELECT T1.CommentCount\nFROM posts T1\nWHERE T1.Score = (SELECT MAX(Score) FROM posts);",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT T1.CommentCount\nFROM posts T1\nWHERE T1.Score = (SELECT MAX(Score) FROM posts);",
+  "error": null
+ },
+ "697": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT Reputation, Views FROM users WHERE DisplayName = 'Jarrod Dixon'",
+  "status": "unchanged"
+ },
+ "702": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(id) FROM posts WHERE Score < 20",
+  "status": "unchanged"
+ },
+ "708": {
+  "db_id": "codebase_community",
+  "split": "design",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.CreationDate, T2.Age FROM comments AS T1 INNER JOIN users AS T2 ON T1.UserId = T2.Id WHERE T1.text LIKE '%http://%'",
+  "status": "unchanged"
+ },
+ "710": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": true,
+  "corrected_sql": "SELECT COUNT(T1.id)\nFROM comments AS T1\nINNER JOIN posts AS T2 ON T1.PostId = T2.Id\nWHERE T2.CommentCount = 1 AND T1.Score = 0;",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT COUNT(T1.id)\nFROM comments AS T1\nINNER JOIN posts AS T2 ON T1.PostId = T2.Id\nWHERE T2.CommentCount = 1 AND T1.Score = 0;",
+  "error": null
+ },
+ "716": {
+  "db_id": "codebase_community",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": true,
+  "corrected_sql": "SELECT CAST(COUNT(DISTINCT CASE WHEN T1.UpVotes = 0 THEN T1.Id END) AS REAL) * 100/ COUNT(DISTINCT T1.Id) AS per FROM users AS T1 INNER JOIN comments AS T2 ON T1.Id = T2.UserId WHERE T2.Score BETWEEN 5 AND 10",
+  "status": "match_transpiled",
+  "gold_sql_target": "SELECT CAST(COUNT(DISTINCT CASE WHEN T1.UpVotes = 0 THEN T1.Id END) AS DOUBLE) * 100 / NULLIF(COUNT(DISTINCT T1.Id), 0) AS per FROM users AS T1 INNER JOIN comments AS T2 ON T1.Id = T2.UserId WHERE T2.Score BETWEEN 5 AND 10",
+  "error": null
+ },
+ "717": {
+  "db_id": "superhero",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.superhero_name = '3-D Man'",
+  "status": "unchanged"
+ },
+ "718": {
+  "db_id": "superhero",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(T1.hero_id) FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id WHERE T2.power_name = 'Super Strength'",
+  "status": "unchanged"
+ },
+ "720": {
+  "db_id": "superhero",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT T1.full_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id GROUP BY T1.full_name HAVING COUNT(T2.power_id) > 15",
+  "status": "unchanged"
+ },
+ "732": {
+  "db_id": "superhero",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.publisher_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN hero_attribute AS T3 ON T1.id = T3.hero_id INNER JOIN attribute AS T4 ON T3.attribute_id = T4.id WHERE T4.attribute_name = 'Speed' ORDER BY T3.attribute_value LIMIT 1",
+  "status": "unchanged"
+ },
+ "733": {
+  "db_id": "superhero",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id INNER JOIN colour AS T3 ON T1.eye_colour_id = T3.id WHERE T2.publisher_name = 'Marvel Comics' AND T3.colour = 'Gold'",
+  "status": "unchanged"
+ },
+ "735": {
+  "db_id": "superhero",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.hair_colour_id = T2.id WHERE T2.colour = 'Blond'",
+  "status": "unchanged"
+ },
+ "738": {
+  "db_id": "superhero",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT superhero_name FROM superhero AS T1 WHERE EXISTS (SELECT 1 FROM hero_attribute AS T2 INNER JOIN attribute AS T3 ON T2.attribute_id = T3.id WHERE T3.attribute_name = 'Durability' AND T2.attribute_value < 50 AND T1.id = T2.hero_id)",
+  "status": "unchanged"
+ },
+ "747": {
+  "db_id": "superhero",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(id) FROM superhero WHERE full_name IS NULL",
+  "status": "unchanged"
+ },
+ "755": {
+  "db_id": "superhero",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.full_name FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T2.race = 'Demi-God'",
+  "status": "unchanged"
+ },
+ "756": {
+  "db_id": "superhero",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN alignment AS T2 ON T1.alignment_id = T2.id WHERE T2.alignment = 'Bad'",
+  "status": "unchanged"
+ },
+ "761": {
+  "db_id": "superhero",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN gender AS T2 ON T1.gender_id = T2.id WHERE T2.gender = 'Male' AND T1.weight_kg * 100 > ( SELECT AVG(weight_kg) FROM superhero ) * 79",
+  "status": "unchanged"
+ },
+ "762": {
+  "db_id": "superhero",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.power_name FROM hero_power AS T1 INNER JOIN superpower AS T2 ON T1.power_id = T2.id GROUP BY T2.power_name ORDER BY COUNT(T1.hero_id) DESC LIMIT 1",
+  "status": "unchanged"
+ },
+ "763": {
+  "db_id": "superhero",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": true,
+  "corrected_sql": "SELECT a.attribute_name AS hero_attribute_name, ha.attribute_value AS hero_attribute_value FROM superhero s INNER JOIN hero_attribute ha ON s.id = ha.hero_id INNER JOIN attribute a ON ha.attribute_id = a.id WHERE s.superhero_name = 'Abomination';",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT a.attribute_name AS hero_attribute_name, ha.attribute_value AS hero_attribute_value FROM superhero s INNER JOIN hero_attribute ha ON s.id = ha.hero_id INNER JOIN attribute a ON ha.attribute_id = a.id WHERE s.superhero_name = 'Abomination';",
+  "error": null
+ },
+ "766": {
+  "db_id": "superhero",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.full_name FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id INNER JOIN attribute AS T3 ON T2.attribute_id = T3.id WHERE T3.attribute_name = 'Strength' ORDER BY T2.attribute_value DESC LIMIT 1",
+  "status": "unchanged"
+ },
+ "772": {
+  "db_id": "superhero",
+  "split": "heldout",
+  "difficulty": "challenging",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.eye_colour_id, T1.hair_colour_id, T1.skin_colour_id FROM superhero AS T1 INNER JOIN publisher AS T2 ON T2.id = T1.publisher_id INNER JOIN gender AS T3 ON T3.id = T1.gender_id WHERE T2.publisher_name = 'Dark Horse Comics' AND T3.gender = 'Female'",
+  "status": "unchanged"
+ },
+ "774": {
+  "db_id": "superhero",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.race FROM superhero AS T1 INNER JOIN race AS T2 ON T1.race_id = T2.id WHERE T1.superhero_name = 'A-Bomb'",
+  "status": "unchanged"
+ },
+ "778": {
+  "db_id": "superhero",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T3.power_name = 'Adaptation'",
+  "status": "unchanged"
+ },
+ "780": {
+  "db_id": "superhero",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.full_name = 'Hunter Zolomon'",
+  "status": "unchanged"
+ },
+ "795": {
+  "db_id": "superhero",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN alignment AS T2 ON T1.alignment_id = T2.id WHERE T2.alignment = 'Neutral'",
+  "status": "unchanged"
+ },
+ "799": {
+  "db_id": "superhero",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T2.id = 1",
+  "status": "unchanged"
+ },
+ "816": {
+  "db_id": "superhero",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id WHERE T2.attribute_value BETWEEN 75 AND 80",
+  "status": "unchanged"
+ },
+ "822": {
+  "db_id": "superhero",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(T1.id) FROM superhero AS T1 INNER JOIN alignment AS T2 ON T1.alignment_id = T2.id INNER JOIN colour AS T3 ON T1.skin_colour_id = T3.id WHERE T2.alignment = 'Bad' AND T3.colour = 'Green'",
+  "status": "unchanged"
+ },
+ "826": {
+  "db_id": "superhero",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id WHERE T2.publisher_name = 'DC Comics' ORDER BY T1.weight_kg DESC LIMIT 1",
+  "status": "unchanged"
+ },
+ "829": {
+  "db_id": "superhero",
+  "split": "heldout",
+  "difficulty": "challenging",
+  "gold_changed": false,
+  "corrected_sql": "SELECT SUM(CASE WHEN T2.publisher_name = 'DC Comics' THEN 1 ELSE 0 END) - SUM(CASE WHEN T2.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id",
+  "status": "unchanged"
+ },
+ "835": {
+  "db_id": "superhero",
+  "split": "design",
+  "difficulty": "challenging",
+  "gold_changed": true,
+  "corrected_sql": "SELECT CAST(COUNT(CASE WHEN T3.alignment = 'Good' THEN T1.id ELSE NULL END) AS REAL) * 100 / COUNT(T1.id) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id LEFT JOIN alignment AS T3 ON T1.alignment_id = T3.id WHERE T2.publisher_name = 'Marvel Comics'",
+  "status": "match_transpiled",
+  "gold_sql_target": "SELECT CAST(COUNT(CASE WHEN T3.alignment = 'Good' THEN T1.id ELSE NULL END) AS DOUBLE) * 100 / NULLIF(COUNT(T1.id), 0) FROM superhero AS T1 INNER JOIN publisher AS T2 ON T1.publisher_id = T2.id LEFT JOIN alignment AS T3 ON T1.alignment_id = T3.id WHERE T2.publisher_name = 'Marvel Comics'",
+  "error": null
+ },
+ "838": {
+  "db_id": "superhero",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT full_name FROM superhero WHERE superhero_name = 'Alien'",
+  "status": "unchanged"
+ },
+ "845": {
+  "db_id": "superhero",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T3.power_name FROM superhero AS T1 INNER JOIN hero_power AS T2 ON T1.id = T2.hero_id INNER JOIN superpower AS T3 ON T2.power_id = T3.id WHERE T1.height_cm * 100 > ( SELECT AVG(height_cm) FROM superhero ) * 80",
+  "status": "unchanged"
+ },
+ "849": {
+  "db_id": "formula_1",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT T1.url FROM circuits AS T1 INNER JOIN races AS T2 ON T2.circuitID = T1.circuitId WHERE T1.name = 'Circuit de Barcelona-Catalunya'",
+  "status": "unchanged"
+ },
+ "854": {
+  "db_id": "formula_1",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT T1.lat, T1.lng FROM circuits AS T1 INNER JOIN races AS T2 ON T2.circuitID = T1.circuitId WHERE T2.name = 'Australian Grand Prix'",
+  "status": "unchanged"
+ },
+ "859": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.q1 FROM qualifying AS T1 INNER JOIN drivers AS T2 ON T2.driverId = T1.driverId WHERE T1.raceId = 354 AND T2.forename = 'Bruno' AND T2.surname = 'Senna'",
+  "status": "unchanged"
+ },
+ "866": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": true,
+  "corrected_sql": "SELECT DISTINCT T2.forename, T2.surname, T2.url\nFROM lapTimes AS T1\nINNER JOIN drivers AS T2 ON T2.driverId = T1.driverId\nWHERE T1.raceId = 161 AND T1.time LIKE '1:27%';",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT DISTINCT T2.forename, T2.surname, T2.url\nFROM lapTimes AS T1\nINNER JOIN drivers AS T2 ON T2.driverId = T1.driverId\nWHERE T1.raceId = 161 AND T1.time LIKE '1:27%';",
+  "error": null
+ },
+ "868": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT T1.lat, T1.lng FROM circuits AS T1 INNER JOIN races AS T2 ON T2.circuitID = T1.circuitId WHERE T2.name = 'Malaysian Grand Prix'",
+  "status": "unchanged"
+ },
+ "871": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT T2.nationality FROM qualifying AS T1 INNER JOIN drivers AS T2 ON T2.driverId = T1.driverId WHERE T1.raceId = 347 AND T1.q2 LIKE '1:15%'",
+  "status": "unchanged"
+ },
+ "881": {
+  "db_id": "formula_1",
+  "split": "design",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT CAST(COUNT(CASE WHEN T2.time IS NOT NULL THEN T2.driverId END) AS REAL) * 100 / COUNT(T2.driverId) FROM races AS T1 INNER JOIN results AS T2 ON T2.raceId = T1.raceId WHERE T1.date = '1983-07-16'",
+  "status": "unchanged"
+ },
+ "887": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT name FROM races WHERE year = 2017 AND name NOT IN ( SELECT name FROM races WHERE year = 2000 )",
+  "status": "unchanged"
+ },
+ "889": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.date FROM circuits AS T1 INNER JOIN races AS T2 ON T2.circuitID = T1.circuitId WHERE T1.name = 'Brands Hatch' AND T2.name = 'British Grand Prix' ORDER BY T2.year DESC LIMIT 1",
+  "status": "unchanged"
+ },
+ "893": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T3.forename, T3.surname, T2.points FROM races AS T1 INNER JOIN driverStandings AS T2 ON T2.raceId = T1.raceId INNER JOIN drivers AS T3 ON T3.driverId = T2.driverId WHERE T1.name = 'Chinese Grand Prix' AND T1.year = 2017 ORDER BY T2.points DESC LIMIT 3",
+  "status": "unchanged"
+ },
+ "894": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.milliseconds, T1.forename, T1.surname, T3.name FROM drivers AS T1 INNER JOIN lapTimes AS T2 ON T1.driverId = T2.driverId INNER JOIN races AS T3 ON T2.raceId = T3.raceId ORDER BY T2.milliseconds ASC LIMIT 1",
+  "status": "unchanged"
+ },
+ "895": {
+  "db_id": "formula_1",
+  "split": "design",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT AVG(T2.milliseconds) FROM races AS T1 INNER JOIN lapTimes AS T2 ON T2.raceId = T1.raceId INNER JOIN drivers AS T3 ON T3.driverId = T2.driverId WHERE T3.forename = 'Lewis' AND T3.surname = 'Hamilton' AND T1.year = 2009 AND T1.name = 'Malaysian Grand Prix'",
+  "status": "unchanged"
+ },
+ "900": {
+  "db_id": "formula_1",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.name, T1.location, T2.name FROM circuits AS T1 INNER JOIN races AS T2 ON T2.circuitID = T1.circuitId WHERE T1.country = 'USA' AND T2.year = 2006",
+  "status": "unchanged"
+ },
+ "905": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT AVG(T2.points) FROM drivers AS T1 INNER JOIN driverStandings AS T2 ON T2.driverId = T1.driverId INNER JOIN races AS T3 ON T3.raceId = T2.raceId WHERE T1.forename = 'Eddie' AND T1.surname = 'Irvine' AND T3.year = 2000",
+  "status": "unchanged"
+ },
+ "906": {
+  "db_id": "formula_1",
+  "split": "design",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.name, T2.points FROM races AS T1 INNER JOIN driverStandings AS T2 ON T2.raceId = T1.raceId INNER JOIN drivers AS T3 ON T3.driverId = T2.driverId WHERE T3.forename = 'Lewis' AND T3.surname = 'Hamilton' ORDER BY T1.year ASC LIMIT 1",
+  "status": "unchanged"
+ },
+ "910": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT lat, lng FROM circuits WHERE name = 'Silverstone Circuit'",
+  "status": "unchanged"
+ },
+ "917": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT url FROM drivers WHERE forename = 'Anthony' AND surname = 'Davidson'",
+  "status": "unchanged"
+ },
+ "920": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT T2.year FROM circuits AS T1 INNER JOIN races AS T2 ON T2.circuitID = T1.circuitId WHERE T1.name = 'Silverstone Circuit'",
+  "status": "unchanged"
+ },
+ "930": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT name FROM races WHERE raceId IN ( SELECT raceId FROM results WHERE rank = 1 AND driverId = ( SELECT driverId FROM drivers WHERE forename = 'Lewis' AND surname = 'Hamilton' ) )",
+  "status": "unchanged"
+ },
+ "934": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T3.forename, T3.surname FROM races AS T1 INNER JOIN results AS T2 ON T2.raceId = T1.raceId INNER JOIN drivers AS T3 ON T3.driverId = T2.driverId WHERE T2.grid = 4 AND T1.name = 'Australian Grand Prix' AND T1.year = 1989",
+  "status": "unchanged"
+ },
+ "937": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.time FROM results AS T1 INNER JOIN races AS T2 on T1.raceId = T2.raceId WHERE T1.rank = 2 AND T2.name = 'Chinese Grand Prix' AND T2.year = 2008",
+  "status": "unchanged"
+ },
+ "950": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": true,
+  "corrected_sql": "SELECT T2.name\nFROM constructorStandings AS T1\nINNER JOIN constructors AS T2 ON T1.constructorId = T2.constructorId\nWHERE T1.points = 0 AND T1.raceId = 291;",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT T2.name\nFROM constructorStandings AS T1\nINNER JOIN constructors AS T2 ON T1.constructorId = T2.constructorId\nWHERE T1.points = 0 AND T1.raceId = 291;",
+  "error": null
+ },
+ "953": {
+  "db_id": "formula_1",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(DISTINCT T2.constructorId) FROM results AS T1 INNER JOIN constructors AS T2 on T1.constructorId = T2.constructorId WHERE T1.laps > 50 AND T2.nationality = 'French'",
+  "status": "unchanged"
+ },
+ "954": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "challenging",
+  "gold_changed": false,
+  "corrected_sql": "SELECT CAST(SUM(IIF(T1.time IS NOT NULL, 1, 0)) AS REAL) * 100 / COUNT(T1.raceId) FROM results AS T1 INNER JOIN races AS T2 on T1.raceId = T2.raceId INNER JOIN drivers AS T3 on T1.driverId = T3.driverId WHERE T3.nationality = 'Japanese' AND T2.year BETWEEN 2007 AND 2009",
+  "status": "unchanged"
+ },
+ "955": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "challenging",
+  "gold_changed": true,
+  "corrected_sql": "WITH champion_times AS ( SELECT T2.year, CASE WHEN INSTR(T1.time, ':') = 2 THEN CAST(SUBSTR(T1.time, 1, 1) AS REAL) * 3600 + CAST(SUBSTR(T1.time, 3, 2) AS REAL) * 60 + CAST(SUBSTR(T1.time, 6, 2) AS REAL) + CAST(SUBSTR(T1.time, 9) AS REAL) / 1000 WHEN INSTR(T1.time, ':') = 3 THEN CAST(SUBSTR(T1.time, 1, 2) AS REAL) * 3600 + CAST(SUBSTR(T1.time, 4, 2) AS REAL) * 60 + CAST(SUBSTR(T1.time, 7, 2) AS REAL) + CAST(SUBSTR(T1.time, 10) AS REAL) / 1000 END AS time_seconds FROM results AS T1 INNER JOIN races AS T2 ON T1.raceId = T2.raceId WHERE T1.positionOrder = 1 AND T1.time IS NOT NULL AND T2.year < 1975 ) SELECT year, AVG(time_seconds) FROM champion_times GROUP BY year HAVING AVG(time_seconds) IS NOT NULL",
+  "status": "match_transpiled",
+  "gold_sql_target": "WITH champion_times AS (SELECT T2.year, CASE WHEN STRPOS(T1.time, ':') = 2 THEN CAST(SUBSTRING(T1.time, 1, 1) AS DOUBLE) * 3600 + CAST(SUBSTRING(T1.time, 3, 2) AS DOUBLE) * 60 + CAST(SUBSTRING(T1.time, 6, 2) AS DOUBLE) + CAST(SUBSTRING(T1.time, 9) AS DOUBLE) / NULLIF(1000, 0) WHEN STRPOS(T1.time, ':') = 3 THEN CAST(SUBSTRING(T1.time, 1, 2) AS DOUBLE) * 3600 + CAST(SUBSTRING(T1.time, 4, 2) AS DOUBLE) * 60 + CAST(SUBSTRING(T1.time, 7, 2) AS DOUBLE) + CAST(SUBSTRING(T1.time, 10) AS DOUBLE) / NULLIF(1000, 0) END AS time_seconds FROM results AS T1 INNER JOIN races AS T2 ON T1.raceId = T2.raceId WHERE T1.positionOrder = 1 AND NOT T1.time IS NULL AND T2.year < 1975) SELECT year, AVG(time_seconds) FROM champion_times GROUP BY year HAVING NOT AVG(time_seconds) IS NULL",
+  "error": null
+ },
+ "961": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.name, T1.year FROM races AS T1 INNER JOIN results AS T2 on T1.raceId = T2.raceId WHERE T2.milliseconds IS NOT NULL ORDER BY T2.milliseconds LIMIT 1",
+  "status": "unchanged"
+ },
+ "965": {
+  "db_id": "formula_1",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT raceId FROM races WHERE year = 2009",
+  "status": "unchanged"
+ },
+ "968": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT driverRef FROM drivers WHERE forename = 'Robert' AND surname = 'Kubica'",
+  "status": "unchanged"
+ },
+ "969": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(driverId) FROM drivers WHERE nationality = 'British' AND STRFTIME('%Y', dob) = '1980'",
+  "status": "unchanged"
+ },
+ "975": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": true,
+  "corrected_sql": "SELECT T2.year\nFROM lapTimes AS T1\nINNER JOIN races AS T2 ON T1.raceId = T2.raceId\nORDER BY T1.time DESC\nLIMIT 1;",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT T2.year\nFROM lapTimes AS T1\nINNER JOIN races AS T2 ON T1.raceId = T2.raceId\nORDER BY T1.time DESC\nLIMIT 1;",
+  "error": null
+ },
+ "976": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT driverId FROM lapTimes WHERE lap = 1 ORDER BY time LIMIT 5",
+  "status": "unchanged"
+ },
+ "977": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT SUM(IIF(time IS NOT NULL, 1, 0)) FROM results WHERE statusId = 2 AND raceID < 100 AND raceId > 50",
+  "status": "unchanged"
+ },
+ "985": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": true,
+  "corrected_sql": "SELECT T1.driverId\nFROM lapTimes AS T1\nINNER JOIN races AS T2 ON T1.raceId = T2.raceId\nWHERE T2.name = 'French Grand Prix' AND T1.lap = 3\nORDER BY T1.time DESC\nLIMIT 1;",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT T1.driverId\nFROM lapTimes AS T1\nINNER JOIN races AS T2 ON T1.raceId = T2.raceId\nWHERE T2.name = 'French Grand Prix' AND T1.lap = 3\nORDER BY T1.time DESC\nLIMIT 1;",
+  "error": null
+ },
+ "989": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.time FROM results AS T1 INNER JOIN races AS T2 ON T1.raceId = T2.raceId WHERE T2.name = 'Canadian Grand Prix' AND T2.year = 2008 AND T1.time LIKE '_:%:__.___'",
+  "status": "unchanged"
+ },
+ "1001": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "challenging",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.forename, T2.surname FROM qualifying AS T1 INNER JOIN drivers AS T2 on T1.driverId = T2.driverId INNER JOIN races AS T3 ON T1.raceid = T3.raceid WHERE q3 IS NOT NULL AND T3.year = 2008 AND T3.circuitId IN ( SELECT circuitId FROM circuits WHERE name = 'Marina Bay Street Circuit' ) ORDER BY CAST(SUBSTR(q3, 1, INSTR(q3, ':') - 1) AS INTEGER) * 60 + CAST(SUBSTR(q3, INSTR(q3, ':') + 1, INSTR(q3, '.') - INSTR(q3, ':') - 1) AS REAL) + CAST(SUBSTR(q3, INSTR(q3, '.') + 1) AS REAL) / 1000 ASC LIMIT 1",
+  "status": "unchanged"
+ },
+ "1007": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.duration FROM pitStops AS T1 INNER JOIN drivers AS T2 on T1.driverId = T2.driverId WHERE T2.forename = 'Lewis' AND T2.surname = 'Hamilton' ORDER BY T1.duration DESC LIMIT 1",
+  "status": "unchanged"
+ },
+ "1017": {
+  "db_id": "formula_1",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T3.lat, T3.lng FROM lapTimes AS T1 INNER JOIN races AS T2 on T1.raceId = T2.raceId INNER JOIN circuits AS T3 on T2.circuitId = T3.circuitId WHERE T1.time = '1:29.488'",
+  "status": "unchanged"
+ },
+ "1022": {
+  "db_id": "european_football_2",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT preferred_foot FROM Player_Attributes WHERE potential IS NOT NULL ORDER BY potential ASC LIMIT 1",
+  "status": "unchanged"
+ },
+ "1035": {
+  "db_id": "european_football_2",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT team_fifa_api_id FROM Team_Attributes WHERE buildUpPlaySpeed > 50 AND buildUpPlaySpeed < 60",
+  "status": "unchanged"
+ },
+ "1037": {
+  "db_id": "european_football_2",
+  "split": "heldout",
+  "difficulty": "challenging",
+  "gold_changed": true,
+  "corrected_sql": "SELECT \n    CAST(COUNT(DISTINCT CASE WHEN t2.preferred_foot = 'left' THEN t1.player_api_id ELSE NULL END) AS REAL) * 100 \n    / COUNT(DISTINCT t1.player_api_id) AS percent\nFROM Player AS t1\nINNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id\nWHERE SUBSTR(t1.birthday, 1, 4) BETWEEN '1987' AND '1992'",
+  "status": "match_transpiled",
+  "gold_sql_target": "SELECT CAST(COUNT(DISTINCT CASE WHEN t2.preferred_foot = 'left' THEN t1.player_api_id ELSE NULL END) AS DOUBLE) * 100 / NULLIF(COUNT(DISTINCT t1.player_api_id), 0) AS percent FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE SUBSTRING(t1.birthday, 1, 4) BETWEEN '1987' AND '1992'",
+  "error": null
+ },
+ "1038": {
+  "db_id": "european_football_2",
+  "split": "design",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT t1.name, SUM(t2.home_team_goal) + SUM(t2.away_team_goal) FROM League AS t1 INNER JOIN Match AS t2 ON t1.id = t2.league_id GROUP BY t1.name ORDER BY SUM(t2.home_team_goal) + SUM(t2.away_team_goal) ASC LIMIT 5",
+  "status": "unchanged"
+ },
+ "1043": {
+  "db_id": "european_football_2",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT team_short_name FROM Team WHERE team_long_name = 'Queens Park Rangers'",
+  "status": "unchanged"
+ },
+ "1047": {
+  "db_id": "european_football_2",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": true,
+  "corrected_sql": "SELECT t2.heading_accuracy \nFROM Player AS t1 \nINNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id \nWHERE t1.player_name = 'Francois Affolter' \nAND t2.`date` >= '2014-09-18 00:00:00' \nAND t2.`date` < '2014-09-19 00:00:00'",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT t2.heading_accuracy \nFROM Player AS t1 \nINNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id \nWHERE t1.player_name = 'Francois Affolter' \nAND t2.`date` >= '2014-09-18 00:00:00' \nAND t2.`date` < '2014-09-19 00:00:00'",
+  "error": null
+ },
+ "1050": {
+  "db_id": "european_football_2",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT t2.preferred_foot FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id ORDER BY t1.birthday DESC LIMIT 1",
+  "status": "unchanged"
+ },
+ "1052": {
+  "db_id": "european_football_2",
+  "split": "design",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(DISTINCT t1.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.weight < 130 AND t2.preferred_foot = 'left'",
+  "status": "unchanged"
+ },
+ "1057": {
+  "db_id": "european_football_2",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT CAST(SUM(t2.home_team_goal) AS REAL) / COUNT(t2.id) FROM Country AS t1 INNER JOIN Match AS t2 ON t1.id = t2.country_id WHERE t1.name = 'Poland' AND t2.season = '2010/2011'",
+  "status": "unchanged"
+ },
+ "1062": {
+  "db_id": "european_football_2",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.overall_rating > 80 AND SUBSTR(t2.`date`, 1, 4) BETWEEN '2008' AND '2010'",
+  "status": "unchanged"
+ },
+ "1066": {
+  "db_id": "european_football_2",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": true,
+  "corrected_sql": "SELECT t2.buildUpPlayPassingClass \nFROM Team AS t1 \nINNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id \nWHERE t1.team_short_name = 'CLB'\nORDER BY t2.id DESC \nLIMIT 1;",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT t2.buildUpPlayPassingClass \nFROM Team AS t1 \nINNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id \nWHERE t1.team_short_name = 'CLB'\nORDER BY t2.id DESC \nLIMIT 1;",
+  "error": null
+ },
+ "1070": {
+  "db_id": "european_football_2",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT t1.name FROM Country AS t1 INNER JOIN League AS t2 ON t1.id = t2.country_id WHERE t2.name = 'Italy Serie A'",
+  "status": "unchanged"
+ },
+ "1071": {
+  "db_id": "european_football_2",
+  "split": "design",
+  "difficulty": "challenging",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT t1.team_short_name FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t2.buildUpPlaySpeed = 31 AND t2.buildUpPlayDribbling = 53 AND t2.buildUpPlayPassing = 32",
+  "status": "unchanged"
+ },
+ "1075": {
+  "db_id": "european_football_2",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.potential = '61' ORDER BY t2.balance DESC LIMIT 1",
+  "status": "unchanged"
+ },
+ "1089": {
+  "db_id": "european_football_2",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(t2.id) FROM Country AS t1 INNER JOIN Match AS t2 ON t1.id = t2.country_id WHERE t1.name = 'Belgium' AND t2.season = '2008/2009'",
+  "status": "unchanged"
+ },
+ "1098": {
+  "db_id": "european_football_2",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT t2.chanceCreationPassing, t2.chanceCreationPassingClass FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_long_name = 'Ajax' ORDER BY t2.chanceCreationPassing DESC LIMIT 1",
+  "status": "unchanged"
+ },
+ "1099": {
+  "db_id": "european_football_2",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT t2.preferred_foot FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.player_name = 'Abdou Diallo'",
+  "status": "unchanged"
+ },
+ "1106": {
+  "db_id": "european_football_2",
+  "split": "design",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT t2.defensive_work_rate FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_fifa_api_id = t2.player_fifa_api_id WHERE SUBSTR(t2.`date`, 1, 10) = '2013-02-22' AND t1.player_name = 'Kevin Berigaud'",
+  "status": "unchanged"
+ },
+ "1113": {
+  "db_id": "european_football_2",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": true,
+  "corrected_sql": "SELECT t2.defenceAggressionClass \nFROM Team AS t1 \nINNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id \nWHERE t1.team_long_name = 'Hannover 96' \nAND t2.`date` LIKE '2015-09-10%'",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT t2.defenceAggressionClass \nFROM Team AS t1 \nINNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id \nWHERE t1.team_long_name = 'Hannover 96' \nAND t2.`date` LIKE '2015-09-10%'",
+  "error": null
+ },
+ "1124": {
+  "db_id": "european_football_2",
+  "split": "design",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT t1.player_name FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t2.attacking_work_rate = 'high'",
+  "status": "unchanged"
+ },
+ "1137": {
+  "db_id": "european_football_2",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT CAST(COUNT(CASE WHEN strength > 80 AND stamina > 80 THEN id ELSE NULL END) AS REAL) * 100 / COUNT(id) FROM Player_Attributes t",
+  "status": "unchanged"
+ },
+ "1144": {
+  "db_id": "european_football_2",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT id, finishing, curve FROM Player_Attributes WHERE player_api_id = ( SELECT player_api_id FROM Player ORDER BY weight DESC LIMIT 1 ) LIMIT 1",
+  "status": "unchanged"
+ },
+ "1151": {
+  "db_id": "thrombosis_prediction",
+  "split": "design",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT CAST(SUM(CASE WHEN Admission = '+' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM Patient WHERE STRFTIME('%Y', Birthday) BETWEEN '1930' AND '1940'",
+  "status": "unchanged"
+ },
+ "1153": {
+  "db_id": "thrombosis_prediction",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.Diagnosis, T2.Date FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T1.ID = 30609",
+  "status": "unchanged"
+ },
+ "1160": {
+  "db_id": "thrombosis_prediction",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT CAST(SUM(CASE WHEN T1.SEX = 'F' AND (T2.TP < 6.0 OR T2.TP > 8.5) THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T1.SEX = 'F'",
+  "status": "unchanged"
+ },
+ "1185": {
+  "db_id": "thrombosis_prediction",
+  "split": "heldout",
+  "difficulty": "challenging",
+  "gold_changed": false,
+  "corrected_sql": "SELECT CAST((SUM(CASE WHEN T2.Date LIKE '1981-11-%' THEN T2.`T-CHO` ELSE 0 END) - SUM(CASE WHEN T2.Date LIKE '1981-12-%' THEN T2.`T-CHO` ELSE 0 END)) AS REAL) / SUM(CASE WHEN T2.Date LIKE '1981-12-%' THEN T2.`T-CHO` ELSE 0 END) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T1.Birthday = '1959-02-18'",
+  "status": "unchanged"
+ },
+ "1188": {
+  "db_id": "thrombosis_prediction",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT ID FROM Patient WHERE STRFTIME('%Y', Birthday) = '1964' AND SEX = 'F' AND Admission = '+'",
+  "status": "unchanged"
+ },
+ "1193": {
+  "db_id": "thrombosis_prediction",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(DISTINCT T1.ID) FROM Patient AS T1 INNER JOIN Examination AS T2 ON T1.ID = T2.ID WHERE T2.`ANA Pattern` != 'P' AND STRFTIME('%Y', T1.Birthday) BETWEEN '1980' AND '1989' AND T1.SEX = 'F'",
+  "status": "unchanged"
+ },
+ "1197": {
+  "db_id": "thrombosis_prediction",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT `First Date`, Diagnosis FROM Patient WHERE ID = 48473",
+  "status": "unchanged"
+ },
+ "1200": {
+  "db_id": "thrombosis_prediction",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": true,
+  "corrected_sql": "SELECT \n    CAST(SUM(CASE WHEN Diagnosis LIKE '%SLE%' THEN 1 ELSE 0 END) AS REAL) * 100 / NULLIF(COUNT(DISTINCT ID), 0) AS proportion\nFROM Examination \nWHERE Symptoms = 'thrombocytopenia';",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT \n    CAST(SUM(CASE WHEN Diagnosis LIKE '%SLE%' THEN 1 ELSE 0 END) AS REAL) * 100 / NULLIF(COUNT(DISTINCT ID), 0) AS proportion\nFROM Examination \nWHERE Symptoms = 'thrombocytopenia';",
+  "error": null
+ },
+ "1202": {
+  "db_id": "thrombosis_prediction",
+  "split": "design",
+  "difficulty": "challenging",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(T1.ID) FROM Patient AS T1 INNER JOIN Examination AS T2 ON T1.ID = T2.ID WHERE T2.Diagnosis = 'Behcet' AND T1.SEX = 'M' AND STRFTIME('%Y', T2.`Examination Date`) BETWEEN '1995' AND '1997' AND T1.Admission = '-'",
+  "status": "unchanged"
+ },
+ "1208": {
+  "db_id": "thrombosis_prediction",
+  "split": "design",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT T1.ID FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T1.SEX = 'M' AND T2.GPT >= 60",
+  "status": "unchanged"
+ },
+ "1210": {
+  "db_id": "thrombosis_prediction",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT AVG(LDH) FROM Laboratory WHERE LDH < 500",
+  "status": "unchanged"
+ },
+ "1213": {
+  "db_id": "thrombosis_prediction",
+  "split": "design",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.ID , CASE WHEN T2.ALP < 300 THEN 'normal' ELSE 'abNormal' END FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T1.Birthday = '1982-04-01'",
+  "status": "unchanged"
+ },
+ "1224": {
+  "db_id": "thrombosis_prediction",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.`T-BIL`, T1.ID, T1.SEX, T1.Birthday FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID ORDER BY T2.`T-BIL` DESC LIMIT 1",
+  "status": "unchanged"
+ },
+ "1230": {
+  "db_id": "thrombosis_prediction",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT T1.ID FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.CPK < 250 AND T1.Admission = '-'",
+  "status": "unchanged"
+ },
+ "1231": {
+  "db_id": "thrombosis_prediction",
+  "split": "heldout",
+  "difficulty": "challenging",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(DISTINCT T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE STRFTIME('%Y', T1.Birthday) BETWEEN '1936' AND '1956' AND T1.SEX = 'M' AND T2.CPK >= 250",
+  "status": "unchanged"
+ },
+ "1248": {
+  "db_id": "thrombosis_prediction",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(DISTINCT T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.FG <= 150 OR T2.FG >= 450 AND T1.Birthday > '1980-01-01'",
+  "status": "unchanged"
+ },
+ "1252": {
+  "db_id": "thrombosis_prediction",
+  "split": "design",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID INNER JOIN Examination AS T3 ON T3.ID = T2.ID WHERE T2.IGG BETWEEN 900 AND 2000 AND T3.Symptoms IS NOT NULL",
+  "status": "unchanged"
+ },
+ "1255": {
+  "db_id": "thrombosis_prediction",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.Diagnosis FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.IGM NOT BETWEEN 40 AND 400 GROUP BY T1.Diagnosis ORDER BY COUNT(T1.Diagnosis) DESC LIMIT 1",
+  "status": "unchanged"
+ },
+ "1259": {
+  "db_id": "thrombosis_prediction",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.Diagnosis FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE (T2.RA = '-' OR T2.RA = '+-') AND T1.Birthday > '1985-01-01'",
+  "status": "unchanged"
+ },
+ "1263": {
+  "db_id": "thrombosis_prediction",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT T1.ID FROM Patient AS T1 INNER JOIN Examination AS T2 ON T1.ID = T2.ID INNER JOIN Laboratory AS T3 on T1.ID = T3.ID WHERE (T3.HCT >= 52 OR T3.HCT <= 29) ORDER BY T2.`aCL IgA` DESC LIMIT 1",
+  "status": "unchanged"
+ },
+ "1264": {
+  "db_id": "thrombosis_prediction",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(DISTINCT T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.C4 > 10 AND T1.Diagnosis = 'APS'",
+  "status": "unchanged"
+ },
+ "1268": {
+  "db_id": "thrombosis_prediction",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.ID FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.SM NOT IN ('negative','0') ORDER BY T1.Birthday DESC LIMIT 3",
+  "status": "unchanged"
+ },
+ "1284": {
+  "db_id": "thrombosis_prediction",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": true,
+  "corrected_sql": "SELECT T1.`First Date` FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.LDH < 500 ORDER BY T2.LDH DESC LIMIT 1",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT T1.`First Date` FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.LDH < 500 ORDER BY T2.LDH DESC LIMIT 1",
+  "error": null
+ },
+ "1301": {
+  "db_id": "thrombosis_prediction",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT T1.ID FROM Laboratory AS T1 INNER JOIN Examination AS T2 ON T1.ID = T2.ID WHERE T2.Thrombosis = 0 AND T1.CPK < 250",
+  "status": "unchanged"
+ },
+ "1302": {
+  "db_id": "thrombosis_prediction",
+  "split": "heldout",
+  "difficulty": "challenging",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID INNER JOIN Examination AS T3 ON T1.ID = T3.ID WHERE T2.CPK < 250 AND (T3.KCT = '+' OR T3.RVVT = '+' OR T3.LAC = '+')",
+  "status": "unchanged"
+ },
+ "1303": {
+  "db_id": "thrombosis_prediction",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.Birthday FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.GLU > 180 ORDER BY T1.Birthday ASC LIMIT 1",
+  "status": "unchanged"
+ },
+ "1305": {
+  "db_id": "thrombosis_prediction",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.WBC BETWEEN 3.5 AND 9 AND T1.Admission = '+'",
+  "status": "unchanged"
+ },
+ "1311": {
+  "db_id": "thrombosis_prediction",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID INNER JOIN Examination AS T3 ON T1.ID = T3.ID WHERE T2.PT < 14 AND T3.Thrombosis < 3 AND T3.Thrombosis > 0",
+  "status": "unchanged"
+ },
+ "1316": {
+  "db_id": "student_club",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T3.phone FROM event AS T1 INNER JOIN attendance AS T2 ON T1.event_id = T2.link_to_event INNER JOIN member AS T3 ON T2.link_to_member = T3.member_id WHERE T1.event_name = 'Women''s Soccer'",
+  "status": "unchanged"
+ },
+ "1320": {
+  "db_id": "student_club",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.event_name FROM event AS T1 INNER JOIN attendance AS T2 ON T1.event_id = T2.link_to_event INNER JOIN member AS T3 ON T2.link_to_member = T3.member_id WHERE T3.first_name = 'Maya' AND T3.last_name = 'Mclean'",
+  "status": "unchanged"
+ },
+ "1325": {
+  "db_id": "student_club",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT expense_description FROM expense ORDER BY cost DESC LIMIT 1",
+  "status": "unchanged"
+ },
+ "1326": {
+  "db_id": "student_club",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(T1.member_id) FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T2.major_name = 'Environmental Engineering'",
+  "status": "unchanged"
+ },
+ "1329": {
+  "db_id": "student_club",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.county FROM member AS T1 INNER JOIN zip_code AS T2 ON T1.zip = T2.zip_code WHERE T1.first_name = 'Sherri' AND T1.last_name = 'Ramsey'",
+  "status": "unchanged"
+ },
+ "1346": {
+  "db_id": "student_club",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT phone FROM member WHERE first_name = 'Carlo' AND last_name = 'Jacobs'",
+  "status": "unchanged"
+ },
+ "1347": {
+  "db_id": "student_club",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.county FROM member AS T1 INNER JOIN zip_code AS T2 ON T1.zip = T2.zip_code WHERE T1.first_name = 'Adela' AND T1.last_name = 'O''Gallagher'",
+  "status": "unchanged"
+ },
+ "1352": {
+  "db_id": "student_club",
+  "split": "design",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(T1.member_id) FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T2.major_name = 'Business' AND T1.t_shirt_size = 'Medium'",
+  "status": "unchanged"
+ },
+ "1363": {
+  "db_id": "student_club",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": true,
+  "corrected_sql": "SELECT DISTINCT department FROM major WHERE college = 'College of Humanities and Social Sciences'",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT DISTINCT department FROM major WHERE college = 'College of Humanities and Social Sciences'",
+  "error": null
+ },
+ "1371": {
+  "db_id": "student_club",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(T2.link_to_member) FROM event AS T1 INNER JOIN attendance AS T2 ON T1.event_id = T2.link_to_event WHERE T1.event_name = 'Women''s Soccer'",
+  "status": "unchanged"
+ },
+ "1373": {
+  "db_id": "student_club",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": true,
+  "corrected_sql": "SELECT COUNT(T2.member_id)\nFROM zip_code AS T1\nINNER JOIN member AS T2 ON T1.zip_code = T2.zip\nWHERE T1.state = 'Maryland';",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT COUNT(T2.member_id)\nFROM zip_code AS T1\nINNER JOIN member AS T2 ON T1.zip_code = T2.zip\nWHERE T1.state = 'Maryland';",
+  "error": null
+ },
+ "1375": {
+  "db_id": "student_club",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.first_name, T1.last_name FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T2.department = 'School of Applied Sciences, Technology and Education'",
+  "status": "unchanged"
+ },
+ "1387": {
+  "db_id": "student_club",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T4.first_name, T4.last_name FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event INNER JOIN expense AS T3 ON T2.budget_id = T3.link_to_budget INNER JOIN member AS T4 ON T3.link_to_member = T4.member_id WHERE T1.event_name = 'Yearly Kickoff'",
+  "status": "unchanged"
+ },
+ "1393": {
+  "db_id": "student_club",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT first_name, last_name, email FROM member WHERE position = 'Secretary'",
+  "status": "unchanged"
+ },
+ "1400": {
+  "db_id": "student_club",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT CAST(SUM(CASE WHEN type = 'Community Service' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(type) FROM event WHERE SUBSTR(event_date, 1, 4) = '2019'",
+  "status": "unchanged"
+ },
+ "1405": {
+  "db_id": "student_club",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.category, SUM(T2.amount) FROM event AS T1 JOIN budget AS T2 ON T1.event_id = T2.link_to_event WHERE T1.event_name = 'April Speaker' GROUP BY T2.category ORDER BY SUM(T2.amount) ASC",
+  "status": "unchanged"
+ },
+ "1406": {
+  "db_id": "student_club",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": true,
+  "corrected_sql": "SELECT budget_id \nFROM budget \nWHERE category = 'Food' \n  AND amount = (SELECT MAX(amount) FROM budget WHERE category = 'Food')",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT budget_id \nFROM budget \nWHERE category = 'Food' \n  AND amount = (SELECT MAX(amount) FROM budget WHERE category = 'Food')",
+  "error": null
+ },
+ "1414": {
+  "db_id": "student_club",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.major_name FROM major AS T1 INNER JOIN member AS T2 ON T1.major_id = T2.link_to_major WHERE T2.first_name = 'Phillip' AND T2.last_name = 'Cullen'",
+  "status": "unchanged"
+ },
+ "1423": {
+  "db_id": "student_club",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": true,
+  "corrected_sql": "SELECT COUNT(income_id)\nFROM income\nWHERE amount = 50;",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT COUNT(income_id)\nFROM income\nWHERE amount = 50;",
+  "error": null
+ },
+ "1424": {
+  "db_id": "student_club",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(member_id) FROM member WHERE position = 'Member' AND t_shirt_size = 'X-Large'",
+  "status": "unchanged"
+ },
+ "1426": {
+  "db_id": "student_club",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.last_name, T1.department, T1.college FROM major AS T1 INNER JOIN member AS T2 ON T1.major_id = T2.link_to_major WHERE T2.position = 'Member' AND T1.major_name = 'Environmental Engineering'",
+  "status": "unchanged"
+ },
+ "1428": {
+  "db_id": "student_club",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT city, state FROM member AS T1 INNER JOIN major AS T2 ON T2.major_id = T1.link_to_major INNER JOIN zip_code AS T3 ON T3.zip_code = T1.zip WHERE department = 'Electrical and Computer Engineering Department' AND position = 'Member'",
+  "status": "unchanged"
+ },
+ "1429": {
+  "db_id": "student_club",
+  "split": "design",
+  "difficulty": "challenging",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.event_name FROM attendance AS T1 INNER JOIN event AS T2 ON T2.event_id = T1.link_to_event INNER JOIN member AS T3 ON T1.link_to_member = T3.member_id WHERE T3.position = 'Vice President' AND T2.location = '900 E. Washington St.' AND T2.type = 'Social'",
+  "status": "unchanged"
+ },
+ "1437": {
+  "db_id": "student_club",
+  "split": "heldout",
+  "difficulty": "challenging",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT T1.link_to_member, T3.link_to_event FROM expense AS T1 INNER JOIN member AS T2 ON T1.link_to_member = T2.member_id INNER JOIN attendance AS T3 ON T2.member_id = T3.link_to_member WHERE date(SUBSTR(T1.expense_date, 1, 10)) BETWEEN '2019-01-10' AND '2019-11-19' AND T1.approved = 'true'",
+  "status": "unchanged"
+ },
+ "1445": {
+  "db_id": "student_club",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT first_name, last_name FROM member WHERE t_shirt_size = 'X-Large'",
+  "status": "unchanged"
+ },
+ "1448": {
+  "db_id": "student_club",
+  "split": "heldout",
+  "difficulty": "challenging",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.event_name, T1.event_date FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event INNER JOIN expense AS T3 ON T2.budget_id = T3.link_to_budget WHERE T3.expense_description = 'Pizza' AND T3.cost > 50 AND T3.cost < 100",
+  "status": "unchanged"
+ },
+ "1453": {
+  "db_id": "student_club",
+  "split": "heldout",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.event_name FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event INNER JOIN expense AS T3 ON T2.budget_id = T3.link_to_budget WHERE T2.category = 'Parking' AND T3.cost < (SELECT AVG(cost) FROM expense)",
+  "status": "unchanged"
+ },
+ "1461": {
+  "db_id": "student_club",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.last_name, T1.phone FROM member AS T1 INNER JOIN major AS T2 ON T2.major_id = T1.link_to_major WHERE T2.major_name = 'Elementary Education'",
+  "status": "unchanged"
+ },
+ "1463": {
+  "db_id": "student_club",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.event_name FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event WHERE T2.category = 'Food'",
+  "status": "unchanged"
+ },
+ "1465": {
+  "db_id": "student_club",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT T2.category FROM expense AS T1 INNER JOIN budget AS T2 ON T1.link_to_budget = T2.budget_id WHERE T1.expense_description = 'Posters'",
+  "status": "unchanged"
+ },
+ "1466": {
+  "db_id": "student_club",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.first_name, T1.last_name, college FROM member AS T1 INNER JOIN major AS T2 ON T2.major_id = T1.link_to_major WHERE T1.position = 'Secretary'",
+  "status": "unchanged"
+ },
+ "1468": {
+  "db_id": "student_club",
+  "split": "design",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.city FROM member AS T1 INNER JOIN zip_code AS T2 ON T2.zip_code = T1.zip WHERE T1.first_name = 'Garrett' AND T1.last_name = 'Gerke'",
+  "status": "unchanged"
+ },
+ "1470": {
+  "db_id": "debit_card_specializing",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(GasStationID) FROM gasstations WHERE Country = 'CZE' AND Segment = 'Premium'",
+  "status": "unchanged"
+ },
+ "1484": {
+  "db_id": "debit_card_specializing",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT SUM(IIF(Country = 'CZE', 1, 0)) - SUM(IIF(Country = 'SVK', 1, 0)) FROM gasstations WHERE Segment = 'Discount'",
+  "status": "unchanged"
+ },
+ "1486": {
+  "db_id": "debit_card_specializing",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT SUM(Currency = 'CZK') - SUM(Currency = 'EUR') FROM customers WHERE Segment = 'SME'",
+  "status": "unchanged"
+ },
+ "1495": {
+  "db_id": "debit_card_specializing",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T1.CustomerID FROM customers AS T1 INNER JOIN yearmonth AS T2 ON T1.CustomerID = T2.CustomerID WHERE T2.Date = '201309' GROUP BY T1.CustomerID ORDER BY SUM(T2.Consumption) DESC LIMIT 1",
+  "status": "unchanged"
+ },
+ "1500": {
+  "db_id": "debit_card_specializing",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T3.Description FROM transactions_1k AS T1 INNER JOIN yearmonth AS T2 ON T1.CustomerID = T2.CustomerID INNER JOIN products AS T3 ON T1.ProductID = T3.ProductID WHERE T2.Date = '201309'",
+  "status": "unchanged"
+ },
+ "1506": {
+  "db_id": "debit_card_specializing",
+  "split": "design",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT T3.Description FROM transactions_1k AS T1 INNER JOIN gasstations AS T2 ON T1.GasStationID = T2.GasStationID INNER JOIN products AS T3 ON T1.ProductID = T3.ProductID WHERE T2.Country = 'CZE'",
+  "status": "unchanged"
+ },
+ "1507": {
+  "db_id": "debit_card_specializing",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT DISTINCT T1.Time FROM transactions_1k AS T1 INNER JOIN gasstations AS T2 ON T1.GasStationID = T2.GasStationID WHERE T2.ChainID = 11",
+  "status": "unchanged"
+ },
+ "1508": {
+  "db_id": "debit_card_specializing",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(T1.TransactionID) FROM transactions_1k AS T1 INNER JOIN gasstations AS T2 ON T1.GasStationID = T2.GasStationID WHERE T2.Country = 'CZE' AND T1.Price > 1000",
+  "status": "unchanged"
+ },
+ "1510": {
+  "db_id": "debit_card_specializing",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT AVG(T1.Price) FROM transactions_1k AS T1 INNER JOIN gasstations AS T2 ON T1.GasStationID = T2.GasStationID WHERE T2.Country = 'CZE'",
+  "status": "unchanged"
+ },
+ "1516": {
+  "db_id": "debit_card_specializing",
+  "split": "design",
+  "difficulty": "moderate",
+  "gold_changed": false,
+  "corrected_sql": "SELECT COUNT(T1.TransactionID) FROM transactions_1k AS T1 INNER JOIN customers AS T2 ON T1.CustomerID = T2.CustomerID WHERE T1.Date = '2012-08-26' AND T1.Time < '13:00:00' AND T2.Currency = 'CZK'",
+  "status": "unchanged"
+ },
+ "1522": {
+  "db_id": "debit_card_specializing",
+  "split": "heldout",
+  "difficulty": "simple",
+  "gold_changed": false,
+  "corrected_sql": "SELECT T2.Currency FROM yearmonth AS T1 INNER JOIN customers AS T2 ON T1.CustomerID = T2.CustomerID WHERE T1.Date = '201306' AND T1.Consumption = 214582.17",
+  "status": "unchanged"
+ },
+ "1526": {
+  "db_id": "debit_card_specializing",
+  "split": "design",
+  "difficulty": "challenging",
+  "gold_changed": false,
+  "corrected_sql": "SELECT CAST(SUM(IIF(SUBSTR(Date, 1, 4) = '2012', Consumption, 0)) - SUM(IIF(SUBSTR(Date, 1, 4) = '2013', Consumption, 0)) AS FLOAT) / SUM(IIF(SUBSTR(Date, 1, 4) = '2012', Consumption, 0)) FROM yearmonth WHERE CustomerID = ( SELECT T1.CustomerID FROM transactions_1k AS T1 INNER JOIN gasstations AS T2 ON T1.GasStationID = T2.GasStationID WHERE T1.Date = '2012-08-25' AND T1.Price = 634.8 )",
+  "status": "unchanged"
+ },
+ "1531": {
+  "db_id": "debit_card_specializing",
+  "split": "design",
+  "difficulty": "moderate",
+  "gold_changed": true,
+  "corrected_sql": "SELECT \n    t.CustomerID,\n    SUM(t.Price) / SUM(t.Amount) AS avg_price_per_item,\n    c.Currency\nFROM transactions_1k t\nJOIN customers c ON t.CustomerID = c.CustomerID\nWHERE t.CustomerID = (\n    SELECT CustomerID\n    FROM transactions_1k\n    GROUP BY CustomerID\n    ORDER BY SUM(Price) DESC\n    LIMIT 1\n)\nGROUP BY t.CustomerID, c.Currency",
+  "status": "match_raw",
+  "gold_sql_target": "SELECT \n    t.CustomerID,\n    SUM(t.Price) / SUM(t.Amount) AS avg_price_per_item,\n    c.Currency\nFROM transactions_1k t\nJOIN customers c ON t.CustomerID = c.CustomerID\nWHERE t.CustomerID = (\n    SELECT CustomerID\n    FROM transactions_1k\n    GROUP BY CustomerID\n    ORDER BY SUM(Price) DESC\n    LIMIT 1\n)\nGROUP BY t.CustomerID, c.Currency",
+  "error": null
+ }
+}
