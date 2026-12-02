@@ -1,0 +1,19 @@
+# name, mechanisms, prefix_cache(1|0), evidence(yes|no)[, spec(none|ngram|suffix)[, extra agent args]]
+# v7 evo: the evolving-database comparison (v4 Group 3, chtc/runs_v4.txt) rebased on the v5 memory:
+# maintained_memory_v5 (rr/maintained_memory_v5.py) = maintained memory + key-join verification,
+# rich schema facts (example values), column-location facts; echo off; deterministic defining
+# queries (ORDER BY), so a refresh rewrites a fact only when its data changed.
+# Change stream bird/changes_v1.json (96 changes: recode/rename/delete), no evidence.
+# Refresh and stale also run on two more question orders.
+evo5_nomem, none, 1, no, none, --change-stream bird/changes_v1.json
+evo5_stale, maintained_memory_v5, 1, no, none, --change-stream bird/changes_v1.json --maintain-policy none
+evo5_flush, maintained_memory_v5, 1, no, none, --change-stream bird/changes_v1.json --maintain-policy flush
+evo5_invalidate, maintained_memory_v5, 1, no, none, --change-stream bird/changes_v1.json --maintain-policy invalidate
+evo5_refresh, maintained_memory_v5, 1, no, none, --change-stream bird/changes_v1.json --maintain-policy refresh
+evo5_refresh_table, maintained_memory_v5, 1, no, none, --change-stream bird/changes_v1.json --maintain-policy refresh --maintain-granularity table
+evo5_stale_o1, maintained_memory_v5, 1, no, none, --change-stream bird/changes_v1.json --maintain-policy none --order-seed 1
+evo5_stale_o2, maintained_memory_v5, 1, no, none, --change-stream bird/changes_v1.json --maintain-policy none --order-seed 2
+evo5_refresh_o1, maintained_memory_v5, 1, no, none, --change-stream bird/changes_v1.json --maintain-policy refresh --order-seed 1
+evo5_refresh_o2, maintained_memory_v5, 1, no, none, --change-stream bird/changes_v1.json --maintain-policy refresh --order-seed 2
+# optional, needs the --maintain-delta flag registered in scripts/run_agent.py (delta-level keys, theory R1):
+# evo5_invalidate_delta, maintained_memory_v5, 1, no, none, --change-stream bird/changes_v1.json --maintain-policy invalidate --maintain-delta
