@@ -1,0 +1,45 @@
+{"fid": "failure:id", "kind": "failure", "admitted": true, "db_id": "codebase_community"}
+{"fid": "values:posts.body", "kind": "values", "admitted": true, "db_id": "codebase_community"}
+{"fid": "failure:bountyamount", "kind": "failure", "admitted": true, "db_id": "codebase_community"}
+{"fid": "join:posthistory.userid = votes.id", "kind": "join", "admitted": true, "db_id": "codebase_community"}
+{"fid": "values:posthistory.creationdate", "kind": "values", "admitted": true, "db_id": "codebase_community"}
+{"fid": "failure:tagname", "kind": "failure", "admitted": true, "db_id": "codebase_community"}
+{"fid": "join:postlinks.linktypeid = posts.posttypeid", "kind": "join", "admitted": true, "db_id": "codebase_community"}
+{"fid": "values:users.websiteurl", "kind": "values", "admitted": true, "db_id": "codebase_community"}
+{"fid": "failure:views", "kind": "failure", "admitted": true, "db_id": "codebase_community"}
+{"fid": "join:posts.lasteditoruserid = tags.wikipostid", "kind": "join", "admitted": true, "db_id": "codebase_community"}
+{"fid": "values:posthistory.text", "kind": "values", "admitted": true, "db_id": "codebase_community"}
+{"fid": "failure:excerptpostid", "kind": "failure", "admitted": true, "db_id": "codebase_community"}
+{"fid": "values:tags.tagname", "kind": "values", "admitted": true, "db_id": "codebase_community"}
+{"fid": "failure:votetypeid", "kind": "failure", "admitted": true, "db_id": "codebase_community"}
+{"fid": "values:badges.date", "kind": "values", "admitted": true, "db_id": "codebase_community"}
+{"fid": "failure:uuid", "kind": "failure", "admitted": true, "db_id": "card_games"}
+{"fid": "values:cards.facename", "kind": "values", "admitted": true, "db_id": "card_games"}
+{"fid": "failure:setcode", "kind": "failure", "admitted": true, "db_id": "card_games"}
+{"fid": "values:foreign_data.text", "kind": "values", "admitted": true, "db_id": "card_games"}
+{"fid": "failure:date", "kind": "failure", "admitted": true, "db_id": "card_games"}
+{"fid": "join:cards.hasalternativedecklimit = sets.id", "kind": "join", "admitted": true, "db_id": "card_games"}
+{"fid": "values:set_translations.language", "kind": "values", "admitted": true, "db_id": "card_games"}
+{"fid": "failure:id", "kind": "failure", "admitted": true, "db_id": "card_games"}
+{"fid": "join:cards.isstoryspotlight = sets.basesetsize", "kind": "join", "admitted": true, "db_id": "card_games"}
+{"fid": "values:cards.bordercolor", "kind": "values", "admitted": true, "db_id": "card_games"}
+{"fid": "failure:mcmid", "kind": "failure", "admitted": true, "db_id": "card_games"}
+{"fid": "values:cards.scryfallid", "kind": "values", "admitted": true, "db_id": "card_games"}
+{"fid": "failure:language", "kind": "failure", "admitted": true, "db_id": "card_games"}
+{"fid": "values:cards.scryfalloracleid", "kind": "values", "admitted": true, "db_id": "card_games"}
+{"fid": "failure:isnonfoilonly", "kind": "failure", "admitted": true, "db_id": "card_games"}
+{"fid": "failure:time", "kind": "failure", "admitted": true, "db_id": "formula_1"}
+{"fid": "join:qualifying.qualifyid = results.number", "kind": "join", "admitted": true, "db_id": "formula_1"}
+{"fid": "values:drivers.forename", "kind": "values", "admitted": true, "db_id": "formula_1"}
+{"fid": "failure:positiontext", "kind": "failure", "admitted": true, "db_id": "formula_1"}
+{"fid": "join:circuits.circuitid = races.year", "kind": "join", "admitted": true, "db_id": "formula_1"}
+{"fid": "values:results.time", "kind": "values", "admitted": true, "db_id": "formula_1"}
+{"fid": "failure:status", "kind": "failure", "admitted": true, "db_id": "formula_1"}
+{"fid": "join:drivers.driverid = pitstops.milliseconds", "kind": "join", "admitted": true, "db_id": "formula_1"}
+{"fid": "values:constructorresults.status", "kind": "values", "admitted": true, "db_id": "formula_1"}
+{"fid": "failure:position", "kind": "failure", "admitted": true, "db_id": "formula_1"}
+{"fid": "join:constructorstandings.constructorstandingsid = driverstandings.raceid", "kind": "join", "admitted": true, "db_id": "formula_1"}
+{"fid": "values:drivers.dob", "kind": "values", "admitted": true, "db_id": "formula_1"}
+{"fid": "failure:country", "kind": "failure", "admitted": true, "db_id": "formula_1"}
+{"fid": "join:qualifying.number = results.position", "kind": "join", "admitted": true, "db_id": "formula_1"}
+{"fid": "values:constructors.url", "kind": "values", "admitted": true, "db_id": "formula_1"}

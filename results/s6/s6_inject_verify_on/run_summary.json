@@ -1,0 +1,36 @@
+{
+  "wall_s": 932.131,
+  "per_db_wall_s": {
+    "codebase_community": 113.476,
+    "card_games": 646.661,
+    "formula_1": 171.984
+  },
+  "records": 109,
+  "harness_errors": 0,
+  "board_stats": {
+    "admitted": {
+      "join": 34,
+      "tables": 3,
+      "schema": 19,
+      "failure": 2
+    },
+    "rejected": {
+      "failure": 49,
+      "values": 17,
+      "join": 2
+    },
+    "shadow_false": {
+      "failure": 49,
+      "values": 17,
+      "join": 2
+    },
+    "shadow_checked": {
+      "failure": 51,
+      "values": 17,
+      "join": 36,
+      "tables": 3,
+      "schema": 19
+    }
+  },
+  "metrics_available": true
+}
