@@ -491,6 +491,9 @@ def build_mechanisms(names, out_dir, args):
         elif n == "learned_stop":
             from .learned_stop import LearnedStop
             mechs.append(LearnedStop(args.learned_stop_model, value=args.learned_stop_value))
+        elif n == "maintained_memory_v5":
+            from .maintained_memory_v5 import build as build_maintained_v5
+            mechs.append(build_maintained_v5(out_dir, args))
         elif n == "plan_cache":
             from .reasoning_mechs import PlanCache
             mechs.append(PlanCache(os.path.join(out_dir, "plans")))

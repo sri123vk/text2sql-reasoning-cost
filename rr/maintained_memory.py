@@ -6,7 +6,7 @@ Every fact in the per-database memory (DBMemory) is derived from database state 
   kind      fact id            defining query                       depends on
   tables    tables             list_tables                          catalog
   schema    schema:<t>         describe_table <t>                   table:<t>
-  values    values:<t>.<c>     SELECT DISTINCT <c> FROM <t>         col:<t>.<c>, table:<t>
+  values    values:<t>.<c>     SELECT DISTINCT <c> FROM <t> ORDER BY <c>  col:<t>.<c>, table:<t>
   join      join:<a.x = b.y>   one-row test of the join             col:<a>.<x>, col:<b>.<y>, table:<a>, table:<b>
   failure   failure:<name>     catalog lookup ("no column X")       catalog
 
@@ -30,7 +30,8 @@ Maintenance policies (what happens to the memory when the database changes):
   invalidate  only affected facts are dropped
   refresh     affected facts are recomputed by re-running their defining query
               (incremental view maintenance); a fact whose query now fails or returns
-              nothing is dropped
+              nothing is dropped. Every defining query is deterministic (the values query
+              has ORDER BY), so a refresh with no data change never rewrites a fact.
 
 Layouts of the cached prefix block (placement='prefix'):
   append      facts in learned order (the v3 db_memory_prefix layout)
@@ -163,7 +164,10 @@ class MaintainedMemory(DBMemory):
             col = next((c for c, _ in db.columns(t) if c.lower() == c_txt.lower()), None)
             if col is None:
                 return None
-            r = db.execute(f"SELECT DISTINCT {qident(col)} FROM {qident(t)} LIMIT {self.max_values + 1}",
+            # ORDER BY: the defining query must be deterministic (multi-threaded DuckDB returns
+            # DISTINCT rows in varying order), else a refresh rewrites facts with no data change
+            r = db.execute(f"SELECT DISTINCT {qident(col)} FROM {qident(t)} ORDER BY {qident(col)} "
+                           f"LIMIT {self.max_values + 1}",
                            max_rows=self.max_values + 1, timeout_s=10)
             if r.error or not r.rows:
                 return None

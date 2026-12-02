@@ -95,6 +95,8 @@ def parse_args(argv=None):
     p.add_argument("--maintain-policy", default="refresh", choices=["none", "flush", "invalidate", "refresh"])
     p.add_argument("--memory-layout", default="append", choices=["append", "grouped"])
     p.add_argument("--maintain-granularity", default="column", choices=["column", "table"])
+    p.add_argument("--maintain-delta", action="store_true",
+                   help="maintained_memory_v5: delta-level keys (a pure delete spares value facts whose listed values all remain)")
     p.add_argument("--change-stream", default=None,
                    help="JSON list of database changes applied between questions "
                         "(see rr/maintained_memory.py); each database is then run on a fresh "
