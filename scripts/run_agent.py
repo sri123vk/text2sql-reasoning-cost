@@ -63,6 +63,9 @@ def parse_args(argv=None):
     p.add_argument("--memory-load-dir", default=None)
     p.add_argument("--memory-kinds", default="tables,schema,values,join,failure")
     p.add_argument("--branch-k", type=int, default=4, help="candidates per branched step")
+    p.add_argument("--spec-max-inject", type=int, default=4)
+    p.add_argument("--spec-tau", type=float, default=0.6)
+    p.add_argument("--spec-dup-memory", action="store_true")
     p.add_argument("--think-budget", type=int, default=512)
     p.add_argument("--think-budget-mode", default="auto", choices=["auto", "server", "client"])
     p.add_argument("--think-gate-budget", action="store_true",
