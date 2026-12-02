@@ -930,6 +930,8 @@ class TxnSession(Mechanism):
         if stale and self.policy == "reverify" and tx["reverifies"] < self.max_restarts:
             ev["action"] = "reverify"
             tx["reverifies"] += 1
+            # keep the set read at s: a fallback answer (last good run_sql) may still come from s
+            tx.setdefault("consumed_history", []).append({"version": s, "consumed": consumed})
             lines, keep = [], {c["vid"] if c.get("vid") is not None else c["fid"] for c in stale}
             new_consumed = [c for c in consumed if (c["vid"] if c.get("vid") is not None else c["fid"]) not in keep]
             for c in stale:
@@ -964,7 +966,18 @@ class TxnSession(Mechanism):
                          "head_at_end": be.coord.head, "attempt": tx.get("attempt", 0),
                          "reverifies": tx.get("reverifies", 0), "validations": tx.get("validations", []),
                          "retracted": tx.get("retracted", []), "consumed": state.get("txn_consumed", []),
+                         "consumed_history": tx.get("consumed_history", []),
                          "snapshots_lost": be.lost - tx.get("lost0", be.lost)}
+
+
+def consumed_for(record, version):
+    """The consumed set the agent held while on `version` (reverify replaces it when it moves)."""
+    tx = record.get("txn", {})
+    if version is not None and version != tx.get("version_at_end"):
+        for h in reversed(tx.get("consumed_history", [])):
+            if h["version"] == version:
+                return h["consumed"]
+    return tx.get("consumed", [])
 
 
 def exec_version(record):
@@ -977,4 +990,4 @@ def exec_version(record):
 
 
 __all__ = ["VersionCoordinator", "SnapshotBackend", "Oracle", "TxnMemory", "RecordingBoard",
-           "RecordingMaintained", "TxnSession", "RestartQuestion", "lineage", "exec_version", "HEADER"]
+           "RecordingMaintained", "TxnSession", "RestartQuestion", "lineage", "exec_version", "consumed_for", "HEADER"]
