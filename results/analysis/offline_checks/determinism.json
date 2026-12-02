@@ -1,0 +1,37 @@
+{
+ "examples_v5": {
+  "tables": 75,
+  "tables_nondeterministic": 0,
+  "tables_nondeterministic_t2": 0
+ },
+ "examples_ordered": {
+  "tables": 75,
+  "tables_nondeterministic": 0,
+  "tables_nondeterministic_t2": 0
+ },
+ "join_checks": {
+  "joins": 136,
+  "nondeterministic": 0
+ },
+ "catalog": {
+  "dbs": 11,
+  "nondeterministic": 0
+ },
+ "values": {
+  "columns": 20,
+  "columns_v4_nondeterministic": 2,
+  "columns_v4_nondeterministic_t2": 1,
+  "columns_v4_nondet_set_changes": 1,
+  "columns_ordered_nondeterministic": 0,
+  "stored_facts": 14,
+  "stored_ne_v4_refresh": 13,
+  "stored_ne_ordered_refresh": 14,
+  "stored_complete_same_set_as_ordered": 6
+ },
+ "threads": [
+  1,
+  2,
+  4
+ ],
+ "repeats_per_mode": 3
+}

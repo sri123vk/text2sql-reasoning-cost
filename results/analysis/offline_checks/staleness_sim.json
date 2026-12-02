@@ -1,0 +1,102 @@
+{
+ "hazard_per_change_by_kind": {
+  "tables": 0.0,
+  "schema": 0.05631067961165048,
+  "failure": 0.006944444444444444,
+  "join": 0.040632054176072234,
+  "values": 0.0
+ },
+ "pairs_by_kind": {
+  "tables": 96,
+  "schema": 515,
+  "failure": 144,
+  "join": 443,
+  "values": 17
+ },
+ "falsifications_by_kind": {
+  "tables": 0,
+  "schema": 29,
+  "failure": 1,
+  "join": 18,
+  "values": 0
+ },
+ "n_questions": 398,
+ "by_k": {
+  "0": {
+   "stale_reads_per_q": 0.0,
+   "exposed_share": 0.0,
+   "revalidations_per_q": 2.8668341708542715,
+   "reval_db_ms_per_q": 11.467336683417086,
+   "prop4a_predicted_stale_per_q": 0.0,
+   "stale_in_lineage_share": null,
+   "stale_by_kind": {}
+  },
+  "1": {
+   "stale_reads_per_q": 0.20603015075376885,
+   "exposed_share": 0.1658291457286432,
+   "revalidations_per_q": 1.3090452261306533,
+   "reval_db_ms_per_q": 5.236180904522613,
+   "prop4a_predicted_stale_per_q": 0.2291555468932139,
+   "stale_in_lineage_share": 0.4878048780487805,
+   "stale_by_kind": {
+    "schema": 58,
+    "join": 22,
+    "failure": 2
+   }
+  },
+  "2": {
+   "stale_reads_per_q": 0.5125628140703518,
+   "exposed_share": 0.3316582914572864,
+   "revalidations_per_q": 0.8040201005025126,
+   "reval_db_ms_per_q": 3.2160804020100504,
+   "prop4a_predicted_stale_per_q": 0.43624794006070833,
+   "stale_in_lineage_share": 0.45098039215686275,
+   "stale_by_kind": {
+    "schema": 114,
+    "join": 88,
+    "failure": 2
+   }
+  },
+  "4": {
+   "stale_reads_per_q": 0.9095477386934674,
+   "exposed_share": 0.5653266331658291,
+   "revalidations_per_q": 0.3944723618090452,
+   "reval_db_ms_per_q": 1.5778894472361809,
+   "prop4a_predicted_stale_per_q": 0.8144782294311353,
+   "stale_in_lineage_share": 0.43922651933701656,
+   "stale_by_kind": {
+    "schema": 227,
+    "join": 133,
+    "failure": 2
+   }
+  },
+  "8": {
+   "stale_reads_per_q": 1.4723618090452262,
+   "exposed_share": 0.7412060301507538,
+   "revalidations_per_q": 0.135678391959799,
+   "reval_db_ms_per_q": 0.542713567839196,
+   "prop4a_predicted_stale_per_q": 1.4025630815707204,
+   "stale_in_lineage_share": 0.431740614334471,
+   "stale_by_kind": {
+    "schema": 317,
+    "join": 267,
+    "failure": 2
+   }
+  },
+  "inf": {
+   "stale_reads_per_q": 1.64321608040201,
+   "exposed_share": 0.7562814070351759,
+   "revalidations_per_q": 0.0,
+   "reval_db_ms_per_q": 0.0,
+   "prop4a_predicted_stale_per_q": 1.661836069802633,
+   "stale_in_lineage_share": 0.41896024464831805,
+   "stale_by_kind": {
+    "schema": 377,
+    "join": 275,
+    "failure": 2
+   }
+  }
+ },
+ "evo_safety_inv_stale_facts_per_q": 1.64322,
+ "evo_safety_inv_exposed_share": 0.756281
+}

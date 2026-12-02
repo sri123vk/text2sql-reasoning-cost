@@ -1,0 +1,286 @@
+{
+ "runs": [
+  "v5_nothink_mem_ngram",
+  "v5_ugt_ngram",
+  "v5_mem_ngram",
+  "v5_combo_ngram",
+  "v5_baseline"
+ ],
+ "heldout": {
+  "n": 300,
+  "table": {
+   "v5_nothink_mem_ngram": {
+    "accuracy": 0.5,
+    "output_tok": 122.45,
+    "llm_s": 6.2970239999999995,
+    "api_usd": 0.0019177606666666664
+   },
+   "v5_ugt_ngram": {
+    "accuracy": 0.5533333333333333,
+    "output_tok": 239.48,
+    "llm_s": 11.498016333333334,
+    "api_usd": 0.002204821333333333
+   },
+   "v5_mem_ngram": {
+    "accuracy": 0.51,
+    "output_tok": 200.32333333333332,
+    "llm_s": 10.069785,
+    "api_usd": 0.0016480613333333333
+   },
+   "v5_combo_ngram": {
+    "accuracy": 0.5,
+    "output_tok": 295.57,
+    "llm_s": 13.227272,
+    "api_usd": 0.0021122286666666666
+   },
+   "v5_baseline": {
+    "accuracy": 0.42333333333333334,
+    "output_tok": 584.4833333333333,
+    "llm_s": 37.93519466666667,
+    "api_usd": 0.004400845333333334
+   },
+   "ORACLE (any correct, cheapest correct)": {
+    "accuracy": 0.7233333333333334,
+    "output_tok": 134.00333333333333,
+    "llm_s": 7.1595336666666665,
+    "api_usd": 0.001354256
+   },
+   "_solved_by_exactly_one": {
+    "v5_nothink_mem_ngram": 11,
+    "v5_baseline": 6,
+    "v5_mem_ngram": 3,
+    "v5_combo_ngram": 7,
+    "v5_ugt_ngram": 8
+   },
+   "_solved_by_none": 83,
+   "_solved_by_all": 73
+  },
+  "noise_oracles": {
+   "v5_baseline x3 orders": {
+    "single_run_acc": 0.42333333333333334,
+    "mean_run_acc": 0.43555555555555553,
+    "oracle_acc": 0.49666666666666665,
+    "n": 300
+   },
+   "v5_combo_ngram x2 orders": {
+    "single_run_acc": 0.5,
+    "mean_run_acc": 0.5,
+    "oracle_acc": 0.5966666666666667,
+    "n": 300
+   },
+   "v5_ugt_echo_ngram x3 orders": {
+    "single_run_acc": 0.37333333333333335,
+    "mean_run_acc": 0.44555555555555554,
+    "oracle_acc": 0.6733333333333333,
+    "n": 300
+   }
+  }
+ },
+ "all": {
+  "n": 398,
+  "table": {
+   "v5_nothink_mem_ngram": {
+    "accuracy": 0.49748743718592964,
+    "output_tok": 123.3391959798995,
+    "llm_s": 6.353716331658292,
+    "api_usd": 0.0019501532663316582
+   },
+   "v5_ugt_ngram": {
+    "accuracy": 0.5452261306532663,
+    "output_tok": 243.2788944723618,
+    "llm_s": 11.53878417085427,
+    "api_usd": 0.002262999497487437
+   },
+   "v5_mem_ngram": {
+    "accuracy": 0.5,
+    "output_tok": 196.56281407035175,
+    "llm_s": 9.900184924623115,
+    "api_usd": 0.0016414577889447236
+   },
+   "v5_combo_ngram": {
+    "accuracy": 0.48743718592964824,
+    "output_tok": 302.0753768844221,
+    "llm_s": 13.336355025125629,
+    "api_usd": 0.002206794974874372
+   },
+   "v5_baseline": {
+    "accuracy": 0.41959798994974873,
+    "output_tok": 596.8643216080402,
+    "llm_s": 38.7070135678392,
+    "api_usd": 0.0044345306532663315
+   },
+   "ORACLE (any correct, cheapest correct)": {
+    "accuracy": 0.6984924623115578,
+    "output_tok": 132.4396984924623,
+    "llm_s": 7.146410050251257,
+    "api_usd": 0.0013330045226130653
+   },
+   "_solved_by_exactly_one": {
+    "v5_nothink_mem_ngram": 13,
+    "v5_baseline": 7,
+    "v5_mem_ngram": 3,
+    "v5_ugt_ngram": 9,
+    "v5_combo_ngram": 7
+   },
+   "_solved_by_none": 120,
+   "_solved_by_all": 96
+  },
+  "noise_oracles": {
+   "v5_baseline x3 orders": {
+    "single_run_acc": 0.41959798994974873,
+    "mean_run_acc": 0.43467336683417085,
+    "oracle_acc": 0.49246231155778897,
+    "n": 398
+   },
+   "v5_combo_ngram x2 orders": {
+    "single_run_acc": 0.48743718592964824,
+    "mean_run_acc": 0.4899497487437186,
+    "oracle_acc": 0.585427135678392,
+    "n": 398
+   },
+   "v5_ugt_echo_ngram x3 orders": {
+    "single_run_acc": 0.3693467336683417,
+    "mean_run_acc": 0.4363484087102178,
+    "oracle_acc": 0.6658291457286433,
+    "n": 398
+   }
+  }
+ },
+ "design": {
+  "n": 98,
+  "table": {
+   "v5_nothink_mem_ngram": {
+    "accuracy": 0.4897959183673469,
+    "output_tok": 126.06122448979592,
+    "llm_s": 6.527264285714287,
+    "api_usd": 0.0020493142857142856
+   },
+   "v5_ugt_ngram": {
+    "accuracy": 0.5204081632653061,
+    "output_tok": 254.90816326530611,
+    "llm_s": 11.663583673469386,
+    "api_usd": 0.002441095918367347
+   },
+   "v5_mem_ngram": {
+    "accuracy": 0.46938775510204084,
+    "output_tok": 185.05102040816325,
+    "llm_s": 9.381001020408164,
+    "api_usd": 0.001621242857142857
+   },
+   "v5_combo_ngram": {
+    "accuracy": 0.4489795918367347,
+    "output_tok": 321.98979591836735,
+    "llm_s": 13.670282653061223,
+    "api_usd": 0.002496283673469388
+   },
+   "v5_baseline": {
+    "accuracy": 0.40816326530612246,
+    "output_tok": 634.765306122449,
+    "llm_s": 41.06972448979592,
+    "api_usd": 0.0045376489795918365
+   },
+   "ORACLE (any correct, cheapest correct)": {
+    "accuracy": 0.6224489795918368,
+    "output_tok": 127.65306122448979,
+    "llm_s": 7.106235714285715,
+    "api_usd": 0.0012679489795918368
+   },
+   "_solved_by_exactly_one": {
+    "v5_ugt_ngram": 1,
+    "v5_baseline": 1,
+    "v5_nothink_mem_ngram": 2
+   },
+   "_solved_by_none": 37,
+   "_solved_by_all": 23
+  },
+  "noise_oracles": {
+   "v5_baseline x3 orders": {
+    "single_run_acc": 0.40816326530612246,
+    "mean_run_acc": 0.43197278911564624,
+    "oracle_acc": 0.47959183673469385,
+    "n": 98
+   },
+   "v5_combo_ngram x2 orders": {
+    "single_run_acc": 0.4489795918367347,
+    "mean_run_acc": 0.45918367346938777,
+    "oracle_acc": 0.5510204081632653,
+    "n": 98
+   },
+   "v5_ugt_echo_ngram x3 orders": {
+    "single_run_acc": 0.35714285714285715,
+    "mean_run_acc": 0.40816326530612246,
+    "oracle_acc": 0.6428571428571429,
+    "n": 98
+   }
+  }
+ },
+ "routers_design_to_heldout": {
+  "by_difficulty": {
+   "accuracy": 0.5433333333333333,
+   "output_tok": 198.26666666666668,
+   "llm_s": 9.751182333333333,
+   "api_usd": 0.002081756,
+   "picks": {
+    "challenging": "v5_mem_ngram",
+    "moderate": "v5_nothink_mem_ngram",
+    "simple": "v5_ugt_ngram"
+   }
+  },
+  "by_db": {
+   "accuracy": 0.5033333333333333,
+   "output_tok": 182.95666666666668,
+   "llm_s": 8.942209,
+   "api_usd": 0.0020266186666666667,
+   "picks": {
+    "california_schools": "v5_nothink_mem_ngram",
+    "card_games": "v5_combo_ngram",
+    "codebase_community": "v5_nothink_mem_ngram",
+    "debit_card_specializing": "v5_mem_ngram",
+    "european_football_2": "v5_ugt_ngram",
+    "financial": "v5_mem_ngram",
+    "formula_1": "v5_nothink_mem_ngram",
+    "student_club": "v5_ugt_ngram",
+    "superhero": "v5_nothink_mem_ngram",
+    "thrombosis_prediction": "v5_nothink_mem_ngram",
+    "toxicology": "v5_mem_ngram"
+   }
+  },
+  "by_db_difficulty": {
+   "accuracy": 0.5366666666666666,
+   "output_tok": 206.37666666666667,
+   "llm_s": 10.961718,
+   "api_usd": 0.002064634666666667,
+   "picks": {
+    "('california_schools', 'moderate')": "v5_ugt_ngram",
+    "('california_schools', 'simple')": "v5_nothink_mem_ngram",
+    "('card_games', 'challenging')": "v5_mem_ngram",
+    "('card_games', 'moderate')": "v5_nothink_mem_ngram",
+    "('card_games', 'simple')": "v5_combo_ngram",
+    "('codebase_community', 'challenging')": "v5_nothink_mem_ngram",
+    "('codebase_community', 'moderate')": "v5_nothink_mem_ngram",
+    "('codebase_community', 'simple')": "v5_baseline",
+    "('debit_card_specializing', 'challenging')": "v5_mem_ngram",
+    "('debit_card_specializing', 'moderate')": "v5_mem_ngram",
+    "('european_football_2', 'challenging')": "v5_nothink_mem_ngram",
+    "('european_football_2', 'moderate')": "v5_ugt_ngram",
+    "('european_football_2', 'simple')": "v5_nothink_mem_ngram",
+    "('financial', 'moderate')": "v5_mem_ngram",
+    "('financial', 'simple')": "v5_mem_ngram",
+    "('formula_1', 'moderate')": "v5_nothink_mem_ngram",
+    "('formula_1', 'simple')": "v5_nothink_mem_ngram",
+    "('student_club', 'challenging')": "v5_nothink_mem_ngram",
+    "('student_club', 'moderate')": "v5_nothink_mem_ngram",
+    "('student_club', 'simple')": "v5_ugt_ngram",
+    "('superhero', 'challenging')": "v5_nothink_mem_ngram",
+    "('superhero', 'moderate')": "v5_nothink_mem_ngram",
+    "('superhero', 'simple')": "v5_nothink_mem_ngram",
+    "('thrombosis_prediction', 'challenging')": "v5_mem_ngram",
+    "('thrombosis_prediction', 'moderate')": "v5_mem_ngram",
+    "('thrombosis_prediction', 'simple')": "v5_nothink_mem_ngram",
+    "('toxicology', 'challenging')": "v5_mem_ngram",
+    "('toxicology', 'moderate')": "v5_nothink_mem_ngram",
+    "('toxicology', 'simple')": "v5_mem_ngram"
+   }
+  }
+ }
+}
