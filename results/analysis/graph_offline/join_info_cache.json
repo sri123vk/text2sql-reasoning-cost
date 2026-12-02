@@ -1,0 +1,1358 @@
+{
+"california_schools|join:frpm.cdscode = satscores.cds": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"california_schools|join:frpm.cdscode = schools.cdscode": {
+"ok": true,
+"card": "1:1",
+"fk": [
+"frpm",
+"CDSCode"
+],
+"pk": [
+"schools",
+"CDSCode"
+]
+},
+"california_schools|join:frpm.school code = schools.ncesschool": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"california_schools|join:frpm.school name = satscores.sname": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"california_schools|join:frpm.school name = schools.school": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"california_schools|join:satscores.cds = schools.cdscode": {
+"ok": true,
+"card": "1:1",
+"fk": [
+"satscores",
+"cds"
+],
+"pk": [
+"schools",
+"CDSCode"
+]
+},
+"california_schools|join:satscores.cds = schools.ncesschool": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"california_schools|join:satscores.dname = schools.district": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"california_schools|join:satscores.sname = schools.school": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"card_games|join:cards.id = foreign_data.id": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"card_games|join:cards.id = legalities.id": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"card_games|join:cards.multiverseid = foreign_data.multiverseid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"card_games|join:cards.scryfallid = legalities.uuid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"card_games|join:cards.scryfalloracleid = rulings.uuid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"card_games|join:cards.setcode = legalities.format": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"card_games|join:cards.setcode = set_translations.setcode": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"card_games|join:cards.setcode = sets.code": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"cards",
+"setCode"
+],
+"pk": [
+"sets",
+"code"
+]
+},
+"card_games|join:cards.uuid = foreign_data.uuid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"foreign_data",
+"uuid"
+],
+"pk": [
+"cards",
+"uuid"
+]
+},
+"card_games|join:cards.uuid = legalities.uuid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"legalities",
+"uuid"
+],
+"pk": [
+"cards",
+"uuid"
+]
+},
+"card_games|join:cards.uuid = rulings.uuid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"rulings",
+"uuid"
+],
+"pk": [
+"cards",
+"uuid"
+]
+},
+"card_games|join:foreign_data.uuid = legalities.uuid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"card_games|join:foreign_data.uuid = sets.code": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"card_games|join:set_translations.setcode = sets.code": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"set_translations",
+"setCode"
+],
+"pk": [
+"sets",
+"code"
+]
+},
+"codebase_community|join:badges.userid = posthistory.userid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"codebase_community|join:badges.userid = posts.owneruserid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"codebase_community|join:badges.userid = users.accountid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"codebase_community|join:badges.userid = users.id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"badges",
+"UserId"
+],
+"pk": [
+"users",
+"Id"
+]
+},
+"codebase_community|join:comments.id = votes.postid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"codebase_community|join:comments.postid = posthistory.postid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"codebase_community|join:comments.postid = posts.id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"comments",
+"PostId"
+],
+"pk": [
+"posts",
+"Id"
+]
+},
+"codebase_community|join:comments.postid = votes.postid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"codebase_community|join:comments.userid = users.id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"comments",
+"UserId"
+],
+"pk": [
+"users",
+"Id"
+]
+},
+"codebase_community|join:comments.userid = votes.userid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"codebase_community|join:posthistory.postid = posts.id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"postHistory",
+"PostId"
+],
+"pk": [
+"posts",
+"Id"
+]
+},
+"codebase_community|join:posthistory.postid = tags.excerptpostid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"codebase_community|join:posthistory.userid = users.id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"postHistory",
+"UserId"
+],
+"pk": [
+"users",
+"Id"
+]
+},
+"codebase_community|join:postlinks.postid = posts.id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"postLinks",
+"PostId"
+],
+"pk": [
+"posts",
+"Id"
+]
+},
+"codebase_community|join:postlinks.relatedpostid = posts.id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"postLinks",
+"RelatedPostId"
+],
+"pk": [
+"posts",
+"Id"
+]
+},
+"codebase_community|join:postlinks.relatedpostid = tags.id": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"codebase_community|join:posts.id = tags.excerptpostid": {
+"ok": true,
+"card": "1:1",
+"fk": [
+"tags",
+"ExcerptPostId"
+],
+"pk": [
+"posts",
+"Id"
+]
+},
+"codebase_community|join:posts.id = votes.postid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"votes",
+"PostId"
+],
+"pk": [
+"posts",
+"Id"
+]
+},
+"codebase_community|join:posts.owneruserid = users.id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"posts",
+"OwnerUserId"
+],
+"pk": [
+"users",
+"Id"
+]
+},
+"codebase_community|join:users.id = votes.userid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"votes",
+"UserId"
+],
+"pk": [
+"users",
+"Id"
+]
+},
+"debit_card_specializing|join:customers.customerid = transactions_1k.customerid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"transactions_1k",
+"CustomerID"
+],
+"pk": [
+"customers",
+"CustomerID"
+]
+},
+"debit_card_specializing|join:customers.customerid = yearmonth.customerid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"yearmonth",
+"CustomerID"
+],
+"pk": [
+"customers",
+"CustomerID"
+]
+},
+"debit_card_specializing|join:gasstations.gasstationid = transactions_1k.gasstationid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"transactions_1k",
+"GasStationID"
+],
+"pk": [
+"gasstations",
+"GasStationID"
+]
+},
+"debit_card_specializing|join:gasstations.gasstationid = yearmonth.customerid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"debit_card_specializing|join:products.productid = transactions_1k.productid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"transactions_1k",
+"ProductID"
+],
+"pk": [
+"products",
+"ProductID"
+]
+},
+"debit_card_specializing|join:transactions_1k.customerid = yearmonth.customerid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"european_football_2|join:country.id = league.country_id": {
+"ok": true,
+"card": "1:1",
+"fk": [
+"Country",
+"id"
+],
+"pk": [
+"League",
+"country_id"
+]
+},
+"european_football_2|join:country.id = match.country_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"Match",
+"country_id"
+],
+"pk": [
+"Country",
+"id"
+]
+},
+"european_football_2|join:league.id = match.league_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"Match",
+"league_id"
+],
+"pk": [
+"League",
+"id"
+]
+},
+"european_football_2|join:match.away_team_api_id = team.team_api_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"Match",
+"away_team_api_id"
+],
+"pk": [
+"Team",
+"team_api_id"
+]
+},
+"european_football_2|join:match.date = player_attributes.date": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"european_football_2|join:match.home_team_api_id = team.team_api_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"Match",
+"home_team_api_id"
+],
+"pk": [
+"Team",
+"team_api_id"
+]
+},
+"european_football_2|join:match.home_team_api_id = team_attributes.team_api_id": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"european_football_2|join:player.player_api_id = player_attributes.player_api_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"Player_Attributes",
+"player_api_id"
+],
+"pk": [
+"Player",
+"player_api_id"
+]
+},
+"european_football_2|join:player.player_fifa_api_id = player_attributes.player_fifa_api_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"Player_Attributes",
+"player_fifa_api_id"
+],
+"pk": [
+"Player",
+"player_fifa_api_id"
+]
+},
+"european_football_2|join:team.team_api_id = team_attributes.team_api_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"Team_Attributes",
+"team_api_id"
+],
+"pk": [
+"Team",
+"team_api_id"
+]
+},
+"financial|join:account.account_id = card.card_id": {
+"ok": true,
+"card": "1:1",
+"fk": [
+"card",
+"card_id"
+],
+"pk": [
+"account",
+"account_id"
+]
+},
+"financial|join:account.account_id = client.client_id": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"financial|join:account.account_id = disp.account_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"disp",
+"account_id"
+],
+"pk": [
+"account",
+"account_id"
+]
+},
+"financial|join:account.account_id = loan.account_id": {
+"ok": true,
+"card": "1:1",
+"fk": [
+"loan",
+"account_id"
+],
+"pk": [
+"account",
+"account_id"
+]
+},
+"financial|join:account.account_id = trans.account_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"trans",
+"account_id"
+],
+"pk": [
+"account",
+"account_id"
+]
+},
+"financial|join:account.district_id = client.district_id": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"financial|join:account.district_id = district.district_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"account",
+"district_id"
+],
+"pk": [
+"district",
+"district_id"
+]
+},
+"financial|join:card.card_id = disp.account_id": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"financial|join:card.disp_id = disp.disp_id": {
+"ok": true,
+"card": "1:1",
+"fk": [
+"card",
+"disp_id"
+],
+"pk": [
+"disp",
+"disp_id"
+]
+},
+"financial|join:client.client_id = disp.client_id": {
+"ok": true,
+"card": "1:1",
+"fk": [
+"client",
+"client_id"
+],
+"pk": [
+"disp",
+"client_id"
+]
+},
+"financial|join:client.client_id = loan.account_id": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"financial|join:client.client_id = order.account_id": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"financial|join:client.client_id = trans.account_id": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"financial|join:client.district_id = district.district_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"client",
+"district_id"
+],
+"pk": [
+"district",
+"district_id"
+]
+},
+"financial|join:disp.account_id = district.district_id": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"financial|join:disp.account_id = loan.account_id": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"financial|join:disp.account_id = trans.account_id": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"financial|join:district.district_id = loan.account_id": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"financial|join:district.district_id = trans.account_id": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"financial|join:loan.account_id = trans.account_id": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"formula_1|join:circuits.circuitid = laptimes.raceid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"formula_1|join:circuits.circuitid = races.circuitid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"races",
+"circuitId"
+],
+"pk": [
+"circuits",
+"circuitId"
+]
+},
+"formula_1|join:constructorresults.constructorid = constructors.constructorid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"constructorResults",
+"constructorId"
+],
+"pk": [
+"constructors",
+"constructorId"
+]
+},
+"formula_1|join:constructorresults.constructorid = constructorstandings.constructorid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"formula_1|join:constructorresults.constructorid = results.constructorid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"formula_1|join:constructorresults.raceid = races.raceid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"constructorResults",
+"raceId"
+],
+"pk": [
+"races",
+"raceId"
+]
+},
+"formula_1|join:constructorresults.raceid = results.raceid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"formula_1|join:constructors.constructorid = constructorstandings.constructorid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"constructorStandings",
+"constructorId"
+],
+"pk": [
+"constructors",
+"constructorId"
+]
+},
+"formula_1|join:constructors.constructorid = results.constructorid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"results",
+"constructorId"
+],
+"pk": [
+"constructors",
+"constructorId"
+]
+},
+"formula_1|join:constructorstandings.constructorid = results.constructorid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"formula_1|join:constructorstandings.raceid = races.raceid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"constructorStandings",
+"raceId"
+],
+"pk": [
+"races",
+"raceId"
+]
+},
+"formula_1|join:constructorstandings.raceid = results.raceid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"formula_1|join:drivers.driverid = driverstandings.driverid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"driverStandings",
+"driverId"
+],
+"pk": [
+"drivers",
+"driverId"
+]
+},
+"formula_1|join:drivers.driverid = laptimes.driverid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"lapTimes",
+"driverId"
+],
+"pk": [
+"drivers",
+"driverId"
+]
+},
+"formula_1|join:drivers.driverid = pitstops.driverid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"pitStops",
+"driverId"
+],
+"pk": [
+"drivers",
+"driverId"
+]
+},
+"formula_1|join:drivers.driverid = qualifying.driverid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"qualifying",
+"driverId"
+],
+"pk": [
+"drivers",
+"driverId"
+]
+},
+"formula_1|join:drivers.driverid = results.driverid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"results",
+"driverId"
+],
+"pk": [
+"drivers",
+"driverId"
+]
+},
+"formula_1|join:driverstandings.driverid = laptimes.driverid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"formula_1|join:driverstandings.driverid = results.driverid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"formula_1|join:driverstandings.raceid = races.raceid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"driverStandings",
+"raceId"
+],
+"pk": [
+"races",
+"raceId"
+]
+},
+"formula_1|join:driverstandings.raceid = results.raceid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"formula_1|join:laptimes.driverid = results.driverid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"formula_1|join:laptimes.raceid = races.raceid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"lapTimes",
+"raceId"
+],
+"pk": [
+"races",
+"raceId"
+]
+},
+"formula_1|join:laptimes.raceid = results.raceid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"formula_1|join:pitstops.raceid = races.raceid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"pitStops",
+"raceId"
+],
+"pk": [
+"races",
+"raceId"
+]
+},
+"formula_1|join:qualifying.raceid = races.raceid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"qualifying",
+"raceId"
+],
+"pk": [
+"races",
+"raceId"
+]
+},
+"formula_1|join:qualifying.raceid = results.raceid": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"formula_1|join:races.raceid = results.raceid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"results",
+"raceId"
+],
+"pk": [
+"races",
+"raceId"
+]
+},
+"formula_1|join:races.year = seasons.year": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"races",
+"year"
+],
+"pk": [
+"seasons",
+"year"
+]
+},
+"formula_1|join:results.statusid = status.statusid": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"results",
+"statusId"
+],
+"pk": [
+"status",
+"statusId"
+]
+},
+"student_club|join:attendance.link_to_event = event.event_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"attendance",
+"link_to_event"
+],
+"pk": [
+"event",
+"event_id"
+]
+},
+"student_club|join:attendance.link_to_member = expense.link_to_member": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"student_club|join:attendance.link_to_member = member.member_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"attendance",
+"link_to_member"
+],
+"pk": [
+"member",
+"member_id"
+]
+},
+"student_club|join:budget.budget_id = expense.link_to_budget": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"expense",
+"link_to_budget"
+],
+"pk": [
+"budget",
+"budget_id"
+]
+},
+"student_club|join:budget.link_to_event = event.event_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"budget",
+"link_to_event"
+],
+"pk": [
+"event",
+"event_id"
+]
+},
+"student_club|join:event.event_id = expense.link_to_budget": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"student_club|join:event.event_id = expense.link_to_member": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"student_club|join:event.event_id = income.link_to_member": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"student_club|join:expense.link_to_member = income.link_to_member": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"student_club|join:expense.link_to_member = member.member_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"expense",
+"link_to_member"
+],
+"pk": [
+"member",
+"member_id"
+]
+},
+"student_club|join:income.link_to_member = member.member_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"income",
+"link_to_member"
+],
+"pk": [
+"member",
+"member_id"
+]
+},
+"student_club|join:major.major_id = member.link_to_major": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"member",
+"link_to_major"
+],
+"pk": [
+"major",
+"major_id"
+]
+},
+"student_club|join:member.zip = zip_code.zip_code": {
+"ok": true,
+"card": "1:1",
+"fk": [
+"member",
+"zip"
+],
+"pk": [
+"zip_code",
+"zip_code"
+]
+},
+"superhero|join:alignment.id = colour.id": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"superhero|join:alignment.id = superhero.alignment_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"superhero",
+"alignment_id"
+],
+"pk": [
+"alignment",
+"id"
+]
+},
+"superhero|join:attribute.id = hero_attribute.attribute_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"hero_attribute",
+"attribute_id"
+],
+"pk": [
+"attribute",
+"id"
+]
+},
+"superhero|join:colour.id = hero_attribute.attribute_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"hero_attribute",
+"attribute_id"
+],
+"pk": [
+"colour",
+"id"
+]
+},
+"superhero|join:colour.id = superhero.eye_colour_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"superhero",
+"eye_colour_id"
+],
+"pk": [
+"colour",
+"id"
+]
+},
+"superhero|join:colour.id = superhero.hair_colour_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"superhero",
+"hair_colour_id"
+],
+"pk": [
+"colour",
+"id"
+]
+},
+"superhero|join:colour.id = superhero.skin_colour_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"superhero",
+"skin_colour_id"
+],
+"pk": [
+"colour",
+"id"
+]
+},
+"superhero|join:gender.id = superhero.gender_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"superhero",
+"gender_id"
+],
+"pk": [
+"gender",
+"id"
+]
+},
+"superhero|join:hero_attribute.hero_id = superhero.id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"hero_attribute",
+"hero_id"
+],
+"pk": [
+"superhero",
+"id"
+]
+},
+"superhero|join:hero_power.hero_id = superhero.id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"hero_power",
+"hero_id"
+],
+"pk": [
+"superhero",
+"id"
+]
+},
+"superhero|join:hero_power.power_id = superpower.id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"hero_power",
+"power_id"
+],
+"pk": [
+"superpower",
+"id"
+]
+},
+"superhero|join:publisher.id = superhero.publisher_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"superhero",
+"publisher_id"
+],
+"pk": [
+"publisher",
+"id"
+]
+},
+"superhero|join:race.id = superhero.race_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"superhero",
+"race_id"
+],
+"pk": [
+"race",
+"id"
+]
+},
+"superhero|join:superhero.id = superpower.id": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"thrombosis_prediction|join:examination.id = laboratory.id": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"thrombosis_prediction|join:examination.id = patient.id": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"thrombosis_prediction|join:laboratory.id = patient.id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"Laboratory",
+"ID"
+],
+"pk": [
+"Patient",
+"ID"
+]
+},
+"toxicology|join:atom.atom_id = bond.bond_id": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"toxicology|join:atom.atom_id = connected.atom_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"connected",
+"atom_id"
+],
+"pk": [
+"atom",
+"atom_id"
+]
+},
+"toxicology|join:atom.atom_id = connected.atom_id2": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"connected",
+"atom_id2"
+],
+"pk": [
+"atom",
+"atom_id"
+]
+},
+"toxicology|join:atom.molecule_id = bond.molecule_id": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"toxicology|join:atom.molecule_id = molecule.molecule_id": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+},
+"toxicology|join:bond.bond_id = connected.bond_id": {
+"ok": true,
+"card": "N:1",
+"fk": [
+"connected",
+"bond_id"
+],
+"pk": [
+"bond",
+"bond_id"
+]
+},
+"toxicology|join:bond.molecule_id = molecule.molecule_id": {
+"ok": false,
+"card": null,
+"fk": null,
+"pk": null
+}
+}
