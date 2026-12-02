@@ -189,6 +189,9 @@ class Agent:
                         "context_chars": sum(len(m["content"]) for m in msgs)},
                 "raw": text,
             }
+            if getattr(resp, "reasoning_tokens", None) is not None:  # thinking models (Qwen3)
+                step["llm"]["reasoning_tokens"] = resp.reasoning_tokens
+                step["llm"]["thinking"] = resp.thinking
             if prefill:
                 step["prefill"] = prefill
             if state.get("branch_info"):

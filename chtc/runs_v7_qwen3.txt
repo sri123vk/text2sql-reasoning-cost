@@ -1,0 +1,54 @@
+# name, mechanisms, prefix_cache(1|0), evidence(yes|no)[, spec(none|ngram|suffix)[, extra agent args]]
+# v7: Qwen3-8B (FP8) reasoning arms, docs/research/generality.md section 2.4, docs/qwen3_notes.md.
+# Same weights with thinking off / on / capped / gated. rr/thinking_mechs.py.
+#
+# Server (set ONCE for the whole file by the launcher; run_job.sh reads MODEL and VLLM_EXTRA
+# from the environment and run_all.sh does not set them per line):
+#   MODEL=Qwen/Qwen3-8B-FP8
+#   VLLM_EXTRA="--reasoning-parser qwen3"
+# run_job.sh already passes --max-model-len 32768 (Qwen3-8B's native context, no YaRN) and
+# --generation-config vllm (neutral sampling; requests are temperature 0, see the notes).
+# FP8 is read from the checkpoint's quantization_config (block-wise FP8, needs compute
+# capability >= 8.9: L4/L40S/H100 yes, A100/T4 no -> use Qwen/Qwen3-8B there).
+#
+# Agent flags used below that run_agent.py does not have yet (see the integration notes):
+#   --think-budget N, --think-budget-mode auto|server|client, --llm-stop-mode server|client
+# --max-tokens 8192 on every line (reasoning + turn share max_tokens; 768 truncates thinking).
+# A thinking mechanism goes FIRST in the mechanism list (outermost wrapper).
+#
+# === PILOT (design split; ~1.5-2.5 L4-h). Run, then check before the full runs:
+#   - stop_in_reasoning count (think_summary) in v7q_pilot_on vs v7q_pilot_on_cstop: if the
+#     server-side stop fires inside thinking (> ~1% of steps), use --llm-stop-mode client below;
+#   - finish_reason "length" rate (thinking past 8192) and format_error rate per arm;
+#   - reasoning_tokens_source: "server" if vLLM reports usage reasoning_tokens, else "estimate";
+#   - think_budget: budget_mode "server" and no budget_ignored (thinking_token_budget honoured);
+#   - prefix-cache hit rate of ugt_think steps (probe vs thinking-on call).
+# Then: python3 reasonreuse/scripts/calibrate_ugt.py runs_v7q/v7q_pilot_ugt_probe --agree 0.95 \
+#         --out runs_v7q/v7q_pilot_ugt_probe/taus.json
+v7q_pilot_off, think_off+loop_stop, 1, yes, none, --split design --limit 60 --max-tokens 8192
+v7q_pilot_on, think_on+loop_stop, 1, yes, none, --split design --limit 60 --max-tokens 8192
+v7q_pilot_on_cstop, think_on+loop_stop, 1, yes, none, --split design --limit 60 --max-tokens 8192 --llm-stop-mode client
+v7q_pilot_budget_srv, think_budget+loop_stop, 1, yes, none, --split design --limit 60 --max-tokens 8192 --think-budget 512 --think-budget-mode server
+# UGT calibration for Qwen3: all 98 design questions, always thinks, logs the no-think probe
+v7q_pilot_ugt_probe, ugt_think_probe+loop_stop+db_memory_v5+trust_memory, 1, yes, ngram, --split design --max-tokens 8192
+#
+# === FULL (300 heldout questions). Priority order. ~8-12 L4-h in all (estimate; replace with
+# the pilot's measured tokens/step). Add --llm-stop-mode client to every thinking line if the
+# pilot shows stops inside thinking.
+# T0: thinking off (instruct baseline; comparable to Qwen2.5-Coder-7B v5_baseline)
+v7q_think_off, think_off+loop_stop, 1, yes, none, --split heldout --max-tokens 8192
+# T1: thinking on, no reuse
+v7q_think_on, think_on+loop_stop, 1, yes, none, --split heldout --max-tokens 8192
+# T2: thinking on + verified memory + n-gram decoding: does reused knowledge shorten thinking?
+v7q_think_on_mem_ngram, think_on+loop_stop+db_memory_v5+trust_memory, 1, yes, ngram, --split heldout --max-tokens 8192
+# T0 + memory: the thinking-off counterpart of T2 (cost floor; v5_nothink_mem_ngram analogue)
+v7q_think_off_mem_ngram, think_off+loop_stop+db_memory_v5+trust_memory, 1, yes, ngram, --split heldout --max-tokens 8192
+# T3: capped thinking + memory, two budgets
+v7q_budget256_mem_ngram, think_budget+loop_stop+db_memory_v5+trust_memory, 1, yes, ngram, --split heldout --max-tokens 8192 --think-budget 256
+v7q_budget1024_mem_ngram, think_budget+loop_stop+db_memory_v5+trust_memory, 1, yes, ngram, --split heldout --max-tokens 8192 --think-budget 1024
+# T4: uncertainty-gated native thinking + memory (thresholds from the design-split probe)
+v7q_ugt_think_mem_ngram, ugt_think+loop_stop+db_memory_v5+trust_memory, 1, yes, ngram, --split heldout --max-tokens 8192 --ugt-taus-file runs_v7q/v7q_pilot_ugt_probe/taus.json
+# T5: think only when certified memory does not cover the step (master agenda project 4)
+v7q_think_mem_gate_ngram, think_mem_gate+loop_stop+db_memory_v5+trust_memory, 1, yes, ngram, --split heldout --max-tokens 8192
+# check: recommended Qwen3 thinking sampling instead of greedy (loop rate; one run only)
+v7q_think_on_mem_ngram_t06, think_on+loop_stop+db_memory_v5+trust_memory, 1, yes, ngram, --split heldout --max-tokens 8192 --temperature 0.6
