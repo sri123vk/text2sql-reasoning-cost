@@ -1,0 +1,30 @@
+# name, mechanisms, prefix_cache(1|0), evidence(yes|no)[, spec(none|ngram|suffix)[, extra agent args]]
+# v7 fresh-set confirmation (EV1), pre-registered in docs/preregistration_v7.md BEFORE any run.
+# 400 parity-passing BIRD dev questions never used in v3-v6 (bird_meta/fresh_v7.json, all 'heldout';
+# copy it to ~/bird/fresh_v7.json on the VM). The later --tasks overrides run_job.sh's bird/subset.json;
+# scoring still uses bird/parity.json (it covers every fresh question). No design split: every
+# configuration and threshold is frozen from v5/v6; UGT taus = runs_v5/v5_ugt_probe/taus.json (v5 design split).
+# 6 configurations x 3 question orders (--order-seed 0/1/2: per-database shuffles, all three shuffled).
+# Ordered so a partial session still has all 6 configurations at order 0, then order 1, then order 2.
+#
+# order 0
+v7_baseline_o0, none, 1, yes, none, --tasks bird/fresh_v7.json --order-seed 0
+v7_baseline_ngram_o0, none, 1, yes, ngram, --tasks bird/fresh_v7.json --order-seed 0
+v7_combo_ngram_o0, short_thoughts+loop_stop+db_memory_prefix, 1, yes, ngram, --tasks bird/fresh_v7.json --order-seed 0
+v7_mem_ngram_o0, short_thoughts+loop_stop+db_memory_v5+trust_memory+submit_gate, 1, yes, ngram, --tasks bird/fresh_v7.json --order-seed 0
+v7_ugt_ngram_o0, short_thoughts+loop_stop+db_memory_v5+trust_memory+ugt, 1, yes, ngram, --tasks bird/fresh_v7.json --ugt-taus-file runs_v5/v5_ugt_probe/taus.json --order-seed 0
+v7_nothink_mem_ngram_o0, no_thoughts+loop_stop+db_memory_v5+trust_memory, 1, yes, ngram, --tasks bird/fresh_v7.json --order-seed 0
+# order 1
+v7_baseline_o1, none, 1, yes, none, --tasks bird/fresh_v7.json --order-seed 1
+v7_baseline_ngram_o1, none, 1, yes, ngram, --tasks bird/fresh_v7.json --order-seed 1
+v7_combo_ngram_o1, short_thoughts+loop_stop+db_memory_prefix, 1, yes, ngram, --tasks bird/fresh_v7.json --order-seed 1
+v7_mem_ngram_o1, short_thoughts+loop_stop+db_memory_v5+trust_memory+submit_gate, 1, yes, ngram, --tasks bird/fresh_v7.json --order-seed 1
+v7_ugt_ngram_o1, short_thoughts+loop_stop+db_memory_v5+trust_memory+ugt, 1, yes, ngram, --tasks bird/fresh_v7.json --ugt-taus-file runs_v5/v5_ugt_probe/taus.json --order-seed 1
+v7_nothink_mem_ngram_o1, no_thoughts+loop_stop+db_memory_v5+trust_memory, 1, yes, ngram, --tasks bird/fresh_v7.json --order-seed 1
+# order 2
+v7_baseline_o2, none, 1, yes, none, --tasks bird/fresh_v7.json --order-seed 2
+v7_baseline_ngram_o2, none, 1, yes, ngram, --tasks bird/fresh_v7.json --order-seed 2
+v7_combo_ngram_o2, short_thoughts+loop_stop+db_memory_prefix, 1, yes, ngram, --tasks bird/fresh_v7.json --order-seed 2
+v7_mem_ngram_o2, short_thoughts+loop_stop+db_memory_v5+trust_memory+submit_gate, 1, yes, ngram, --tasks bird/fresh_v7.json --order-seed 2
+v7_ugt_ngram_o2, short_thoughts+loop_stop+db_memory_v5+trust_memory+ugt, 1, yes, ngram, --tasks bird/fresh_v7.json --ugt-taus-file runs_v5/v5_ugt_probe/taus.json --order-seed 2
+v7_nothink_mem_ngram_o2, no_thoughts+loop_stop+db_memory_v5+trust_memory, 1, yes, ngram, --tasks bird/fresh_v7.json --order-seed 2
