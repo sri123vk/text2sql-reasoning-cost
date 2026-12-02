@@ -1,0 +1,22 @@
+# name, mechanisms, prefix_cache(1|0), evidence(yes|no)[, spec(none|ngram|suffix)[, extra agent args]]
+# v8 spec_reasoning (Idea 5: speculative reuse of exploration steps; docs/design/spec_reasoning.md).
+# NEEDS before running: the registration line for spec_reasoning / spec_reasoning_rel in
+# rr/mechanisms.build_mechanisms and the three optional flags in scripts/run_agent.py
+# (--spec-max-inject, --spec-tau, --spec-dup-memory); see the design doc. Without the flags the
+# defaults apply (max 4 injected steps, tau 0.6, memory-shown steps skipped), so only the
+# *_dupmem lines need them.
+# spec_reasoning must come AFTER any memory mechanism in the list (it reads the memory block to
+# skip steps the notes already show). Same 398 questions (bird/subset.json), heldout 300 scored.
+# Offline estimate (results/analysis/spec_reasoning/summary.md): baseline-like agents save
+# ~8.6 model s/q (~23% of LLM s) at ~0.1 s/q overhead; on top of verified memory <= ~0.6 s/q.
+# Priority order: a same-session baseline reference first, then the main test, then the rest.
+v8_baseline_ref, none, 1, yes, none
+v8_specrel_baseline, spec_reasoning_rel, 1, yes, none
+v8_spec_baseline, spec_reasoning, 1, yes, none
+v8_specrel_baseline_o1, spec_reasoning_rel, 1, yes, none, --order-seed 1
+v8_baseline_ref_o1, none, 1, yes, none, --order-seed 1
+v8_specrel_baseline_ngram, spec_reasoning_rel, 1, yes, ngram
+v8_specrel_short_loop_ngram, short_thoughts+loop_stop+spec_reasoning_rel, 1, yes, ngram
+v8_specrel_nothink_mem_ngram_dupmem, no_thoughts+loop_stop+db_memory_v5+trust_memory+spec_reasoning_rel, 1, yes, ngram, --spec-dup-memory
+v8_specrel_ugt_ngram_dupmem, short_thoughts+loop_stop+db_memory_v5+trust_memory+ugt+spec_reasoning_rel, 1, yes, ngram, --ugt-taus-file runs_v5/v5_ugt_probe/taus.json --spec-dup-memory
+v8_specrel_cap2_baseline, spec_reasoning_rel, 1, yes, none, --spec-max-inject 2
