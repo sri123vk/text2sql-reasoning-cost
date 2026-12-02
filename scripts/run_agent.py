@@ -63,6 +63,15 @@ def parse_args(argv=None):
     p.add_argument("--memory-load-dir", default=None)
     p.add_argument("--memory-kinds", default="tables,schema,values,join,failure")
     p.add_argument("--branch-k", type=int, default=4, help="candidates per branched step")
+    p.add_argument("--think-budget", type=int, default=512)
+    p.add_argument("--think-budget-mode", default="auto", choices=["auto", "server", "client"])
+    p.add_argument("--think-gate-budget", action="store_true",
+                   help="cap thinking steps of ugt_think/think_mem_gate at --think-budget")
+    p.add_argument("--think-gate-no-execute", action="store_true")
+    p.add_argument("--think-ugt-no-commit", action="store_true")
+    p.add_argument("--think-keep-reasoning-chars", type=int, default=4000)
+    p.add_argument("--llm-stop-mode", default="server", choices=["server", "client"])
+    p.add_argument("--mock-reasoning", action="store_true")
     p.add_argument("--record-llm", action="store_true", help="write every LLM call to <out>/llm_calls.jsonl")
     p.add_argument("--replay-llm", default=None, help="serve LLM calls from this llm_calls.jsonl (no server)")
     p.add_argument("--learned-stop-model", default="results/analysis/learned_stop/model.json")
@@ -217,7 +226,8 @@ def main(argv=None):
             old = json.load(f)
         for k in ("git_rev", "mechanisms", "use_evidence", "model", "tasks", "max_steps", "seed",
                   "temperature", "memory_mode", "memory_budget_chars", "memory_prefix_budget_chars",
-                  "maintain_policy", "memory_layout", "change_stream"):
+                  "maintain_policy", "memory_layout", "change_stream", "maintain_granularity",
+                  "maintain_delta", "max_tokens", "think_budget", "llm_stop_mode"):
             if old.get(k) != config.get(k):
                 sys.exit(f"refusing to resume {args.out}: {k} was {old.get(k)!r}, now {config.get(k)!r}")
         config["started"] = old["started"]
@@ -236,10 +246,11 @@ def main(argv=None):
 
     if args.llm == "mock":
         from rr.mock import MockLLM
-        llm = MockLLM({t["question"].strip(): t for t in tasks}, seed=args.seed)
+        llm = MockLLM({t["question"].strip(): t for t in tasks}, seed=args.seed,
+                      **({"reasoning": True} if args.mock_reasoning else {}))
     else:
         llm = OpenAICompatLLM(args.base_url, args.model, temperature=args.temperature,
-                              max_tokens=args.max_tokens, seed=args.seed)
+                              max_tokens=args.max_tokens, seed=args.seed, stop_mode=args.llm_stop_mode)
     from rr.replay import wrap as wrap_llm  # --record-llm / --replay-llm (exact replay needs --db-threads 1)
     llm = wrap_llm(llm, args, args.out)
     mechs = build_mechanisms(args.mechanisms, args.out, args)

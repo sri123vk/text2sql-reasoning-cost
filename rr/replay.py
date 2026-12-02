@@ -51,7 +51,8 @@ from .llm import LLMResponse
 
 CALLS_FILE = "llm_calls.jsonl"
 _RESP_FIELDS = ("text", "prompt_tokens", "completion_tokens", "cached_tokens", "latency_s",
-                "finish_reason", "top_logprobs", "raw")
+                "finish_reason", "top_logprobs", "raw", "reasoning", "reasoning_tokens",
+                "reasoning_tokens_source", "thinking", "stop_in_reasoning")
 
 
 class ReplayMiss(KeyError):
@@ -103,7 +104,9 @@ def response_from_dict(d):
     return LLMResponse(text=d["text"], prompt_tokens=d["prompt_tokens"],
                        completion_tokens=d["completion_tokens"], cached_tokens=d.get("cached_tokens"),
                        latency_s=d["latency_s"], finish_reason=d.get("finish_reason"), top_logprobs=tl,
-                       raw=json.loads(json.dumps(d["raw"])) if d.get("raw") is not None else None)
+                       raw=json.loads(json.dumps(d["raw"])) if d.get("raw") is not None else None,
+                       **{k: d.get(k) for k in ("reasoning", "reasoning_tokens", "reasoning_tokens_source",
+                                                "thinking", "stop_in_reasoning") if k in d})
 
 
 def _question_of(messages):

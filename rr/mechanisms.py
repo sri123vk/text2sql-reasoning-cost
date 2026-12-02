@@ -494,6 +494,9 @@ def build_mechanisms(names, out_dir, args):
         elif n == "maintained_memory_v5":
             from .maintained_memory_v5 import build as build_maintained_v5
             mechs.append(build_maintained_v5(out_dir, args))
+        elif n in ("think_off", "think_on", "think_budget", "ugt_think", "ugt_think_probe", "think_mem_gate"):
+            from .thinking_mechs import build as build_think
+            mechs.append(build_think(n, args))
         elif n == "plan_cache":
             from .reasoning_mechs import PlanCache
             mechs.append(PlanCache(os.path.join(out_dir, "plans")))
