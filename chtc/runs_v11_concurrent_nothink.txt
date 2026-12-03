@@ -1,0 +1,3 @@
+# v11: 8 agents per database with the no-thinking agent (s6 setup: 3 databases, held-out); private vs shared board.
+v11_private_nothink | --agents 8 --memory private --placement prefix --publish question --verify strict --extra-mechanisms no_thoughts+loop_stop
+v11_shared_nothink  | --agents 8 --memory shared --placement prefix --publish question --verify strict --extra-mechanisms no_thoughts+loop_stop

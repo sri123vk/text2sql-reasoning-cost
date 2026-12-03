@@ -1,0 +1,2 @@
+# v11: combine the add-ons that beat the best agent in v10 (submit gate, learned stop) on top of it.
+v11_best, no_thoughts+loop_stop+db_memory_v5+trust_memory+submit_gate+learned_stop, 1, yes, ngram, --learned-stop-model reasonreuse_v11/results/analysis/learned_stop/model.json
