@@ -1,0 +1,258 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: circuits, constructorResults, constructorStandings, constructors, driverStandings, drivers, lapTimes, pitStops, qualifying, races, results, seasons, status",
+  "keys": [],
+  "source_qid": 870,
+  "hits_written": 10
+ },
+ "schema:results": {
+  "kind": "schema",
+  "text": "results(resultId BIGINT e.g. '1', raceId BIGINT e.g. '18', driverId BIGINT e.g. '1', constructorId BIGINT e.g. '1', number BIGINT e.g. '22', grid BIGINT e.g. '1', \"position\" BIGINT e.g. '1', positionText VARCHAR e.g. '1', positionOrder BIGINT e.g. '1', points DOUBLE e.g. '10.0', laps BIGINT e.g. '58', \"time\" VARCHAR e.g. '1:34:50.616', milliseconds BIGINT e.g. '5690616', fastestLap BIGINT e.g. '39', rank BIGINT e.g. '2', fastestLapTime VARCHAR e.g. '1:27.452', fastestLapSpeed VARCHAR e.g. '218.300', statusId BIGINT e.g. '1')",
+  "keys": [
+   "constructor",
+   "driver",
+   "fastest",
+   "grid",
+   "lap",
+   "millisecond",
+   "number",
+   "order",
+   "point",
+   "position",
+   "race",
+   "rank",
+   "result",
+   "speed",
+   "statu",
+   "text",
+   "time"
+  ],
+  "source_qid": 870,
+  "hits_written": 2
+ },
+ "schema:drivers": {
+  "kind": "schema",
+  "text": "drivers(driverId BIGINT e.g. '1', driverRef VARCHAR e.g. 'hamilton', number BIGINT e.g. '44', code VARCHAR e.g. 'HAM', forename VARCHAR e.g. 'Lewis', surname VARCHAR e.g. 'Hamilton', dob VARCHAR e.g. '1985-01-07', nationality VARCHAR e.g. 'British', url VARCHAR e.g. 'http://en.wikipedia.org/...')",
+  "keys": [
+   "code",
+   "dob",
+   "driver",
+   "forename",
+   "nationality",
+   "number",
+   "ref",
+   "surname",
+   "url"
+  ],
+  "source_qid": 870,
+  "hits_written": 4
+ },
+ "failure:seasonid": {
+  "kind": "failure",
+  "text": "no column named 'seasonId' exists in this database",
+  "keys": [
+   "season"
+  ],
+  "source_qid": 875,
+  "hits_written": 1
+ },
+ "schema:races": {
+  "kind": "schema",
+  "text": "races(raceId BIGINT e.g. '1', year BIGINT e.g. '2009', round BIGINT e.g. '1', circuitId BIGINT e.g. '1', name VARCHAR e.g. 'Australian Grand Prix', date VARCHAR e.g. '2009-03-29', \"time\" VARCHAR e.g. '06:00:00', url VARCHAR e.g. 'http://en.wikipedia.org/...')",
+  "keys": [
+   "circuit",
+   "date",
+   "name",
+   "race",
+   "round",
+   "time",
+   "url",
+   "year"
+  ],
+  "source_qid": 875,
+  "hits_written": 7
+ },
+ "join:races.year = seasons.year": {
+  "kind": "join",
+  "text": "join races.year = seasons.year",
+  "keys": [
+   "race",
+   "season",
+   "year"
+  ],
+  "source_qid": 875,
+  "hits_written": 5
+ },
+ "join:circuits.circuitid = races.circuitid": {
+  "kind": "join",
+  "text": "join circuits.circuitid = races.circuitid",
+  "keys": [
+   "circuit",
+   "circuitid",
+   "race"
+  ],
+  "source_qid": 919,
+  "hits_written": 21
+ },
+ "join:drivers.driverid = results.driverid": {
+  "kind": "join",
+  "text": "join drivers.driverid = results.driverid",
+  "keys": [
+   "driver",
+   "driverid",
+   "result"
+  ],
+  "source_qid": 877,
+  "hits_written": 15
+ },
+ "schema:circuits": {
+  "kind": "schema",
+  "text": "circuits(circuitId BIGINT e.g. '2', circuitRef VARCHAR e.g. 'sepang', name VARCHAR e.g. 'Sepang International Cir...', location VARCHAR e.g. 'Kuala Lumpur', country VARCHAR e.g. 'Malaysia', lat DOUBLE e.g. '2.76083', lng DOUBLE e.g. '101.738', alt BIGINT, url VARCHAR e.g. 'http://en.wikipedia.org/...')",
+  "keys": [
+   "alt",
+   "circuit",
+   "country",
+   "lat",
+   "lng",
+   "location",
+   "name",
+   "ref",
+   "url"
+  ],
+  "source_qid": 851,
+  "hits_written": 11
+ },
+ "schema:constructorStandings": {
+  "kind": "schema",
+  "text": "constructorStandings(constructorStandingsId BIGINT e.g. '1', raceId BIGINT e.g. '18', constructorId BIGINT e.g. '1', points DOUBLE e.g. '14.0', \"position\" BIGINT e.g. '1', positionText VARCHAR e.g. '1', wins BIGINT e.g. '1')",
+  "keys": [
+   "constructor",
+   "point",
+   "position",
+   "race",
+   "standing",
+   "text",
+   "win"
+  ],
+  "source_qid": 851,
+  "hits_written": 2
+ },
+ "schema:constructors": {
+  "kind": "schema",
+  "text": "constructors(constructorId BIGINT e.g. '1', constructorRef VARCHAR e.g. 'mclaren', name VARCHAR e.g. 'McLaren', nationality VARCHAR e.g. 'British', url VARCHAR e.g. 'http://en.wikipedia.org/...')",
+  "keys": [
+   "constructor",
+   "name",
+   "nationality",
+   "ref",
+   "url"
+  ],
+  "source_qid": 851,
+  "hits_written": 2
+ },
+ "join:constructors.constructorid = constructorstandings.constructorid": {
+  "kind": "join",
+  "text": "join constructors.constructorId = constructorStandings.constructorId",
+  "keys": [
+   "constructor",
+   "standing"
+  ],
+  "source_qid": 851,
+  "hits_written": 11
+ },
+ "loc:country": {
+  "kind": "loc",
+  "text": "column country is in table(s) circuits",
+  "keys": [
+   "country"
+  ],
+  "source_qid": 888,
+  "hits_written": 1
+ },
+ "loc:year": {
+  "kind": "loc",
+  "text": "column year is in table(s) races, seasons",
+  "keys": [
+   "year"
+  ],
+  "source_qid": 932,
+  "hits_written": 1
+ },
+ "join:races.raceid = results.raceid": {
+  "kind": "join",
+  "text": "join races.raceid = results.raceid",
+  "keys": [
+   "race",
+   "raceid",
+   "result"
+  ],
+  "source_qid": 932,
+  "hits_written": 15
+ },
+ "join:constructorstandings.raceid = races.raceid": {
+  "kind": "join",
+  "text": "join constructorStandings.raceId = races.raceId",
+  "keys": [
+   "constructor",
+   "race",
+   "standing"
+  ],
+  "source_qid": 990,
+  "hits_written": 3
+ },
+ "failure:stopduration": {
+  "kind": "failure",
+  "text": "no column named 'stopDuration' exists in this database",
+  "keys": [
+   "duration",
+   "stop"
+  ],
+  "source_qid": 1016,
+  "hits_written": 1
+ },
+ "loc:circuitid": {
+  "kind": "loc",
+  "text": "column circuitid is in table(s) circuits, races",
+  "keys": [
+   "circuitid"
+  ],
+  "source_qid": 1019,
+  "hits_written": 1
+ },
+ "schema:lapTimes": {
+  "kind": "schema",
+  "text": "lapTimes(raceId BIGINT e.g. '1', driverId BIGINT e.g. '1', lap BIGINT e.g. '1', \"position\" BIGINT e.g. '13', \"time\" VARCHAR e.g. '1:49.088', milliseconds BIGINT e.g. '109088')",
+  "keys": [
+   "driver",
+   "lap",
+   "millisecond",
+   "position",
+   "race",
+   "time"
+  ],
+  "source_qid": 1019,
+  "hits_written": 1
+ },
+ "join:drivers.driverid = laptimes.driverid": {
+  "kind": "join",
+  "text": "join drivers.driverid = lapTimes.driverid",
+  "keys": [
+   "driver",
+   "driverid",
+   "lap",
+   "time"
+  ],
+  "source_qid": 1010,
+  "hits_written": 9
+ },
+ "failure:forname": {
+  "kind": "failure",
+  "text": "no column named 'forname' exists in this database",
+  "keys": [
+   "forname"
+  ],
+  "source_qid": 991,
+  "hits_written": 1
+ }
+}

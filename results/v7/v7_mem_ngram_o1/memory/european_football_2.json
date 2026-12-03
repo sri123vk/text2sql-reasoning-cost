@@ -1,0 +1,287 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: Country, League, Match, Player, Player_Attributes, Team, Team_Attributes",
+  "keys": [],
+  "source_qid": 1064,
+  "hits_written": 5
+ },
+ "schema:Player": {
+  "kind": "schema",
+  "text": "Player(id BIGINT e.g. '1', player_api_id BIGINT e.g. '505942', player_name VARCHAR e.g. 'Aaron Appindangoye', player_fifa_api_id BIGINT e.g. '218353', birthday VARCHAR e.g. '1992-02-29 00:00:00', height DOUBLE e.g. '182.88', weight BIGINT e.g. '187')",
+  "keys": [
+   "api",
+   "birthday",
+   "fifa",
+   "height",
+   "name",
+   "player",
+   "weight"
+  ],
+  "source_qid": 1064,
+  "hits_written": 5
+ },
+ "schema:Player_Attributes": {
+  "kind": "schema",
+  "text": "Player_Attributes(id BIGINT e.g. '1', player_fifa_api_id BIGINT e.g. '218353', player_api_id BIGINT e.g. '505942', date VARCHAR e.g. '2016-02-18 00:00:00', overall_rating BIGINT e.g. '67', potential BIGINT e.g. '71', preferred_foot VARCHAR e.g. 'right', attacking_work_rate VARCHAR e.g. 'medium', defensive_work_rate VARCHAR e.g. 'medium', crossing BIGINT e.g. '49', finishing BIGINT e.g. '44', heading_accuracy BIGINT e.g. '71', short_passing BIGINT e.g. '61', volleys BIGINT e.g. '44', dribbling BIGINT e.g. '51', curve BIGINT e.g. '45', free_kick_accuracy BIGINT e.g. '39', long_passing BIGINT e.g. '64', ball_control BIGINT e.g. '49', acceleration BIGINT e.g. '60', sprint_speed BIGINT e.g. '64', agility BIGINT e.g. '59', reactions BIGINT e.g. '47', balance BIGINT e.g. '65', shot_power BIGINT e.g. '55', jumping BIGINT e.g. '58', stamina BIGINT e.g. '54', strength BIGINT e.g. '76', long_shots BIGINT e.g. '35', aggression BIGINT e.g. '71', interceptions BIGINT e.g. '70', positioning BIGINT e.g. '45', vision BIGINT e.g. '54', penalties BIGINT e.g. '48', marking BIGINT e.g. '65', standing_tackle BIGINT e.g. '69', sliding_tackle BIGINT e.g. '69', gk_diving BIGINT e.g. '6', gk_handling BIGINT e.g. '11', gk_kicking BIGINT e.g. '10', gk_positioning BIGINT e.g. '8', gk_reflexes BIGINT e.g. '8')",
+  "keys": [
+   "acceleration",
+   "accuracy",
+   "aggression",
+   "agility",
+   "api",
+   "attacking",
+   "attribute",
+   "balance",
+   "ball",
+   "control",
+   "crossing",
+   "curve",
+   "date",
+   "defensive",
+   "diving",
+   "dribbling",
+   "fifa",
+   "finishing",
+   "foot",
+   "free",
+   "handling",
+   "heading",
+   "interception",
+   "jumping",
+   "kick",
+   "kicking",
+   "long",
+   "marking",
+   "overall",
+   "passing",
+   "penaltie",
+   "player",
+   "positioning",
+   "potential",
+   "power",
+   "preferred",
+   "rate",
+   "rating",
+   "reaction",
+   "reflexe",
+   "short",
+   "shot",
+   "sliding",
+   "speed",
+   "sprint",
+   "stamina",
+   "standing",
+   "strength",
+   "tackle",
+   "vision",
+   "volley",
+   "work"
+  ],
+  "source_qid": 1064,
+  "hits_written": 3
+ },
+ "join:player.player_api_id = player_attributes.player_api_id": {
+  "kind": "join",
+  "text": "join Player.player_api_id = Player_Attributes.player_api_id",
+  "keys": [
+   "api",
+   "attribute",
+   "player"
+  ],
+  "source_qid": 1064,
+  "hits_written": 22
+ },
+ "failure:league_name": {
+  "kind": "failure",
+  "text": "no column named 'league_name' exists in this database",
+  "keys": [
+   "league",
+   "name"
+  ],
+  "source_qid": 1138,
+  "hits_written": 1
+ },
+ "schema:League": {
+  "kind": "schema",
+  "text": "League(id BIGINT e.g. '1', country_id BIGINT e.g. '1', name VARCHAR e.g. 'Belgium Jupiler League')",
+  "keys": [
+   "country",
+   "league",
+   "name"
+  ],
+  "source_qid": 1138,
+  "hits_written": 2
+ },
+ "failure:country_name": {
+  "kind": "failure",
+  "text": "no column named 'country_name' exists in this database",
+  "keys": [
+   "country",
+   "name"
+  ],
+  "source_qid": 1138,
+  "hits_written": 1
+ },
+ "schema:Country": {
+  "kind": "schema",
+  "text": "Country(id BIGINT e.g. '1', name VARCHAR e.g. 'Belgium')",
+  "keys": [
+   "country",
+   "name"
+  ],
+  "source_qid": 1138,
+  "hits_written": 2
+ },
+ "join:country.id = league.country_id": {
+  "kind": "join",
+  "text": "join Country.id = League.country_id",
+  "keys": [
+   "country",
+   "league"
+  ],
+  "source_qid": 1138,
+  "hits_written": 4
+ },
+ "join:team.team_api_id = team_attributes.team_api_id": {
+  "kind": "join",
+  "text": "join Team.team_api_id = Team_Attributes.team_api_id",
+  "keys": [
+   "api",
+   "attribute",
+   "team"
+  ],
+  "source_qid": 1077,
+  "hits_written": 4
+ },
+ "join:league.id = match.league_id": {
+  "kind": "join",
+  "text": "join League.id = Match.league_id",
+  "keys": [
+   "league",
+   "match"
+  ],
+  "source_qid": 1091,
+  "hits_written": 4
+ },
+ "failure:home_player_api_id": {
+  "kind": "failure",
+  "text": "no column named 'home_player_api_id' exists in this database",
+  "keys": [
+   "api",
+   "home",
+   "player"
+  ],
+  "source_qid": 1119,
+  "hits_written": 1
+ },
+ "join:match.home_player_1 = player.player_api_id": {
+  "kind": "join",
+  "text": "join Match.home_player_1 = Player.player_api_id",
+  "keys": [
+   "api",
+   "home",
+   "match",
+   "player"
+  ],
+  "source_qid": 1119,
+  "hits_written": 2
+ },
+ "loc:team_short_name": {
+  "kind": "loc",
+  "text": "column team_short_name is in table(s) Team",
+  "keys": [
+   "name",
+   "short",
+   "team"
+  ],
+  "source_qid": 1130,
+  "hits_written": 1
+ },
+ "schema:Team": {
+  "kind": "schema",
+  "text": "Team(id BIGINT e.g. '1', team_api_id BIGINT e.g. '9987', team_fifa_api_id BIGINT e.g. '673', team_long_name VARCHAR e.g. 'KRC Genk', team_short_name VARCHAR e.g. 'GEN')",
+  "keys": [
+   "api",
+   "fifa",
+   "long",
+   "name",
+   "short",
+   "team"
+  ],
+  "source_qid": 1130,
+  "hits_written": 3
+ },
+ "loc:player_name": {
+  "kind": "loc",
+  "text": "column player_name is in table(s) Player",
+  "keys": [
+   "name",
+   "player"
+  ],
+  "source_qid": 1085,
+  "hits_written": 1
+ },
+ "failure:build_up_play_speed_class": {
+  "kind": "failure",
+  "text": "no column named 'build_up_play_speed_class' exists in this database",
+  "keys": [
+   "build",
+   "clas",
+   "play",
+   "speed"
+  ],
+  "source_qid": 1108,
+  "hits_written": 2
+ },
+ "loc:player_api_id": {
+  "kind": "loc",
+  "text": "column player_api_id is in table(s) Player, Player_Attributes",
+  "keys": [
+   "api",
+   "player"
+  ],
+  "source_qid": 1128,
+  "hits_written": 1
+ },
+ "loc:team_api_id": {
+  "kind": "loc",
+  "text": "column team_api_id is in table(s) Team, Team_Attributes",
+  "keys": [
+   "api",
+   "team"
+  ],
+  "source_qid": 1041,
+  "hits_written": 1
+ },
+ "schema:Team_Attributes": {
+  "kind": "schema",
+  "text": "Team_Attributes(id BIGINT e.g. '1', team_fifa_api_id BIGINT e.g. '434', team_api_id BIGINT e.g. '9930', date VARCHAR e.g. '2010-02-22 00:00:00', buildUpPlaySpeed BIGINT e.g. '60', buildUpPlaySpeedClass VARCHAR e.g. 'Balanced', buildUpPlayDribbling BIGINT e.g. '48', buildUpPlayDribblingClass VARCHAR e.g. 'Little', buildUpPlayPassing BIGINT e.g. '50', buildUpPlayPassingClass VARCHAR e.g. 'Mixed', buildUpPlayPositioningClass VARCHAR e.g. 'Organised', chanceCreationPassing BIGINT e.g. '60', chanceCreationPassingClass VARCHAR e.g. 'Normal', chanceCreationCrossing BIGINT e.g. '65', chanceCreationCrossingClass VARCHAR e.g. 'Normal', chanceCreationShooting BIGINT e.g. '55', chanceCreationShootingClass VARCHAR e.g. 'Normal', chanceCreationPositioningClass VARCHAR e.g. 'Organised', defencePressure BIGINT e.g. '50', defencePressureClass VARCHAR e.g. 'Medium', defenceAggression BIGINT e.g. '55', defenceAggressionClass VARCHAR e.g. 'Press', defenceTeamWidth BIGINT e.g. '45', defenceTeamWidthClass VARCHAR e.g. 'Normal', defenceDefenderLineClass VARCHAR e.g. 'Cover')",
+  "keys": [
+   "aggression",
+   "api",
+   "attribute",
+   "build",
+   "chance",
+   "clas",
+   "creation",
+   "crossing",
+   "date",
+   "defence",
+   "defender",
+   "dribbling",
+   "fifa",
+   "line",
+   "passing",
+   "play",
+   "positioning",
+   "pressure",
+   "shooting",
+   "speed",
+   "team",
+   "width"
+  ],
+  "source_qid": 1111,
+  "hits_written": 1
+ }
+}

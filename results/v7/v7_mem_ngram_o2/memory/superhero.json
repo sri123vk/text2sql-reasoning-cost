@@ -1,0 +1,262 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: alignment, attribute, colour, gender, hero_attribute, hero_power, publisher, race, superhero, superpower",
+  "keys": [],
+  "source_qid": 741,
+  "hits_written": 2
+ },
+ "schema:superhero": {
+  "kind": "schema",
+  "text": "superhero(id BIGINT e.g. '1', superhero_name VARCHAR e.g. '3-D Man', full_name VARCHAR e.g. 'Charles Chandler', gender_id BIGINT e.g. '1', eye_colour_id BIGINT e.g. '9', hair_colour_id BIGINT e.g. '13', skin_colour_id BIGINT e.g. '1', race_id BIGINT e.g. '1', publisher_id BIGINT e.g. '13', alignment_id BIGINT e.g. '1', height_cm BIGINT e.g. '188', weight_kg BIGINT e.g. '90')",
+  "keys": [
+   "alignment",
+   "colour",
+   "eye",
+   "full",
+   "gender",
+   "hair",
+   "height",
+   "name",
+   "publisher",
+   "race",
+   "skin",
+   "superhero",
+   "weight"
+  ],
+  "source_qid": 741,
+  "hits_written": 3
+ },
+ "schema:superpower": {
+  "kind": "schema",
+  "text": "superpower(id BIGINT e.g. '1', power_name VARCHAR e.g. 'Agility')",
+  "keys": [
+   "name",
+   "power",
+   "superpower"
+  ],
+  "source_qid": 741,
+  "hits_written": 1
+ },
+ "failure:superhero_id": {
+  "kind": "failure",
+  "text": "no column named 'superhero_id' exists in this database",
+  "keys": [
+   "superhero"
+  ],
+  "source_qid": 741,
+  "hits_written": 2
+ },
+ "schema:hero_power": {
+  "kind": "schema",
+  "text": "hero_power(hero_id BIGINT e.g. '1', power_id BIGINT e.g. '1')",
+  "keys": [
+   "hero",
+   "power"
+  ],
+  "source_qid": 741,
+  "hits_written": 1
+ },
+ "join:hero_power.hero_id = superhero.id": {
+  "kind": "join",
+  "text": "join hero_power.hero_id = superhero.id",
+  "keys": [
+   "hero",
+   "power",
+   "superhero"
+  ],
+  "source_qid": 741,
+  "hits_written": 18
+ },
+ "join:hero_attribute.hero_id = superhero.id": {
+  "kind": "join",
+  "text": "join hero_attribute.hero_id = superhero.id",
+  "keys": [
+   "attribute",
+   "hero",
+   "superhero"
+  ],
+  "source_qid": 837,
+  "hits_written": 15
+ },
+ "join:publisher.id = superhero.publisher_id": {
+  "kind": "join",
+  "text": "join publisher.id = superhero.publisher_id",
+  "keys": [
+   "publisher",
+   "superhero"
+  ],
+  "source_qid": 730,
+  "hits_written": 10
+ },
+ "join:hero_power.power_id = superpower.id": {
+  "kind": "join",
+  "text": "join hero_power.power_id = superpower.id",
+  "keys": [
+   "hero",
+   "power",
+   "superpower"
+  ],
+  "source_qid": 730,
+  "hits_written": 16
+ },
+ "loc:attribute_name": {
+  "kind": "loc",
+  "text": "column attribute_name is in table(s) attribute",
+  "keys": [
+   "attribute",
+   "name"
+  ],
+  "source_qid": 828,
+  "hits_written": 1
+ },
+ "join:attribute.id = hero_attribute.attribute_id": {
+  "kind": "join",
+  "text": "join attribute.id = hero_attribute.attribute_id",
+  "keys": [
+   "attribute",
+   "hero"
+  ],
+  "source_qid": 828,
+  "hits_written": 9
+ },
+ "failure:alignment_name": {
+  "kind": "failure",
+  "text": "no column named 'alignment_name' exists in this database",
+  "keys": [
+   "alignment",
+   "name"
+  ],
+  "source_qid": 842,
+  "hits_written": 1
+ },
+ "schema:alignment": {
+  "kind": "schema",
+  "text": "alignment(id BIGINT e.g. '1', alignment VARCHAR e.g. 'Good')",
+  "keys": [
+   "alignment"
+  ],
+  "source_qid": 842,
+  "hits_written": 1
+ },
+ "join:alignment.id = superhero.alignment_id": {
+  "kind": "join",
+  "text": "join alignment.id = superhero.alignment_id",
+  "keys": [
+   "alignment",
+   "superhero"
+  ],
+  "source_qid": 842,
+  "hits_written": 8
+ },
+ "loc:attribute_value": {
+  "kind": "loc",
+  "text": "column attribute_value is in table(s) hero_attribute",
+  "keys": [
+   "attribute",
+   "value"
+  ],
+  "source_qid": 830,
+  "hits_written": 1
+ },
+ "schema:attribute": {
+  "kind": "schema",
+  "text": "attribute(id BIGINT e.g. '1', attribute_name VARCHAR e.g. 'Intelligence')",
+  "keys": [
+   "attribute",
+   "name"
+  ],
+  "source_qid": 830,
+  "hits_written": 2
+ },
+ "join:race.id = superhero.race_id": {
+  "kind": "join",
+  "text": "join race.id = superhero.race_id",
+  "keys": [
+   "race",
+   "superhero"
+  ],
+  "source_qid": 787,
+  "hits_written": 4
+ },
+ "failure:race_name": {
+  "kind": "failure",
+  "text": "no column named 'race_name' exists in this database",
+  "keys": [
+   "name",
+   "race"
+  ],
+  "source_qid": 841,
+  "hits_written": 1
+ },
+ "schema:race": {
+  "kind": "schema",
+  "text": "race(id BIGINT e.g. '1', race VARCHAR e.g. '-')",
+  "keys": [
+   "race"
+  ],
+  "source_qid": 841,
+  "hits_written": 1
+ },
+ "schema:colour": {
+  "kind": "schema",
+  "text": "colour(id BIGINT e.g. '1', colour VARCHAR e.g. 'No Colour')",
+  "keys": [
+   "colour"
+  ],
+  "source_qid": 819,
+  "hits_written": 2
+ },
+ "join:colour.id = superhero.eye_colour_id": {
+  "kind": "join",
+  "text": "join colour.id = superhero.eye_colour_id",
+  "keys": [
+   "colour",
+   "eye",
+   "superhero"
+  ],
+  "source_qid": 819,
+  "hits_written": 18
+ },
+ "join:gender.id = superhero.gender_id": {
+  "kind": "join",
+  "text": "join gender.id = superhero.gender_id",
+  "keys": [
+   "gender",
+   "superhero"
+  ],
+  "source_qid": 750,
+  "hits_written": 4
+ },
+ "loc:race": {
+  "kind": "loc",
+  "text": "column race is in table(s) race",
+  "keys": [
+   "race"
+  ],
+  "source_qid": 742,
+  "hits_written": 1
+ },
+ "join:colour.id = superhero.hair_colour_id": {
+  "kind": "join",
+  "text": "join colour.id = superhero.hair_colour_id",
+  "keys": [
+   "colour",
+   "hair",
+   "superhero"
+  ],
+  "source_qid": 797,
+  "hits_written": 4
+ },
+ "join:colour.id = superhero.skin_colour_id": {
+  "kind": "join",
+  "text": "join colour.id = superhero.skin_colour_id",
+  "keys": [
+   "colour",
+   "skin",
+   "superhero"
+  ],
+  "source_qid": 773,
+  "hits_written": 7
+ }
+}

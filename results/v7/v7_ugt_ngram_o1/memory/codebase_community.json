@@ -1,0 +1,213 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: badges, comments, postHistory, postLinks, posts, tags, users, votes",
+  "keys": [],
+  "source_qid": 589,
+  "hits_written": 8
+ },
+ "schema:users": {
+  "kind": "schema",
+  "text": "users(Id BIGINT e.g. '-1', Reputation BIGINT e.g. '1', CreationDate VARCHAR e.g. '2010-07-19 06:55:26.0', DisplayName VARCHAR e.g. 'Community', LastAccessDate VARCHAR e.g. '2010-07-19 06:55:26.0', WebsiteUrl VARCHAR e.g. 'http://meta.stackexchang...', Location VARCHAR e.g. 'on the server farm', AboutMe VARCHAR e.g. \"<p>Hi, I'm not really a ...\", Views BIGINT e.g. '0', UpVotes BIGINT e.g. '5007', DownVotes BIGINT e.g. '1920', AccountId BIGINT e.g. '-1', Age BIGINT e.g. '37', ProfileImageUrl VARCHAR e.g. 'http://i.stack.imgur.com...')",
+  "keys": [
+   "about",
+   "acces",
+   "account",
+   "age",
+   "creation",
+   "date",
+   "display",
+   "down",
+   "image",
+   "last",
+   "location",
+   "name",
+   "profile",
+   "reputation",
+   "url",
+   "user",
+   "view",
+   "vote",
+   "website"
+  ],
+  "source_qid": 589,
+  "hits_written": 8
+ },
+ "schema:posts": {
+  "kind": "schema",
+  "text": "posts(Id BIGINT e.g. '1', PostTypeId BIGINT e.g. '1', AcceptedAnswerId BIGINT e.g. '15', CreaionDate VARCHAR e.g. '2010-07-19 19:12:12.0', Score BIGINT e.g. '23', ViewCount BIGINT e.g. '1278', Body VARCHAR e.g. '<p>How should I elicit p...', OwnerUserId BIGINT e.g. '8', LasActivityDate VARCHAR e.g. '2010-09-15 21:08:26.0', Title VARCHAR e.g. 'Eliciting priors from ex...', Tags VARCHAR e.g. '<bayesian><prior><elicit...', AnswerCount BIGINT e.g. '5', CommentCount BIGINT e.g. '1', FavoriteCount BIGINT e.g. '14', LastEditorUserId BIGINT e.g. '88', LastEditDate VARCHAR e.g. '2010-08-07 17:56:44.0', CommunityOwnedDate VARCHAR e.g. '2010-07-19 19:13:28.0', ParentId BIGINT e.g. '3', ClosedDate VARCHAR e.g. '2010-07-19 20:19:46.0', OwnerDisplayName VARCHAR e.g. 'user28', LastEditorDisplayName VARCHAR)",
+  "keys": [
+   "accepted",
+   "activity",
+   "answer",
+   "body",
+   "closed",
+   "comment",
+   "community",
+   "count",
+   "creaion",
+   "date",
+   "display",
+   "edit",
+   "editor",
+   "favorite",
+   "las",
+   "last",
+   "name",
+   "owned",
+   "owner",
+   "parent",
+   "post",
+   "score",
+   "tag",
+   "title",
+   "type",
+   "user",
+   "view"
+  ],
+  "source_qid": 540,
+  "hits_written": 5
+ },
+ "failure:posttags": {
+  "kind": "failure",
+  "text": "no table named 'posttags' exists in this database",
+  "keys": [
+   "posttag"
+  ],
+  "source_qid": 659,
+  "hits_written": 2
+ },
+ "schema:badges": {
+  "kind": "schema",
+  "text": "badges(Id BIGINT e.g. '1', UserId BIGINT e.g. '5', Name VARCHAR e.g. 'Teacher', Date VARCHAR e.g. '2010-07-19 19:39:07.0')",
+  "keys": [
+   "badge",
+   "date",
+   "name",
+   "user"
+  ],
+  "source_qid": 593,
+  "hits_written": 1
+ },
+ "join:badges.userid = users.id": {
+  "kind": "join",
+  "text": "join badges.UserId = users.Id",
+  "keys": [
+   "badge",
+   "user"
+  ],
+  "source_qid": 593,
+  "hits_written": 12
+ },
+ "join:posts.owneruserid = users.id": {
+  "kind": "join",
+  "text": "join posts.OwnerUserId = users.Id",
+  "keys": [
+   "owner",
+   "post",
+   "user"
+  ],
+  "source_qid": 654,
+  "hits_written": 18
+ },
+ "schema:comments": {
+  "kind": "schema",
+  "text": "comments(Id BIGINT e.g. '1', PostId BIGINT e.g. '3', Score BIGINT e.g. '5', Text VARCHAR e.g. 'Could be a poster child ...', CreationDate VARCHAR e.g. '2010-07-19 19:15:52.0', UserId BIGINT e.g. '13', UserDisplayName VARCHAR e.g. 'user28')",
+  "keys": [
+   "comment",
+   "creation",
+   "date",
+   "display",
+   "name",
+   "post",
+   "score",
+   "text",
+   "user"
+  ],
+  "source_qid": 636,
+  "hits_written": 2
+ },
+ "join:comments.postid = posts.id": {
+  "kind": "join",
+  "text": "join comments.PostId = posts.Id",
+  "keys": [
+   "comment",
+   "post"
+  ],
+  "source_qid": 636,
+  "hits_written": 6
+ },
+ "join:comments.userid = users.id": {
+  "kind": "join",
+  "text": "join comments.UserId = users.Id",
+  "keys": [
+   "comment",
+   "user"
+  ],
+  "source_qid": 715,
+  "hits_written": 2
+ },
+ "loc:answercount": {
+  "kind": "loc",
+  "text": "column AnswerCount is in table(s) posts",
+  "keys": [
+   "answer",
+   "count"
+  ],
+  "source_qid": 665,
+  "hits_written": 1
+ },
+ "join:postlinks.postid = posts.id": {
+  "kind": "join",
+  "text": "join postLinks.PostId = posts.Id",
+  "keys": [
+   "link",
+   "post"
+  ],
+  "source_qid": 665,
+  "hits_written": 2
+ },
+ "failure:tagid": {
+  "kind": "failure",
+  "text": "no column named 'TagId' exists in this database",
+  "keys": [
+   "tag"
+  ],
+  "source_qid": 703,
+  "hits_written": 1
+ },
+ "schema:postLinks": {
+  "kind": "schema",
+  "text": "postLinks(Id BIGINT e.g. '108', CreationDate VARCHAR e.g. '2010-07-21 14:47:33.0', PostId BIGINT e.g. '395', RelatedPostId BIGINT e.g. '173', LinkTypeId BIGINT e.g. '1')",
+  "keys": [
+   "creation",
+   "date",
+   "link",
+   "post",
+   "related",
+   "type"
+  ],
+  "source_qid": 550,
+  "hits_written": 1
+ },
+ "loc:excerptpostid": {
+  "kind": "loc",
+  "text": "column ExcerptPostId is in table(s) tags",
+  "keys": [
+   "excerpt",
+   "post"
+  ],
+  "source_qid": 550,
+  "hits_written": 1
+ },
+ "join:posts.id = votes.postid": {
+  "kind": "join",
+  "text": "join posts.Id = votes.PostId",
+  "keys": [
+   "post",
+   "vote"
+  ],
+  "source_qid": 571,
+  "hits_written": 2
+ }
+}

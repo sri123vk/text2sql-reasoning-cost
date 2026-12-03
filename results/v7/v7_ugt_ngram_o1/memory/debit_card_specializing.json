@@ -1,0 +1,115 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: customers, gasstations, products, transactions_1k, yearmonth",
+  "keys": [],
+  "source_qid": 1490,
+  "hits_written": 5
+ },
+ "schema:transactions_1k": {
+  "kind": "schema",
+  "text": "transactions_1k(TransactionID BIGINT e.g. '1', Date VARCHAR e.g. '2012-08-24', \"Time\" VARCHAR e.g. '09:41:00', CustomerID BIGINT e.g. '31543', CardID BIGINT e.g. '486621', GasStationID BIGINT e.g. '3704', ProductID BIGINT e.g. '2', Amount BIGINT e.g. '28', Price DOUBLE e.g. '672.64')",
+  "keys": [
+   "amount",
+   "card",
+   "customer",
+   "date",
+   "gas",
+   "price",
+   "product",
+   "station",
+   "time",
+   "transaction"
+  ],
+  "source_qid": 1490,
+  "hits_written": 3
+ },
+ "join:products.productid = transactions_1k.productid": {
+  "kind": "join",
+  "text": "join products.ProductID = transactions_1k.ProductID",
+  "keys": [
+   "product",
+   "transaction"
+  ],
+  "source_qid": 1530,
+  "hits_written": 6
+ },
+ "schema:yearmonth": {
+  "kind": "schema",
+  "text": "yearmonth(CustomerID BIGINT e.g. '5', Date VARCHAR e.g. '201207', Consumption DOUBLE e.g. '528.3')",
+  "keys": [
+   "consumption",
+   "customer",
+   "date",
+   "yearmonth"
+  ],
+  "source_qid": 1473,
+  "hits_written": 3
+ },
+ "join:customers.customerid = transactions_1k.customerid": {
+  "kind": "join",
+  "text": "join customers.CustomerID = transactions_1k.CustomerID",
+  "keys": [
+   "customer",
+   "transaction"
+  ],
+  "source_qid": 1529,
+  "hits_written": 9
+ },
+ "schema:customers": {
+  "kind": "schema",
+  "text": "customers(CustomerID BIGINT e.g. '3', Segment VARCHAR e.g. 'SME', Currency VARCHAR e.g. 'EUR')",
+  "keys": [
+   "currency",
+   "customer",
+   "segment"
+  ],
+  "source_qid": 1515,
+  "hits_written": 4
+ },
+ "join:customers.customerid = yearmonth.customerid": {
+  "kind": "join",
+  "text": "join customers.CustomerID = yearmonth.CustomerID",
+  "keys": [
+   "customer",
+   "yearmonth"
+  ],
+  "source_qid": 1497,
+  "hits_written": 6
+ },
+ "join:gasstations.gasstationid = transactions_1k.gasstationid": {
+  "kind": "join",
+  "text": "join gasstations.GasStationID = transactions_1k.GasStationID",
+  "keys": [
+   "gas",
+   "gasstation",
+   "station",
+   "transaction"
+  ],
+  "source_qid": 1509,
+  "hits_written": 6
+ },
+ "schema:gasstations": {
+  "kind": "schema",
+  "text": "gasstations(GasStationID BIGINT e.g. '44', ChainID BIGINT e.g. '13', Country VARCHAR e.g. 'CZE', Segment VARCHAR e.g. 'Value for money')",
+  "keys": [
+   "chain",
+   "country",
+   "gas",
+   "gasstation",
+   "segment",
+   "station"
+  ],
+  "source_qid": 1494,
+  "hits_written": 2
+ },
+ "loc:currency": {
+  "kind": "loc",
+  "text": "column Currency is in table(s) customers",
+  "keys": [
+   "currency"
+  ],
+  "source_qid": 1503,
+  "hits_written": 1
+ }
+}

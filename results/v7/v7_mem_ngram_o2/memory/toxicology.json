@@ -1,0 +1,130 @@
+{
+ "schema:bond": {
+  "kind": "schema",
+  "text": "bond(bond_id VARCHAR e.g. 'TR000_1_2', molecule_id VARCHAR e.g. 'TR000', bond_type VARCHAR e.g. '-')",
+  "keys": [
+   "bond",
+   "molecule",
+   "type"
+  ],
+  "source_qid": 197,
+  "hits_written": 8
+ },
+ "schema:atom": {
+  "kind": "schema",
+  "text": "atom(atom_id VARCHAR e.g. 'TR000_1', molecule_id VARCHAR e.g. 'TR000', element VARCHAR e.g. 'cl')",
+  "keys": [
+   "atom",
+   "element",
+   "molecule"
+  ],
+  "source_qid": 197,
+  "hits_written": 8
+ },
+ "loc:atom_id": {
+  "kind": "loc",
+  "text": "column atom_id is in table(s) atom, connected",
+  "keys": [
+   "atom"
+  ],
+  "source_qid": 197,
+  "hits_written": 1
+ },
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: atom, bond, connected, molecule",
+  "keys": [],
+  "source_qid": 316,
+  "hits_written": 9
+ },
+ "schema:molecule": {
+  "kind": "schema",
+  "text": "molecule(molecule_id VARCHAR e.g. 'TR000', label VARCHAR e.g. '+')",
+  "keys": [
+   "label",
+   "molecule"
+  ],
+  "source_qid": 316,
+  "hits_written": 7
+ },
+ "failure:atom_id1": {
+  "kind": "failure",
+  "text": "no column named 'atom_id1' exists in this database",
+  "keys": [
+   "atom",
+   "id1"
+  ],
+  "source_qid": 223,
+  "hits_written": 1
+ },
+ "schema:connected": {
+  "kind": "schema",
+  "text": "connected(atom_id VARCHAR e.g. 'TR000_1', atom_id2 VARCHAR e.g. 'TR000_2', bond_id VARCHAR e.g. 'TR000_1_2')",
+  "keys": [
+   "atom",
+   "bond",
+   "connected",
+   "id2"
+  ],
+  "source_qid": 223,
+  "hits_written": 4
+ },
+ "join:bond.bond_id = connected.bond_id": {
+  "kind": "join",
+  "text": "join bond.bond_id = connected.bond_id",
+  "keys": [
+   "bond",
+   "connected"
+  ],
+  "source_qid": 223,
+  "hits_written": 22
+ },
+ "join:atom.atom_id = connected.atom_id": {
+  "kind": "join",
+  "text": "join atom.atom_id = connected.atom_id",
+  "keys": [
+   "atom",
+   "connected"
+  ],
+  "source_qid": 223,
+  "hits_written": 27
+ },
+ "join:atom.atom_id = connected.atom_id2": {
+  "kind": "join",
+  "text": "join atom.atom_id = connected.atom_id2",
+  "keys": [
+   "atom",
+   "connected",
+   "id2"
+  ],
+  "source_qid": 223,
+  "hits_written": 4
+ },
+ "loc:element": {
+  "kind": "loc",
+  "text": "column element is in table(s) atom",
+  "keys": [
+   "element"
+  ],
+  "source_qid": 282,
+  "hits_written": 1
+ },
+ "loc:bond_id": {
+  "kind": "loc",
+  "text": "column bond_id is in table(s) bond, connected",
+  "keys": [
+   "bond"
+  ],
+  "source_qid": 272,
+  "hits_written": 1
+ },
+ "loc:molecule_id": {
+  "kind": "loc",
+  "text": "column molecule_id is in table(s) atom, bond, molecule",
+  "keys": [
+   "molecule"
+  ],
+  "source_qid": 288,
+  "hits_written": 1
+ }
+}

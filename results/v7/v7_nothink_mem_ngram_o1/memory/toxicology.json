@@ -1,0 +1,59 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: atom, bond, connected, molecule",
+  "keys": [],
+  "source_qid": 233,
+  "hits_written": 10
+ },
+ "schema:bond": {
+  "kind": "schema",
+  "text": "bond(bond_id VARCHAR e.g. 'TR000_1_2', molecule_id VARCHAR e.g. 'TR000', bond_type VARCHAR e.g. '-')",
+  "keys": [
+   "bond",
+   "molecule",
+   "type"
+  ],
+  "source_qid": 233,
+  "hits_written": 20
+ },
+ "schema:atom": {
+  "kind": "schema",
+  "text": "atom(atom_id VARCHAR e.g. 'TR000_1', molecule_id VARCHAR e.g. 'TR000', element VARCHAR e.g. 'cl')",
+  "keys": [
+   "atom",
+   "element",
+   "molecule"
+  ],
+  "source_qid": 292,
+  "hits_written": 21
+ },
+ "schema:molecule": {
+  "kind": "schema",
+  "text": "molecule(molecule_id VARCHAR e.g. 'TR000', label VARCHAR e.g. '+')",
+  "keys": [
+   "label",
+   "molecule"
+  ],
+  "source_qid": 316,
+  "hits_written": 19
+ },
+ "loc:label": {
+  "kind": "loc",
+  "text": "column label is in table(s) molecule",
+  "keys": [
+   "label"
+  ],
+  "source_qid": 282,
+  "hits_written": 1
+ },
+ "loc:atom_id": {
+  "kind": "loc",
+  "text": "column atom_id is in table(s) atom, connected",
+  "keys": [
+   "atom"
+  ],
+  "source_qid": 234,
+  "hits_written": 1
+ }
+}
