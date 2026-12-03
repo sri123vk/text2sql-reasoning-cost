@@ -8,7 +8,7 @@ Every number below was recomputed from the per-question files in this branch (or
 | Path | What |
 | --- | --- |
 | `results/final_load_test/` | 14 load-test runs (scored.jsonl.gz, run_summary.json, config.json, board/metrics logs), `summary.md`, `RESULTS.md` |
-| `results/v7/` | v7 order 0: all 6 configs (400 fresh questions each), `v7_report_order0.md` (frozen analysis output + session notes), `v7_analysis_dryrun_v5_v6.md` |
+| `results/v7/` | v7, all three orders: 6 configs × 3 orders (400 fresh questions each), `v7_report_all_orders.md` (the confirmatory frozen-analysis output), `v7_report_order0.md` (interim, order 0 only), `v7_analysis_dryrun_v5_v6.md` |
 | `scripts/analysis/final/v7_analysis.py` | Frozen v7 analysis (preregistration §4–7), md5 `f2f87c569a96d0600454ea7d85e8955c`; dry-run map `v7_dryrun_map.json` |
 | `scripts/analysis/final/load_test_analysis.py` | Load-test tables and paired CIs |
 | `bird_meta/fresh_load.json` | The 628 load-test questions (parity-passing, not in `subset.json` or `fresh_v7.json`) |
@@ -31,9 +31,9 @@ Every number below was recomputed from the per-question files in this branch (or
 
 No thinking vs plain baseline (3 orders): +9.0 points [+4.2, +13.9], −31 s/q. UGT vs no thinking: 0.0 [−4.0, +4.1], +5.3 s. No thinking vs workflow memory +10.2 [+4.8, +16.0]; vs semantic cache +3.2 [−2.0, +8.7].
 
-### v7 order 0 (400 fresh questions; interim, frozen analysis run once)
+### v7, all three orders (400 fresh questions; confirmatory, frozen analysis run once)
 
-H1 confirmed (nothink_mem_ngram: −81.9% LLM s, −77.9% tokens, +7.2 points [+2.8, +11.8]); H2 confirmed (UGT +8.5 vs baseline; card_games 9% of the gain); H3 not confirmed (UGT vs mem_ngram +1.2, n.s.); H-equiv inconclusive. Full table in `results/v7/v7_report_order0.md`.
+H1 confirmed: nothink_mem_ngram vs baseline −82.3% LLM s [81.3, 83.2] (35.8 → 6.3 s), −78.0% output tokens, +7.8 points [+3.8, +11.7] (44.3% → 52.2%); significant in each order separately (Holm-corrected McNemar). H2 confirmed: UGT +8.6 [+4.6, +12.5] vs baseline. H3 not confirmed: UGT vs mem_ngram +1.7 [−0.7, +4.1], so the UGT gain comes from the memory. H-equiv confirmed at ±5: nothink vs combo +1.5 [−1.9, +4.8]. n-gram decoding alone: −1.0 points, equivalent at ±3. Full tables in `results/v7/v7_report_all_orders.md`; the interim order-0 report is kept in `results/v7/v7_report_order0.md`.
 
 ### Load test (628 never-used questions, 8 agents per database)
 
@@ -48,8 +48,8 @@ Controls at 64 agents: private memory with the same strict check 46.0%, 51.0 q/m
 ## Still running (my GPU VM)
 
 - VM `cs839-l4b`, Spot g2-standard-4 (L4), us-central1-a, project `cs-839-next-gen-data-systems`. Spot was reclaimed several times; a Cloud Shell watchdog restarts it and an `@reboot` crontab line restarts the queues; finished questions and runs are skipped.
-- Queue: v7 orders 1 and 2 (12 runs, expected done the evening of Dec 2 / night of Dec 3), then Idea 1 (`chtc/runs_v8_txn.txt`, code from `208a676`, CPU tests run first; skipped automatically if they fail).
-- Results will be in `~/work/runs_v7` and `~/work/runs_v8_txn` on that VM; I will push them to this branch.
+- v7 orders 1 and 2 finished on Dec 3 (04:42 UTC) and are in `results/v7/`. The remaining load-test controls are in `results/final_load_test/`.
+- Still running: a second run of the Idea 1 transactional-memory conditions (`chtc/runs_v8_txn.txt`), results in `~/work/runs_v8_txn` on that VM.
 
 ## For the talk
 
@@ -60,7 +60,7 @@ Controls at 64 agents: private memory with the same strict check 46.0%, 51.0 q/m
 
 ## Open items for the Dec 9 report
 
-1. v7 confirmatory analysis on all three orders: `python3 scripts/analysis/final/v7_analysis.py --runs-dir runs_v7 --prefix v7_ --orders 0 1 2 --out v7_report.md` (same frozen script; do not edit it).
+1. Done: v7 confirmatory analysis on all three orders (`results/v7/v7_report_all_orders.md`, frozen script md5 `f2f87c569a96d0600454ea7d85e8955c`, unchanged).
 2. Corrected-gold rescoring of v7 (preregistration §5).
-3. Idea 1 results, once the VM finishes.
+3. Second run of the Idea 1 conditions, once the VM finishes.
 4. Cleanup on GCP afterwards: snapshot `cs839-l4b-snap`, machine image `cs839-l4-image`, and the stopped VM `cs839-l4` cost storage.

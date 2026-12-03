@@ -1,0 +1,224 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: cards, foreign_data, legalities, rulings, set_translations, sets",
+  "keys": [],
+  "source_qid": 346,
+  "hits_written": 6
+ },
+ "schema:cards": {
+  "kind": "schema",
+  "text": "cards(id BIGINT e.g. '1', artist VARCHAR e.g. 'Pete Venters', asciiName VARCHAR, availability VARCHAR e.g. 'mtgo,paper', borderColor VARCHAR e.g. 'black', cardKingdomFoilId VARCHAR e.g. '123094', cardKingdomId VARCHAR e.g. '122719', colorIdentity VARCHAR e.g. 'W', colorIndicator VARCHAR, colors VARCHAR e.g. 'W', convertedManaCost DOUBLE e.g. '7.0', duelDeck VARCHAR, edhrecRank BIGINT e.g. '15650', faceConvertedManaCost DOUBLE, faceName VARCHAR, flavorName VARCHAR, flavorText VARCHAR e.g. 'Every tear shed is a dro...', frameEffects VARCHAR, frameVersion VARCHAR e.g. '2003', hand VARCHAR, hasAlternativeDeckLimit BIGINT e.g. '0', hasContentWarning BIGINT e.g. '0', hasFoil BIGINT e.g. '0', hasNonFoil BIGINT e.g. '1', isAlternative BIGINT e.g. '0', isFullArt BIGINT e.g. '0', isOnlineOnly BIGINT e.g. '0', isOversized BIGINT e.g. '0', isPromo BIGINT e.g. '0', isReprint BIGINT e.g. '1', isReserved BIGINT e.g. '0', isStarter BIGINT e.g. '0', isStorySpotlight BIGINT e.g. '0', isTextless BIGINT e.g. '0', isTimeshifted BIGINT e.g. '0', keywords VARCHAR e.g. 'First strike', layout VARCHAR e.g. 'normal', leadershipSkills VARCHAR e.g. \"{'brawl': False, 'comman...\", life VARCHAR, loyalty VARCHAR, manaCost VARCHAR e.g. '{5}{W}{W}', mcmId VARCHAR e.g. '16165', mcmMetaId VARCHAR e.g. '156', mtgArenaId VARCHAR, mtgjsonV4Id VARCHAR e.g. 'ad41be73-582f-58ed-abd4-...', mtgoFoilId VARCHAR e.g. '27501', mtgoId VARCHAR e.g. '27500', multiverseId VARCHAR e.g. '130550', name VARCHAR e.g. \"Ancestor's Chosen\", number VARCHAR e.g. '1', originalReleaseDate VARCHAR, originalText VARCHAR e.g. 'First strike (This creat...', originalType VARCHAR e.g. 'Creature - Human Cleric', otherFaceIds VARCHAR, power VARCHAR e.g. '4', printings VARCHAR e.g. '10E,JUD,UMA', promoTypes VARCHAR, purchaseUrls VARCHAR e.g. \"{'cardKingdom': 'https:/...\", rarity VARCHAR e.g. 'uncommon', scryfallId VARCHAR e.g. '7a5cd03c-4227-4551-aa4b-...', scryfallIllustrationId VARCHAR e.g. 'be2f7173-c8b7-4172-a388-...', scryfallOracleId VARCHAR e.g. 'fc2ccab7-cab1-4463-b73d-...', setCode VARCHAR e.g. '10E', side VARCHAR, subtypes VARCHAR e.g. 'Human,Cleric', supertypes VARCHAR e.g. 'Legendary', tcgplayerProductId VARCHAR e.g. '15032', text VARCHAR e.g. 'First strike (This creat...', toughness VARCHAR e.g. '4', type VARCHAR e.g. 'Creature \u2014 Human Cleric', types VARCHAR e.g. 'Creature', uuid VARCHAR e.g. '5f8287b1-5bb6-5f4c-ad17-...', variations VARCHAR e.g. 'b7c19924-b4bf-56fc-aa73-...', watermark VARCHAR)",
+  "keys": [
+   "alternative",
+   "arena",
+   "art",
+   "artist",
+   "ascii",
+   "availability",
+   "border",
+   "card",
+   "code",
+   "color",
+   "content",
+   "converted",
+   "cost",
+   "date",
+   "deck",
+   "duel",
+   "edhrec",
+   "effect",
+   "face",
+   "flavor",
+   "foil",
+   "frame",
+   "full",
+   "hand",
+   "has",
+   "identity",
+   "ids",
+   "illustration",
+   "indicator",
+   "keyword",
+   "kingdom",
+   "layout",
+   "leadership",
+   "life",
+   "limit",
+   "loyalty",
+   "mana",
+   "mcm",
+   "meta",
+   "mtg",
+   "mtgjson",
+   "mtgo",
+   "multiverse",
+   "name",
+   "non",
+   "number",
+   "online",
+   "only",
+   "oracle",
+   "original",
+   "other",
+   "oversized",
+   "power",
+   "printing",
+   "product",
+   "promo",
+   "purchase",
+   "rank",
+   "rarity",
+   "release",
+   "reprint",
+   "reserved",
+   "scryfall",
+   "set",
+   "side",
+   "skill",
+   "spotlight",
+   "starter",
+   "story",
+   "subtype",
+   "supertype",
+   "tcgplayer",
+   "text",
+   "textles",
+   "timeshifted",
+   "toughnes",
+   "type",
+   "url",
+   "uuid",
+   "v4id",
+   "variation",
+   "version",
+   "warning",
+   "watermark"
+  ],
+  "source_qid": 346,
+  "hits_written": 9
+ },
+ "schema:legalities": {
+  "kind": "schema",
+  "text": "legalities(id BIGINT e.g. '1', format VARCHAR e.g. 'commander', status VARCHAR e.g. 'Legal', uuid VARCHAR e.g. '5f8287b1-5bb6-5f4c-ad17-...')",
+  "keys": [
+   "format",
+   "legalitie",
+   "statu",
+   "uuid"
+  ],
+  "source_qid": 346,
+  "hits_written": 1
+ },
+ "join:cards.uuid = legalities.uuid": {
+  "kind": "join",
+  "text": "join cards.uuid = legalities.uuid",
+  "keys": [
+   "card",
+   "legalitie",
+   "uuid"
+  ],
+  "source_qid": 346,
+  "hits_written": 10
+ },
+ "join:cards.uuid = rulings.uuid": {
+  "kind": "join",
+  "text": "join cards.uuid = rulings.uuid",
+  "keys": [
+   "card",
+   "ruling",
+   "uuid"
+  ],
+  "source_qid": 349,
+  "hits_written": 6
+ },
+ "schema:set_translations": {
+  "kind": "schema",
+  "text": "set_translations(id BIGINT e.g. '1', language VARCHAR e.g. 'Chinese Simplified', setCode VARCHAR e.g. '10E', translation VARCHAR e.g. '\u6838\u5fc3\u7cfb\u5217\u7b2c\u5341\u7248')",
+  "keys": [
+   "code",
+   "language",
+   "set",
+   "translation"
+  ],
+  "source_qid": 428,
+  "hits_written": 1
+ },
+ "schema:sets": {
+  "kind": "schema",
+  "text": "sets(id BIGINT e.g. '1', baseSetSize BIGINT e.g. '383', block VARCHAR e.g. 'Core Set', booster VARCHAR e.g. \"{'default': {'boosters':...\", code VARCHAR e.g. '10E', isFoilOnly BIGINT e.g. '0', isForeignOnly BIGINT e.g. '0', isNonFoilOnly BIGINT e.g. '0', isOnlineOnly BIGINT e.g. '0', isPartialPreview BIGINT e.g. '0', keyruneCode VARCHAR e.g. '10E', mcmId BIGINT e.g. '74', mcmIdExtras BIGINT e.g. '3209', mcmName VARCHAR e.g. 'Tenth Edition', mtgoCode VARCHAR e.g. '10E', name VARCHAR e.g. 'Tenth Edition', parentCode VARCHAR e.g. 'JMP', releaseDate VARCHAR e.g. '2007-07-13', tcgplayerGroupId BIGINT e.g. '1', totalSetSize BIGINT e.g. '508', type VARCHAR e.g. 'core')",
+  "keys": [
+   "base",
+   "block",
+   "booster",
+   "code",
+   "date",
+   "extra",
+   "foil",
+   "foreign",
+   "group",
+   "keyrune",
+   "mcm",
+   "mtgo",
+   "name",
+   "non",
+   "online",
+   "only",
+   "parent",
+   "partial",
+   "preview",
+   "release",
+   "set",
+   "size",
+   "tcgplayer",
+   "total",
+   "type"
+  ],
+  "source_qid": 428,
+  "hits_written": 5
+ },
+ "join:set_translations.setcode = sets.code": {
+  "kind": "join",
+  "text": "join set_translations.setCode = sets.code",
+  "keys": [
+   "code",
+   "set",
+   "translation"
+  ],
+  "source_qid": 428,
+  "hits_written": 16
+ },
+ "join:cards.setcode = sets.code": {
+  "kind": "join",
+  "text": "join cards.setCode = sets.code",
+  "keys": [
+   "card",
+   "code",
+   "set"
+  ],
+  "source_qid": 486,
+  "hits_written": 9
+ },
+ "schema:rulings": {
+  "kind": "schema",
+  "text": "rulings(id BIGINT e.g. '1', date VARCHAR e.g. '2007-07-15', text VARCHAR e.g. 'You draw the card when B...', uuid VARCHAR e.g. '6d268c95-c176-5766-9a46-...')",
+  "keys": [
+   "date",
+   "ruling",
+   "text",
+   "uuid"
+  ],
+  "source_qid": 460,
+  "hits_written": 2
+ },
+ "loc:setcode": {
+  "kind": "loc",
+  "text": "column setCode is in table(s) cards, set_translations",
+  "keys": [
+   "code",
+   "set"
+  ],
+  "source_qid": 427,
+  "hits_written": 1
+ }
+}
