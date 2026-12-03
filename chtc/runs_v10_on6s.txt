@@ -1,0 +1,9 @@
+# v10: ideas that were never run on top of the best agent (no thinking + verified memory + n-gram, ~6 s/q).
+# 300 held-out questions, evidence on, order 0, same as v5_nothink_mem_ngram; v10_ref re-runs it on the same GPU.
+v10_ref, no_thoughts+loop_stop+db_memory_v5+trust_memory, 1, yes, ngram
+v10_gate, no_thoughts+loop_stop+db_memory_v5+trust_memory+submit_gate, 1, yes, ngram
+v10_lstop, no_thoughts+loop_stop+db_memory_v5+trust_memory+learned_stop, 1, yes, ngram, --learned-stop-model reasonreuse_v10/results/analysis/learned_stop/model.json
+v10_ctlstop, no_thoughts+loop_stop+db_memory_v5+trust_memory+controller, 1, yes, ngram, --controller-model reasonreuse_v10/results/analysis/controller/model.json --controller-catalog-dir reasonreuse_v10/results/analysis/warehouse/cache --controller-arms stop,sql_fast
+v10_dedup, no_thoughts+loop_stop+db_memory_v5+trust_memory+dedup_actions, 1, yes, ngram
+v10_graph, no_thoughts+loop_stop+db_memory_v5+trust_memory+reasoning_graph, 1, yes, ngram, --graph-kinds join
+v10_mem8k, no_thoughts+loop_stop+db_memory_v5+trust_memory, 1, yes, ngram, --memory-prefix-budget-chars 8000
