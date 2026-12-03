@@ -1,0 +1,68 @@
+# v8 Results So Far (2026-12-03, about 01:45 UTC)
+
+Computed from the per-question files in this folder (`*/scored.jsonl.gz`, `txn/*/run_summary.json`).
+
+**Accuracy (EX)** is on the 300 held-out questions unless a section says otherwise.
+**LLM s/q** is the summed LLM latency per question.
+
+## Idea 3+6: cost-aware controller (held-out)
+
+| Run | LLM s/q | Output tok/q | Steps | EX |
+|---|---|---|---|---|
+| `v8_h_ugt` (UGT, simple rule) | 11.7 | 243 | 3.4 | 54.7% |
+| `v8_h_ugt_learnedstop` | 10.8 | 222 | 3.1 | 52.3% |
+| `v8_h_ugt_ctlstop_s1` | 11.5 | 243 | 3.4 | 51.0% |
+| `v8_h_ugt_ctlstop_s1000` | 12.1 | 261 | 3.5 | 50.0% |
+| `v8_h_ctlfull_s1000` | 9.1 | 179 | 3.6 | 51.3% |
+
+The design-set gain (+2–4 points over UGT) did not hold on held-out questions.
+
+## Idea 2: reasoning graph under data changes (held-out, 96 changes, no evidence)
+
+| Run | LLM s/q | Steps | EX |
+|---|---|---|---|
+| `evo8_graph_refresh` | 34.4 | 5.3 | 31.0% |
+
+For comparison, maintained memory with refresh (v4) scored 31.3% at 31.3 s/q. The invalidate and stale graph variants were dropped to save GPU time.
+
+## Idea 5: speculative reasoning reuse (held-out; 6 of 10 runs done)
+
+| Run | LLM s/q | Steps | EX |
+|---|---|---|---|
+| `v8_baseline_ref` / `_o1` (plain agent, 2 orders) | 37.9 / 38.0 | 6.6 | 45.0 / 41.3% |
+| `v8_spec_baseline` | 25.7 | 4.8 | 44.3% |
+| `v8_specrel_baseline` / `_o1` (verified plans, 2 orders) | 25.2 / 27.5 | 4.7 / 4.6 | 44.7 / 45.7% |
+| `v8_specrel_baseline_ngram` | 16.0 | 5.0 | 46.3% |
+
+## Idea 4: reasoning-aware scheduling (64 agents, all 398 questions)
+
+| Run | Makespan | Q/min | GPU util | EX |
+|---|---|---|---|---|
+| `sched_fcfs_barrier_n64` | 1657 s | 14.4 | 92.6% | 44.0% |
+| `sched_fcfs_steal_n64` | 483 s | 49.5 | 99.8% | 51.5% |
+| `sched_aff_las_len_n64` | 932 s | 25.6 | 99.8% | 51.0% |
+
+The full report is in `scheduler/sched.md`.
+
+**Open check:** the EX difference between the barrier run and the other two should not come from the scheduler itself. Check for timeouts in the barrier run before claiming it.
+
+## Idea 1: transactional memory (VM 2; 109 held-out questions, 3 databases, 8 agents, concurrent changes, no evidence)
+
+| Run | Stale reads | Restarts | LLM s/q | Wall s | EX |
+|---|---|---|---|---|---|
+| `v8_board_rc` (shared board) | 186 | 0 | 40.2 | 731 | 32.1% |
+| `v8_maintained_rc` (maintained memory) | 123 | 0 | 38.8 | 724 | 33.0% |
+| `v8_txn_snap` (snapshot reads) | **0** | 0 | **26.9** | **547** | **36.7%** |
+| `v8_txn_head_restart` | 23 | 89 | 55.0 | 1044 | 33.9% |
+
+Each condition has one run. `v8_txn_head_reverify` and `v8_txn_nochange` are still running.
+
+## SQL pilots (fast paths)
+
+The first attempt crashed with `KeyError` in `reasoning_graph.task_context`: a typo, `k[2]` instead of `k[2:]`.
+- It is fixed on the VM, and a rerun is queued after the spec runs.
+- The design runs in `fast_sql/` are partial: `design_fast_4` has 38 of 98 questions and `design_fast_8` has 54 of 98.
+
+## Run logs
+
+`run_v8_*.log`, `run_vm2_txn.log`.

@@ -1,0 +1,94 @@
+{
+ "n_tasks": 38,
+ "accuracy": 0.5263157894736842,
+ "submitted_frac": 0.8947368421052632,
+ "mean_steps": 4.921052631578948,
+ "median_steps": 4.0,
+ "mean_prompt_tokens": 8029.868421052632,
+ "mean_completion_tokens": 127.5,
+ "reread_share_of_prompt": 0.7513067986301145,
+ "cached_share_of_prompt": 0.8226653776197421,
+ "mean_llm_s": 7.291336842105264,
+ "mean_db_s": 0.04063815789473684,
+ "llm_share_of_llm_plus_db_time": 0.9944574063748531,
+ "role_step_share": {
+  "schema_lookup": 0.3850267379679144,
+  "value_probe": 0.026737967914438502,
+  "partial_query": 0.12834224598930483,
+  "final_draft": 0.1657754010695187,
+  "error_recovery": 0.11229946524064172,
+  "submit": 0.18181818181818182,
+  "format_error": 0.0
+ },
+ "role_completion_token_share": {
+  "schema_lookup": 0.11021671826625387,
+  "value_probe": 0.030959752321981424,
+  "partial_query": 0.20123839009287925,
+  "final_draft": 0.27162022703818367,
+  "error_recovery": 0.1021671826625387,
+  "submit": 0.2837977296181631,
+  "format_error": 0.0
+ },
+ "role_llm_time_share": {
+  "schema_lookup": 0.19900256540927438,
+  "value_probe": 0.0259597907827169,
+  "partial_query": 0.23728086828348566,
+  "final_draft": 0.3410023719569151,
+  "error_recovery": 0.04963929797004953,
+  "submit": 0.14711510559755847,
+  "format_error": 0.0
+ },
+ "exploration_step_share": 0.4117647058823529,
+ "cross_question_redundant_knowledge_steps": 41,
+ "knowledge_steps": 86,
+ "cross_question_redundant_share_of_knowledge_steps": 0.47674418604651164,
+ "cross_question_redundant_share_of_all_steps": 0.2192513368983957,
+ "within_question_repeated_actions": 16,
+ "redundancy_by_position": {
+  "0": [
+   24,
+   0
+  ],
+  "1": [
+   15,
+   9
+  ],
+  "2": [
+   13,
+   8
+  ],
+  "3": [
+   15,
+   13
+  ],
+  "4": [
+   12,
+   5
+  ],
+  "5": [
+   6,
+   5
+  ],
+  "6": [
+   1,
+   1
+  ]
+ },
+ "by_difficulty": {
+  "simple": {
+   "n": 22,
+   "mean_steps": 4.181818181818182,
+   "accuracy": 0.6363636363636364
+  },
+  "moderate": {
+   "n": 13,
+   "mean_steps": 6.076923076923077,
+   "accuracy": 0.3076923076923077
+  },
+  "challenging": {
+   "n": 3,
+   "mean_steps": 5.333333333333333,
+   "accuracy": 0.6666666666666666
+  }
+ }
+}

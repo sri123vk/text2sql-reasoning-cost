@@ -1,0 +1,120 @@
+VM2 txn, code cef6d25, 2026-12-03T00:32:24+00:00
+{
+ "per_db": {
+  "california_schools": {
+   "questions": 17,
+   "changes": 4
+  },
+  "card_games": {
+   "questions": 37,
+   "changes": 9
+  },
+  "codebase_community": {
+   "questions": 38,
+   "changes": 9
+  },
+  "debit_card_specializing": {
+   "questions": 12,
+   "changes": 3
+  },
+  "european_football_2": {
+   "questions": 25,
+   "changes": 6
+  },
+  "financial": {
+   "questions": 22,
+   "changes": 5
+  },
+  "formula_1": {
+   "questions": 34,
+   "changes": 8
+  },
+  "student_club": {
+   "questions": 31,
+   "changes": 7
+  },
+  "superhero": {
+   "questions": 27,
+   "changes": 6
+  },
+  "thrombosis_prediction": {
+   "questions": 28,
+   "changes": 7
+  },
+  "toxicology": {
+   "questions": 29,
+   "changes": 7
+  }
+ },
+ "n_changes": 71,
+ "by_kind": {
+  "recode": 14,
+  "rename": 36,
+  "delete": 21
+ }
+}
+skipped positions: 0; wrote bird/changes_conc_p4.json
+{
+ "per_db": {
+  "california_schools": {
+   "questions": 17,
+   "changes": 7
+  },
+  "card_games": {
+   "questions": 37,
+   "changes": 17
+  },
+  "codebase_community": {
+   "questions": 38,
+   "changes": 18
+  },
+  "debit_card_specializing": {
+   "questions": 12,
+   "changes": 5
+  },
+  "european_football_2": {
+   "questions": 25,
+   "changes": 11
+  },
+  "financial": {
+   "questions": 22,
+   "changes": 10
+  },
+  "formula_1": {
+   "questions": 34,
+   "changes": 16
+  },
+  "student_club": {
+   "questions": 31,
+   "changes": 14
+  },
+  "superhero": {
+   "questions": 27,
+   "changes": 12
+  },
+  "thrombosis_prediction": {
+   "questions": 28,
+   "changes": 13
+  },
+  "toxicology": {
+   "questions": 29,
+   "changes": 13
+  }
+ },
+ "n_changes": 136,
+ "by_kind": {
+  "recode": 24,
+  "rename": 51,
+  "delete": 61
+ }
+}
+skipped positions: 0; wrote bird/changes_conc_p2.json
+=== v8_board_rc (2026-12-03 00:35:37):  --no-evidence --agents 8 --memory board --verify strict --change-stream bird/changes_conc_p4.json --change-delay-s 20
+EX = 35/109 = 0.321
+=== v8_maintained_rc (2026-12-03 00:50:59):  --no-evidence --agents 8 --memory maintained --maintain-policy refresh --change-stream bird/changes_conc_p4.json --change-delay-s 20
+EX = 36/109 = 0.330
+=== v8_txn_snap (2026-12-03 01:06:37):  --no-evidence --agents 8 --memory txn --change-stream bird/changes_conc_p4.json --change-delay-s 20
+EX = 40/109 = 0.367
+=== v8_txn_head_restart (2026-12-03 01:19:13):  --no-evidence --agents 8 --memory txn --submit-at head --stale-policy restart --change-stream bird/changes_conc_p4.json --change-delay-s 20
+EX = 37/109 = 0.339
+=== v8_txn_head_reverify (2026-12-03 01:39:31):  --no-evidence --agents 8 --memory txn --submit-at head --stale-policy reverify --change-stream bird/changes_conc_p4.json --change-delay-s 20
