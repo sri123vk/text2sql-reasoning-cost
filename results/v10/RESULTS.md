@@ -17,4 +17,5 @@ The best agent is no thinking + verified memory + n-gram decoding. These runs us
 - **Controller, stop arms only:** 5.95 s at 51.3%. On the slower UGT agent it had lost 2–4 points.
 - **Learned stop:** 6.03 s at the same accuracy.
 - **Dedup actions:** 6.15 s at 50.0%; almost no effect.
+- **Reasoning graph (joins):** 6.31 s at 49.0%; slightly slower and 2 points lower, so no gain.
 - The combined run (gate + learned stop, `chtc/runs_v11_best.txt`) is running.
