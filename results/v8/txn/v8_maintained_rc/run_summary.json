@@ -1,0 +1,210 @@
+{
+  "records": 109,
+  "ex": 0.3303,
+  "llm_s_per_q": 38.7688,
+  "cache_hit_share": 0.9308,
+  "consumed_per_q": 9.743,
+  "stale_reads": 123,
+  "stale_reads_used": 38,
+  "q_with_stale_read": 64,
+  "invariant_violations": 64,
+  "invariant_violations_used": 29,
+  "restarts": 0,
+  "reverifies": 0,
+  "validations_stale": 0,
+  "snapshots_lost": 0,
+  "q_exec_off_snapshot": 76,
+  "freshness_lag_mean": 0.26,
+  "wall_s": 723.862,
+  "per_db": {
+    "codebase_community": {
+      "wall_s": 207.959,
+      "changes_in_stream": 9,
+      "changes_applied": 9,
+      "applied": [
+        {
+          "id": "codebase_community:3:rename:posts.id",
+          "version": 1,
+          "t": 26.654,
+          "started": 9
+        },
+        {
+          "id": "codebase_community:7:rename:comments.postid",
+          "version": 2,
+          "t": 47.111,
+          "started": 17
+        },
+        {
+          "id": "codebase_community:11:rename:comments.comments_postid",
+          "version": 3,
+          "t": 67.583,
+          "started": 20
+        },
+        {
+          "id": "codebase_community:15:delete:users.id",
+          "version": 4,
+          "t": 88.099,
+          "started": 26
+        },
+        {
+          "id": "codebase_community:19:rename:users.age",
+          "version": 5,
+          "t": 108.614,
+          "started": 31
+        },
+        {
+          "id": "codebase_community:23:delete:users.displayname",
+          "version": 6,
+          "t": 129.14,
+          "started": 36
+        },
+        {
+          "id": "codebase_community:27:rename:posts.posts_id",
+          "version": 7,
+          "t": 149.638,
+          "started": 38
+        },
+        {
+          "id": "codebase_community:31:rename:posts.posts_posts_id",
+          "version": 8,
+          "t": 170.149,
+          "started": 38
+        },
+        {
+          "id": "codebase_community:35:rename:posts.posts_posts_posts_id",
+          "version": 9,
+          "t": 190.79,
+          "started": 38
+        }
+      ],
+      "head": 9,
+      "snapshots_vacuumed": 8,
+      "apply_s_mean": 0.7847
+    },
+    "card_games": {
+      "wall_s": 302.209,
+      "changes_in_stream": 9,
+      "changes_applied": 9,
+      "applied": [
+        {
+          "id": "card_games:3:recode:cards.availability",
+          "version": 1,
+          "t": 20.826,
+          "started": 12
+        },
+        {
+          "id": "card_games:7:recode:legalities.format",
+          "version": 2,
+          "t": 41.049,
+          "started": 15
+        },
+        {
+          "id": "card_games:11:recode:set_translations.language",
+          "version": 3,
+          "t": 61.206,
+          "started": 20
+        },
+        {
+          "id": "card_games:15:rename:cards.name",
+          "version": 4,
+          "t": 81.458,
+          "started": 26
+        },
+        {
+          "id": "card_games:19:rename:sets.code",
+          "version": 5,
+          "t": 101.607,
+          "started": 31
+        },
+        {
+          "id": "card_games:23:rename:cards.cards_name",
+          "version": 6,
+          "t": 121.853,
+          "started": 34
+        },
+        {
+          "id": "card_games:27:rename:cards.cards_cards_name",
+          "version": 7,
+          "t": 142.126,
+          "started": 37
+        },
+        {
+          "id": "card_games:31:rename:sets.sets_code",
+          "version": 8,
+          "t": 162.277,
+          "started": 37
+        },
+        {
+          "id": "card_games:35:rename:cards.uuid",
+          "version": 9,
+          "t": 182.486,
+          "started": 37
+        }
+      ],
+      "head": 9,
+      "snapshots_vacuumed": 8,
+      "apply_s_mean": 0.1892
+    },
+    "formula_1": {
+      "wall_s": 213.654,
+      "changes_in_stream": 8,
+      "changes_applied": 8,
+      "applied": [
+        {
+          "id": "formula_1:3:delete:drivers.driverid",
+          "version": 1,
+          "t": 20.225,
+          "started": 10
+        },
+        {
+          "id": "formula_1:7:rename:drivers.forename",
+          "version": 2,
+          "t": 40.378,
+          "started": 20
+        },
+        {
+          "id": "formula_1:11:delete:races.name",
+          "version": 3,
+          "t": 60.526,
+          "started": 24
+        },
+        {
+          "id": "formula_1:15:rename:drivers.drivers_forename",
+          "version": 4,
+          "t": 80.681,
+          "started": 29
+        },
+        {
+          "id": "formula_1:19:rename:results.raceid",
+          "version": 5,
+          "t": 100.828,
+          "started": 31
+        },
+        {
+          "id": "formula_1:23:recode:circuits.country",
+          "version": 6,
+          "t": 120.96,
+          "started": 32
+        },
+        {
+          "id": "formula_1:27:rename:results.results_raceid",
+          "version": 7,
+          "t": 141.105,
+          "started": 34
+        },
+        {
+          "id": "formula_1:31:delete:races.raceid",
+          "version": 8,
+          "t": 161.255,
+          "started": 34
+        }
+      ],
+      "head": 8,
+      "snapshots_vacuumed": 7,
+      "apply_s_mean": 0.1258
+    }
+  },
+  "harness_errors": 0,
+  "memory_stats": null,
+  "metrics_available": true
+}
