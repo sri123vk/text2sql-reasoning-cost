@@ -1,0 +1,238 @@
+{
+ "n_tasks": 400,
+ "accuracy": 0.53,
+ "submitted_frac": 0.9325,
+ "mean_steps": 3.3725,
+ "median_steps": 3.0,
+ "mean_prompt_tokens": 8938.8225,
+ "mean_completion_tokens": 248.24,
+ "reread_share_of_prompt": 0.6329913699483349,
+ "cached_share_of_prompt": 0.9487379350020654,
+ "mean_llm_s": 11.842347500000006,
+ "mean_db_s": 0.019818624999999996,
+ "llm_share_of_llm_plus_db_time": 0.9983292575073425,
+ "role_step_share": {
+  "schema_lookup": 0.17049666419570053,
+  "value_probe": 0.014084507042253521,
+  "partial_query": 0.17197924388435878,
+  "final_draft": 0.23647146034099334,
+  "error_recovery": 0.12750185322461083,
+  "submit": 0.279466271312083,
+  "format_error": 0.0
+ },
+ "role_completion_token_share": {
+  "schema_lookup": 0.07011359974218498,
+  "value_probe": 0.012085078955849178,
+  "partial_query": 0.19877940702545924,
+  "final_draft": 0.2789437640992588,
+  "error_recovery": 0.14768973573960684,
+  "submit": 0.292388414437641,
+  "format_error": 0.0
+ },
+ "role_llm_time_share": {
+  "schema_lookup": 0.09357357145616602,
+  "value_probe": 0.015851164644509877,
+  "partial_query": 0.2296420747660039,
+  "final_draft": 0.3394978487162277,
+  "error_recovery": 0.11482689559650222,
+  "submit": 0.20660844482058968,
+  "format_error": 0.0
+ },
+ "exploration_step_share": 0.18458117123795403,
+ "cross_question_redundant_knowledge_steps": 211,
+ "knowledge_steps": 288,
+ "cross_question_redundant_share_of_knowledge_steps": 0.7326388888888888,
+ "cross_question_redundant_share_of_all_steps": 0.156412157153447,
+ "within_question_repeated_actions": 66,
+ "redundancy_by_position": {
+  "0": [
+   37,
+   0
+  ],
+  "1": [
+   6,
+   3
+  ],
+  "2": [
+   17,
+   11
+  ],
+  "3": [
+   1,
+   0
+  ],
+  "4": [
+   11,
+   6
+  ],
+  "5": [
+   22,
+   19
+  ],
+  "6": [
+   13,
+   8
+  ],
+  "7": [
+   8,
+   8
+  ],
+  "8": [
+   9,
+   7
+  ],
+  "9": [
+   1,
+   1
+  ],
+  "10": [
+   8,
+   5
+  ],
+  "11": [
+   6,
+   5
+  ],
+  "12": [
+   5,
+   5
+  ],
+  "13": [
+   2,
+   1
+  ],
+  "14": [
+   4,
+   4
+  ],
+  "15": [
+   10,
+   8
+  ],
+  "16": [
+   18,
+   18
+  ],
+  "17": [
+   2,
+   2
+  ],
+  "18": [
+   5,
+   4
+  ],
+  "19": [
+   4,
+   3
+  ],
+  "20": [
+   4,
+   4
+  ],
+  "21": [
+   5,
+   5
+  ],
+  "22": [
+   2,
+   2
+  ],
+  "23": [
+   7,
+   7
+  ],
+  "24": [
+   4,
+   3
+  ],
+  "25": [
+   6,
+   6
+  ],
+  "26": [
+   3,
+   2
+  ],
+  "27": [
+   7,
+   5
+  ],
+  "28": [
+   6,
+   6
+  ],
+  "29": [
+   1,
+   1
+  ],
+  "30": [
+   7,
+   6
+  ],
+  "31": [
+   7,
+   7
+  ],
+  "32": [
+   2,
+   2
+  ],
+  "33": [
+   11,
+   10
+  ],
+  "35": [
+   4,
+   4
+  ],
+  "36": [
+   7,
+   7
+  ],
+  "38": [
+   2,
+   2
+  ],
+  "39": [
+   3,
+   3
+  ],
+  "40": [
+   4,
+   4
+  ],
+  "43": [
+   3,
+   3
+  ],
+  "44": [
+   1,
+   1
+  ],
+  "46": [
+   1,
+   1
+  ],
+  "49": [
+   2,
+   2
+  ]
+ },
+ "by_difficulty": {
+  "simple": {
+   "n": 246,
+   "mean_steps": 3,
+   "accuracy": 0.6178861788617886
+  },
+  "challenging": {
+   "n": 36,
+   "mean_steps": 4.444444444444445,
+   "accuracy": 0.3611111111111111
+  },
+  "moderate": {
+   "n": 118,
+   "mean_steps": 3.8220338983050848,
+   "accuracy": 0.3983050847457627
+  }
+ }
+}

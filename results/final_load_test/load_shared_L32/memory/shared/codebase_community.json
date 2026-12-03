@@ -1,0 +1,301 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: badges, comments, postHistory, postLinks, posts, tags, users, votes",
+  "keys": [],
+  "source_qid": 547,
+  "hits_written": 13,
+  "verified": true,
+  "agent": 7
+ },
+ "schema:users": {
+  "kind": "schema",
+  "text": "users(Id BIGINT, Reputation BIGINT, CreationDate VARCHAR, DisplayName VARCHAR, LastAccessDate VARCHAR, WebsiteUrl VARCHAR, Location VARCHAR, AboutMe VARCHAR, Views BIGINT, UpVotes BIGINT, DownVotes BIGINT, AccountId BIGINT, Age BIGINT, ProfileImageUrl VARCHAR)",
+  "keys": [
+   "about",
+   "acces",
+   "account",
+   "age",
+   "creation",
+   "date",
+   "display",
+   "down",
+   "image",
+   "last",
+   "location",
+   "name",
+   "profile",
+   "reputation",
+   "url",
+   "user",
+   "view",
+   "vote",
+   "website"
+  ],
+  "source_qid": 532,
+  "hits_written": 11,
+  "verified": true,
+  "agent": 1
+ },
+ "schema:posts": {
+  "kind": "schema",
+  "text": "posts(Id BIGINT, PostTypeId BIGINT, AcceptedAnswerId BIGINT, CreaionDate VARCHAR, Score BIGINT, ViewCount BIGINT, Body VARCHAR, OwnerUserId BIGINT, LasActivityDate VARCHAR, Title VARCHAR, Tags VARCHAR, AnswerCount BIGINT, CommentCount BIGINT, FavoriteCount BIGINT, LastEditorUserId BIGINT, LastEditDate VARCHAR, CommunityOwnedDate VARCHAR, ParentId BIGINT, ClosedDate VARCHAR, OwnerDisplayName VARCHAR, LastEditorDisplayName VARCHAR)",
+  "keys": [
+   "accepted",
+   "activity",
+   "answer",
+   "body",
+   "closed",
+   "comment",
+   "community",
+   "count",
+   "creaion",
+   "date",
+   "display",
+   "edit",
+   "editor",
+   "favorite",
+   "las",
+   "last",
+   "name",
+   "owned",
+   "owner",
+   "parent",
+   "post",
+   "score",
+   "tag",
+   "title",
+   "type",
+   "user",
+   "view"
+  ],
+  "source_qid": 544,
+  "hits_written": 15,
+  "verified": true,
+  "agent": 5
+ },
+ "join:posts.owneruserid = users.id": {
+  "kind": "join",
+  "text": "join posts.OwnerUserId = users.Id",
+  "keys": [
+   "owner",
+   "post",
+   "user"
+  ],
+  "source_qid": 547,
+  "hits_written": 65,
+  "verified": true,
+  "agent": 7
+ },
+ "schema:badges": {
+  "kind": "schema",
+  "text": "badges(Id BIGINT, UserId BIGINT, Name VARCHAR, Date VARCHAR)",
+  "keys": [
+   "badge",
+   "date",
+   "name",
+   "user"
+  ],
+  "source_qid": 552,
+  "hits_written": 9,
+  "verified": true,
+  "agent": 5
+ },
+ "join:badges.userid = users.id": {
+  "kind": "join",
+  "text": "join badges.UserId = users.Id",
+  "keys": [
+   "badge",
+   "user"
+  ],
+  "source_qid": 552,
+  "hits_written": 18,
+  "verified": true,
+  "agent": 5
+ },
+ "join:comments.postid = posts.id": {
+  "kind": "join",
+  "text": "join comments.PostId = posts.Id",
+  "keys": [
+   "comment",
+   "post"
+  ],
+  "source_qid": 561,
+  "hits_written": 14,
+  "verified": true,
+  "agent": 1
+ },
+ "join:posts.id = votes.postid": {
+  "kind": "join",
+  "text": "join posts.Id = votes.PostId",
+  "keys": [
+   "post",
+   "vote"
+  ],
+  "source_qid": 558,
+  "hits_written": 10,
+  "verified": true,
+  "agent": 2
+ },
+ "schema:comments": {
+  "kind": "schema",
+  "text": "comments(Id BIGINT, PostId BIGINT, Score BIGINT, Text VARCHAR, CreationDate VARCHAR, UserId BIGINT, UserDisplayName VARCHAR)",
+  "keys": [
+   "comment",
+   "creation",
+   "date",
+   "display",
+   "name",
+   "post",
+   "score",
+   "text",
+   "user"
+  ],
+  "source_qid": 577,
+  "hits_written": 4,
+  "verified": true,
+  "agent": 6
+ },
+ "join:comments.userid = users.id": {
+  "kind": "join",
+  "text": "join comments.UserId = users.Id",
+  "keys": [
+   "comment",
+   "user"
+  ],
+  "source_qid": 576,
+  "hits_written": 22,
+  "verified": true,
+  "agent": 2
+ },
+ "join:posts.lasteditoruserid = users.id": {
+  "kind": "join",
+  "text": "join posts.LastEditorUserId = users.Id",
+  "keys": [
+   "editor",
+   "last",
+   "post",
+   "user"
+  ],
+  "source_qid": 583,
+  "hits_written": 3,
+  "verified": true,
+  "agent": 0
+ },
+ "join:postlinks.relatedpostid = posts.id": {
+  "kind": "join",
+  "text": "join postLinks.RelatedPostId = posts.Id",
+  "keys": [
+   "link",
+   "post",
+   "related"
+  ],
+  "source_qid": 600,
+  "hits_written": 4,
+  "verified": true,
+  "agent": 6
+ },
+ "join:posthistory.postid = posts.id": {
+  "kind": "join",
+  "text": "join postHistory.PostId = posts.Id",
+  "keys": [
+   "history",
+   "post"
+  ],
+  "source_qid": 584,
+  "hits_written": 5,
+  "verified": true,
+  "agent": 4
+ },
+ "join:users.id = votes.userid": {
+  "kind": "join",
+  "text": "join users.Id = votes.UserId",
+  "keys": [
+   "user",
+   "vote"
+  ],
+  "source_qid": 632,
+  "hits_written": 4,
+  "verified": true,
+  "agent": 3
+ },
+ "schema:postHistory": {
+  "kind": "schema",
+  "text": "postHistory(Id BIGINT, PostHistoryTypeId BIGINT, PostId BIGINT, RevisionGUID VARCHAR, CreationDate VARCHAR, UserId BIGINT, Text VARCHAR, Comment VARCHAR, UserDisplayName VARCHAR)",
+  "keys": [
+   "comment",
+   "creation",
+   "date",
+   "display",
+   "guid",
+   "history",
+   "name",
+   "post",
+   "revision",
+   "text",
+   "type",
+   "user"
+  ],
+  "source_qid": 649,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 6
+ },
+ "join:postlinks.postid = posts.id": {
+  "kind": "join",
+  "text": "join postLinks.PostId = posts.Id",
+  "keys": [
+   "link",
+   "post"
+  ],
+  "source_qid": 651,
+  "hits_written": 3,
+  "verified": true,
+  "agent": 7
+ },
+ "schema:tags": {
+  "kind": "schema",
+  "text": "tags(Id BIGINT, TagName VARCHAR, Count BIGINT, ExcerptPostId BIGINT, WikiPostId BIGINT)",
+  "keys": [
+   "count",
+   "excerpt",
+   "name",
+   "post",
+   "tag",
+   "wiki"
+  ],
+  "source_qid": 696,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 7
+ },
+ "failure:bounty": {
+  "kind": "failure",
+  "text": "no column named 'Bounty' exists in this database",
+  "keys": [
+   "bounty"
+  ],
+  "source_qid": 700,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 1
+ },
+ "schema:votes": {
+  "kind": "schema",
+  "text": "votes(Id BIGINT, PostId BIGINT, VoteTypeId BIGINT, CreationDate VARCHAR, UserId BIGINT, BountyAmount BIGINT)",
+  "keys": [
+   "amount",
+   "bounty",
+   "creation",
+   "date",
+   "post",
+   "type",
+   "user",
+   "vote"
+  ],
+  "source_qid": 700,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 1
+ }
+}

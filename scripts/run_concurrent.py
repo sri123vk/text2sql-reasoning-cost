@@ -234,6 +234,7 @@ def main(argv=None):
         for m in agent.mechs:
             if isinstance(m, SharedBoard):
                 m._tl.agent = i
+        t_begin = time.time()
         try:
             rec = agent.run(task)
         except Exception as e:  # noqa: BLE001
@@ -245,7 +246,8 @@ def main(argv=None):
                                         "traceback": traceback.format_exc()}) + "\n")
             print(f"HARNESS ERROR {task['db_id']} q{task['question_id']} agent{i}: {e!r}", file=sys.stderr)
             return
-        rec.update(agent_id=i, attempt=attempt, order_in_db=pos, workload=args.workload,
+        rec.update(started_at=round(t_begin, 3), finished_at=round(time.time(), 3),
+                   agent_id=i, attempt=attempt, order_in_db=pos, workload=args.workload,
                    memory=args.memory, n_agents=args.agents,
                    mechanisms=f"{args.extra_mechanisms}|{args.memory}:{args.placement}:{args.publish}:verify-{args.verify}")
         write(rec)

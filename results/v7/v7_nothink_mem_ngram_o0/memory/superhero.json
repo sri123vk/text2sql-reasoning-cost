@@ -1,0 +1,222 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: alignment, attribute, colour, gender, hero_attribute, hero_power, publisher, race, superhero, superpower",
+  "keys": [],
+  "source_qid": 740,
+  "hits_written": 4
+ },
+ "schema:superhero": {
+  "kind": "schema",
+  "text": "superhero(id BIGINT e.g. '1', superhero_name VARCHAR e.g. '3-D Man', full_name VARCHAR e.g. 'Charles Chandler', gender_id BIGINT e.g. '1', eye_colour_id BIGINT e.g. '9', hair_colour_id BIGINT e.g. '13', skin_colour_id BIGINT e.g. '1', race_id BIGINT e.g. '1', publisher_id BIGINT e.g. '13', alignment_id BIGINT e.g. '1', height_cm BIGINT e.g. '188', weight_kg BIGINT e.g. '90')",
+  "keys": [
+   "alignment",
+   "colour",
+   "eye",
+   "full",
+   "gender",
+   "hair",
+   "height",
+   "name",
+   "publisher",
+   "race",
+   "skin",
+   "superhero",
+   "weight"
+  ],
+  "source_qid": 740,
+  "hits_written": 22
+ },
+ "schema:gender": {
+  "kind": "schema",
+  "text": "gender(id BIGINT e.g. '1', gender VARCHAR e.g. 'Male')",
+  "keys": [
+   "gender"
+  ],
+  "source_qid": 740,
+  "hits_written": 3
+ },
+ "schema:hero_attribute": {
+  "kind": "schema",
+  "text": "hero_attribute(hero_id BIGINT e.g. '1', attribute_id BIGINT e.g. '1', attribute_value BIGINT e.g. '80')",
+  "keys": [
+   "attribute",
+   "hero",
+   "value"
+  ],
+  "source_qid": 740,
+  "hits_written": 8
+ },
+ "schema:attribute": {
+  "kind": "schema",
+  "text": "attribute(id BIGINT e.g. '1', attribute_name VARCHAR e.g. 'Intelligence')",
+  "keys": [
+   "attribute",
+   "name"
+  ],
+  "source_qid": 740,
+  "hits_written": 6
+ },
+ "join:hero_attribute.hero_id = superhero.id": {
+  "kind": "join",
+  "text": "join hero_attribute.hero_id = superhero.id",
+  "keys": [
+   "attribute",
+   "hero",
+   "superhero"
+  ],
+  "source_qid": 740,
+  "hits_written": 10
+ },
+ "join:attribute.id = hero_attribute.attribute_id": {
+  "kind": "join",
+  "text": "join attribute.id = hero_attribute.attribute_id",
+  "keys": [
+   "attribute",
+   "hero"
+  ],
+  "source_qid": 740,
+  "hits_written": 10
+ },
+ "schema:colour": {
+  "kind": "schema",
+  "text": "colour(id BIGINT e.g. '1', colour VARCHAR e.g. 'No Colour')",
+  "keys": [
+   "colour"
+  ],
+  "source_qid": 806,
+  "hits_written": 8
+ },
+ "join:colour.id = superhero.eye_colour_id": {
+  "kind": "join",
+  "text": "join colour.id = superhero.eye_colour_id",
+  "keys": [
+   "colour",
+   "eye",
+   "superhero"
+  ],
+  "source_qid": 806,
+  "hits_written": 8
+ },
+ "schema:hero_power": {
+  "kind": "schema",
+  "text": "hero_power(hero_id BIGINT e.g. '1', power_id BIGINT e.g. '1')",
+  "keys": [
+   "hero",
+   "power"
+  ],
+  "source_qid": 741,
+  "hits_written": 6
+ },
+ "schema:publisher": {
+  "kind": "schema",
+  "text": "publisher(id BIGINT e.g. '1', publisher_name VARCHAR e.g. 'ABC Studios')",
+  "keys": [
+   "name",
+   "publisher"
+  ],
+  "source_qid": 734,
+  "hits_written": 5
+ },
+ "join:publisher.id = superhero.publisher_id": {
+  "kind": "join",
+  "text": "join publisher.id = superhero.publisher_id",
+  "keys": [
+   "publisher",
+   "superhero"
+  ],
+  "source_qid": 734,
+  "hits_written": 10
+ },
+ "schema:race": {
+  "kind": "schema",
+  "text": "race(id BIGINT e.g. '1', race VARCHAR e.g. '-')",
+  "keys": [
+   "race"
+  ],
+  "source_qid": 787,
+  "hits_written": 2
+ },
+ "schema:alignment": {
+  "kind": "schema",
+  "text": "alignment(id BIGINT e.g. '1', alignment VARCHAR e.g. 'Good')",
+  "keys": [
+   "alignment"
+  ],
+  "source_qid": 787,
+  "hits_written": 4
+ },
+ "loc:race": {
+  "kind": "loc",
+  "text": "column race is in table(s) race",
+  "keys": [
+   "race"
+  ],
+  "source_qid": 787,
+  "hits_written": 1
+ },
+ "join:race.id = superhero.race_id": {
+  "kind": "join",
+  "text": "join race.id = superhero.race_id",
+  "keys": [
+   "race",
+   "superhero"
+  ],
+  "source_qid": 787,
+  "hits_written": 2
+ },
+ "join:alignment.id = superhero.alignment_id": {
+  "kind": "join",
+  "text": "join alignment.id = superhero.alignment_id",
+  "keys": [
+   "alignment",
+   "superhero"
+  ],
+  "source_qid": 787,
+  "hits_written": 4
+ },
+ "join:colour.id = superhero.skin_colour_id": {
+  "kind": "join",
+  "text": "join colour.id = superhero.skin_colour_id",
+  "keys": [
+   "colour",
+   "skin",
+   "superhero"
+  ],
+  "source_qid": 722,
+  "hits_written": 4
+ },
+ "schema:superpower": {
+  "kind": "schema",
+  "text": "superpower(id BIGINT e.g. '1', power_name VARCHAR e.g. 'Agility')",
+  "keys": [
+   "name",
+   "power",
+   "superpower"
+  ],
+  "source_qid": 739,
+  "hits_written": 8
+ },
+ "join:hero_power.hero_id = superhero.id": {
+  "kind": "join",
+  "text": "join hero_power.hero_id = superhero.id",
+  "keys": [
+   "hero",
+   "power",
+   "superhero"
+  ],
+  "source_qid": 739,
+  "hits_written": 12
+ },
+ "join:hero_power.power_id = superpower.id": {
+  "kind": "join",
+  "text": "join hero_power.power_id = superpower.id",
+  "keys": [
+   "hero",
+   "power",
+   "superpower"
+  ],
+  "source_qid": 739,
+  "hits_written": 14
+ }
+}

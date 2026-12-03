@@ -1,0 +1,6 @@
+{"baseline": ["v5/v5_baseline", "v5/v5_baseline_o1", "v5/v5_baseline_o2"],
+ "baseline_ngram": ["v6/v6_baseline_ngram"],
+ "combo_ngram": ["v5/v5_combo_ngram", "v5/v5_combo_ngram_o1"],
+ "mem_ngram": ["v5/v5_mem_ngram"],
+ "ugt_ngram": ["v5/v5_ugt_ngram", "v6/v6_ugt_ngram_o1", "v6/v6_ugt_ngram_o2"],
+ "nothink_mem_ngram": ["v5/v5_nothink_mem_ngram", "v6/v6_nothink_mem_ngram_o1", "v6/v6_nothink_mem_ngram_o2"]}

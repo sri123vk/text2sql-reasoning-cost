@@ -1,0 +1,39 @@
+{
+  "wall_s": 699.291,
+  "per_db_wall_s": {
+    "debit_card_specializing": 200.029,
+    "california_schools": 295.441,
+    "european_football_2": 386.087,
+    "student_club": 435.188,
+    "card_games": 480.157,
+    "superhero": 287.901,
+    "financial": 494.451,
+    "formula_1": 497.07,
+    "codebase_community": 511.903,
+    "thrombosis_prediction": 377.105,
+    "toxicology": 313.178
+  },
+  "records": 628,
+  "harness_errors": 0,
+  "board_stats": {
+    "admitted": {
+      "tables": 11,
+      "schema": 66,
+      "failure": 71,
+      "join": 96,
+      "values": 1
+    },
+    "shadow_false": {
+      "failure": 48,
+      "join": 9
+    },
+    "shadow_checked": {
+      "tables": 11,
+      "schema": 66,
+      "failure": 71,
+      "join": 96,
+      "values": 1
+    }
+  },
+  "metrics_available": true
+}

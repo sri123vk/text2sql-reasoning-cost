@@ -1,0 +1,141 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: circuits, constructorResults, constructorStandings, constructors, driverStandings, drivers, lapTimes, pitStops, qualifying, races, results, seasons, status",
+  "keys": [],
+  "source_qid": 848,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 0
+ },
+ "schema:circuits": {
+  "kind": "schema",
+  "text": "circuits(circuitId BIGINT, circuitRef VARCHAR, name VARCHAR, location VARCHAR, country VARCHAR, lat DOUBLE, lng DOUBLE, alt BIGINT, url VARCHAR)",
+  "keys": [
+   "alt",
+   "circuit",
+   "country",
+   "lat",
+   "lng",
+   "location",
+   "name",
+   "ref",
+   "url"
+  ],
+  "source_qid": 848,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 0
+ },
+ "join:circuits.circuitid = races.circuitid": {
+  "kind": "join",
+  "text": "join circuits.circuitid = races.circuitid",
+  "keys": [
+   "circuit",
+   "circuitid",
+   "race"
+  ],
+  "source_qid": 848,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 0
+ },
+ "join:drivers.driverid = results.driverid": {
+  "kind": "join",
+  "text": "join drivers.driverid = results.driverid",
+  "keys": [
+   "driver",
+   "driverid",
+   "result"
+  ],
+  "source_qid": 865,
+  "hits_written": 6,
+  "verified": true,
+  "agent": 0
+ },
+ "join:races.raceid = results.raceid": {
+  "kind": "join",
+  "text": "join races.raceid = results.raceid",
+  "keys": [
+   "race",
+   "raceid",
+   "result"
+  ],
+  "source_qid": 938,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 0
+ },
+ "schema:drivers": {
+  "kind": "schema",
+  "text": "drivers(driverId BIGINT, driverRef VARCHAR, number BIGINT, code VARCHAR, forename VARCHAR, surname VARCHAR, dob VARCHAR, nationality VARCHAR, url VARCHAR)",
+  "keys": [
+   "code",
+   "dob",
+   "driver",
+   "forename",
+   "nationality",
+   "number",
+   "ref",
+   "surname",
+   "url"
+  ],
+  "source_qid": 956,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 0
+ },
+ "failure:seasonid": {
+  "kind": "failure",
+  "text": "no column named 'seasonid' exists in this database",
+  "keys": [
+   "seasonid"
+  ],
+  "source_qid": 956,
+  "hits_written": 7,
+  "verified": true,
+  "agent": 0
+ },
+ "failure:season": {
+  "kind": "failure",
+  "text": "no column named 'season' exists in this database",
+  "keys": [
+   "season"
+  ],
+  "source_qid": 956,
+  "hits_written": 6,
+  "verified": true,
+  "agent": 0
+ },
+ "schema:pitStops": {
+  "kind": "schema",
+  "text": "pitStops(raceId BIGINT, driverId BIGINT, stop BIGINT, lap BIGINT, \"time\" VARCHAR, duration VARCHAR, milliseconds BIGINT)",
+  "keys": [
+   "driver",
+   "duration",
+   "lap",
+   "millisecond",
+   "pit",
+   "race",
+   "stop",
+   "time"
+  ],
+  "source_qid": 1018,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 0
+ },
+ "join:drivers.driverid = pitstops.driverid": {
+  "kind": "join",
+  "text": "join drivers.driverId = pitStops.driverId",
+  "keys": [
+   "driver",
+   "pit",
+   "stop"
+  ],
+  "source_qid": 1018,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 0
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: badges, comments, postHistory, postLinks, posts, tags, users, votes",
+  "keys": [],
+  "source_qid": 536,
+  "hits_written": 3,
+  "verified": true,
+  "agent": 3
+ },
+ "schema:users": {
+  "kind": "schema",
+  "text": "users(Id BIGINT, Reputation BIGINT, CreationDate VARCHAR, DisplayName VARCHAR, LastAccessDate VARCHAR, WebsiteUrl VARCHAR, Location VARCHAR, AboutMe VARCHAR, Views BIGINT, UpVotes BIGINT, DownVotes BIGINT, AccountId BIGINT, Age BIGINT, ProfileImageUrl VARCHAR)",
+  "keys": [
+   "about",
+   "acces",
+   "account",
+   "age",
+   "creation",
+   "date",
+   "display",
+   "down",
+   "image",
+   "last",
+   "location",
+   "name",
+   "profile",
+   "reputation",
+   "url",
+   "user",
+   "view",
+   "vote",
+   "website"
+  ],
+  "source_qid": 536,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 3
+ },
+ "schema:posts": {
+  "kind": "schema",
+  "text": "posts(Id BIGINT, PostTypeId BIGINT, AcceptedAnswerId BIGINT, CreaionDate VARCHAR, Score BIGINT, ViewCount BIGINT, Body VARCHAR, OwnerUserId BIGINT, LasActivityDate VARCHAR, Title VARCHAR, Tags VARCHAR, AnswerCount BIGINT, CommentCount BIGINT, FavoriteCount BIGINT, LastEditorUserId BIGINT, LastEditDate VARCHAR, CommunityOwnedDate VARCHAR, ParentId BIGINT, ClosedDate VARCHAR, OwnerDisplayName VARCHAR, LastEditorDisplayName VARCHAR)",
+  "keys": [
+   "accepted",
+   "activity",
+   "answer",
+   "body",
+   "closed",
+   "comment",
+   "community",
+   "count",
+   "creaion",
+   "date",
+   "display",
+   "edit",
+   "editor",
+   "favorite",
+   "las",
+   "last",
+   "name",
+   "owned",
+   "owner",
+   "parent",
+   "post",
+   "score",
+   "tag",
+   "title",
+   "type",
+   "user",
+   "view"
+  ],
+  "source_qid": 536,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 3
+ },
+ "join:posts.owneruserid = users.id": {
+  "kind": "join",
+  "text": "join posts.OwnerUserId = users.Id",
+  "keys": [
+   "owner",
+   "post",
+   "user"
+  ],
+  "source_qid": 536,
+  "hits_written": 7,
+  "verified": true,
+  "agent": 3
+ },
+ "join:comments.postid = posts.id": {
+  "kind": "join",
+  "text": "join comments.PostId = posts.Id",
+  "keys": [
+   "comment",
+   "post"
+  ],
+  "source_qid": 561,
+  "hits_written": 3,
+  "verified": true,
+  "agent": 3
+ },
+ "schema:comments": {
+  "kind": "schema",
+  "text": "comments(Id BIGINT, PostId BIGINT, Score BIGINT, Text VARCHAR, CreationDate VARCHAR, UserId BIGINT, UserDisplayName VARCHAR)",
+  "keys": [
+   "comment",
+   "creation",
+   "date",
+   "display",
+   "name",
+   "post",
+   "score",
+   "text",
+   "user"
+  ],
+  "source_qid": 577,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 3
+ },
+ "join:badges.userid = users.id": {
+  "kind": "join",
+  "text": "join badges.UserId = users.Id",
+  "keys": [
+   "badge",
+   "user"
+  ],
+  "source_qid": 597,
+  "hits_written": 5,
+  "verified": true,
+  "agent": 3
+ },
+ "schema:badges": {
+  "kind": "schema",
+  "text": "badges(Id BIGINT, UserId BIGINT, Name VARCHAR, Date VARCHAR)",
+  "keys": [
+   "badge",
+   "date",
+   "name",
+   "user"
+  ],
+  "source_qid": 612,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 3
+ },
+ "join:posts.id = posts.parentid": {
+  "kind": "join",
+  "text": "join posts.Id = posts.ParentId",
+  "keys": [
+   "parent",
+   "post"
+  ],
+  "source_qid": 656,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 3
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: attendance, budget, event, expense, income, major, member, zip_code",
+  "keys": [],
+  "source_qid": 1335,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 7
+ },
+ "schema:expense": {
+  "kind": "schema",
+  "text": "expense(expense_id VARCHAR, expense_description VARCHAR, expense_date VARCHAR, cost DOUBLE, approved VARCHAR, link_to_member VARCHAR, link_to_budget VARCHAR)",
+  "keys": [
+   "approved",
+   "budget",
+   "cost",
+   "date",
+   "description",
+   "expense",
+   "link",
+   "member"
+  ],
+  "source_qid": 1335,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 7
+ },
+ "schema:event": {
+  "kind": "schema",
+  "text": "event(event_id VARCHAR, event_name VARCHAR, event_date VARCHAR, type VARCHAR, notes VARCHAR, location VARCHAR, status VARCHAR)",
+  "keys": [
+   "date",
+   "event",
+   "location",
+   "name",
+   "note",
+   "statu",
+   "type"
+  ],
+  "source_qid": 1350,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 7
+ },
+ "schema:member": {
+  "kind": "schema",
+  "text": "member(member_id VARCHAR, first_name VARCHAR, last_name VARCHAR, email VARCHAR, \"position\" VARCHAR, t_shirt_size VARCHAR, phone VARCHAR, zip BIGINT, link_to_major VARCHAR)",
+  "keys": [
+   "email",
+   "first",
+   "last",
+   "link",
+   "major",
+   "member",
+   "name",
+   "phone",
+   "position",
+   "shirt",
+   "size",
+   "zip"
+  ],
+  "source_qid": 1350,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 7
+ }
+}

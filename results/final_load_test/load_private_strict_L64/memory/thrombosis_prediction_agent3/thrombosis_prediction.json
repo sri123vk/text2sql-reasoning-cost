@@ -1,0 +1,49 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: Examination, Laboratory, Patient",
+  "keys": [],
+  "source_qid": 1157,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 3
+ },
+ "schema:Patient": {
+  "kind": "schema",
+  "text": "Patient(ID BIGINT, SEX VARCHAR, Birthday VARCHAR, Description VARCHAR, \"First Date\" VARCHAR, Admission VARCHAR, Diagnosis VARCHAR)",
+  "keys": [
+   "admission",
+   "birthday",
+   "date",
+   "description",
+   "diagnosi",
+   "first",
+   "patient",
+   "sex"
+  ],
+  "source_qid": 1157,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 3
+ },
+ "schema:Examination": {
+  "kind": "schema",
+  "text": "Examination(ID BIGINT, \"Examination Date\" VARCHAR, \"aCL IgG\" DOUBLE, \"aCL IgM\" DOUBLE, ANA BIGINT, \"ANA Pattern\" VARCHAR, \"aCL IgA\" BIGINT, Diagnosis VARCHAR, KCT VARCHAR, RVVT VARCHAR, LAC VARCHAR, Symptoms VARCHAR, Thrombosis BIGINT)",
+  "keys": [
+   "ana",
+   "date",
+   "diagnosi",
+   "examination",
+   "kct",
+   "lac",
+   "pattern",
+   "rvvt",
+   "symptom",
+   "thrombosi"
+  ],
+  "source_qid": 1157,
+  "hits_written": 3,
+  "verified": true,
+  "agent": 3
+ }
+}

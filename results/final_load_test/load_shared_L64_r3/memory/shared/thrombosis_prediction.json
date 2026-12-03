@@ -1,0 +1,195 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: Examination, Laboratory, Patient",
+  "keys": [],
+  "source_qid": 1162,
+  "hits_written": 18,
+  "verified": true,
+  "agent": 5
+ },
+ "schema:Patient": {
+  "kind": "schema",
+  "text": "Patient(ID BIGINT, SEX VARCHAR, Birthday VARCHAR, Description VARCHAR, \"First Date\" VARCHAR, Admission VARCHAR, Diagnosis VARCHAR)",
+  "keys": [
+   "admission",
+   "birthday",
+   "date",
+   "description",
+   "diagnosi",
+   "first",
+   "patient",
+   "sex"
+  ],
+  "source_qid": 1149,
+  "hits_written": 14,
+  "verified": true,
+  "agent": 0
+ },
+ "schema:Laboratory": {
+  "kind": "schema",
+  "text": "Laboratory(ID BIGINT, Date VARCHAR, GOT BIGINT, GPT BIGINT, LDH BIGINT, ALP BIGINT, TP DOUBLE, ALB DOUBLE, UA DOUBLE, UN BIGINT, CRE DOUBLE, \"T-BIL\" DOUBLE, \"T-CHO\" BIGINT, TG BIGINT, CPK BIGINT, GLU BIGINT, WBC DOUBLE, RBC DOUBLE, HGB DOUBLE, HCT DOUBLE, PLT BIGINT, PT DOUBLE, APTT BIGINT, FG DOUBLE, PIC BIGINT, TAT BIGINT, TAT2 BIGINT, \"U-PRO\" VARCHAR, IGG BIGINT, IGA BIGINT, IGM BIGINT, CRP VARCHAR, RA VARCHAR, RF VARCHAR, C3 BIGINT, C4 BIGINT, RNP VARCHAR, SM VARCHAR, SC170 VARCHAR, SSA VARCHAR, SSB VARCHAR, CENTROMEA VARCHAR, DNA VARCHAR, \"DNA-II\" BIGINT)",
+  "keys": [
+   "alb",
+   "alp",
+   "aptt",
+   "bil",
+   "centromea",
+   "cho",
+   "cpk",
+   "cre",
+   "crp",
+   "date",
+   "dna",
+   "glu",
+   "got",
+   "gpt",
+   "hct",
+   "hgb",
+   "iga",
+   "igg",
+   "igm",
+   "laboratory",
+   "ldh",
+   "pic",
+   "plt",
+   "pro",
+   "rbc",
+   "rnp",
+   "sc170",
+   "ssa",
+   "ssb",
+   "tat",
+   "tat2",
+   "wbc"
+  ],
+  "source_qid": 1155,
+  "hits_written": 18,
+  "verified": true,
+  "agent": 2
+ },
+ "schema:Examination": {
+  "kind": "schema",
+  "text": "Examination(ID BIGINT, \"Examination Date\" VARCHAR, \"aCL IgG\" DOUBLE, \"aCL IgM\" DOUBLE, ANA BIGINT, \"ANA Pattern\" VARCHAR, \"aCL IgA\" BIGINT, Diagnosis VARCHAR, KCT VARCHAR, RVVT VARCHAR, LAC VARCHAR, Symptoms VARCHAR, Thrombosis BIGINT)",
+  "keys": [
+   "ana",
+   "date",
+   "diagnosi",
+   "examination",
+   "kct",
+   "lac",
+   "pattern",
+   "rvvt",
+   "symptom",
+   "thrombosi"
+  ],
+  "source_qid": 1162,
+  "hits_written": 9,
+  "verified": true,
+  "agent": 5
+ },
+ "join:laboratory.id = patient.id": {
+  "kind": "join",
+  "text": "join Laboratory.ID = Patient.ID",
+  "keys": [
+   "laboratory",
+   "patient"
+  ],
+  "source_qid": 1159,
+  "hits_written": 64,
+  "verified": true,
+  "agent": 4
+ },
+ "values:examination.diagnosis": {
+  "kind": "values",
+  "text": "Examination.Diagnosis values: PSS, SLE, SjS, SLE, Raynaud, SLE+ABN+LIVER D+PM0, MCTD, APS, vasculitis, Behcet, PSS, MCTD, Pleuritis, SLE, SjS ...",
+  "keys": [
+   "abn",
+   "aiha",
+   "aps",
+   "behcet",
+   "bfp",
+   "diagnosi",
+   "examination",
+   "liver",
+   "mctd",
+   "pleuriti",
+   "pm0",
+   "pss",
+   "raynaud",
+   "sle",
+   "vasculiti",
+   "vertigo"
+  ],
+  "source_qid": 1178,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 5
+ },
+ "failure:acl_igm": {
+  "kind": "failure",
+  "text": "no column named 'aCL_IgM' exists in this database",
+  "keys": [
+   "acl_igm"
+  ],
+  "source_qid": 1179,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 4
+ },
+ "failure:acl": {
+  "kind": "failure",
+  "text": "no column named 'aCL' exists in this database",
+  "keys": [
+   "acl"
+  ],
+  "source_qid": 1292,
+  "hits_written": 15,
+  "verified": true,
+  "agent": 3
+ },
+ "failure:t": {
+  "kind": "failure",
+  "text": "no column named 'T' exists in this database",
+  "keys": [
+   "t"
+  ],
+  "source_qid": 1297,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 4
+ },
+ "failure:t_bil": {
+  "kind": "failure",
+  "text": "no column named 'T_BIL' exists in this database",
+  "keys": [
+   "t_bil"
+  ],
+  "source_qid": 1285,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 5
+ },
+ "failure:u_pro": {
+  "kind": "failure",
+  "text": "no column named 'U_PRO' exists in this database",
+  "keys": [
+   "u_pro"
+  ],
+  "source_qid": 1285,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 5
+ },
+ "failure:ii": {
+  "kind": "failure",
+  "text": "no column named 'II' exists in this database",
+  "keys": [
+   "ii"
+  ],
+  "source_qid": 1285,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 5
+ }
+}

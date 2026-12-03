@@ -11,6 +11,7 @@ RUNS=${1:-reasonreuse/chtc/runs_scope3.txt}
 MODEL=${MODEL:-Qwen/Qwen2.5-Coder-7B-Instruct}
 CODE_DIR=${CODE_DIR:-reasonreuse}; BIRD_DIR=${BIRD_DIR:-bird}; RUNS_DIR=${RUNS_DIR:-runs_scope3}
 DBS=${DBS:-codebase_community,card_games,formula_1}; SPLIT=${SPLIT:-heldout}
+TASKS=${TASKS:-$BIRD_DIR/subset.json}  # final load test: bird/fresh_load.json with SPLIT=all
 export HF_HOME=${HF_HOME:-$PWD/hf_cache}
 export VLLM_USE_FLASHINFER_SAMPLER=${VLLM_USE_FLASHINFER_SAMPLER:-0}
 if ls "$HF_HOME"/hub/models--*/snapshots/*/config.json >/dev/null 2>&1; then export HF_HUB_OFFLINE=1; fi
@@ -33,7 +34,7 @@ grep -v '^\s*\(#\|$\)' "$RUNS" | while IFS='|' read -r name rest; do
     tail -30 "$OUT/vllm.log"; echo "=== $name: vLLM did not start" >&2; kill $VLLM_PID 2>/dev/null; continue
   fi
   # shellcheck disable=SC2086
-  python3 "$CODE_DIR/scripts/run_concurrent.py" --tasks "$BIRD_DIR/subset.json" --db-dir "$BIRD_DIR/duckdb" \
+  python3 "$CODE_DIR/scripts/run_concurrent.py" --tasks "$TASKS" --db-dir "$BIRD_DIR/duckdb" \
       --model "$MODEL" --dbs "$DBS" --split "$SPLIT" --use-evidence --db-threads 2 --out "$OUT" $rest \
       2> "$OUT/run.log"
   RC=$?

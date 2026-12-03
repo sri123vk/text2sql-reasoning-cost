@@ -1,0 +1,152 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: Examination, Laboratory, Patient",
+  "keys": [],
+  "source_qid": 1272,
+  "hits_written": 5
+ },
+ "schema:Laboratory": {
+  "kind": "schema",
+  "text": "Laboratory(ID BIGINT e.g. '27654', Date VARCHAR e.g. '1991-09-11', GOT BIGINT e.g. '34', GPT BIGINT e.g. '36', LDH BIGINT e.g. '567', ALP BIGINT e.g. '166', TP DOUBLE e.g. '4.5', ALB DOUBLE e.g. '3.3', UA DOUBLE e.g. '3.8', UN BIGINT e.g. '29', CRE DOUBLE e.g. '0.8', \"T-BIL\" DOUBLE e.g. '0.3', \"T-CHO\" BIGINT e.g. '165', TG BIGINT e.g. '185', CPK BIGINT e.g. '9', GLU BIGINT e.g. '88', WBC DOUBLE e.g. '5.0', RBC DOUBLE e.g. '2.6', HGB DOUBLE e.g. '6.4', HCT DOUBLE e.g. '20.3', PLT BIGINT e.g. '227', PT DOUBLE e.g. '11.3', APTT BIGINT, FG DOUBLE e.g. '27.0', PIC BIGINT, TAT BIGINT, TAT2 BIGINT, \"U-PRO\" VARCHAR e.g. '-', IGG BIGINT e.g. '339', IGA BIGINT e.g. '145', IGM BIGINT e.g. '46', CRP VARCHAR e.g. '0.6', RA VARCHAR, RF VARCHAR, C3 BIGINT e.g. '30', C4 BIGINT e.g. '14', RNP VARCHAR, SM VARCHAR, SC170 VARCHAR, SSA VARCHAR, SSB VARCHAR, CENTROMEA VARCHAR, DNA VARCHAR, \"DNA-II\" BIGINT)",
+  "keys": [
+   "alb",
+   "alp",
+   "aptt",
+   "bil",
+   "centromea",
+   "cho",
+   "cpk",
+   "cre",
+   "crp",
+   "date",
+   "dna",
+   "glu",
+   "got",
+   "gpt",
+   "hct",
+   "hgb",
+   "iga",
+   "igg",
+   "igm",
+   "laboratory",
+   "ldh",
+   "pic",
+   "plt",
+   "pro",
+   "rbc",
+   "rnp",
+   "sc170",
+   "ssa",
+   "ssb",
+   "tat",
+   "tat2",
+   "wbc"
+  ],
+  "source_qid": 1272,
+  "hits_written": 7
+ },
+ "schema:Patient": {
+  "kind": "schema",
+  "text": "Patient(ID BIGINT e.g. '2110', SEX VARCHAR e.g. 'F', Birthday VARCHAR e.g. '1934-02-13', Description VARCHAR e.g. '1994-02-14', \"First Date\" VARCHAR e.g. '1993-02-10', Admission VARCHAR e.g. '+', Diagnosis VARCHAR e.g. 'RA susp.')",
+  "keys": [
+   "admission",
+   "birthday",
+   "date",
+   "description",
+   "diagnosi",
+   "first",
+   "patient",
+   "sex"
+  ],
+  "source_qid": 1272,
+  "hits_written": 7
+ },
+ "join:laboratory.id = patient.id": {
+  "kind": "join",
+  "text": "join Laboratory.ID = Patient.ID",
+  "keys": [
+   "laboratory",
+   "patient"
+  ],
+  "source_qid": 1214,
+  "hits_written": 38
+ },
+ "loc:hgb": {
+  "kind": "loc",
+  "text": "column HGB is in table(s) Laboratory",
+  "keys": [
+   "hgb"
+  ],
+  "source_qid": 1238,
+  "hits_written": 1
+ },
+ "loc:thrombosis": {
+  "kind": "loc",
+  "text": "column Thrombosis is in table(s) Examination",
+  "keys": [
+   "thrombosi"
+  ],
+  "source_qid": 1246,
+  "hits_written": 1
+ },
+ "schema:Examination": {
+  "kind": "schema",
+  "text": "Examination(ID BIGINT e.g. '14872', \"Examination Date\" VARCHAR e.g. '1997-05-27', \"aCL IgG\" DOUBLE e.g. '1.3', \"aCL IgM\" DOUBLE e.g. '1.6', ANA BIGINT e.g. '256', \"ANA Pattern\" VARCHAR e.g. 'P', \"aCL IgA\" BIGINT e.g. '0', Diagnosis VARCHAR e.g. 'MCTD, AMI', KCT VARCHAR e.g. '-', RVVT VARCHAR e.g. '-', LAC VARCHAR e.g. '-', Symptoms VARCHAR e.g. 'AMI', Thrombosis BIGINT e.g. '1')",
+  "keys": [
+   "ana",
+   "date",
+   "diagnosi",
+   "examination",
+   "kct",
+   "lac",
+   "pattern",
+   "rvvt",
+   "symptom",
+   "thrombosi"
+  ],
+  "source_qid": 1246,
+  "hits_written": 4
+ },
+ "loc:sex": {
+  "kind": "loc",
+  "text": "column SEX is in table(s) Patient",
+  "keys": [
+   "sex"
+  ],
+  "source_qid": 1225,
+  "hits_written": 1
+ },
+ "loc:sm": {
+  "kind": "loc",
+  "text": "column SM is in table(s) Laboratory",
+  "keys": [],
+  "source_qid": 1267,
+  "hits_written": 1
+ },
+ "loc:ana": {
+  "kind": "loc",
+  "text": "column ANA is in table(s) Examination",
+  "keys": [
+   "ana"
+  ],
+  "source_qid": 1296,
+  "hits_written": 1
+ },
+ "loc:t-bil": {
+  "kind": "loc",
+  "text": "column \"T-BIL\" is in table(s) Laboratory",
+  "keys": [
+   "bil"
+  ],
+  "source_qid": 1296,
+  "hits_written": 1
+ },
+ "loc:rf": {
+  "kind": "loc",
+  "text": "column RF is in table(s) Laboratory",
+  "keys": [],
+  "source_qid": 1258,
+  "hits_written": 1
+ }
+}

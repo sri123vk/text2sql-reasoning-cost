@@ -1,0 +1,159 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: account, card, client, disp, district, loan, order, trans",
+  "keys": [],
+  "source_qid": 97,
+  "hits_written": 5,
+  "verified": true,
+  "agent": 1
+ },
+ "schema:order": {
+  "kind": "schema",
+  "text": "\"order\"(order_id BIGINT, account_id BIGINT, bank_to VARCHAR, account_to BIGINT, amount DOUBLE, k_symbol VARCHAR)",
+  "keys": [
+   "account",
+   "amount",
+   "bank",
+   "order",
+   "symbol"
+  ],
+  "source_qid": 97,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 1
+ },
+ "schema:trans": {
+  "kind": "schema",
+  "text": "trans(trans_id BIGINT, account_id BIGINT, date VARCHAR, type VARCHAR, operation VARCHAR, amount BIGINT, balance BIGINT, k_symbol VARCHAR, bank VARCHAR, account BIGINT)",
+  "keys": [
+   "account",
+   "amount",
+   "balance",
+   "bank",
+   "date",
+   "operation",
+   "symbol",
+   "tran",
+   "type"
+  ],
+  "source_qid": 97,
+  "hits_written": 4,
+  "verified": true,
+  "agent": 1
+ },
+ "schema:disp": {
+  "kind": "schema",
+  "text": "disp(disp_id BIGINT, client_id BIGINT, account_id BIGINT, type VARCHAR)",
+  "keys": [
+   "account",
+   "client",
+   "disp",
+   "type"
+  ],
+  "source_qid": 97,
+  "hits_written": 3,
+  "verified": true,
+  "agent": 1
+ },
+ "schema:client": {
+  "kind": "schema",
+  "text": "client(client_id BIGINT, gender VARCHAR, birth_date VARCHAR, district_id BIGINT)",
+  "keys": [
+   "birth",
+   "client",
+   "date",
+   "district",
+   "gender"
+  ],
+  "source_qid": 133,
+  "hits_written": 4,
+  "verified": true,
+  "agent": 1
+ },
+ "schema:district": {
+  "kind": "schema",
+  "text": "district(district_id BIGINT, A2 VARCHAR, A3 VARCHAR, A4 VARCHAR, A5 VARCHAR, A6 VARCHAR, A7 VARCHAR, A8 BIGINT, A9 BIGINT, A10 DOUBLE, A11 BIGINT, A12 DOUBLE, A13 DOUBLE, A14 BIGINT, A15 BIGINT, A16 BIGINT)",
+  "keys": [
+   "a10",
+   "a11",
+   "a12",
+   "a13",
+   "a14",
+   "a15",
+   "a16",
+   "district"
+  ],
+  "source_qid": 133,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 1
+ },
+ "schema:loan": {
+  "kind": "schema",
+  "text": "loan(loan_id BIGINT, account_id BIGINT, date VARCHAR, amount BIGINT, duration BIGINT, payments DOUBLE, status VARCHAR)",
+  "keys": [
+   "account",
+   "amount",
+   "date",
+   "duration",
+   "loan",
+   "payment",
+   "statu"
+  ],
+  "source_qid": 136,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 1
+ },
+ "join:loan.account_id = trans.account_id": {
+  "kind": "join",
+  "text": "join loan.account_id = trans.account_id",
+  "keys": [
+   "account",
+   "loan",
+   "tran"
+  ],
+  "source_qid": 136,
+  "hits_written": 4,
+  "verified": true,
+  "agent": 1
+ },
+ "join:client.client_id = disp.client_id": {
+  "kind": "join",
+  "text": "join client.client_id = disp.client_id",
+  "keys": [
+   "client",
+   "disp"
+  ],
+  "source_qid": 149,
+  "hits_written": 6,
+  "verified": true,
+  "agent": 1
+ },
+ "join:client.district_id = district.district_id": {
+  "kind": "join",
+  "text": "join client.district_id = district.district_id",
+  "keys": [
+   "client",
+   "district"
+  ],
+  "source_qid": 149,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 1
+ },
+ "join:disp.account_id = loan.account_id": {
+  "kind": "join",
+  "text": "join disp.account_id = loan.account_id",
+  "keys": [
+   "account",
+   "disp",
+   "loan"
+  ],
+  "source_qid": 188,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 1
+ }
+}
