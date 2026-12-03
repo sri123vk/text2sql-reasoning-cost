@@ -1,0 +1,131 @@
+[1] codebase_community q560 agent3 submitted snap=v0 exec=v0 stale=0 restarts=0 ok=True
+[2] codebase_community q539 agent0 submitted snap=v0 exec=v1 stale=0 restarts=0 ok=True
+[3] codebase_community q568 agent6 submitted snap=v0 exec=v1 stale=0 restarts=0 ok=True
+[4] codebase_community q541 agent1 submitted snap=v0 exec=v1 stale=0 restarts=0 ok=True
+[5] codebase_community q591 agent3 submitted snap=v0 exec=v1 stale=1 restarts=0 ok=True
+[6] codebase_community q551 agent2 submitted snap=v0 exec=v1 stale=0 restarts=0 ok=True
+[7] codebase_community q570 agent7 submitted snap=v0 exec=v1 stale=0 restarts=0 ok=True
+[8] codebase_community q594 agent0 submitted snap=v1 exec=v1 stale=0 restarts=0 ok=False
+[9] codebase_community q599 agent1 submitted snap=v1 exec=v1 stale=0 restarts=0 ok=True
+[10] codebase_community q614 agent3 submitted snap=v1 exec=v2 stale=1 restarts=0 ok=False
+[11] codebase_community q623 agent1 submitted snap=v1 exec=v2 stale=1 restarts=0 ok=False
+[12] codebase_community q618 agent7 submitted snap=v1 exec=v2 stale=1 restarts=0 ok=False
+[13] codebase_community q641 agent3 submitted snap=v2 exec=v3 stale=1 restarts=0 ok=True
+[14] codebase_community q595 agent6 submitted snap=v1 exec=v3 stale=1 restarts=0 ok=False
+[15] codebase_community q642 agent1 submitted snap=v2 exec=v3 stale=1 restarts=0 ok=False
+[16] codebase_community q564 agent4 max_steps_fallback snap=v0 exec=v0 stale=0 restarts=0 ok=True
+[17] codebase_community q644 agent7 submitted snap=v2 exec=v3 stale=1 restarts=0 ok=True
+[18] codebase_community q645 agent3 submitted snap=v3 exec=v3 stale=0 restarts=0 ok=False
+[19] codebase_community q666 agent7 submitted snap=v3 exec=v4 stale=0 restarts=0 ok=True
+[20] codebase_community q565 agent5 max_steps snap=v0 exec=vNone stale=0 restarts=0 ok=False
+[21] codebase_community q661 agent4 submitted snap=v3 exec=v4 stale=0 restarts=0 ok=False
+[22] codebase_community q674 agent7 submitted snap=v4 exec=v4 stale=0 restarts=0 ok=True
+[23] codebase_community q622 agent0 max_steps_fallback snap=v1 exec=v4 stale=1 restarts=0 ok=True
+[24] codebase_community q652 agent6 submitted snap=v3 exec=v5 stale=1 restarts=0 ok=False
+[25] codebase_community q687 agent6 submitted snap=v5 exec=v5 stale=0 restarts=0 ok=False
+[26] codebase_community q678 agent5 submitted snap=v4 exec=v5 stale=1 restarts=0 ok=True
+[27] codebase_community q681 agent4 submitted snap=v4 exec=v5 stale=1 restarts=0 ok=True
+[28] codebase_community q702 agent5 submitted snap=v5 exec=v5 stale=0 restarts=0 ok=True
+[29] codebase_community q682 agent7 submitted snap=v4 exec=v6 stale=2 restarts=0 ok=False
+[30] codebase_community q705 agent4 submitted snap=v5 exec=v6 stale=2 restarts=0 ok=True
+[31] codebase_community q684 agent0 submitted snap=v4 exec=v6 stale=2 restarts=0 ok=False
+[32] codebase_community q710 agent7 submitted snap=v6 exec=v6 stale=0 restarts=0 ok=False
+[33] codebase_community q707 agent5 submitted snap=v5 exec=v6 stale=2 restarts=0 ok=False
+[34] codebase_community q716 agent4 submitted snap=v6 exec=v7 stale=3 restarts=0 ok=True
+[35] codebase_community q616 agent2 max_steps snap=v1 exec=vNone stale=4 restarts=0 ok=False
+[36] codebase_community q655 agent1 max_steps_fallback snap=v3 exec=v8 stale=3 restarts=0 ok=False
+[37] codebase_community q673 agent3 max_steps_fallback snap=v3 exec=v9 stale=3 restarts=0 ok=False
+[38] codebase_community q697 agent6 max_steps_fallback snap=v5 exec=v9 stale=5 restarts=0 ok=False
+[39] card_games q355 agent2 submitted snap=v0 exec=v0 stale=0 restarts=0 ok=True
+[40] card_games q374 agent5 submitted snap=v0 exec=v0 stale=0 restarts=0 ok=False
+[41] card_games q341 agent1 submitted snap=v0 exec=v0 stale=0 restarts=0 ok=False
+[42] card_games q366 agent4 submitted snap=v0 exec=v0 stale=0 restarts=0 ok=False
+[43] card_games q360 agent3 submitted snap=v0 exec=v1 stale=0 restarts=0 ok=False
+[44] card_games q340 agent0 submitted snap=v0 exec=v1 stale=0 restarts=0 ok=False
+[45] card_games q384 agent7 submitted snap=v0 exec=v1 stale=0 restarts=0 ok=False
+[46] card_games q396 agent1 submitted snap=v0 exec=v2 stale=1 restarts=0 ok=False
+[47] card_games q394 agent2 submitted snap=v0 exec=v2 stale=1 restarts=0 ok=False
+[48] card_games q414 agent3 submitted snap=v1 exec=v2 stale=0 restarts=0 ok=True
+[49] card_games q430 agent7 submitted snap=v1 exec=v2 stale=0 restarts=0 ok=False
+[50] card_games q440 agent1 submitted snap=v2 exec=v2 stale=0 restarts=0 ok=False
+[51] card_games q441 agent2 submitted snap=v2 exec=v3 stale=1 restarts=0 ok=False
+[52] card_games q451 agent3 submitted snap=v2 exec=v3 stale=1 restarts=0 ok=False
+[53] card_games q382 agent6 max_steps_fallback snap=v0 exec=v0 stale=0 restarts=0 ok=False
+[54] card_games q453 agent7 submitted snap=v2 exec=v3 stale=1 restarts=0 ok=False
+[55] card_games q459 agent1 submitted snap=v2 exec=v3 stale=1 restarts=0 ok=False
+[56] card_games q465 agent3 submitted snap=v3 exec=v3 stale=0 restarts=0 ok=False
+[57] card_games q409 agent4 submitted snap=v0 exec=v4 stale=2 restarts=0 ok=False
+[58] card_games q475 agent3 submitted snap=v3 exec=v4 stale=1 restarts=0 ok=True
+[59] card_games q470 agent6 submitted snap=v3 exec=v4 stale=1 restarts=0 ok=True
+[60] card_games q474 agent1 submitted snap=v3 exec=v4 stale=1 restarts=0 ok=True
+[61] card_games q395 agent5 max_steps_fallback snap=v0 exec=v1 stale=1 restarts=0 ok=False
+[62] card_games q473 agent7 submitted snap=v3 exec=v5 stale=3 restarts=0 ok=False
+[63] card_games q490 agent6 submitted snap=v4 exec=v5 stale=2 restarts=0 ok=True
+[64] card_games q480 agent3 submitted snap=v4 exec=v5 stale=2 restarts=0 ok=True
+[65] card_games q499 agent5 submitted snap=v4 exec=v6 stale=3 restarts=0 ok=False
+[66] card_games q504 agent7 submitted snap=v5 exec=v6 stale=1 restarts=0 ok=False
+[67] card_games q415 agent0 max_steps snap=v1 exec=vNone stale=4 restarts=0 ok=False
+[68] card_games q495 agent1 submitted snap=v4 exec=v6 stale=3 restarts=0 ok=False
+[69] card_games q527 agent0 submitted snap=v6 exec=v7 stale=1 restarts=0 ok=False
+[70] card_games q517 agent3 submitted snap=v5 exec=v7 stale=1 restarts=0 ok=False
+[71] card_games q462 agent2 max_steps_fallback snap=v3 exec=v3 stale=3 restarts=0 ok=False
+[72] card_games q521 agent5 submitted snap=v6 exec=v8 stale=2 restarts=0 ok=False
+[73] card_games q476 agent4 max_steps snap=v4 exec=vNone stale=4 restarts=0 ok=False
+[74] card_games q510 agent6 max_steps_fallback snap=v5 exec=v8 stale=2 restarts=0 ok=False
+[75] card_games q522 agent7 max_steps snap=v6 exec=vNone stale=3 restarts=0 ok=False
+[76] formula_1 q868 agent3 submitted snap=v0 exec=v0 stale=0 restarts=0 ok=True
+[77] formula_1 q889 agent6 submitted snap=v0 exec=v0 stale=0 restarts=0 ok=False
+[78] formula_1 q887 agent5 submitted snap=v0 exec=v1 stale=0 restarts=0 ok=True
+[79] formula_1 q859 agent1 submitted snap=v0 exec=v1 stale=0 restarts=0 ok=True
+[80] formula_1 q871 agent4 submitted snap=v0 exec=v1 stale=0 restarts=0 ok=False
+[81] formula_1 q893 agent7 submitted snap=v0 exec=v1 stale=0 restarts=0 ok=False
+[82] formula_1 q846 agent0 submitted snap=v0 exec=v1 stale=0 restarts=0 ok=False
+[83] formula_1 q913 agent4 submitted snap=v1 exec=v1 stale=0 restarts=0 ok=True
+[84] formula_1 q894 agent3 submitted snap=v0 exec=v1 stale=0 restarts=0 ok=False
+[85] formula_1 q910 agent1 submitted snap=v1 exec=v1 stale=0 restarts=0 ok=False
+[86] formula_1 q866 agent2 submitted snap=v0 exec=v1 stale=0 restarts=0 ok=False
+[87] formula_1 q917 agent7 submitted snap=v1 exec=v1 stale=0 restarts=0 ok=True
+[88] formula_1 q920 agent0 submitted snap=v1 exec=v2 stale=1 restarts=0 ok=False
+[89] formula_1 q949 agent7 submitted snap=v1 exec=v2 stale=1 restarts=0 ok=False
+[90] formula_1 q937 agent2 submitted snap=v1 exec=v2 stale=1 restarts=0 ok=False
+[91] formula_1 q930 agent3 submitted snap=v1 exec=v2 stale=1 restarts=0 ok=False
+[92] formula_1 q934 agent1 submitted snap=v1 exec=v3 stale=1 restarts=0 ok=True
+[93] formula_1 q950 agent0 submitted snap=v2 exec=v3 stale=0 restarts=0 ok=True
+[94] formula_1 q961 agent3 submitted snap=v2 exec=v3 stale=0 restarts=0 ok=False
+[95] formula_1 q968 agent1 submitted snap=v3 exec=v3 stale=0 restarts=0 ok=True
+[96] formula_1 q969 agent0 submitted snap=v3 exec=v3 stale=0 restarts=0 ok=True
+[97] formula_1 q977 agent0 submitted snap=v3 exec=v4 stale=1 restarts=0 ok=False
+[98] formula_1 q976 agent1 submitted snap=v3 exec=v4 stale=1 restarts=0 ok=False
+[99] formula_1 q975 agent3 submitted snap=v3 exec=v5 stale=3 restarts=0 ok=False
+[100] formula_1 q905 agent5 max_steps snap=v1 exec=vNone stale=4 restarts=0 ok=False
+[101] formula_1 q904 agent6 max_steps_fallback snap=v0 exec=v1 stale=3 restarts=0 ok=False
+[102] formula_1 q1007 agent5 submitted snap=v6 exec=v7 stale=1 restarts=0 ok=False
+[103] formula_1 q926 agent4 max_steps snap=v1 exec=vNone stale=4 restarts=0 ok=False
+[104] formula_1 q1017 agent6 submitted snap=v6 exec=v7 stale=1 restarts=0 ok=True
+[105] formula_1 q955 agent2 max_steps_fallback snap=v2 exec=v6 stale=4 restarts=0 ok=False
+[106] formula_1 q1001 agent3 submitted snap=v5 exec=v8 stale=2 restarts=0 ok=False
+[107] formula_1 q954 agent7 max_steps_fallback snap=v2 exec=v4 stale=4 restarts=0 ok=False
+[108] formula_1 q989 agent1 max_steps snap=v4 exec=vNone stale=3 restarts=0 ok=False
+[109] formula_1 q985 agent0 max_steps snap=v4 exec=vNone stale=3 restarts=0 ok=False
+{
+  "records": 109,
+  "ex": 0.3303,
+  "llm_s_per_q": 38.7688,
+  "cache_hit_share": 0.9308,
+  "consumed_per_q": 9.743,
+  "stale_reads": 123,
+  "stale_reads_used": 38,
+  "q_with_stale_read": 64,
+  "invariant_violations": 64,
+  "invariant_violations_used": 29,
+  "restarts": 0,
+  "reverifies": 0,
+  "validations_stale": 0,
+  "snapshots_lost": 0,
+  "q_exec_off_snapshot": 76,
+  "freshness_lag_mean": 0.26,
+  "wall_s": 723.862,
+  "harness_errors": 0,
+  "memory_stats": null,
+  "metrics_available": true
+}

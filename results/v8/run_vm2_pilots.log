@@ -1,0 +1,1675 @@
+sudo: a password is required
+Shutdown scheduled for Thu 2026-12-03 08:40:31 UTC, use 'shutdown -c' to cancel.
+pilots on VM2 start 2026-12-03T02:40:31+00:00
+1.5B model ready
+=== fast_sql/design_fast_4 2026-12-03T02:40:53+00:00
+[1/98] codebase_community q535 submitted steps=4
+[2/98] formula_1 q849 submitted steps=4
+[3/98] card_games q354 submitted steps=4
+[4/98] california_schools q11 stopped steps=6
+[5/98] european_football_2 q1025 submitted steps=5
+[6/98] student_club q1332 submitted steps=8
+[7/98] card_games q357 submitted steps=3
+[8/98] codebase_community q549 submitted steps=4
+[9/98] debit_card_specializing q1506 submitted steps=5
+[10/98] card_games q358 submitted steps=2
+[11/98] formula_1 q854 submitted steps=5
+[12/98] student_club q1352 submitted steps=3
+[13/98] european_football_2 q1038 submitted steps=4
+[14/98] debit_card_specializing q1516 submitted steps=3
+[15/98] financial q95 submitted steps=8
+[16/98] card_games q378 submitted steps=3
+[17/98] codebase_community q554 submitted steps=5
+[18/98] california_schools q39 submitted steps=6
+[19/98] student_club q1373 submitted steps=4
+[20/98] debit_card_specializing q1526 submitted steps=3
+[21/98] card_games q381 submitted steps=4
+[22/98] financial q96 submitted steps=4
+[23/98] california_schools q56 submitted steps=3
+[24/98] codebase_community q555 submitted steps=5
+[25/98] formula_1 q881 submitted steps=5
+[26/98] european_football_2 q1042 submitted steps=6
+[27/98] student_club q1414 submitted steps=4
+[28/98] card_games q423 submitted steps=4
+[29/98] financial q102 submitted steps=1
+[30/98] student_club q1418 submitted steps=3
+[31/98] debit_card_specializing q1531 stopped_fallback steps=5
+[32/98] card_games q437 submitted steps=3
+[33/98] codebase_community q587 submitted steps=5
+[34/98] european_football_2 q1049 submitted steps=4
+[35/98] formula_1 q895 submitted steps=5
+[36/98] superhero q747 submitted steps=4
+[37/98] california_schools q73 stopped steps=8
+[38/98] card_games q443 submitted steps=4
+[39/98] student_club q1429 submitted steps=4
+[40/98] codebase_community q592 submitted steps=1
+[41/98] formula_1 q900 submitted steps=1
+[42/98] student_club q1445 submitted steps=2
+[43/98] codebase_community q609 submitted steps=2
+[44/98] european_football_2 q1052 stopped steps=9
+[45/98] card_games q458 submitted steps=5
+[46/98] superhero q763 submitted steps=4
+[47/98] card_games q477 submitted steps=2
+[48/98] european_football_2 q1071 submitted steps=4
+[49/98] student_club q1465 submitted steps=6
+[50/98] codebase_community q630 stopped steps=7
+[51/98] superhero q780 submitted steps=5
+[52/98] formula_1 q906 submitted steps=6
+[53/98] california_schools q81 submitted steps=7
+[54/98] financial q107 stopped_fallback steps=14
+[55/98] card_games q497 submitted steps=6
+[56/98] formula_1 q947 submitted steps=3
+[57/98] student_club q1466 submitted steps=4
+[58/98] superhero q810 submitted steps=1
+[59/98] california_schools q86 submitted steps=4
+[60/98] financial q118 submitted steps=4
+[61/98] card_games q508 submitted steps=3
+[62/98] codebase_community q639 stopped_fallback steps=7
+[63/98] student_club q1468 submitted steps=4
+[64/98] formula_1 q953 submitted steps=8
+[65/98] financial q121 submitted steps=4
+[66/98] thrombosis_prediction q1151 submitted steps=6
+[67/98] codebase_community q664 submitted steps=2
+[68/98] formula_1 q959 submitted steps=1
+[69/98] superhero q814 submitted steps=6
+[70/98] codebase_community q671 submitted steps=1
+[71/98] formula_1 q965 submitted steps=2
+[72/98] toxicology q208 submitted steps=9
+[73/98] financial q156 submitted steps=6
+[74/98] superhero q816 submitted steps=1
+[75/98] codebase_community q708 submitted steps=4
+[76/98] thrombosis_prediction q1153 stopped steps=10
+[77/98] european_football_2 q1106 max_steps_fallback steps=15
+[78/98] toxicology q218 submitted steps=6
+[79/98] superhero q826 submitted steps=4
+[80/98] thrombosis_prediction q1202 stopped steps=8
+[81/98] toxicology q235 submitted steps=4
+[82/98] european_football_2 q1124 submitted steps=4
+[83/98] toxicology q249 submitted steps=3
+[84/98] formula_1 q970 submitted steps=5
+[85/98] superhero q834 submitted steps=7
+[86/98] thrombosis_prediction q1208 submitted steps=6
+[87/98] toxicology q252 submitted steps=4
+[88/98] toxicology q275 submitted steps=3
+[89/98] thrombosis_prediction q1213 submitted steps=5
+[90/98] superhero q835 submitted steps=8
+[91/98] thrombosis_prediction q1251 submitted steps=3
+[92/98] toxicology q276 stopped_fallback steps=7
+[93/98] thrombosis_prediction q1252 submitted steps=6
+[94/98] toxicology q306 submitted steps=7
+[95/98] toxicology q326 submitted steps=5
+[96/98] thrombosis_prediction q1268 submitted steps=8
+[97/98] toxicology q332 submitted steps=2
+[98/98] thrombosis_prediction q1304 submitted steps=2
+wrote runs_v8/fast_sql/design_fast_4/trajectories.jsonl
+EX = 46/98 = 0.469
+| Metric | Value |
+|---|---|
+| Tasks | 98 |
+| Execution accuracy | 46.9% |
+| Mean / median steps per task | 4.72 / 4.0 |
+| Mean prompt tokens per task | 7391 |
+| Mean completion tokens per task | 132 |
+| Prompt tokens that re-read earlier context | 77.7% |
+| Prompt tokens served from prefix cache | 85.9% |
+| LLM share of (LLM + DB) time | 99.7% |
+| Exploration share of steps (schema + value probes) | 36.9% |
+| Exploration steps re-deriving facts from earlier questions | 62.1% |
+| ...as share of all steps | 25.5% |
+| Repeated identical actions within a question | 28 |
+
+| Role | Steps | Completion tokens | LLM time |
+|---|---|---|---|
+| schema_lookup | 35.2% | 9.2% | 15.2% |
+| value_probe | 1.7% | 1.7% | 1.7% |
+| partial_query | 16.0% | 24.9% | 24.0% |
+| final_draft | 15.8% | 23.1% | 30.2% |
+| error_recovery | 11.2% | 10.1% | 5.8% |
+| submit | 20.1% | 30.8% | 23.1% |
+| format_error | 0.0% | 0.0% | 0.0% |
+=== fast_sql/design_fast_8 2026-12-03T02:46:12+00:00
+[1/98] formula_1 q849 submitted steps=4
+[2/98] codebase_community q535 submitted steps=4
+[3/98] card_games q354 submitted steps=4
+[4/98] california_schools q11 stopped steps=6
+[5/98] card_games q357 submitted steps=2
+[6/98] european_football_2 q1025 submitted steps=5
+[7/98] student_club q1332 stopped steps=14
+[8/98] codebase_community q549 submitted steps=4
+[9/98] card_games q358 submitted steps=2
+[10/98] debit_card_specializing q1506 submitted steps=6
+[11/98] formula_1 q854 submitted steps=5
+[12/98] european_football_2 q1038 submitted steps=4
+[13/98] card_games q378 submitted steps=3
+[14/98] financial q95 submitted steps=8
+[15/98] student_club q1352 submitted steps=4
+[16/98] debit_card_specializing q1516 submitted steps=3
+[17/98] california_schools q39 submitted steps=6
+[18/98] codebase_community q554 submitted steps=5
+[19/98] card_games q381 submitted steps=3
+[20/98] financial q96 submitted steps=4
+[21/98] student_club q1373 submitted steps=4
+[22/98] debit_card_specializing q1526 submitted steps=4
+[23/98] california_schools q56 submitted steps=3
+[24/98] formula_1 q881 submitted steps=5
+[25/98] codebase_community q555 submitted steps=5
+[26/98] financial q102 submitted steps=2
+[27/98] european_football_2 q1042 submitted steps=6
+[28/98] card_games q423 submitted steps=4
+[29/98] student_club q1414 submitted steps=4
+[30/98] card_games q437 submitted steps=3
+[31/98] european_football_2 q1049 submitted steps=4
+[32/98] california_schools q73 stopped steps=6
+[33/98] codebase_community q587 submitted steps=8
+[34/98] student_club q1418 submitted steps=3
+[35/98] debit_card_specializing q1531 stopped_fallback steps=5
+[36/98] formula_1 q895 submitted steps=5
+[37/98] card_games q443 submitted steps=4
+[38/98] superhero q747 submitted steps=4
+[39/98] formula_1 q900 submitted steps=1
+[40/98] financial q107 submitted steps=9
+[41/98] european_football_2 q1052 stopped steps=9
+[42/98] codebase_community q592 submitted steps=6
+[43/98] california_schools q81 stopped steps=5
+[44/98] card_games q458 submitted steps=5
+[45/98] codebase_community q609 submitted steps=2
+[46/98] student_club q1429 submitted steps=6
+[47/98] card_games q477 submitted steps=2
+[48/98] superhero q763 submitted steps=4
+[49/98] student_club q1445 submitted steps=2
+[50/98] california_schools q86 stopped_fallback steps=6
+[51/98] financial q118 submitted steps=6
+[52/98] european_football_2 q1071 submitted steps=4
+[53/98] formula_1 q906 submitted steps=6
+[54/98] superhero q780 submitted steps=5
+[55/98] student_club q1465 submitted steps=5
+[56/98] card_games q497 submitted steps=6
+[57/98] codebase_community q630 stopped steps=7
+[58/98] financial q121 submitted steps=4
+[59/98] thrombosis_prediction q1151 submitted steps=6
+[60/98] formula_1 q947 submitted steps=3
+[61/98] card_games q508 submitted steps=3
+[62/98] student_club q1466 submitted steps=4
+[63/98] codebase_community q639 submitted steps=5
+[64/98] superhero q810 submitted steps=6
+[65/98] formula_1 q953 submitted steps=8
+[66/98] codebase_community q664 submitted steps=2
+[67/98] thrombosis_prediction q1153 stopped steps=10
+[68/98] codebase_community q671 submitted steps=1
+[69/98] student_club q1468 submitted steps=4
+[70/98] financial q156 submitted steps=8
+[71/98] superhero q814 submitted steps=5
+[72/98] formula_1 q959 submitted steps=7
+[73/98] toxicology q208 submitted steps=9
+[74/98] formula_1 q965 submitted steps=2
+[75/98] codebase_community q708 submitted steps=5
+[76/98] thrombosis_prediction q1202 stopped steps=8
+[77/98] superhero q816 submitted steps=4
+[78/98] european_football_2 q1106 max_steps_fallback steps=15
+[79/98] toxicology q218 submitted steps=6
+[80/98] thrombosis_prediction q1208 submitted steps=4
+[81/98] superhero q826 submitted steps=4
+[82/98] toxicology q235 submitted steps=4
+[83/98] european_football_2 q1124 submitted steps=4
+[84/98] formula_1 q970 submitted steps=6
+[85/98] thrombosis_prediction q1213 submitted steps=5
+[86/98] toxicology q249 submitted steps=3
+[87/98] superhero q834 submitted steps=7
+[88/98] thrombosis_prediction q1251 submitted steps=3
+[89/98] toxicology q252 submitted steps=4
+[90/98] toxicology q275 submitted steps=3
+[91/98] superhero q835 submitted steps=8
+[92/98] thrombosis_prediction q1252 submitted steps=6
+[93/98] toxicology q276 stopped_fallback steps=7
+[94/98] thrombosis_prediction q1268 submitted steps=8
+[95/98] toxicology q306 submitted steps=7
+[96/98] thrombosis_prediction q1304 submitted steps=2
+[97/98] toxicology q326 submitted steps=5
+[98/98] toxicology q332 submitted steps=2
+wrote runs_v8/fast_sql/design_fast_8/trajectories.jsonl
+EX = 44/98 = 0.449
+| Metric | Value |
+|---|---|
+| Tasks | 98 |
+| Execution accuracy | 44.9% |
+| Mean / median steps per task | 4.98 / 5.0 |
+| Mean prompt tokens per task | 7864 |
+| Mean completion tokens per task | 133 |
+| Prompt tokens that re-read earlier context | 77.8% |
+| Prompt tokens served from prefix cache | 86.2% |
+| LLM share of (LLM + DB) time | 99.6% |
+| Exploration share of steps (schema + value probes) | 39.8% |
+| Exploration steps re-deriving facts from earlier questions | 63.4% |
+| ...as share of all steps | 27.7% |
+| Repeated identical actions within a question | 38 |
+
+| Role | Steps | Completion tokens | LLM time |
+|---|---|---|---|
+| schema_lookup | 37.7% | 10.4% | 16.9% |
+| value_probe | 2.0% | 2.3% | 2.4% |
+| partial_query | 16.6% | 26.6% | 25.2% |
+| final_draft | 15.8% | 24.5% | 33.0% |
+| error_recovery | 10.2% | 9.4% | 6.2% |
+| submit | 17.6% | 26.8% | 16.3% |
+| format_error | 0.0% | 0.0% | 0.0% |
+Selected fast SQL threshold 4 on design
+=== fast_sql/heldout_baseline 2026-12-03T02:51:40+00:00
+[1/300] card_games q340 submitted steps=4
+[2/300] codebase_community q539 submitted steps=4
+[3/300] financial q92 submitted steps=4
+[4/300] european_football_2 q1021 submitted steps=5
+[5/300] student_club q1312 submitted steps=4
+[6/300] card_games q341 submitted steps=3
+[7/300] codebase_community q541 submitted steps=4
+[8/300] debit_card_specializing q1470 submitted steps=6
+[9/300] european_football_2 q1022 submitted steps=3
+[10/300] formula_1 q846 stopped_fallback steps=6
+[11/300] card_games q355 submitted steps=3
+[12/300] financial q93 stopped steps=7
+[13/300] california_schools q4 submitted steps=7
+[14/300] european_football_2 q1029 submitted steps=4
+[15/300] codebase_community q551 submitted steps=4
+[16/300] debit_card_specializing q1484 submitted steps=6
+[17/300] student_club q1316 submitted steps=6
+[18/300] card_games q360 submitted steps=4
+[19/300] codebase_community q560 submitted steps=3
+[20/300] formula_1 q859 submitted steps=5
+[21/300] financial q98 submitted steps=6
+[22/300] card_games q366 submitted steps=3
+[23/300] debit_card_specializing q1486 stopped_fallback steps=6
+[24/300] codebase_community q564 submitted steps=6
+[25/300] california_schools q8 submitted steps=6
+[26/300] student_club q1320 submitted steps=5
+[27/300] card_games q374 submitted steps=2
+[28/300] formula_1 q866 submitted steps=4
+[29/300] european_football_2 q1030 submitted steps=5
+[30/300] debit_card_specializing q1491 submitted steps=4
+[31/300] financial q108 stopped steps=7
+[32/300] formula_1 q868 submitted steps=4
+[33/300] european_football_2 q1035 submitted steps=2
+[34/300] california_schools q10 submitted steps=4
+[35/300] codebase_community q565 submitted steps=4
+[36/300] card_games q382 submitted steps=4
+[37/300] student_club q1325 submitted steps=5
+[38/300] debit_card_specializing q1495 stopped_fallback steps=3
+[39/300] codebase_community q568 submitted steps=4
+[40/300] financial q112 submitted steps=5
+[41/300] european_football_2 q1037 stopped_fallback steps=6
+[42/300] student_club q1326 submitted steps=4
+[43/300] debit_card_specializing q1500 submitted steps=4
+[44/300] codebase_community q570 submitted steps=4
+[45/300] formula_1 q871 submitted steps=7
+[46/300] european_football_2 q1043 submitted steps=3
+[47/300] california_schools q16 submitted steps=9
+[48/300] student_club q1329 submitted steps=3
+[49/300] card_games q384 stopped steps=10
+[50/300] codebase_community q591 submitted steps=3
+[51/300] debit_card_specializing q1501 submitted steps=4
+[52/300] card_games q394 submitted steps=2
+[53/300] student_club q1346 submitted steps=3
+[54/300] california_schools q19 submitted steps=2
+[55/300] debit_card_specializing q1507 submitted steps=4
+[56/300] codebase_community q594 submitted steps=4
+[57/300] card_games q395 submitted steps=2
+[58/300] european_football_2 q1047 submitted steps=5
+[59/300] financial q115 submitted steps=5
+[60/300] california_schools q22 submitted steps=5
+[61/300] formula_1 q887 submitted steps=5
+[62/300] card_games q396 submitted steps=2
+[63/300] student_club q1347 submitted steps=6
+[64/300] debit_card_specializing q1508 submitted steps=2
+[65/300] codebase_community q595 submitted steps=5
+[66/300] european_football_2 q1050 submitted steps=4
+[67/300] student_club q1363 submitted steps=3
+[68/300] financial q117 submitted steps=3
+[69/300] formula_1 q889 submitted steps=5
+[70/300] card_games q409 stopped steps=5
+[71/300] debit_card_specializing q1510 submitted steps=3
+[72/300] codebase_community q599 submitted steps=3
+[73/300] california_schools q29 submitted steps=6
+[74/300] european_football_2 q1057 submitted steps=6
+[75/300] student_club q1371 submitted steps=4
+[76/300] debit_card_specializing q1511 submitted steps=5
+[77/300] card_games q414 submitted steps=5
+[78/300] california_schools q31 stopped steps=3
+[79/300] codebase_community q614 submitted steps=3
+[80/300] financial q119 submitted steps=5
+[81/300] student_club q1375 submitted steps=4
+[82/300] european_football_2 q1062 submitted steps=3
+[83/300] formula_1 q893 submitted steps=5
+[84/300] california_schools q35 stopped steps=6
+[85/300] debit_card_specializing q1522 submitted steps=4
+[86/300] card_games q415 stopped steps=5
+[87/300] codebase_community q616 submitted steps=4
+[88/300] european_football_2 q1066 submitted steps=5
+[89/300] financial q124 submitted steps=8
+[90/300] formula_1 q894 submitted steps=3
+[91/300] codebase_community q618 submitted steps=4
+[92/300] student_club q1382 submitted steps=5
+[93/300] european_football_2 q1070 submitted steps=3
+[94/300] california_schools q40 submitted steps=5
+[95/300] card_games q430 submitted steps=5
+[96/300] superhero q717 stopped steps=10
+[97/300] codebase_community q622 submitted steps=4
+[98/300] european_football_2 q1075 submitted steps=3
+[99/300] formula_1 q904 submitted steps=4
+[100/300] financial q125 submitted steps=6
+[101/300] california_schools q45 submitted steps=6
+[102/300] superhero q718 submitted steps=4
+[103/300] student_club q1387 submitted steps=5
+[104/300] card_games q440 submitted steps=4
+[105/300] codebase_community q623 submitted steps=4
+[106/300] european_football_2 q1089 submitted steps=4
+[107/300] card_games q441 submitted steps=2
+[108/300] financial q132 submitted steps=4
+[109/300] card_games q451 submitted steps=2
+[110/300] california_schools q47 submitted steps=4
+[111/300] superhero q719 submitted steps=4
+[112/300] formula_1 q905 submitted steps=6
+[113/300] codebase_community q641 submitted steps=4
+[114/300] card_games q453 stopped_fallback steps=3
+[115/300] student_club q1391 submitted steps=5
+[116/300] financial q134 submitted steps=3
+[117/300] european_football_2 q1092 submitted steps=5
+[118/300] formula_1 q910 submitted steps=3
+[119/300] california_schools q53 submitted steps=4
+[120/300] student_club q1393 submitted steps=3
+[121/300] card_games q459 submitted steps=2
+[122/300] financial q140 submitted steps=3
+[123/300] formula_1 q913 submitted steps=4
+[124/300] codebase_community q642 submitted steps=4
+[125/300] superhero q720 submitted steps=10
+[126/300] california_schools q59 submitted steps=4
+[127/300] formula_1 q917 submitted steps=3
+[128/300] codebase_community q644 submitted steps=3
+[129/300] student_club q1400 submitted steps=2
+[130/300] card_games q462 submitted steps=3
+[131/300] financial q141 submitted steps=5
+[132/300] codebase_community q645 submitted steps=2
+[133/300] california_schools q63 submitted steps=3
+[134/300] formula_1 q920 submitted steps=4
+[135/300] card_games q465 submitted steps=3
+[136/300] student_club q1405 submitted steps=4
+[137/300] european_football_2 q1098 submitted steps=6
+[138/300] superhero q732 submitted steps=6
+[139/300] financial q143 submitted steps=7
+[140/300] formula_1 q926 submitted steps=3
+[141/300] california_schools q66 submitted steps=4
+[142/300] student_club q1406 submitted steps=3
+[143/300] card_games q470 submitted steps=3
+[144/300] codebase_community q652 submitted steps=6
+[145/300] european_football_2 q1099 submitted steps=5
+[146/300] superhero q733 submitted steps=5
+[147/300] student_club q1409 submitted steps=2
+[148/300] card_games q473 submitted steps=3
+[149/300] financial q148 submitted steps=4
+[150/300] california_schools q83 stopped steps=6
+[151/300] superhero q735 submitted steps=3
+[152/300] codebase_community q655 stopped steps=6
+[153/300] formula_1 q930 submitted steps=4
+[154/300] student_club q1413 submitted steps=5
+[155/300] codebase_community q661 submitted steps=3
+[156/300] european_football_2 q1113 submitted steps=3
+[157/300] financial q162 submitted steps=4
+[158/300] card_games q474 submitted steps=5
+[159/300] student_club q1423 submitted steps=2
+[160/300] superhero q738 submitted steps=4
+[161/300] card_games q475 submitted steps=2
+[162/300] student_club q1424 submitted steps=2
+[163/300] european_football_2 q1122 submitted steps=3
+[164/300] codebase_community q666 submitted steps=3
+[165/300] financial q165 submitted steps=5
+[166/300] formula_1 q934 submitted steps=3
+[167/300] thrombosis_prediction q1160 stopped steps=13
+[168/300] superhero q745 submitted steps=3
+[169/300] european_football_2 q1133 submitted steps=2
+[170/300] card_games q476 submitted steps=6
+[171/300] codebase_community q673 submitted steps=5
+[172/300] superhero q755 submitted steps=4
+[173/300] financial q175 submitted steps=6
+[174/300] european_football_2 q1137 submitted steps=2
+[175/300] student_club q1426 submitted steps=7
+[176/300] codebase_community q674 submitted steps=3
+[177/300] formula_1 q937 submitted steps=5
+[178/300] card_games q480 submitted steps=4
+[179/300] superhero q756 submitted steps=4
+[180/300] thrombosis_prediction q1185 submitted steps=5
+[181/300] card_games q490 submitted steps=3
+[182/300] european_football_2 q1140 submitted steps=3
+[183/300] codebase_community q678 stopped_fallback steps=5
+[184/300] formula_1 q949 submitted steps=6
+[185/300] superhero q757 submitted steps=2
+[186/300] financial q180 submitted steps=4
+[187/300] card_games q495 submitted steps=3
+[188/300] european_football_2 q1144 submitted steps=2
+[189/300] student_club q1428 submitted steps=4
+[190/300] thrombosis_prediction q1187 submitted steps=6
+[191/300] formula_1 q950 submitted steps=2
+[192/300] card_games q499 submitted steps=3
+[193/300] superhero q761 submitted steps=5
+[194/300] codebase_community q681 submitted steps=6
+[195/300] student_club q1437 submitted steps=2
+[196/300] thrombosis_prediction q1188 submitted steps=5
+[197/300] card_games q504 submitted steps=4
+[198/300] card_games q510 submitted steps=2
+[199/300] superhero q762 submitted steps=3
+[200/300] european_football_2 q1145 submitted steps=5
+[201/300] financial q182 submitted steps=5
+[202/300] codebase_community q682 submitted steps=5
+[203/300] student_club q1448 submitted steps=6
+[204/300] formula_1 q954 submitted steps=9
+[205/300] thrombosis_prediction q1189 submitted steps=7
+[206/300] toxicology q204 submitted steps=4
+[207/300] financial q190 submitted steps=4
+[208/300] codebase_community q684 submitted steps=4
+[209/300] card_games q517 submitted steps=4
+[210/300] superhero q766 submitted steps=6
+[211/300] formula_1 q955 stopped_fallback steps=7
+[212/300] toxicology q207 submitted steps=5
+[213/300] codebase_community q687 submitted steps=3
+[214/300] student_club q1450 submitted steps=6
+[215/300] toxicology q210 submitted steps=2
+[216/300] card_games q521 submitted steps=4
+[217/300] thrombosis_prediction q1193 stopped steps=6
+[218/300] formula_1 q961 submitted steps=5
+[219/300] codebase_community q697 submitted steps=5
+[220/300] superhero q772 submitted steps=6
+[221/300] codebase_community q702 submitted steps=2
+[222/300] toxicology q221 submitted steps=4
+[223/300] card_games q522 submitted steps=4
+[224/300] thrombosis_prediction q1197 submitted steps=4
+[225/300] formula_1 q968 submitted steps=3
+[226/300] student_club q1453 stopped steps=7
+[227/300] superhero q774 submitted steps=4
+[228/300] card_games q527 submitted steps=3
+[229/300] codebase_community q705 submitted steps=4
+[230/300] formula_1 q969 submitted steps=4
+[231/300] toxicology q224 stopped steps=7
+[232/300] student_club q1456 submitted steps=4
+[233/300] superhero q778 submitted steps=4
+[234/300] toxicology q229 submitted steps=3
+[235/300] thrombosis_prediction q1200 submitted steps=8
+[236/300] superhero q795 submitted steps=2
+[237/300] formula_1 q975 submitted steps=5
+[238/300] codebase_community q707 submitted steps=5
+[239/300] student_club q1461 submitted steps=4
+[240/300] superhero q799 submitted steps=4
+[241/300] formula_1 q976 submitted steps=3
+[242/300] toxicology q231 submitted steps=5
+[243/300] student_club q1463 submitted steps=2
+[244/300] codebase_community q710 submitted steps=2
+[245/300] formula_1 q977 submitted steps=5
+[246/300] superhero q800 submitted steps=6
+[247/300] thrombosis_prediction q1207 submitted steps=10
+[248/300] thrombosis_prediction q1210 submitted steps=2
+[249/300] codebase_community q716 submitted steps=4
+[250/300] formula_1 q985 submitted steps=4
+[251/300] toxicology q236 submitted steps=5
+[252/300] superhero q808 submitted steps=3
+[253/300] thrombosis_prediction q1222 submitted steps=4
+[254/300] superhero q822 submitted steps=5
+[255/300] toxicology q237 submitted steps=4
+[256/300] toxicology q238 submitted steps=2
+[257/300] formula_1 q989 submitted steps=7
+[258/300] thrombosis_prediction q1224 submitted steps=4
+[259/300] superhero q829 submitted steps=7
+[260/300] thrombosis_prediction q1230 submitted steps=4
+[261/300] superhero q838 submitted steps=3
+[262/300] toxicology q242 submitted steps=4
+[263/300] thrombosis_prediction q1231 submitted steps=5
+[264/300] superhero q843 submitted steps=7
+[265/300] formula_1 q1001 submitted steps=8
+[266/300] toxicology q243 submitted steps=7
+[267/300] thrombosis_prediction q1248 submitted steps=4
+[268/300] superhero q845 submitted steps=2
+[269/300] formula_1 q1007 submitted steps=3
+[270/300] toxicology q247 submitted steps=5
+[271/300] thrombosis_prediction q1255 submitted steps=5
+[272/300] toxicology q251 submitted steps=6
+[273/300] formula_1 q1017 submitted steps=6
+[274/300] thrombosis_prediction q1259 submitted steps=6
+[275/300] thrombosis_prediction q1263 submitted steps=4
+[276/300] toxicology q254 submitted steps=7
+[277/300] thrombosis_prediction q1264 submitted steps=4
+[278/300] toxicology q260 submitted steps=6
+[279/300] toxicology q261 submitted steps=4
+[280/300] toxicology q269 submitted steps=3
+[281/300] thrombosis_prediction q1271 submitted steps=7
+[282/300] toxicology q274 submitted steps=3
+[283/300] thrombosis_prediction q1282 submitted steps=3
+[284/300] toxicology q297 submitted steps=4
+[285/300] toxicology q300 submitted steps=3
+[286/300] thrombosis_prediction q1284 submitted steps=4
+[287/300] thrombosis_prediction q1300 submitted steps=5
+[288/300] toxicology q303 stopped_fallback steps=8
+[289/300] thrombosis_prediction q1301 submitted steps=2
+[290/300] thrombosis_prediction q1302 submitted steps=2
+[291/300] toxicology q305 submitted steps=5
+[292/300] thrombosis_prediction q1303 stopped steps=7
+[293/300] toxicology q312 submitted steps=4
+[294/300] thrombosis_prediction q1305 stopped steps=9
+[295/300] toxicology q315 submitted steps=6
+[296/300] thrombosis_prediction q1311 submitted steps=6
+[297/300] toxicology q328 submitted steps=6
+[298/300] toxicology q329 submitted steps=6
+[299/300] toxicology q331 submitted steps=3
+[300/300] toxicology q337 submitted steps=6
+wrote runs_v8/fast_sql/heldout_baseline/trajectories.jsonl
+EX = 145/300 = 0.483
+| Metric | Value |
+|---|---|
+| Tasks | 300 |
+| Execution accuracy | 48.3% |
+| Mean / median steps per task | 4.42 / 4.0 |
+| Mean prompt tokens per task | 6768 |
+| Mean completion tokens per task | 119 |
+| Prompt tokens that re-read earlier context | 74.2% |
+| Prompt tokens served from prefix cache | 87.7% |
+| LLM share of (LLM + DB) time | 99.6% |
+| Exploration share of steps (schema + value probes) | 40.5% |
+| Exploration steps re-deriving facts from earlier questions | 84.7% |
+| ...as share of all steps | 36.8% |
+| Repeated identical actions within a question | 78 |
+
+| Role | Steps | Completion tokens | LLM time |
+|---|---|---|---|
+| schema_lookup | 38.8% | 10.5% | 16.3% |
+| value_probe | 1.7% | 1.8% | 2.5% |
+| partial_query | 11.0% | 15.7% | 18.0% |
+| final_draft | 19.8% | 31.7% | 40.6% |
+| error_recovery | 7.8% | 7.2% | 4.4% |
+| submit | 21.0% | 33.1% | 18.1% |
+| format_error | 0.0% | 0.0% | 0.0% |
+=== fast_sql/heldout_graph 2026-12-03T02:59:42+00:00
+[1/300] codebase_community q539 submitted steps=4
+[2/300] card_games q340 submitted steps=4
+[3/300] financial q92 submitted steps=4
+[4/300] european_football_2 q1021 submitted steps=5
+[5/300] student_club q1312 submitted steps=4
+[6/300] codebase_community q541 submitted steps=4
+[7/300] card_games q341 submitted steps=3
+[8/300] debit_card_specializing q1470 submitted steps=6
+[9/300] european_football_2 q1022 submitted steps=3
+[10/300] formula_1 q846 submitted steps=6
+[11/300] card_games q355 submitted steps=3
+[12/300] financial q93 stopped steps=7
+[13/300] codebase_community q551 submitted steps=4
+[14/300] european_football_2 q1029 submitted steps=4
+[15/300] california_schools q4 submitted steps=7
+[16/300] debit_card_specializing q1484 submitted steps=4
+[17/300] student_club q1316 submitted steps=6
+[18/300] codebase_community q560 submitted steps=3
+[19/300] card_games q360 stopped steps=6
+[20/300] formula_1 q859 submitted steps=5
+[21/300] financial q98 submitted steps=6
+[22/300] card_games q366 submitted steps=3
+[23/300] codebase_community q564 stopped steps=7
+[24/300] student_club q1320 submitted steps=5
+[25/300] card_games q374 submitted steps=2
+[26/300] european_football_2 q1030 submitted steps=5
+[27/300] formula_1 q866 submitted steps=5
+[28/300] debit_card_specializing q1486 stopped_fallback steps=8
+[29/300] european_football_2 q1035 submitted steps=2
+[30/300] financial q108 stopped steps=7
+[31/300] card_games q382 submitted steps=5
+[32/300] codebase_community q565 submitted steps=4
+[33/300] student_club q1325 submitted steps=4
+[34/300] formula_1 q868 submitted steps=4
+[35/300] debit_card_specializing q1491 submitted steps=4
+[36/300] california_schools q8 stopped steps=13
+[37/300] codebase_community q568 submitted steps=4
+[38/300] student_club q1326 submitted steps=4
+[39/300] debit_card_specializing q1495 stopped_fallback steps=3
+[40/300] european_football_2 q1037 stopped_fallback steps=6
+[41/300] financial q112 submitted steps=5
+[42/300] california_schools q10 submitted steps=2
+[43/300] codebase_community q570 submitted steps=4
+[44/300] card_games q384 submitted steps=8
+[45/300] european_football_2 q1043 submitted steps=3
+[46/300] formula_1 q871 submitted steps=7
+[47/300] student_club q1329 submitted steps=3
+[48/300] card_games q394 submitted steps=2
+[49/300] debit_card_specializing q1500 submitted steps=5
+[50/300] codebase_community q591 submitted steps=3
+[51/300] california_schools q16 submitted steps=2
+[52/300] student_club q1346 submitted steps=3
+[53/300] card_games q395 submitted steps=2
+[54/300] financial q115 submitted steps=5
+[55/300] codebase_community q594 submitted steps=4
+[56/300] debit_card_specializing q1501 submitted steps=4
+[57/300] california_schools q19 submitted steps=2
+[58/300] card_games q396 submitted steps=2
+[59/300] european_football_2 q1047 submitted steps=5
+[60/300] formula_1 q887 submitted steps=5
+[61/300] debit_card_specializing q1507 submitted steps=3
+[62/300] student_club q1347 submitted steps=4
+[63/300] california_schools q22 submitted steps=3
+[64/300] financial q117 submitted steps=3
+[65/300] european_football_2 q1050 submitted steps=4
+[66/300] formula_1 q889 submitted steps=5
+[67/300] student_club q1363 submitted steps=3
+[68/300] codebase_community q595 submitted steps=6
+[69/300] card_games q409 submitted steps=6
+[70/300] debit_card_specializing q1508 submitted steps=4
+[71/300] european_football_2 q1057 submitted steps=6
+[72/300] student_club q1371 submitted steps=4
+[73/300] california_schools q29 submitted steps=8
+[74/300] codebase_community q599 submitted steps=3
+[75/300] financial q119 submitted steps=6
+[76/300] debit_card_specializing q1510 submitted steps=4
+[77/300] card_games q414 submitted steps=5
+[78/300] formula_1 q893 submitted steps=6
+[79/300] student_club q1375 submitted steps=4
+[80/300] european_football_2 q1062 submitted steps=3
+[81/300] debit_card_specializing q1511 submitted steps=3
+[82/300] financial q124 submitted steps=5
+[83/300] codebase_community q614 submitted steps=5
+[84/300] california_schools q31 submitted steps=5
+[85/300] formula_1 q894 submitted steps=3
+[86/300] european_football_2 q1066 submitted steps=5
+[87/300] card_games q415 stopped steps=7
+[88/300] codebase_community q616 submitted steps=3
+[89/300] debit_card_specializing q1522 submitted steps=5
+[90/300] student_club q1382 submitted steps=6
+[91/300] european_football_2 q1070 submitted steps=3
+[92/300] codebase_community q618 submitted steps=4
+[93/300] california_schools q35 stopped steps=9
+[94/300] card_games q430 submitted steps=4
+[95/300] formula_1 q904 submitted steps=5
+[96/300] codebase_community q622 submitted steps=4
+[97/300] superhero q717 stopped steps=10
+[98/300] financial q125 submitted steps=9
+[99/300] european_football_2 q1075 submitted steps=5
+[100/300] student_club q1387 submitted steps=5
+[101/300] california_schools q40 submitted steps=4
+[102/300] card_games q440 submitted steps=4
+[103/300] codebase_community q623 submitted steps=4
+[104/300] financial q132 submitted steps=4
+[105/300] superhero q718 submitted steps=4
+[106/300] formula_1 q905 submitted steps=6
+[107/300] european_football_2 q1089 submitted steps=5
+[108/300] card_games q441 submitted steps=4
+[109/300] formula_1 q910 submitted steps=3
+[110/300] student_club q1391 submitted steps=5
+[111/300] financial q134 submitted steps=3
+[112/300] card_games q451 submitted steps=2
+[113/300] california_schools q45 submitted steps=5
+[114/300] codebase_community q641 submitted steps=4
+[115/300] european_football_2 q1092 submitted steps=5
+[116/300] superhero q719 submitted steps=5
+[117/300] student_club q1393 submitted steps=3
+[118/300] financial q140 submitted steps=4
+[119/300] card_games q453 submitted steps=5
+[120/300] formula_1 q913 submitted steps=5
+[121/300] california_schools q47 submitted steps=4
+[122/300] codebase_community q642 submitted steps=4
+[123/300] card_games q459 submitted steps=2
+[124/300] formula_1 q917 submitted steps=3
+[125/300] student_club q1400 submitted steps=3
+[126/300] codebase_community q644 submitted steps=3
+[127/300] california_schools q53 submitted steps=3
+[128/300] financial q141 submitted steps=5
+[129/300] superhero q720 submitted steps=10
+[130/300] codebase_community q645 submitted steps=2
+[131/300] european_football_2 q1098 submitted steps=6
+[132/300] card_games q462 submitted steps=2
+[133/300] formula_1 q920 submitted steps=5
+[134/300] student_club q1405 submitted steps=4
+[135/300] california_schools q59 submitted steps=3
+[136/300] european_football_2 q1099 submitted steps=3
+[137/300] card_games q465 submitted steps=3
+[138/300] financial q143 submitted steps=9
+[139/300] student_club q1406 submitted steps=3
+[140/300] codebase_community q652 submitted steps=5
+[141/300] california_schools q63 submitted steps=3
+[142/300] superhero q732 submitted steps=6
+[143/300] formula_1 q926 submitted steps=6
+[144/300] student_club q1409 submitted steps=2
+[145/300] card_games q470 submitted steps=2
+[146/300] european_football_2 q1113 submitted steps=3
+[147/300] financial q148 submitted steps=6
+[148/300] codebase_community q655 submitted steps=5
+[149/300] card_games q473 submitted steps=2
+[150/300] california_schools q66 submitted steps=4
+[151/300] superhero q733 submitted steps=5
+[152/300] formula_1 q930 submitted steps=4
+[153/300] codebase_community q661 submitted steps=3
+[154/300] european_football_2 q1122 submitted steps=4
+[155/300] student_club q1413 submitted steps=7
+[156/300] financial q162 submitted steps=4
+[157/300] card_games q474 submitted steps=2
+[158/300] superhero q735 submitted steps=4
+[159/300] student_club q1423 submitted steps=2
+[160/300] european_football_2 q1133 submitted steps=3
+[161/300] california_schools q83 stopped steps=6
+[162/300] codebase_community q666 submitted steps=5
+[163/300] student_club q1424 submitted steps=2
+[164/300] card_games q475 submitted steps=2
+[165/300] formula_1 q934 submitted steps=5
+[166/300] european_football_2 q1137 submitted steps=4
+[167/300] superhero q738 submitted steps=4
+[168/300] financial q165 submitted steps=2
+[169/300] codebase_community q673 submitted steps=7
+[170/300] card_games q476 submitted steps=2
+[171/300] superhero q745 submitted steps=3
+[172/300] student_club q1426 submitted steps=4
+[173/300] codebase_community q674 submitted steps=3
+[174/300] thrombosis_prediction q1160 stopped_fallback steps=12
+[175/300] financial q175 submitted steps=5
+[176/300] superhero q755 submitted steps=4
+[177/300] european_football_2 q1140 submitted steps=5
+[178/300] formula_1 q937 submitted steps=7
+[179/300] card_games q480 submitted steps=4
+[180/300] codebase_community q678 stopped_fallback steps=5
+[181/300] superhero q756 submitted steps=3
+[182/300] student_club q1428 submitted steps=5
+[183/300] card_games q490 submitted steps=2
+[184/300] formula_1 q949 submitted steps=3
+[185/300] european_football_2 q1144 submitted steps=4
+[186/300] thrombosis_prediction q1185 submitted steps=5
+[187/300] card_games q495 submitted steps=2
+[188/300] superhero q757 submitted steps=2
+[189/300] codebase_community q681 submitted steps=5
+[190/300] financial q180 submitted steps=4
+[191/300] formula_1 q950 submitted steps=4
+[192/300] card_games q499 submitted steps=2
+[193/300] student_club q1437 submitted steps=3
+[194/300] european_football_2 q1145 submitted steps=4
+[195/300] superhero q761 submitted steps=5
+[196/300] thrombosis_prediction q1187 submitted steps=5
+[197/300] card_games q504 submitted steps=2
+[198/300] codebase_community q682 submitted steps=6
+[199/300] toxicology q204 submitted steps=4
+[200/300] card_games q510 submitted steps=3
+[201/300] thrombosis_prediction q1188 submitted steps=4
+[202/300] student_club q1448 stopped steps=6
+[203/300] superhero q762 submitted steps=5
+[204/300] financial q182 submitted steps=4
+[205/300] formula_1 q954 submitted steps=8
+[206/300] codebase_community q684 submitted steps=3
+[207/300] toxicology q207 submitted steps=5
+[208/300] codebase_community q687 submitted steps=2
+[209/300] financial q190 submitted steps=4
+[210/300] toxicology q210 submitted steps=2
+[211/300] card_games q517 stopped steps=3
+[212/300] superhero q766 submitted steps=5
+[213/300] student_club q1450 submitted steps=6
+[214/300] thrombosis_prediction q1189 submitted steps=6
+[215/300] codebase_community q697 submitted steps=5
+[216/300] toxicology q221 submitted steps=4
+[217/300] codebase_community q702 submitted steps=2
+[218/300] formula_1 q955 submitted steps=10
+[219/300] card_games q521 submitted steps=5
+[220/300] student_club q1453 stopped_fallback steps=8
+[221/300] codebase_community q705 submitted steps=4
+[222/300] superhero q772 submitted steps=6
+[223/300] toxicology q224 stopped steps=7
+[224/300] thrombosis_prediction q1193 submitted steps=5
+[225/300] card_games q522 submitted steps=2
+[226/300] formula_1 q961 submitted steps=2
+[227/300] student_club q1456 stopped_fallback steps=8
+[228/300] toxicology q229 submitted steps=3
+[229/300] formula_1 q968 submitted steps=3
+[230/300] superhero q774 submitted steps=4
+[231/300] codebase_community q707 stopped_fallback steps=7
+[232/300] card_games q527 submitted steps=3
+[233/300] thrombosis_prediction q1197 submitted steps=4
+[234/300] codebase_community q710 submitted steps=2
+[235/300] toxicology q231 submitted steps=4
+[236/300] student_club q1461 submitted steps=4
+[237/300] formula_1 q969 submitted steps=4
+[238/300] superhero q778 submitted steps=4
+[239/300] superhero q795 submitted steps=2
+[240/300] student_club q1463 submitted steps=3
+[241/300] formula_1 q975 submitted steps=4
+[242/300] superhero q799 submitted steps=4
+[243/300] toxicology q236 submitted steps=5
+[244/300] formula_1 q976 submitted steps=5
+[245/300] superhero q800 submitted steps=5
+[246/300] thrombosis_prediction q1200 stopped steps=12
+[247/300] formula_1 q977 submitted steps=5
+[248/300] codebase_community q716 submitted steps=15
+[249/300] toxicology q237 submitted steps=4
+[250/300] superhero q808 submitted steps=4
+[251/300] toxicology q238 submitted steps=2
+[252/300] formula_1 q985 submitted steps=8
+[253/300] superhero q822 submitted steps=5
+[254/300] thrombosis_prediction q1207 submitted steps=9
+[255/300] toxicology q242 submitted steps=5
+[256/300] thrombosis_prediction q1210 submitted steps=2
+[257/300] superhero q829 submitted steps=7
+[258/300] formula_1 q989 submitted steps=5
+[259/300] superhero q838 submitted steps=3
+[260/300] thrombosis_prediction q1222 submitted steps=4
+[261/300] superhero q843 submitted steps=6
+[262/300] toxicology q243 submitted steps=8
+[263/300] thrombosis_prediction q1224 submitted steps=4
+[264/300] toxicology q247 submitted steps=5
+[265/300] formula_1 q1001 submitted steps=9
+[266/300] thrombosis_prediction q1230 stopped steps=8
+[267/300] superhero q845 submitted steps=7
+[268/300] toxicology q251 submitted steps=6
+[269/300] formula_1 q1007 submitted steps=3
+[270/300] thrombosis_prediction q1231 submitted steps=4
+[271/300] formula_1 q1017 submitted steps=2
+[272/300] thrombosis_prediction q1248 submitted steps=4
+[273/300] toxicology q254 submitted steps=10
+[274/300] toxicology q260 submitted steps=6
+[275/300] thrombosis_prediction q1255 stopped steps=6
+[276/300] toxicology q261 submitted steps=4
+[277/300] toxicology q269 submitted steps=3
+[278/300] thrombosis_prediction q1259 submitted steps=6
+[279/300] toxicology q274 submitted steps=4
+[280/300] thrombosis_prediction q1263 submitted steps=4
+[281/300] toxicology q297 submitted steps=4
+[282/300] toxicology q300 submitted steps=3
+[283/300] thrombosis_prediction q1264 submitted steps=4
+[284/300] thrombosis_prediction q1271 submitted steps=5
+[285/300] toxicology q303 submitted steps=8
+[286/300] thrombosis_prediction q1282 submitted steps=3
+[287/300] thrombosis_prediction q1284 submitted steps=4
+[288/300] toxicology q305 submitted steps=6
+[289/300] toxicology q312 submitted steps=3
+[290/300] thrombosis_prediction q1300 submitted steps=9
+[291/300] toxicology q315 submitted steps=6
+[292/300] thrombosis_prediction q1301 submitted steps=8
+[293/300] toxicology q328 submitted steps=6
+[294/300] thrombosis_prediction q1302 stopped steps=5
+[295/300] toxicology q329 submitted steps=6
+[296/300] thrombosis_prediction q1303 submitted steps=4
+[297/300] toxicology q331 submitted steps=3
+[298/300] toxicology q337 submitted steps=6
+[299/300] thrombosis_prediction q1305 stopped steps=10
+[300/300] thrombosis_prediction q1311 submitted steps=8
+wrote runs_v8/fast_sql/heldout_graph/trajectories.jsonl
+EX = 143/300 = 0.477
+| Metric | Value |
+|---|---|
+| Tasks | 300 |
+| Execution accuracy | 47.7% |
+| Mean / median steps per task | 4.61 / 4.0 |
+| Mean prompt tokens per task | 8005 |
+| Mean completion tokens per task | 129 |
+| Prompt tokens that re-read earlier context | 75.9% |
+| Prompt tokens served from prefix cache | 88.3% |
+| LLM share of (LLM + DB) time | 99.6% |
+| Exploration share of steps (schema + value probes) | 40.5% |
+| Exploration steps re-deriving facts from earlier questions | 85.4% |
+| ...as share of all steps | 36.9% |
+| Repeated identical actions within a question | 85 |
+
+| Role | Steps | Completion tokens | LLM time |
+|---|---|---|---|
+| schema_lookup | 38.2% | 10.3% | 15.5% |
+| value_probe | 2.3% | 2.3% | 3.0% |
+| partial_query | 12.3% | 17.9% | 19.5% |
+| final_draft | 17.9% | 28.8% | 38.6% |
+| error_recovery | 8.8% | 8.1% | 5.1% |
+| submit | 20.4% | 32.7% | 18.3% |
+| format_error | 0.0% | 0.0% | 0.0% |
+=== fast_sql/heldout_fast_4 2026-12-03T03:08:29+00:00
+[1/300] card_games q340 submitted steps=4
+[2/300] codebase_community q539 submitted steps=4
+[3/300] financial q92 submitted steps=4
+[4/300] european_football_2 q1021 submitted steps=5
+[5/300] student_club q1312 submitted steps=4
+[6/300] card_games q341 submitted steps=3
+[7/300] codebase_community q541 submitted steps=4
+[8/300] debit_card_specializing q1470 submitted steps=6
+[9/300] european_football_2 q1022 submitted steps=3
+[10/300] formula_1 q846 submitted steps=7
+[11/300] card_games q355 submitted steps=3
+[12/300] financial q93 stopped steps=7
+[13/300] european_football_2 q1029 submitted steps=4
+[14/300] california_schools q4 submitted steps=7
+[15/300] codebase_community q551 submitted steps=4
+[16/300] debit_card_specializing q1484 submitted steps=4
+[17/300] student_club q1316 submitted steps=6
+[18/300] formula_1 q859 submitted steps=1
+[19/300] card_games q360 submitted steps=4
+[20/300] codebase_community q560 submitted steps=3
+[21/300] financial q98 submitted steps=6
+[22/300] california_schools q8 submitted steps=1
+[23/300] card_games q366 submitted steps=3
+[24/300] card_games q374 submitted steps=2
+[25/300] student_club q1320 submitted steps=5
+[26/300] codebase_community q564 stopped steps=7
+[27/300] formula_1 q866 submitted steps=5
+[28/300] european_football_2 q1030 submitted steps=5
+[29/300] debit_card_specializing q1486 submitted steps=8
+[30/300] formula_1 q868 submitted steps=4
+[31/300] financial q108 stopped steps=7
+[32/300] european_football_2 q1035 submitted steps=2
+[33/300] card_games q382 submitted steps=4
+[34/300] student_club q1325 submitted steps=4
+[35/300] codebase_community q565 submitted steps=4
+[36/300] debit_card_specializing q1491 submitted steps=4
+[37/300] codebase_community q568 submitted steps=4
+[38/300] california_schools q10 submitted steps=5
+[39/300] student_club q1326 submitted steps=4
+[40/300] debit_card_specializing q1495 stopped_fallback steps=3
+[41/300] european_football_2 q1037 stopped_fallback steps=6
+[42/300] financial q112 submitted steps=5
+[43/300] codebase_community q570 submitted steps=1
+[44/300] formula_1 q871 submitted steps=6
+[45/300] student_club q1329 submitted steps=3
+[46/300] european_football_2 q1043 submitted steps=3
+[47/300] california_schools q16 submitted steps=2
+[48/300] card_games q384 stopped steps=10
+[49/300] debit_card_specializing q1500 submitted steps=5
+[50/300] student_club q1346 submitted steps=3
+[51/300] formula_1 q887 submitted steps=5
+[52/300] card_games q394 submitted steps=2
+[53/300] california_schools q19 submitted steps=2
+[54/300] codebase_community q591 submitted steps=4
+[55/300] student_club q1347 submitted steps=3
+[56/300] card_games q395 submitted steps=2
+[57/300] debit_card_specializing q1501 submitted steps=4
+[58/300] financial q115 submitted steps=4
+[59/300] formula_1 q889 submitted steps=5
+[60/300] student_club q1363 submitted steps=3
+[61/300] european_football_2 q1047 submitted steps=5
+[62/300] california_schools q22 submitted steps=4
+[63/300] codebase_community q594 submitted steps=4
+[64/300] card_games q396 submitted steps=2
+[65/300] debit_card_specializing q1507 submitted steps=3
+[66/300] european_football_2 q1050 submitted steps=1
+[67/300] financial q117 submitted steps=3
+[68/300] student_club q1371 submitted steps=4
+[69/300] card_games q409 stopped steps=5
+[70/300] formula_1 q893 submitted steps=5
+[71/300] debit_card_specializing q1508 submitted steps=4
+[72/300] european_football_2 q1057 submitted steps=6
+[73/300] california_schools q29 submitted steps=6
+[74/300] codebase_community q595 submitted steps=5
+[75/300] student_club q1375 submitted steps=4
+[76/300] card_games q414 submitted steps=5
+[77/300] debit_card_specializing q1510 submitted steps=4
+[78/300] financial q119 submitted steps=6
+[79/300] formula_1 q894 submitted steps=3
+[80/300] student_club q1382 submitted steps=1
+[81/300] codebase_community q599 submitted steps=1
+[82/300] california_schools q31 submitted steps=3
+[83/300] debit_card_specializing q1511 submitted steps=3
+[84/300] european_football_2 q1062 submitted steps=4
+[85/300] formula_1 q904 submitted steps=1
+[86/300] financial q124 submitted steps=5
+[87/300] student_club q1387 submitted steps=1
+[88/300] card_games q415 stopped steps=5
+[89/300] california_schools q35 submitted steps=1
+[90/300] codebase_community q614 submitted steps=1
+[91/300] debit_card_specializing q1522 submitted steps=3
+[92/300] european_football_2 q1066 submitted steps=5
+[93/300] card_games q430 submitted steps=1
+[94/300] formula_1 q905 submitted steps=5
+[95/300] financial q125 submitted steps=1
+[96/300] student_club q1391 submitted steps=5
+[97/300] european_football_2 q1070 submitted steps=3
+[98/300] california_schools q40 submitted steps=4
+[99/300] formula_1 q910 submitted steps=3
+[100/300] card_games q440 stopped_fallback steps=4
+[101/300] student_club q1393 submitted steps=3
+[102/300] financial q132 submitted steps=4
+[103/300] codebase_community q616 submitted steps=6
+[104/300] superhero q717 stopped steps=10
+[105/300] formula_1 q913 submitted steps=3
+[106/300] european_football_2 q1075 submitted steps=1
+[107/300] card_games q441 submitted steps=1
+[108/300] codebase_community q618 submitted steps=1
+[109/300] financial q134 submitted steps=3
+[110/300] california_schools q45 submitted steps=6
+[111/300] formula_1 q917 submitted steps=3
+[112/300] card_games q451 submitted steps=2
+[113/300] student_club q1400 submitted steps=2
+[114/300] superhero q718 submitted steps=4
+[115/300] european_football_2 q1089 submitted steps=6
+[116/300] codebase_community q622 submitted steps=1
+[117/300] financial q140 submitted steps=1
+[118/300] formula_1 q920 submitted steps=4
+[119/300] card_games q453 submitted steps=5
+[120/300] california_schools q47 submitted steps=4
+[121/300] student_club q1405 submitted steps=4
+[122/300] codebase_community q623 submitted steps=4
+[123/300] european_football_2 q1092 submitted steps=5
+[124/300] superhero q719 submitted steps=5
+[125/300] card_games q459 submitted steps=2
+[126/300] financial q141 submitted steps=5
+[127/300] california_schools q53 submitted steps=3
+[128/300] student_club q1406 submitted steps=3
+[129/300] card_games q462 submitted steps=1
+[130/300] student_club q1409 submitted steps=2
+[131/300] formula_1 q926 submitted steps=3
+[132/300] california_schools q59 submitted steps=3
+[133/300] financial q143 submitted steps=9
+[134/300] card_games q465 submitted steps=1
+[135/300] codebase_community q641 submitted steps=5
+[136/300] superhero q720 submitted steps=10
+[137/300] european_football_2 q1098 submitted steps=6
+[138/300] student_club q1413 submitted steps=5
+[139/300] formula_1 q930 submitted steps=1
+[140/300] card_games q470 submitted steps=1
+[141/300] california_schools q63 submitted steps=3
+[142/300] student_club q1423 submitted steps=2
+[143/300] card_games q473 submitted steps=1
+[144/300] european_football_2 q1099 submitted steps=1
+[145/300] student_club q1424 submitted steps=2
+[146/300] codebase_community q642 submitted steps=4
+[147/300] formula_1 q934 submitted steps=1
+[148/300] california_schools q66 submitted steps=3
+[149/300] student_club q1426 submitted steps=1
+[150/300] codebase_community q644 submitted steps=1
+[151/300] european_football_2 q1113 submitted steps=1
+[152/300] financial q148 submitted steps=7
+[153/300] superhero q732 submitted steps=6
+[154/300] card_games q474 submitted steps=5
+[155/300] codebase_community q645 submitted steps=1
+[156/300] european_football_2 q1122 submitted steps=1
+[157/300] formula_1 q937 submitted steps=1
+[158/300] european_football_2 q1133 submitted steps=1
+[159/300] financial q162 submitted steps=4
+[160/300] card_games q475 submitted steps=3
+[161/300] superhero q733 submitted steps=5
+[162/300] financial q165 submitted steps=1
+[163/300] student_club q1428 stopped_fallback steps=7
+[164/300] formula_1 q949 submitted steps=5
+[165/300] superhero q735 submitted steps=4
+[166/300] european_football_2 q1137 submitted steps=1
+[167/300] codebase_community q652 submitted steps=6
+[168/300] financial q175 submitted steps=5
+[169/300] european_football_2 q1140 submitted steps=1
+[170/300] formula_1 q950 submitted steps=4
+[171/300] california_schools q83 stopped steps=13
+[172/300] codebase_community q655 submitted steps=3
+[173/300] card_games q476 submitted steps=7
+[174/300] codebase_community q661 submitted steps=3
+[175/300] european_football_2 q1144 submitted steps=1
+[176/300] card_games q480 submitted steps=4
+[177/300] superhero q738 submitted steps=5
+[178/300] student_club q1437 submitted steps=1
+[179/300] codebase_community q666 submitted steps=1
+[180/300] card_games q490 submitted steps=1
+[181/300] superhero q745 submitted steps=3
+[182/300] card_games q495 submitted steps=1
+[183/300] student_club q1448 submitted steps=1
+[184/300] formula_1 q954 submitted steps=1
+[185/300] european_football_2 q1145 submitted steps=4
+[186/300] codebase_community q673 submitted steps=1
+[187/300] thrombosis_prediction q1160 stopped_fallback steps=12
+[188/300] superhero q755 submitted steps=4
+[189/300] card_games q499 submitted steps=1
+[190/300] codebase_community q674 submitted steps=3
+[191/300] financial q180 submitted steps=5
+[192/300] toxicology q204 submitted steps=4
+[193/300] superhero q756 submitted steps=3
+[194/300] codebase_community q678 stopped_fallback steps=5
+[195/300] toxicology q207 submitted steps=5
+[196/300] student_club q1450 stopped_fallback steps=8
+[197/300] thrombosis_prediction q1185 submitted steps=5
+[198/300] card_games q504 submitted steps=4
+[199/300] superhero q757 submitted steps=2
+[200/300] toxicology q210 submitted steps=2
+[201/300] formula_1 q955 submitted steps=11
+[202/300] card_games q510 submitted steps=3
+[203/300] student_club q1453 stopped_fallback steps=8
+[204/300] thrombosis_prediction q1187 submitted steps=5
+[205/300] formula_1 q961 submitted steps=1
+[206/300] financial q182 submitted steps=4
+[207/300] toxicology q221 submitted steps=4
+[208/300] card_games q517 submitted steps=2
+[209/300] superhero q761 submitted steps=6
+[210/300] codebase_community q681 submitted steps=7
+[211/300] formula_1 q968 submitted steps=3
+[212/300] thrombosis_prediction q1188 submitted steps=4
+[213/300] financial q190 submitted steps=4
+[214/300] superhero q762 submitted steps=5
+[215/300] formula_1 q969 submitted steps=4
+[216/300] codebase_community q682 submitted steps=5
+[217/300] student_club q1456 stopped_fallback steps=9
+[218/300] card_games q521 submitted steps=4
+[219/300] toxicology q224 stopped steps=9
+[220/300] student_club q1461 submitted steps=1
+[221/300] formula_1 q975 submitted steps=4
+[222/300] thrombosis_prediction q1189 submitted steps=7
+[223/300] card_games q522 submitted steps=2
+[224/300] toxicology q229 submitted steps=3
+[225/300] codebase_community q684 submitted steps=3
+[226/300] formula_1 q976 submitted steps=1
+[227/300] student_club q1463 submitted steps=3
+[228/300] codebase_community q687 submitted steps=1
+[229/300] card_games q527 submitted steps=3
+[230/300] toxicology q231 submitted steps=4
+[231/300] thrombosis_prediction q1193 submitted steps=5
+[232/300] superhero q766 submitted steps=6
+[233/300] formula_1 q977 submitted steps=3
+[234/300] codebase_community q697 submitted steps=7
+[235/300] codebase_community q702 submitted steps=2
+[236/300] thrombosis_prediction q1197 submitted steps=4
+[237/300] toxicology q236 submitted steps=5
+[238/300] formula_1 q985 submitted steps=1
+[239/300] codebase_community q705 submitted steps=4
+[240/300] toxicology q237 submitted steps=4
+[241/300] codebase_community q707 submitted steps=6
+[242/300] formula_1 q989 submitted steps=3
+[243/300] toxicology q238 submitted steps=2
+[244/300] codebase_community q710 submitted steps=2
+[245/300] superhero q772 submitted steps=7
+[246/300] thrombosis_prediction q1200 submitted steps=9
+[247/300] superhero q774 submitted steps=1
+[248/300] toxicology q242 submitted steps=5
+[249/300] codebase_community q716 submitted steps=6
+[250/300] superhero q778 submitted steps=4
+[251/300] superhero q795 submitted steps=2
+[252/300] formula_1 q1001 submitted steps=11
+[253/300] thrombosis_prediction q1207 submitted steps=8
+[254/300] superhero q799 submitted steps=5
+[255/300] thrombosis_prediction q1210 submitted steps=2
+[256/300] formula_1 q1007 submitted steps=3
+[257/300] toxicology q243 submitted steps=8
+[258/300] thrombosis_prediction q1222 submitted steps=4
+[259/300] superhero q800 submitted steps=1
+[260/300] superhero q808 submitted steps=1
+[261/300] formula_1 q1017 stopped steps=6
+[262/300] toxicology q247 stopped steps=7
+[263/300] superhero q822 submitted steps=1
+[264/300] thrombosis_prediction q1224 submitted steps=4
+[265/300] toxicology q251 submitted steps=6
+[266/300] thrombosis_prediction q1230 stopped steps=9
+[267/300] superhero q829 submitted steps=7
+[268/300] superhero q838 submitted steps=3
+[269/300] thrombosis_prediction q1231 submitted steps=4
+[270/300] toxicology q254 submitted steps=10
+[271/300] superhero q843 submitted steps=7
+[272/300] thrombosis_prediction q1248 submitted steps=4
+[273/300] toxicology q260 submitted steps=6
+[274/300] toxicology q261 submitted steps=4
+[275/300] thrombosis_prediction q1255 submitted steps=4
+[276/300] toxicology q269 submitted steps=3
+[277/300] superhero q845 submitted steps=7
+[278/300] toxicology q274 submitted steps=4
+[279/300] thrombosis_prediction q1259 submitted steps=6
+[280/300] toxicology q297 submitted steps=4
+[281/300] toxicology q300 submitted steps=3
+[282/300] thrombosis_prediction q1263 submitted steps=5
+[283/300] thrombosis_prediction q1264 submitted steps=4
+[284/300] toxicology q303 submitted steps=8
+[285/300] thrombosis_prediction q1271 submitted steps=1
+[286/300] thrombosis_prediction q1282 submitted steps=3
+[287/300] toxicology q305 submitted steps=5
+[288/300] thrombosis_prediction q1284 submitted steps=1
+[289/300] toxicology q312 submitted steps=3
+[290/300] thrombosis_prediction q1300 stopped steps=7
+[291/300] toxicology q315 submitted steps=6
+[292/300] thrombosis_prediction q1301 submitted steps=10
+[293/300] toxicology q328 submitted steps=6
+[294/300] toxicology q329 submitted steps=6
+[295/300] toxicology q331 submitted steps=3
+[296/300] toxicology q337 submitted steps=6
+[297/300] thrombosis_prediction q1302 stopped steps=7
+[298/300] thrombosis_prediction q1303 submitted steps=4
+[299/300] thrombosis_prediction q1305 stopped steps=11
+[300/300] thrombosis_prediction q1311 submitted steps=6
+wrote runs_v8/fast_sql/heldout_fast_4/trajectories.jsonl
+EX = 135/300 = 0.450
+| Metric | Value |
+|---|---|
+| Tasks | 300 |
+| Execution accuracy | 45.0% |
+| Mean / median steps per task | 4.04 / 4.0 |
+| Mean prompt tokens per task | 6217 |
+| Mean completion tokens per task | 118 |
+| Prompt tokens that re-read earlier context | 75.5% |
+| Prompt tokens served from prefix cache | 87.2% |
+| LLM share of (LLM + DB) time | 99.7% |
+| Exploration share of steps (schema + value probes) | 36.0% |
+| Exploration steps re-deriving facts from earlier questions | 82.5% |
+| ...as share of all steps | 33.1% |
+| Repeated identical actions within a question | 89 |
+
+| Role | Steps | Completion tokens | LLM time |
+|---|---|---|---|
+| schema_lookup | 33.4% | 8.7% | 12.6% |
+| value_probe | 2.6% | 2.4% | 3.0% |
+| partial_query | 12.4% | 18.1% | 17.5% |
+| final_draft | 16.5% | 23.7% | 29.5% |
+| error_recovery | 10.1% | 7.4% | 5.4% |
+| submit | 25.1% | 39.7% | 32.1% |
+| format_error | 0.0% | 0.0% | 0.0% |
+=== sql_pilots/ranked_schema 2026-12-03T03:16:41+00:00
+[1/300] card_games q340 submitted steps=4
+[2/300] codebase_community q539 submitted steps=4
+[3/300] financial q92 submitted steps=4
+[4/300] european_football_2 q1021 submitted steps=5
+[5/300] student_club q1312 submitted steps=4
+[6/300] codebase_community q541 submitted steps=1
+[7/300] card_games q341 submitted steps=1
+[8/300] card_games q355 submitted steps=1
+[9/300] debit_card_specializing q1470 submitted steps=6
+[10/300] european_football_2 q1022 submitted steps=3
+[11/300] formula_1 q846 submitted steps=7
+[12/300] codebase_community q551 submitted steps=4
+[13/300] financial q93 stopped steps=7
+[14/300] codebase_community q560 submitted steps=1
+[15/300] california_schools q4 submitted steps=7
+[16/300] european_football_2 q1029 submitted steps=4
+[17/300] formula_1 q859 submitted steps=1
+[18/300] student_club q1316 submitted steps=6
+[19/300] card_games q360 submitted steps=5
+[20/300] card_games q366 submitted steps=1
+[21/300] debit_card_specializing q1484 submitted steps=5
+[22/300] california_schools q8 submitted steps=1
+[23/300] financial q98 submitted steps=6
+[24/300] card_games q374 submitted steps=1
+[25/300] codebase_community q564 stopped steps=8
+[26/300] student_club q1320 submitted steps=5
+[27/300] formula_1 q866 submitted steps=5
+[28/300] card_games q382 submitted steps=1
+[29/300] european_football_2 q1030 submitted steps=5
+[30/300] european_football_2 q1035 submitted steps=1
+[31/300] codebase_community q565 submitted steps=4
+[32/300] financial q108 stopped steps=7
+[33/300] codebase_community q568 submitted steps=1
+[34/300] debit_card_specializing q1486 stopped_fallback steps=8
+[35/300] formula_1 q868 submitted steps=5
+[36/300] student_club q1325 submitted steps=5
+[37/300] codebase_community q570 submitted steps=1
+[38/300] debit_card_specializing q1491 submitted steps=4
+[39/300] european_football_2 q1037 stopped_fallback steps=6
+[40/300] california_schools q10 submitted steps=5
+[41/300] student_club q1326 submitted steps=4
+[42/300] financial q112 submitted steps=5
+[43/300] card_games q384 stopped steps=11
+[44/300] european_football_2 q1043 submitted steps=3
+[45/300] debit_card_specializing q1495 stopped_fallback steps=3
+[46/300] card_games q394 submitted steps=1
+[47/300] formula_1 q871 submitted steps=6
+[48/300] codebase_community q591 submitted steps=4
+[49/300] card_games q395 submitted steps=1
+[50/300] california_schools q16 submitted steps=2
+[51/300] student_club q1329 submitted steps=3
+[52/300] formula_1 q887 submitted steps=1
+[53/300] card_games q396 submitted steps=1
+[54/300] codebase_community q594 submitted steps=4
+[55/300] student_club q1346 submitted steps=3
+[56/300] european_football_2 q1047 submitted steps=5
+[57/300] formula_1 q889 submitted steps=5
+[58/300] california_schools q19 submitted steps=3
+[59/300] european_football_2 q1050 submitted steps=1
+[60/300] debit_card_specializing q1500 submitted steps=6
+[61/300] card_games q409 stopped steps=6
+[62/300] student_club q1347 submitted steps=4
+[63/300] california_schools q22 submitted steps=4
+[64/300] european_football_2 q1057 submitted steps=6
+[65/300] student_club q1363 submitted steps=3
+[66/300] formula_1 q893 submitted steps=5
+[67/300] financial q115 submitted steps=5
+[68/300] card_games q414 submitted steps=5
+[69/300] debit_card_specializing q1501 submitted steps=5
+[70/300] codebase_community q595 submitted steps=8
+[71/300] student_club q1371 submitted steps=4
+[72/300] debit_card_specializing q1507 submitted steps=1
+[73/300] financial q117 submitted steps=3
+[74/300] california_schools q29 submitted steps=6
+[75/300] formula_1 q894 submitted steps=3
+[76/300] european_football_2 q1062 submitted steps=4
+[77/300] codebase_community q599 submitted steps=1
+[78/300] formula_1 q904 submitted steps=1
+[79/300] student_club q1375 submitted steps=5
+[80/300] card_games q415 stopped steps=6
+[81/300] financial q119 submitted steps=6
+[82/300] debit_card_specializing q1508 submitted steps=5
+[83/300] european_football_2 q1066 submitted steps=5
+[84/300] codebase_community q614 submitted steps=1
+[85/300] card_games q430 submitted steps=1
+[86/300] student_club q1382 submitted steps=1
+[87/300] california_schools q31 submitted steps=3
+[88/300] formula_1 q905 submitted steps=5
+[89/300] european_football_2 q1070 submitted steps=3
+[90/300] card_games q440 submitted steps=1
+[91/300] formula_1 q910 submitted steps=1
+[92/300] student_club q1387 submitted steps=1
+[93/300] financial q124 submitted steps=5
+[94/300] california_schools q35 submitted steps=1
+[95/300] formula_1 q913 submitted steps=1
+[96/300] debit_card_specializing q1510 submitted steps=5
+[97/300] european_football_2 q1075 submitted steps=1
+[98/300] card_games q441 submitted steps=1
+[99/300] formula_1 q917 submitted steps=3
+[100/300] card_games q451 submitted steps=1
+[101/300] codebase_community q616 submitted steps=6
+[102/300] debit_card_specializing q1511 submitted steps=1
+[103/300] card_games q453 submitted steps=1
+[104/300] financial q125 submitted steps=1
+[105/300] student_club q1391 submitted steps=5
+[106/300] codebase_community q618 submitted steps=1
+[107/300] formula_1 q920 submitted steps=4
+[108/300] card_games q459 submitted steps=1
+[109/300] student_club q1393 submitted steps=3
+[110/300] codebase_community q622 submitted steps=1
+[111/300] debit_card_specializing q1522 stopped_fallback steps=3
+[112/300] california_schools q40 submitted steps=5
+[113/300] card_games q462 submitted steps=1
+[114/300] financial q132 submitted steps=5
+[115/300] european_football_2 q1089 submitted steps=7
+[116/300] student_club q1400 submitted steps=1
+[117/300] card_games q465 submitted steps=1
+[118/300] financial q134 submitted steps=3
+[119/300] card_games q470 submitted steps=1
+[120/300] formula_1 q926 submitted steps=3
+[121/300] california_schools q45 submitted steps=6
+[122/300] codebase_community q623 submitted steps=5
+[123/300] card_games q473 submitted steps=1
+[124/300] financial q140 submitted steps=1
+[125/300] superhero q717 stopped steps=10
+[126/300] european_football_2 q1092 submitted steps=6
+[127/300] student_club q1405 submitted steps=4
+[128/300] formula_1 q930 submitted steps=1
+[129/300] student_club q1406 submitted steps=1
+[130/300] student_club q1409 submitted steps=1
+[131/300] superhero q718 submitted steps=4
+[132/300] card_games q474 submitted steps=5
+[133/300] financial q141 submitted steps=5
+[134/300] california_schools q47 submitted steps=5
+[135/300] codebase_community q641 submitted steps=5
+[136/300] california_schools q53 submitted steps=1
+[137/300] european_football_2 q1098 submitted steps=6
+[138/300] card_games q475 submitted steps=3
+[139/300] superhero q719 submitted steps=5
+[140/300] european_football_2 q1099 submitted steps=1
+[141/300] formula_1 q934 submitted steps=3
+[142/300] financial q143 submitted steps=9
+[143/300] codebase_community q642 submitted steps=4
+[144/300] student_club q1413 submitted steps=7
+[145/300] california_schools q59 submitted steps=4
+[146/300] student_club q1423 submitted steps=2
+[147/300] european_football_2 q1113 submitted steps=1
+[148/300] codebase_community q644 submitted steps=1
+[149/300] student_club q1424 submitted steps=1
+[150/300] codebase_community q645 submitted steps=1
+[151/300] european_football_2 q1122 submitted steps=1
+[152/300] superhero q720 submitted steps=10
+[153/300] card_games q476 submitted steps=7
+[154/300] student_club q1426 submitted steps=1
+[155/300] formula_1 q937 submitted steps=5
+[156/300] european_football_2 q1133 submitted steps=1
+[157/300] financial q148 submitted steps=7
+[158/300] california_schools q63 submitted steps=4
+[159/300] formula_1 q949 submitted steps=3
+[160/300] student_club q1428 submitted steps=1
+[161/300] european_football_2 q1137 submitted steps=1
+[162/300] card_games q480 submitted steps=5
+[163/300] card_games q490 submitted steps=1
+[164/300] financial q162 submitted steps=4
+[165/300] european_football_2 q1140 submitted steps=1
+[166/300] codebase_community q652 submitted steps=6
+[167/300] formula_1 q950 submitted steps=4
+[168/300] card_games q495 submitted steps=1
+[169/300] financial q165 submitted steps=1
+[170/300] european_football_2 q1144 submitted steps=1
+[171/300] superhero q732 submitted steps=7
+[172/300] financial q175 submitted steps=1
+[173/300] card_games q499 submitted steps=1
+[174/300] codebase_community q655 submitted steps=4
+[175/300] california_schools q66 submitted steps=4
+[176/300] codebase_community q661 submitted steps=1
+[177/300] formula_1 q954 stopped_fallback steps=11
+[178/300] student_club q1437 submitted steps=4
+[179/300] superhero q733 submitted steps=5
+[180/300] card_games q504 submitted steps=4
+[181/300] student_club q1448 submitted steps=1
+[182/300] card_games q510 submitted steps=1
+[183/300] superhero q735 submitted steps=4
+[184/300] european_football_2 q1145 submitted steps=5
+[185/300] codebase_community q666 submitted steps=7
+[186/300] california_schools q83 stopped steps=10
+[187/300] financial q180 submitted steps=5
+[188/300] codebase_community q673 submitted steps=1
+[189/300] toxicology q204 submitted steps=4
+[190/300] thrombosis_prediction q1160 submitted steps=6
+[191/300] card_games q517 submitted steps=3
+[192/300] student_club q1450 submitted steps=7
+[193/300] codebase_community q674 submitted steps=3
+[194/300] formula_1 q955 submitted steps=12
+[195/300] superhero q738 submitted steps=5
+[196/300] codebase_community q678 submitted steps=1
+[197/300] student_club q1453 stopped steps=7
+[198/300] toxicology q207 submitted steps=5
+[199/300] formula_1 q961 submitted steps=2
+[200/300] superhero q745 submitted steps=3
+[201/300] thrombosis_prediction q1185 submitted steps=4
+[202/300] toxicology q210 submitted steps=2
+[203/300] financial q182 submitted steps=4
+[204/300] formula_1 q968 submitted steps=3
+[205/300] superhero q755 submitted steps=4
+[206/300] card_games q521 submitted steps=6
+[207/300] toxicology q221 submitted steps=4
+[208/300] codebase_community q681 submitted steps=6
+[209/300] superhero q756 submitted steps=3
+[210/300] student_club q1456 stopped_fallback steps=9
+[211/300] financial q190 submitted steps=4
+[212/300] formula_1 q969 submitted steps=5
+[213/300] student_club q1461 submitted steps=1
+[214/300] card_games q522 submitted steps=3
+[215/300] superhero q757 submitted steps=2
+[216/300] thrombosis_prediction q1187 stopped steps=8
+[217/300] card_games q527 submitted steps=1
+[218/300] codebase_community q682 submitted steps=5
+[219/300] student_club q1463 submitted steps=3
+[220/300] formula_1 q975 submitted steps=5
+[221/300] toxicology q224 stopped steps=9
+[222/300] codebase_community q684 submitted steps=1
+[223/300] formula_1 q976 submitted steps=3
+[224/300] toxicology q229 submitted steps=3
+[225/300] superhero q761 submitted steps=6
+[226/300] thrombosis_prediction q1188 submitted steps=8
+[227/300] codebase_community q687 submitted steps=1
+[228/300] formula_1 q977 submitted steps=4
+[229/300] codebase_community q697 submitted steps=1
+[230/300] toxicology q231 submitted steps=4
+[231/300] codebase_community q702 submitted steps=1
+[232/300] superhero q762 submitted steps=5
+[233/300] thrombosis_prediction q1189 submitted steps=5
+[234/300] codebase_community q705 submitted steps=5
+[235/300] formula_1 q985 stopped steps=6
+[236/300] toxicology q236 submitted steps=5
+[237/300] codebase_community q707 submitted steps=6
+[238/300] superhero q766 submitted steps=6
+[239/300] codebase_community q710 submitted steps=5
+[240/300] toxicology q237 submitted steps=4
+[241/300] formula_1 q989 submitted steps=4
+[242/300] toxicology q238 submitted steps=2
+[243/300] thrombosis_prediction q1193 stopped steps=8
+[244/300] thrombosis_prediction q1197 submitted steps=1
+[245/300] toxicology q242 submitted steps=5
+[246/300] codebase_community q716 submitted steps=8
+[247/300] formula_1 q1001 submitted steps=10
+[248/300] thrombosis_prediction q1200 submitted steps=8
+[249/300] superhero q772 submitted steps=7
+[250/300] superhero q774 submitted steps=1
+[251/300] formula_1 q1007 submitted steps=3
+[252/300] thrombosis_prediction q1207 submitted steps=5
+[253/300] toxicology q243 submitted steps=8
+[254/300] thrombosis_prediction q1210 submitted steps=2
+[255/300] superhero q778 submitted steps=4
+[256/300] formula_1 q1017 stopped steps=6
+[257/300] superhero q795 submitted steps=2
+[258/300] toxicology q247 submitted steps=5
+[259/300] superhero q799 submitted steps=5
+[260/300] toxicology q251 submitted steps=1
+[261/300] thrombosis_prediction q1222 submitted steps=5
+[262/300] superhero q800 submitted steps=1
+[263/300] superhero q808 submitted steps=1
+[264/300] superhero q822 submitted steps=1
+[265/300] thrombosis_prediction q1224 submitted steps=5
+[266/300] toxicology q254 submitted steps=10
+[267/300] toxicology q260 submitted steps=6
+[268/300] thrombosis_prediction q1230 submitted steps=6
+[269/300] superhero q829 submitted steps=7
+[270/300] superhero q838 submitted steps=1
+[271/300] toxicology q261 submitted steps=4
+[272/300] toxicology q269 submitted steps=3
+[273/300] toxicology q274 submitted steps=4
+[274/300] thrombosis_prediction q1231 submitted steps=5
+[275/300] superhero q843 submitted steps=7
+[276/300] toxicology q297 submitted steps=4
+[277/300] toxicology q300 submitted steps=3
+[278/300] thrombosis_prediction q1248 submitted steps=5
+[279/300] superhero q845 submitted steps=7
+[280/300] toxicology q303 stopped_fallback steps=8
+[281/300] thrombosis_prediction q1255 stopped steps=8
+[282/300] toxicology q305 submitted steps=6
+[283/300] thrombosis_prediction q1259 submitted steps=7
+[284/300] toxicology q312 submitted steps=4
+[285/300] toxicology q315 submitted steps=1
+[286/300] thrombosis_prediction q1263 stopped steps=5
+[287/300] toxicology q328 submitted steps=6
+[288/300] thrombosis_prediction q1264 submitted steps=5
+[289/300] toxicology q329 submitted steps=6
+[290/300] toxicology q331 submitted steps=1
+[291/300] thrombosis_prediction q1271 submitted steps=1
+[292/300] toxicology q337 submitted steps=6
+[293/300] thrombosis_prediction q1282 submitted steps=4
+[294/300] thrombosis_prediction q1284 submitted steps=1
+[295/300] thrombosis_prediction q1300 submitted steps=7
+[296/300] thrombosis_prediction q1301 submitted steps=2
+[297/300] thrombosis_prediction q1302 submitted steps=6
+[298/300] thrombosis_prediction q1303 submitted steps=5
+[299/300] thrombosis_prediction q1305 stopped steps=14
+[300/300] thrombosis_prediction q1311 submitted steps=6
+wrote runs_v8/sql_pilots/ranked_schema/trajectories.jsonl
+EX = 143/300 = 0.477
+| Metric | Value |
+|---|---|
+| Tasks | 300 |
+| Execution accuracy | 47.7% |
+| Mean / median steps per task | 3.96 / 4.0 |
+| Mean prompt tokens per task | 5629 |
+| Mean completion tokens per task | 120 |
+| Prompt tokens that re-read earlier context | 76.2% |
+| Prompt tokens served from prefix cache | 86.6% |
+| LLM share of (LLM + DB) time | 99.8% |
+| Exploration share of steps (schema + value probes) | 30.5% |
+| Exploration steps re-deriving facts from earlier questions | 81.9% |
+| ...as share of all steps | 30.9% |
+| Repeated identical actions within a question | 79 |
+
+| Role | Steps | Completion tokens | LLM time |
+|---|---|---|---|
+| schema_lookup | 28.2% | 7.0% | 10.1% |
+| value_probe | 2.4% | 2.1% | 2.5% |
+| partial_query | 11.6% | 14.8% | 14.8% |
+| final_draft | 13.5% | 20.5% | 24.4% |
+| error_recovery | 14.5% | 10.7% | 8.4% |
+| submit | 29.9% | 44.7% | 39.7% |
+| format_error | 0.0% | 0.0% | 0.0% |
+EX = 145/300 = 0.483
+{'design_templates': 2, 'questions': 300, 'hits': 0, 'hit_correct': 0, 'execution_errors': 0}
+Ranked-schema direct-route coverage: 86/300
+=== sql_pilots/smaller_model 2026-12-03T03:25:51+00:00
+=== sql_pilots/cascade_7b_reference 2026-12-03T03:26:47+00:00
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        renderer=renderer,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/vjanand18121/rr-venv/lib/python3.13/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+  File "/home/vjanand18121/rr-venv/lib/python3.13/site-packages/vllm/v1/engine/core_client.py", line 167, in make_async_mp_client
+    return AsyncMPClient(
+        *client_args,
+        renderer=renderer,
+    )
+  File "/home/vjanand18121/rr-venv/lib/python3.13/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+  File "/home/vjanand18121/rr-venv/lib/python3.13/site-packages/vllm/v1/engine/core_client.py", line 1100, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        asyncio_mode=True,
+        ^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        renderer=renderer,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/vjanand18121/rr-venv/lib/python3.13/site-packages/vllm/v1/engine/core_client.py", line 674, in __init__
+    with launch_core_engines(
+         ~~~~~~~~~~~~~~~~~~~^
+        vllm_config, executor_class, log_stats, addresses
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as engine_launch:
+    ^
+  File "/usr/lib/python3.13/contextlib.py", line 148, in __exit__
+    next(self.gen)
+    ~~~~^^^^^^^^^^
+  File "/home/vjanand18121/rr-venv/lib/python3.13/site-packages/vllm/v1/engine/utils.py", line 1268, in launch_core_engines
+    wait_for_engine_startup(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        handshake_socket,
+        ^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        launch,
+        ^^^^^^^
+    )
+    ^
+  File "/home/vjanand18121/rr-venv/lib/python3.13/site-packages/vllm/v1/engine/utils.py", line 1348, in wait_for_engine_startup
+    raise RuntimeError(
+    ...<8 lines>...
+    )
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+FATAL: vLLM did not start
+FAILED cascade reference
+=== sql_pilots/cascade_1_5b_to_7b 2026-12-03T03:30:18+00:00
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        renderer=renderer,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/vjanand18121/rr-venv/lib/python3.13/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+  File "/home/vjanand18121/rr-venv/lib/python3.13/site-packages/vllm/v1/engine/core_client.py", line 167, in make_async_mp_client
+    return AsyncMPClient(
+        *client_args,
+        renderer=renderer,
+    )
+  File "/home/vjanand18121/rr-venv/lib/python3.13/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+  File "/home/vjanand18121/rr-venv/lib/python3.13/site-packages/vllm/v1/engine/core_client.py", line 1100, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        asyncio_mode=True,
+        ^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        renderer=renderer,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/vjanand18121/rr-venv/lib/python3.13/site-packages/vllm/v1/engine/core_client.py", line 674, in __init__
+    with launch_core_engines(
+         ~~~~~~~~~~~~~~~~~~~^
+        vllm_config, executor_class, log_stats, addresses
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as engine_launch:
+    ^
+  File "/usr/lib/python3.13/contextlib.py", line 148, in __exit__
+    next(self.gen)
+    ~~~~^^^^^^^^^^
+  File "/home/vjanand18121/rr-venv/lib/python3.13/site-packages/vllm/v1/engine/utils.py", line 1268, in launch_core_engines
+    wait_for_engine_startup(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        handshake_socket,
+        ^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        launch,
+        ^^^^^^^
+    )
+    ^
+  File "/home/vjanand18121/rr-venv/lib/python3.13/site-packages/vllm/v1/engine/utils.py", line 1348, in wait_for_engine_startup
+    raise RuntimeError(
+    ...<8 lines>...
+    )
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+FATAL: vLLM did not start
+FAILED model cascade
+pilots done 2026-12-03T03:34:00+00:00
+Shutdown scheduled for Thu 2026-12-03 03:36:00 UTC, use 'shutdown -c' to cancel.
