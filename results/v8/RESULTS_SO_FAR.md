@@ -25,7 +25,7 @@ The design-set gain (+2–4 points over UGT) did not hold on held-out questions.
 
 For comparison, maintained memory with refresh (v4) scored 31.3% at 31.3 s/q. The invalidate and stale graph variants were dropped to save GPU time.
 
-## Idea 5: speculative reasoning reuse (held-out; 6 of 10 runs done)
+## Idea 5: speculative reasoning reuse (held-out; all 10 runs)
 
 | Run | LLM s/q | Steps | EX |
 |---|---|---|---|
@@ -33,6 +33,12 @@ For comparison, maintained memory with refresh (v4) scored 31.3% at 31.3 s/q. Th
 | `v8_spec_baseline` | 25.7 | 4.8 | 44.3% |
 | `v8_specrel_baseline` / `_o1` (verified plans, 2 orders) | 25.2 / 27.5 | 4.7 / 4.6 | 44.7 / 45.7% |
 | `v8_specrel_baseline_ngram` | 16.0 | 5.0 | 46.3% |
+| `v8_specrel_cap2_baseline` (at most 2 steps) | 25.8 | 5.4 | 40.7% |
+| `v8_specrel_short_loop_ngram` | 10.8 | 3.5 | 44.0% |
+| `v8_specrel_ugt_ngram_dupmem` (UGT + memory + plans) | 10.8 | 3.3 | 47.7% |
+| `v8_specrel_nothink_mem_ngram_dupmem` (best setup + plans) | 6.8 | 3.1 | 52.3% |
+
+All 10 runs are done. On a plain agent, plans cut LLM time by about 31% at the same accuracy. On top of no thinking + verified memory (6.3 s, 52.6%, mean of 3 orders), they add nothing. With UGT + memory they lower accuracy (47.7% vs 52.6%).
 
 ## Idea 4: reasoning-aware scheduling (64 agents, all 398 questions)
 
