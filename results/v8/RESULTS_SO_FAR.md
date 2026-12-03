@@ -54,6 +54,8 @@ The full report is in `scheduler/sched.md`.
 | `v8_maintained_rc` (maintained memory) | 123 | 0 | 38.8 | 724 | 33.0% |
 | `v8_txn_snap` (snapshot reads) | **0** | 0 | **26.9** | **547** | **36.7%** |
 | `v8_txn_head_restart` | 23 | 89 | 55.0 | 1044 | 33.9% |
+| `v8_txn_head_reverify` | 10 | 0 (89 re-verifies) | 43.4 | 792 | 34.9% |
+| `v8_txn_nochange` (no data changes: upper bound) | 0 | 0 | 25.1 | 468 | 38.5% |
 
 Each condition has one run. `v8_txn_head_reverify` and `v8_txn_nochange` are still running.
 
