@@ -1,0 +1,102 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: Examination, Laboratory, Patient",
+  "keys": [],
+  "source_qid": 1164,
+  "hits_written": 5,
+  "verified": true,
+  "agent": 6
+ },
+ "schema:Patient": {
+  "kind": "schema",
+  "text": "Patient(ID BIGINT, SEX VARCHAR, Birthday VARCHAR, Description VARCHAR, \"First Date\" VARCHAR, Admission VARCHAR, Diagnosis VARCHAR)",
+  "keys": [
+   "admission",
+   "birthday",
+   "date",
+   "description",
+   "diagnosi",
+   "first",
+   "patient",
+   "sex"
+  ],
+  "source_qid": 1164,
+  "hits_written": 5,
+  "verified": true,
+  "agent": 6
+ },
+ "schema:Examination": {
+  "kind": "schema",
+  "text": "Examination(ID BIGINT, \"Examination Date\" VARCHAR, \"aCL IgG\" DOUBLE, \"aCL IgM\" DOUBLE, ANA BIGINT, \"ANA Pattern\" VARCHAR, \"aCL IgA\" BIGINT, Diagnosis VARCHAR, KCT VARCHAR, RVVT VARCHAR, LAC VARCHAR, Symptoms VARCHAR, Thrombosis BIGINT)",
+  "keys": [
+   "ana",
+   "date",
+   "diagnosi",
+   "examination",
+   "kct",
+   "lac",
+   "pattern",
+   "rvvt",
+   "symptom",
+   "thrombosi"
+  ],
+  "source_qid": 1164,
+  "hits_written": 4,
+  "verified": true,
+  "agent": 6
+ },
+ "failure:examination_date": {
+  "kind": "failure",
+  "text": "no column named 'Examination_Date' exists in this database",
+  "keys": [
+   "examination_date"
+  ],
+  "source_qid": 1164,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 6
+ },
+ "schema:Laboratory": {
+  "kind": "schema",
+  "text": "Laboratory(ID BIGINT, Date VARCHAR, GOT BIGINT, GPT BIGINT, LDH BIGINT, ALP BIGINT, TP DOUBLE, ALB DOUBLE, UA DOUBLE, UN BIGINT, CRE DOUBLE, \"T-BIL\" DOUBLE, \"T-CHO\" BIGINT, TG BIGINT, CPK BIGINT, GLU BIGINT, WBC DOUBLE, RBC DOUBLE, HGB DOUBLE, HCT DOUBLE, PLT BIGINT, PT DOUBLE, APTT BIGINT, FG DOUBLE, PIC BIGINT, TAT BIGINT, TAT2 BIGINT, \"U-PRO\" VARCHAR, IGG BIGINT, IGA BIGINT, IGM BIGINT, CRP VARCHAR, RA VARCHAR, RF VARCHAR, C3 BIGINT, C4 BIGINT, RNP VARCHAR, SM VARCHAR, SC170 VARCHAR, SSA VARCHAR, SSB VARCHAR, CENTROMEA VARCHAR, DNA VARCHAR, \"DNA-II\" BIGINT)",
+  "keys": [
+   "alb",
+   "alp",
+   "aptt",
+   "bil",
+   "centromea",
+   "cho",
+   "cpk",
+   "cre",
+   "crp",
+   "date",
+   "dna",
+   "glu",
+   "got",
+   "gpt",
+   "hct",
+   "hgb",
+   "iga",
+   "igg",
+   "igm",
+   "laboratory",
+   "ldh",
+   "pic",
+   "plt",
+   "pro",
+   "rbc",
+   "rnp",
+   "sc170",
+   "ssa",
+   "ssb",
+   "tat",
+   "tat2",
+   "wbc"
+  ],
+  "source_qid": 1240,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 6
+ }
+}

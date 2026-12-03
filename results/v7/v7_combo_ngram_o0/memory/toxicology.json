@@ -1,0 +1,82 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: atom, bond, connected, molecule",
+  "keys": [],
+  "source_qid": 299,
+  "hits_written": 2
+ },
+ "schema:molecule": {
+  "kind": "schema",
+  "text": "molecule(molecule_id VARCHAR, label VARCHAR)",
+  "keys": [
+   "label",
+   "molecule"
+  ],
+  "source_qid": 299,
+  "hits_written": 10
+ },
+ "schema:bond": {
+  "kind": "schema",
+  "text": "bond(bond_id VARCHAR, molecule_id VARCHAR, bond_type VARCHAR)",
+  "keys": [
+   "bond",
+   "molecule",
+   "type"
+  ],
+  "source_qid": 267,
+  "hits_written": 11
+ },
+ "join:bond.molecule_id = molecule.molecule_id": {
+  "kind": "join",
+  "text": "join bond.molecule_id = molecule.molecule_id",
+  "keys": [
+   "bond",
+   "molecule"
+  ],
+  "source_qid": 267,
+  "hits_written": 13
+ },
+ "schema:atom": {
+  "kind": "schema",
+  "text": "atom(atom_id VARCHAR, molecule_id VARCHAR, element VARCHAR)",
+  "keys": [
+   "atom",
+   "element",
+   "molecule"
+  ],
+  "source_qid": 197,
+  "hits_written": 13
+ },
+ "join:atom.molecule_id = bond.molecule_id": {
+  "kind": "join",
+  "text": "join atom.molecule_id = bond.molecule_id",
+  "keys": [
+   "atom",
+   "bond",
+   "molecule"
+  ],
+  "source_qid": 197,
+  "hits_written": 17
+ },
+ "join:atom.molecule_id = molecule.molecule_id": {
+  "kind": "join",
+  "text": "join atom.molecule_id = molecule.molecule_id",
+  "keys": [
+   "atom",
+   "molecule"
+  ],
+  "source_qid": 316,
+  "hits_written": 18
+ },
+ "failure:bond_count": {
+  "kind": "failure",
+  "text": "no column named 'bond_count' exists in this database",
+  "keys": [
+   "bond",
+   "count"
+  ],
+  "source_qid": 232,
+  "hits_written": 1
+ }
+}

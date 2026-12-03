@@ -1,0 +1,130 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: circuits, constructorResults, constructorStandings, constructors, driverStandings, drivers, lapTimes, pitStops, qualifying, races, results, seasons, status",
+  "keys": [],
+  "source_qid": 857,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 5
+ },
+ "schema:races": {
+  "kind": "schema",
+  "text": "races(raceId BIGINT, year BIGINT, round BIGINT, circuitId BIGINT, name VARCHAR, date VARCHAR, \"time\" VARCHAR, url VARCHAR)",
+  "keys": [
+   "circuit",
+   "date",
+   "name",
+   "race",
+   "round",
+   "time",
+   "url",
+   "year"
+  ],
+  "source_qid": 857,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 5
+ },
+ "schema:circuits": {
+  "kind": "schema",
+  "text": "circuits(circuitId BIGINT, circuitRef VARCHAR, name VARCHAR, location VARCHAR, country VARCHAR, lat DOUBLE, lng DOUBLE, alt BIGINT, url VARCHAR)",
+  "keys": [
+   "alt",
+   "circuit",
+   "country",
+   "lat",
+   "lng",
+   "location",
+   "name",
+   "ref",
+   "url"
+  ],
+  "source_qid": 857,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 5
+ },
+ "join:circuits.circuitid = races.circuitid": {
+  "kind": "join",
+  "text": "join circuits.circuitid = races.circuitid",
+  "keys": [
+   "circuit",
+   "circuitid",
+   "race"
+  ],
+  "source_qid": 857,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 5
+ },
+ "join:drivers.driverid = results.driverid": {
+  "kind": "join",
+  "text": "join drivers.driverid = results.driverid",
+  "keys": [
+   "driver",
+   "driverid",
+   "result"
+  ],
+  "source_qid": 897,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 5
+ },
+ "schema:lapTimes": {
+  "kind": "schema",
+  "text": "lapTimes(raceId BIGINT, driverId BIGINT, lap BIGINT, \"position\" BIGINT, \"time\" VARCHAR, milliseconds BIGINT)",
+  "keys": [
+   "driver",
+   "lap",
+   "millisecond",
+   "position",
+   "race",
+   "time"
+  ],
+  "source_qid": 931,
+  "hits_written": 7,
+  "verified": true,
+  "agent": 5
+ },
+ "schema:results": {
+  "kind": "schema",
+  "text": "results(resultId BIGINT, raceId BIGINT, driverId BIGINT, constructorId BIGINT, number BIGINT, grid BIGINT, \"position\" BIGINT, positionText VARCHAR, positionOrder BIGINT, points DOUBLE, laps BIGINT, \"time\" VARCHAR, milliseconds BIGINT, fastestLap BIGINT, rank BIGINT, fastestLapTime VARCHAR, fastestLapSpeed VARCHAR, statusId BIGINT)",
+  "keys": [
+   "constructor",
+   "driver",
+   "fastest",
+   "grid",
+   "lap",
+   "millisecond",
+   "number",
+   "order",
+   "point",
+   "position",
+   "race",
+   "rank",
+   "result",
+   "speed",
+   "statu",
+   "text",
+   "time"
+  ],
+  "source_qid": 1003,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 5
+ },
+ "join:results.statusid = status.statusid": {
+  "kind": "join",
+  "text": "join results.statusid = status.statusid",
+  "keys": [
+   "result",
+   "statu",
+   "statusid"
+  ],
+  "source_qid": 1003,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 5
+ }
+}

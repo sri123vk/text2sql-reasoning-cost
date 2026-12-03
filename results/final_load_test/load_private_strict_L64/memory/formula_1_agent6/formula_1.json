@@ -1,0 +1,223 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: circuits, constructorResults, constructorStandings, constructors, driverStandings, drivers, lapTimes, pitStops, qualifying, races, results, seasons, status",
+  "keys": [],
+  "source_qid": 858,
+  "hits_written": 4,
+  "verified": true,
+  "agent": 6
+ },
+ "schema:constructorResults": {
+  "kind": "schema",
+  "text": "constructorResults(constructorResultsId BIGINT, raceId BIGINT, constructorId BIGINT, points DOUBLE, status VARCHAR)",
+  "keys": [
+   "constructor",
+   "point",
+   "race",
+   "result",
+   "statu"
+  ],
+  "source_qid": 858,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 6
+ },
+ "failure:constructorname": {
+  "kind": "failure",
+  "text": "no column named 'constructorName' exists in this database",
+  "keys": [
+   "constructorname"
+  ],
+  "source_qid": 858,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 6
+ },
+ "join:constructorresults.raceid = races.raceid": {
+  "kind": "join",
+  "text": "join constructorResults.raceId = races.raceId",
+  "keys": [
+   "constructor",
+   "race",
+   "result"
+  ],
+  "source_qid": 858,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 6
+ },
+ "join:constructorresults.constructorid = constructors.constructorid": {
+  "kind": "join",
+  "text": "join constructorResults.constructorId = constructors.constructorId",
+  "keys": [
+   "constructor",
+   "result"
+  ],
+  "source_qid": 858,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 6
+ },
+ "join:drivers.driverid = laptimes.driverid": {
+  "kind": "join",
+  "text": "join drivers.driverId = lapTimes.driverId",
+  "keys": [
+   "driver",
+   "lap",
+   "time"
+  ],
+  "source_qid": 867,
+  "hits_written": 4,
+  "verified": true,
+  "agent": 6
+ },
+ "schema:races": {
+  "kind": "schema",
+  "text": "races(raceId BIGINT, year BIGINT, round BIGINT, circuitId BIGINT, name VARCHAR, date VARCHAR, \"time\" VARCHAR, url VARCHAR)",
+  "keys": [
+   "circuit",
+   "date",
+   "name",
+   "race",
+   "round",
+   "time",
+   "url",
+   "year"
+  ],
+  "source_qid": 891,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 6
+ },
+ "schema:results": {
+  "kind": "schema",
+  "text": "results(resultId BIGINT, raceId BIGINT, driverId BIGINT, constructorId BIGINT, number BIGINT, grid BIGINT, \"position\" BIGINT, positionText VARCHAR, positionOrder BIGINT, points DOUBLE, laps BIGINT, \"time\" VARCHAR, milliseconds BIGINT, fastestLap BIGINT, rank BIGINT, fastestLapTime VARCHAR, fastestLapSpeed VARCHAR, statusId BIGINT)",
+  "keys": [
+   "constructor",
+   "driver",
+   "fastest",
+   "grid",
+   "lap",
+   "millisecond",
+   "number",
+   "order",
+   "point",
+   "position",
+   "race",
+   "rank",
+   "result",
+   "speed",
+   "statu",
+   "text",
+   "time"
+  ],
+  "source_qid": 891,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 6
+ },
+ "schema:drivers": {
+  "kind": "schema",
+  "text": "drivers(driverId BIGINT, driverRef VARCHAR, number BIGINT, code VARCHAR, forename VARCHAR, surname VARCHAR, dob VARCHAR, nationality VARCHAR, url VARCHAR)",
+  "keys": [
+   "code",
+   "dob",
+   "driver",
+   "forename",
+   "nationality",
+   "number",
+   "ref",
+   "surname",
+   "url"
+  ],
+  "source_qid": 891,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 6
+ },
+ "join:races.raceid = results.raceid": {
+  "kind": "join",
+  "text": "join races.raceId = results.raceId",
+  "keys": [
+   "race",
+   "result"
+  ],
+  "source_qid": 891,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 6
+ },
+ "join:drivers.driverid = results.driverid": {
+  "kind": "join",
+  "text": "join drivers.driverId = results.driverId",
+  "keys": [
+   "driver",
+   "result"
+  ],
+  "source_qid": 891,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 6
+ },
+ "schema:lapTimes": {
+  "kind": "schema",
+  "text": "lapTimes(raceId BIGINT, driverId BIGINT, lap BIGINT, \"position\" BIGINT, \"time\" VARCHAR, milliseconds BIGINT)",
+  "keys": [
+   "driver",
+   "lap",
+   "millisecond",
+   "position",
+   "race",
+   "time"
+  ],
+  "source_qid": 973,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 6
+ },
+ "schema:constructors": {
+  "kind": "schema",
+  "text": "constructors(constructorId BIGINT, constructorRef VARCHAR, name VARCHAR, nationality VARCHAR, url VARCHAR)",
+  "keys": [
+   "constructor",
+   "name",
+   "nationality",
+   "ref",
+   "url"
+  ],
+  "source_qid": 983,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 6
+ },
+ "join:constructors.constructorid = constructorstandings.constructorid": {
+  "kind": "join",
+  "text": "join constructors.constructorId = constructorStandings.constructorId",
+  "keys": [
+   "constructor",
+   "standing"
+  ],
+  "source_qid": 983,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 6
+ },
+ "schema:driverStandings": {
+  "kind": "schema",
+  "text": "driverStandings(driverStandingsId BIGINT, raceId BIGINT, driverId BIGINT, points DOUBLE, \"position\" BIGINT, positionText VARCHAR, wins BIGINT)",
+  "keys": [
+   "driver",
+   "point",
+   "position",
+   "race",
+   "standing",
+   "text",
+   "win"
+  ],
+  "source_qid": 998,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 6
+ }
+}

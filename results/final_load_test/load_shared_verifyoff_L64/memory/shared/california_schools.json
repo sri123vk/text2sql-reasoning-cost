@@ -1,0 +1,259 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: frpm, satscores, schools",
+  "keys": [],
+  "source_qid": 6,
+  "hits_written": 16,
+  "verified": true,
+  "agent": 1
+ },
+ "schema:satscores": {
+  "kind": "schema",
+  "text": "satscores(cds VARCHAR, rtype VARCHAR, sname VARCHAR, dname VARCHAR, cname VARCHAR, enroll12 BIGINT, NumTstTakr BIGINT, AvgScrRead BIGINT, AvgScrMath BIGINT, AvgScrWrite BIGINT, NumGE1500 BIGINT)",
+  "keys": [
+   "avg",
+   "cds",
+   "cname",
+   "dname",
+   "enroll12",
+   "ge1500",
+   "math",
+   "num",
+   "read",
+   "rtype",
+   "satscore",
+   "scr",
+   "sname",
+   "takr",
+   "tst",
+   "write"
+  ],
+  "source_qid": 15,
+  "hits_written": 9,
+  "verified": true,
+  "agent": 4
+ },
+ "schema:frpm": {
+  "kind": "schema",
+  "text": "frpm(CDSCode VARCHAR, \"Academic Year\" VARCHAR, \"County Code\" VARCHAR, \"District Code\" BIGINT, \"School Code\" VARCHAR, \"County Name\" VARCHAR, \"District Name\" VARCHAR, \"School Name\" VARCHAR, \"District Type\" VARCHAR, \"School Type\" VARCHAR, \"Educational Option Type\" VARCHAR, \"NSLP Provision Status\" VARCHAR, \"Charter School (Y/N)\" BIGINT, \"Charter School Number\" VARCHAR, \"Charter Funding Type\" VARCHAR, IRC BIGINT, \"Low Grade\" VARCHAR, \"High Grade\" VARCHAR, \"Enrollment (K-12)\" DOUBLE, \"Free Meal Count (K-12)\" DOUBLE, \"Percent (%) Eligible Free (K-12)\" DOUBLE, \"FRPM Count (K-12)\" DOUBLE, \"Percent (%) Eligible FRPM (K-12)\" DOUBLE, \"Enrollment (Ages 5-17)\" DOUBLE, \"Free Meal Count (Ages 5-17)\" DOUBLE, \"Percent (%) Eligible Free (Ages 5-17)\" DOUBLE, \"FRPM Count (Ages 5-17)\" DOUBLE, \"Percent (%) Eligible FRPM (Ages 5-17)\" DOUBLE, \"2013-14 CALPADS Fall 1 Certification Status\" BIGINT)",
+  "keys": [
+   "2013",
+   "academic",
+   "age",
+   "calpad",
+   "cdscode",
+   "certification",
+   "charter",
+   "code",
+   "count",
+   "county",
+   "district",
+   "educational",
+   "eligible",
+   "enrollment",
+   "fall",
+   "free",
+   "frpm",
+   "funding",
+   "grade",
+   "high",
+   "irc",
+   "low",
+   "meal",
+   "name",
+   "nslp",
+   "number",
+   "option",
+   "percent",
+   "provision",
+   "school",
+   "statu",
+   "type",
+   "year"
+  ],
+  "source_qid": 21,
+  "hits_written": 8,
+  "verified": true,
+  "agent": 7
+ },
+ "schema:schools": {
+  "kind": "schema",
+  "text": "schools(CDSCode VARCHAR, NCESDist VARCHAR, NCESSchool VARCHAR, StatusType VARCHAR, County VARCHAR, District VARCHAR, School VARCHAR, Street VARCHAR, StreetAbr VARCHAR, City VARCHAR, Zip VARCHAR, State VARCHAR, MailStreet VARCHAR, MailStrAbr VARCHAR, MailCity VARCHAR, MailZip VARCHAR, MailState VARCHAR, Phone VARCHAR, Ext VARCHAR, Website VARCHAR, OpenDate VARCHAR, ClosedDate VARCHAR, Charter BIGINT, CharterNum VARCHAR, FundingType VARCHAR, DOC VARCHAR, DOCType VARCHAR, SOC VARCHAR, SOCType VARCHAR, EdOpsCode VARCHAR, EdOpsName VARCHAR, EILCode VARCHAR, EILName VARCHAR, GSoffered VARCHAR, GSserved VARCHAR, Virtual VARCHAR, Magnet BIGINT, Latitude DOUBLE, Longitude DOUBLE, AdmFName1 VARCHAR, AdmLName1 VARCHAR, AdmEmail1 VARCHAR, AdmFName2 VARCHAR, AdmLName2 VARCHAR, AdmEmail2 VARCHAR, AdmFName3 VARCHAR, AdmLName3 VARCHAR, AdmEmail3 VARCHAR, LastUpdate VARCHAR)",
+  "keys": [
+   "abr",
+   "adm",
+   "cdscode",
+   "charter",
+   "city",
+   "closed",
+   "code",
+   "county",
+   "date",
+   "district",
+   "doc",
+   "doctype",
+   "eilcode",
+   "eilname",
+   "email1",
+   "email2",
+   "email3",
+   "ext",
+   "fname1",
+   "fname2",
+   "fname3",
+   "funding",
+   "gsoffered",
+   "gsserved",
+   "last",
+   "latitude",
+   "lname1",
+   "lname2",
+   "lname3",
+   "longitude",
+   "magnet",
+   "mail",
+   "name",
+   "ncesdist",
+   "ncesschool",
+   "num",
+   "open",
+   "ops",
+   "phone",
+   "school",
+   "soc",
+   "soctype",
+   "state",
+   "statu",
+   "str",
+   "street",
+   "type",
+   "update",
+   "virtual",
+   "website",
+   "zip"
+  ],
+  "source_qid": 14,
+  "hits_written": 21,
+  "verified": true,
+  "agent": 3
+ },
+ "failure:enrollment": {
+  "kind": "failure",
+  "text": "no column named 'Enrollment' exists in this database",
+  "keys": [
+   "enrollment"
+  ],
+  "source_qid": 14,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 3
+ },
+ "failure:cdscode": {
+  "kind": "failure",
+  "text": "no column named 'CDSCode' exists in this database",
+  "keys": [
+   "cdscode"
+  ],
+  "source_qid": 6,
+  "hits_written": 1,
+  "verified": false,
+  "agent": 1
+ },
+ "join:frpm.cdscode = schools.cdscode": {
+  "kind": "join",
+  "text": "join frpm.CDSCode = schools.CDSCode",
+  "keys": [
+   "cdscode",
+   "frpm",
+   "school"
+  ],
+  "source_qid": 21,
+  "hits_written": 14,
+  "verified": true,
+  "agent": 7
+ },
+ "failure:schoolcode": {
+  "kind": "failure",
+  "text": "no column named 'SchoolCode' exists in this database",
+  "keys": [
+   "schoolcode"
+  ],
+  "source_qid": 18,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 6
+ },
+ "join:satscores.cds = schools.cdscode": {
+  "kind": "join",
+  "text": "join satscores.cds = schools.CDSCode",
+  "keys": [
+   "cds",
+   "cdscode",
+   "satscore",
+   "school"
+  ],
+  "source_qid": 17,
+  "hits_written": 25,
+  "verified": true,
+  "agent": 5
+ },
+ "failure:sat_takers": {
+  "kind": "failure",
+  "text": "no column named 'SAT_Takers' exists in this database",
+  "keys": [
+   "sat_takers"
+  ],
+  "source_qid": 6,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 1
+ },
+ "failure:school": {
+  "kind": "failure",
+  "text": "no column named 'School' exists in this database",
+  "keys": [
+   "school"
+  ],
+  "source_qid": 18,
+  "hits_written": 2,
+  "verified": false,
+  "agent": 6
+ },
+ "join:satscores.cds = schools.ncesschool": {
+  "kind": "join",
+  "text": "join satscores.cds = schools.NCESSchool",
+  "keys": [
+   "cds",
+   "ncesschool",
+   "satscore",
+   "school"
+  ],
+  "source_qid": 18,
+  "hits_written": 4,
+  "verified": false,
+  "agent": 6
+ },
+ "failure:edopstype": {
+  "kind": "failure",
+  "text": "no column named 'EdOpsType' exists in this database",
+  "keys": [
+   "edopstype"
+  ],
+  "source_qid": 42,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 4
+ },
+ "failure:charterfundingtype": {
+  "kind": "failure",
+  "text": "no column named 'CharterFundingType' exists in this database",
+  "keys": [
+   "charterfundingtype"
+  ],
+  "source_qid": 65,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 5
+ }
+}

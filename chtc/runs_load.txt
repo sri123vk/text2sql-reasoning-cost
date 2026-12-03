@@ -1,0 +1,13 @@
+# Final load test (Dec 2026). One condition per line:  name | run_concurrent.py arguments
+# Run with scripts/run_final.sh: TASKS=bird/fresh_load.json (628 parity-passing questions that are in
+# neither subset.json nor the pre-registered v7 set fresh_v7.json), SPLIT=all, all 11 databases.
+# 8 agents share each database's question queue (as in the mid-term scope 3 runs); --parallel-dbs
+# sets how many databases run at once, so 8 x parallel-dbs = 16, 32 or 64 agents are in flight on
+# the one GPU. Per-database sharing is the same at every load level; only the GPU load changes.
+# The shared board uses the strict key-join check (v6). Order = priority: 64 (saturated), 16, 32.
+load_shared_L64 | --agents 8 --parallel-dbs 8 --memory shared --placement prefix --publish question --verify strict
+load_none_L64   | --agents 8 --parallel-dbs 8 --memory none
+load_shared_L16 | --agents 8 --parallel-dbs 2 --memory shared --placement prefix --publish question --verify strict
+load_none_L16   | --agents 8 --parallel-dbs 2 --memory none
+load_shared_L32 | --agents 8 --parallel-dbs 4 --memory shared --placement prefix --publish question --verify strict
+load_none_L32   | --agents 8 --parallel-dbs 4 --memory none

@@ -1,0 +1,140 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: alignment, attribute, colour, gender, hero_attribute, hero_power, publisher, race, superhero, superpower",
+  "keys": [],
+  "source_qid": 737,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 7
+ },
+ "schema:superhero": {
+  "kind": "schema",
+  "text": "superhero(id BIGINT, superhero_name VARCHAR, full_name VARCHAR, gender_id BIGINT, eye_colour_id BIGINT, hair_colour_id BIGINT, skin_colour_id BIGINT, race_id BIGINT, publisher_id BIGINT, alignment_id BIGINT, height_cm BIGINT, weight_kg BIGINT)",
+  "keys": [
+   "alignment",
+   "colour",
+   "eye",
+   "full",
+   "gender",
+   "hair",
+   "height",
+   "name",
+   "publisher",
+   "race",
+   "skin",
+   "superhero",
+   "weight"
+  ],
+  "source_qid": 737,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 7
+ },
+ "failure:race_name": {
+  "kind": "failure",
+  "text": "no column named 'race_name' exists in this database",
+  "keys": [
+   "race_name"
+  ],
+  "source_qid": 737,
+  "hits_written": 13,
+  "verified": true,
+  "agent": 7
+ },
+ "failure:superhero_id": {
+  "kind": "failure",
+  "text": "no column named 'superhero_id' exists in this database",
+  "keys": [
+   "superhero_id"
+  ],
+  "source_qid": 779,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 7
+ },
+ "join:hero_power.hero_id = superhero.id": {
+  "kind": "join",
+  "text": "join hero_power.hero_id = superhero.id",
+  "keys": [
+   "hero",
+   "power",
+   "superhero"
+  ],
+  "source_qid": 779,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 7
+ },
+ "schema:publisher": {
+  "kind": "schema",
+  "text": "publisher(id BIGINT, publisher_name VARCHAR)",
+  "keys": [
+   "name",
+   "publisher"
+  ],
+  "source_qid": 788,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 7
+ },
+ "failure:gender_name": {
+  "kind": "failure",
+  "text": "no column named 'gender_name' exists in this database",
+  "keys": [
+   "gender_name"
+  ],
+  "source_qid": 788,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 7
+ },
+ "schema:gender": {
+  "kind": "schema",
+  "text": "gender(id BIGINT, gender VARCHAR)",
+  "keys": [
+   "gender"
+  ],
+  "source_qid": 788,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 7
+ },
+ "join:publisher.id = superhero.publisher_id": {
+  "kind": "join",
+  "text": "join publisher.id = superhero.publisher_id",
+  "keys": [
+   "publisher",
+   "superhero"
+  ],
+  "source_qid": 788,
+  "hits_written": 3,
+  "verified": true,
+  "agent": 7
+ },
+ "join:gender.id = superhero.gender_id": {
+  "kind": "join",
+  "text": "join gender.id = superhero.gender_id",
+  "keys": [
+   "gender",
+   "superhero"
+  ],
+  "source_qid": 788,
+  "hits_written": 3,
+  "verified": true,
+  "agent": 7
+ },
+ "join:colour.id = superhero.eye_colour_id": {
+  "kind": "join",
+  "text": "join colour.id = superhero.eye_colour_id",
+  "keys": [
+   "colour",
+   "eye",
+   "superhero"
+  ],
+  "source_qid": 844,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 7
+ }
+}

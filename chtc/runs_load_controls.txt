@@ -1,0 +1,9 @@
+# Load-test controls and repeats (64 agents), run after chtc/runs_load.txt by scripts/run_extra_final.sh.
+load_private_L64          | --agents 8 --parallel-dbs 8 --memory private
+load_shared_verifyoff_L64 | --agents 8 --parallel-dbs 8 --memory shared --placement prefix --publish question --verify off
+load_shared_immediate_L64 | --agents 8 --parallel-dbs 8 --memory shared --placement prefix --publish immediate --verify strict
+load_shared_L64_r2        | --agents 8 --parallel-dbs 8 --memory shared --placement prefix --publish question --verify strict --seed 1
+load_none_L64_r2          | --agents 8 --parallel-dbs 8 --memory none --seed 1
+load_shared_L64_r3        | --agents 8 --parallel-dbs 8 --memory shared --placement prefix --publish question --verify strict --seed 2
+load_none_L64_r3          | --agents 8 --parallel-dbs 8 --memory none --seed 2
+load_private_strict_L64   | --agents 8 --parallel-dbs 8 --memory private --verify strict

@@ -1,0 +1,75 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: customers, gasstations, products, transactions_1k, yearmonth",
+  "keys": [],
+  "source_qid": 1472,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 1
+ },
+ "schema:transactions_1k": {
+  "kind": "schema",
+  "text": "transactions_1k(TransactionID BIGINT, Date VARCHAR, \"Time\" VARCHAR, CustomerID BIGINT, CardID BIGINT, GasStationID BIGINT, ProductID BIGINT, Amount BIGINT, Price DOUBLE)",
+  "keys": [
+   "amount",
+   "card",
+   "customer",
+   "date",
+   "gas",
+   "price",
+   "product",
+   "station",
+   "time",
+   "transaction"
+  ],
+  "source_qid": 1472,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 1
+ },
+ "schema:yearmonth": {
+  "kind": "schema",
+  "text": "yearmonth(CustomerID BIGINT, Date VARCHAR, Consumption DOUBLE)",
+  "keys": [
+   "consumption",
+   "customer",
+   "date",
+   "yearmonth"
+  ],
+  "source_qid": 1472,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 1
+ },
+ "schema:gasstations": {
+  "kind": "schema",
+  "text": "gasstations(GasStationID BIGINT, ChainID BIGINT, Country VARCHAR, Segment VARCHAR)",
+  "keys": [
+   "chain",
+   "country",
+   "gas",
+   "gasstation",
+   "segment",
+   "station"
+  ],
+  "source_qid": 1513,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 1
+ },
+ "join:gasstations.gasstationid = transactions_1k.gasstationid": {
+  "kind": "join",
+  "text": "join gasstations.GasStationID = transactions_1k.GasStationID",
+  "keys": [
+   "gas",
+   "gasstation",
+   "station",
+   "transaction"
+  ],
+  "source_qid": 1513,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 1
+ }
+}

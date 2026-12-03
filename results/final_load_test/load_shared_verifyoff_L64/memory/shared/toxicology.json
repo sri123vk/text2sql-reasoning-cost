@@ -1,0 +1,164 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: atom, bond, connected, molecule",
+  "keys": [],
+  "source_qid": 205,
+  "hits_written": 16,
+  "verified": true,
+  "agent": 6
+ },
+ "schema:atom": {
+  "kind": "schema",
+  "text": "atom(atom_id VARCHAR, molecule_id VARCHAR, element VARCHAR)",
+  "keys": [
+   "atom",
+   "element",
+   "molecule"
+  ],
+  "source_qid": 205,
+  "hits_written": 27,
+  "verified": true,
+  "agent": 6
+ },
+ "schema:bond": {
+  "kind": "schema",
+  "text": "bond(bond_id VARCHAR, molecule_id VARCHAR, bond_type VARCHAR)",
+  "keys": [
+   "bond",
+   "molecule",
+   "type"
+  ],
+  "source_qid": 195,
+  "hits_written": 21,
+  "verified": true,
+  "agent": 0
+ },
+ "schema:molecule": {
+  "kind": "schema",
+  "text": "molecule(molecule_id VARCHAR, label VARCHAR)",
+  "keys": [
+   "label",
+   "molecule"
+  ],
+  "source_qid": 196,
+  "hits_written": 22,
+  "verified": true,
+  "agent": 1
+ },
+ "failure:element": {
+  "kind": "failure",
+  "text": "no column named 'element' exists in this database",
+  "keys": [
+   "element"
+  ],
+  "source_qid": 209,
+  "hits_written": 1,
+  "verified": false,
+  "agent": 7
+ },
+ "failure:label": {
+  "kind": "failure",
+  "text": "no column named 'label' exists in this database",
+  "keys": [
+   "label"
+  ],
+  "source_qid": 199,
+  "hits_written": 2,
+  "verified": false,
+  "agent": 3
+ },
+ "failure:bond_id": {
+  "kind": "failure",
+  "text": "no column named 'bond_id' exists in this database",
+  "keys": [
+   "bond_id"
+  ],
+  "source_qid": 209,
+  "hits_written": 13,
+  "verified": false,
+  "agent": 7
+ },
+ "join:atom.molecule_id = molecule.molecule_id": {
+  "kind": "join",
+  "text": "join atom.molecule_id = molecule.molecule_id",
+  "keys": [
+   "atom",
+   "molecule"
+  ],
+  "source_qid": 196,
+  "hits_written": 23,
+  "verified": true,
+  "agent": 1
+ },
+ "join:bond.molecule_id = molecule.molecule_id": {
+  "kind": "join",
+  "text": "join bond.molecule_id = molecule.molecule_id",
+  "keys": [
+   "bond",
+   "molecule"
+  ],
+  "source_qid": 200,
+  "hits_written": 20,
+  "verified": true,
+  "agent": 4
+ },
+ "failure:atom_id": {
+  "kind": "failure",
+  "text": "no column named 'atom_id' exists in this database",
+  "keys": [
+   "atom_id"
+  ],
+  "source_qid": 213,
+  "hits_written": 12,
+  "verified": false,
+  "agent": 0
+ },
+ "join:atom.molecule_id = bond.molecule_id": {
+  "kind": "join",
+  "text": "join atom.molecule_id = bond.molecule_id",
+  "keys": [
+   "atom",
+   "bond",
+   "molecule"
+  ],
+  "source_qid": 198,
+  "hits_written": 49,
+  "verified": true,
+  "agent": 2
+ },
+ "failure:atom_id1": {
+  "kind": "failure",
+  "text": "no column named 'atom_id1' exists in this database",
+  "keys": [
+   "atom_id1"
+  ],
+  "source_qid": 213,
+  "hits_written": 3,
+  "verified": true,
+  "agent": 0
+ },
+ "failure:atom1_id": {
+  "kind": "failure",
+  "text": "no column named 'atom1_id' exists in this database",
+  "keys": [
+   "atom1_id"
+  ],
+  "source_qid": 217,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 3
+ },
+ "join:atom.molecule_id = atom.molecule_id": {
+  "kind": "join",
+  "text": "join atom.molecule_id = atom.molecule_id",
+  "keys": [
+   "atom",
+   "molecule"
+  ],
+  "source_qid": 285,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 2
+ }
+}

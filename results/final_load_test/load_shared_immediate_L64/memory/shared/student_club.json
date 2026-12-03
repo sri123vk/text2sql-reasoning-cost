@@ -1,0 +1,253 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: attendance, budget, event, expense, income, major, member, zip_code",
+  "keys": [],
+  "source_qid": 1327,
+  "hits_written": 13,
+  "verified": true,
+  "agent": 4
+ },
+ "schema:major": {
+  "kind": "schema",
+  "text": "major(major_id VARCHAR, major_name VARCHAR, department VARCHAR, college VARCHAR)",
+  "keys": [
+   "college",
+   "department",
+   "major",
+   "name"
+  ],
+  "source_qid": 1328,
+  "hits_written": 11,
+  "verified": true,
+  "agent": 5
+ },
+ "schema:member": {
+  "kind": "schema",
+  "text": "member(member_id VARCHAR, first_name VARCHAR, last_name VARCHAR, email VARCHAR, \"position\" VARCHAR, t_shirt_size VARCHAR, phone VARCHAR, zip BIGINT, link_to_major VARCHAR)",
+  "keys": [
+   "email",
+   "first",
+   "last",
+   "link",
+   "major",
+   "member",
+   "name",
+   "phone",
+   "position",
+   "shirt",
+   "size",
+   "zip"
+  ],
+  "source_qid": 1327,
+  "hits_written": 24,
+  "verified": true,
+  "agent": 4
+ },
+ "schema:attendance": {
+  "kind": "schema",
+  "text": "attendance(link_to_event VARCHAR, link_to_member VARCHAR)",
+  "keys": [
+   "attendance",
+   "event",
+   "link",
+   "member"
+  ],
+  "source_qid": 1315,
+  "hits_written": 8,
+  "verified": true,
+  "agent": 1
+ },
+ "schema:expense": {
+  "kind": "schema",
+  "text": "expense(expense_id VARCHAR, expense_description VARCHAR, expense_date VARCHAR, cost DOUBLE, approved VARCHAR, link_to_member VARCHAR, link_to_budget VARCHAR)",
+  "keys": [
+   "approved",
+   "budget",
+   "cost",
+   "date",
+   "description",
+   "expense",
+   "link",
+   "member"
+  ],
+  "source_qid": 1335,
+  "hits_written": 3,
+  "verified": true,
+  "agent": 7
+ },
+ "schema:event": {
+  "kind": "schema",
+  "text": "event(event_id VARCHAR, event_name VARCHAR, event_date VARCHAR, type VARCHAR, notes VARCHAR, location VARCHAR, status VARCHAR)",
+  "keys": [
+   "date",
+   "event",
+   "location",
+   "name",
+   "note",
+   "statu",
+   "type"
+  ],
+  "source_qid": 1324,
+  "hits_written": 13,
+  "verified": true,
+  "agent": 3
+ },
+ "join:major.major_id = member.link_to_major": {
+  "kind": "join",
+  "text": "join major.major_id = member.link_to_major",
+  "keys": [
+   "link",
+   "major",
+   "member"
+  ],
+  "source_qid": 1328,
+  "hits_written": 32,
+  "verified": true,
+  "agent": 5
+ },
+ "join:attendance.link_to_event = event.event_id": {
+  "kind": "join",
+  "text": "join attendance.link_to_event = event.event_id",
+  "keys": [
+   "attendance",
+   "event",
+   "link"
+  ],
+  "source_qid": 1315,
+  "hits_written": 15,
+  "verified": true,
+  "agent": 1
+ },
+ "join:attendance.link_to_member = member.member_id": {
+  "kind": "join",
+  "text": "join attendance.link_to_member = member.member_id",
+  "keys": [
+   "attendance",
+   "link",
+   "member"
+  ],
+  "source_qid": 1327,
+  "hits_written": 11,
+  "verified": true,
+  "agent": 4
+ },
+ "join:budget.link_to_event = event.event_id": {
+  "kind": "join",
+  "text": "join budget.link_to_event = event.event_id",
+  "keys": [
+   "budget",
+   "event",
+   "link"
+  ],
+  "source_qid": 1337,
+  "hits_written": 28,
+  "verified": true,
+  "agent": 5
+ },
+ "schema:budget": {
+  "kind": "schema",
+  "text": "budget(budget_id VARCHAR, category VARCHAR, spent DOUBLE, remaining DOUBLE, amount BIGINT, event_status VARCHAR, link_to_event VARCHAR)",
+  "keys": [
+   "amount",
+   "budget",
+   "category",
+   "event",
+   "link",
+   "remaining",
+   "spent",
+   "statu"
+  ],
+  "source_qid": 1348,
+  "hits_written": 4,
+  "verified": true,
+  "agent": 5
+ },
+ "schema:zip_code": {
+  "kind": "schema",
+  "text": "zip_code(zip_code BIGINT, type VARCHAR, city VARCHAR, county VARCHAR, state VARCHAR, short_state VARCHAR)",
+  "keys": [
+   "city",
+   "code",
+   "county",
+   "short",
+   "state",
+   "type",
+   "zip"
+  ],
+  "source_qid": 1353,
+  "hits_written": 5,
+  "verified": true,
+  "agent": 1
+ },
+ "join:member.zip = zip_code.zip_code": {
+  "kind": "join",
+  "text": "join member.zip = zip_code.zip_code",
+  "keys": [
+   "code",
+   "member",
+   "zip"
+  ],
+  "source_qid": 1353,
+  "hits_written": 8,
+  "verified": true,
+  "agent": 1
+ },
+ "schema:income": {
+  "kind": "schema",
+  "text": "income(income_id VARCHAR, date_received VARCHAR, amount BIGINT, source VARCHAR, notes VARCHAR, link_to_member VARCHAR)",
+  "keys": [
+   "amount",
+   "date",
+   "income",
+   "link",
+   "member",
+   "note",
+   "received",
+   "source"
+  ],
+  "source_qid": 1358,
+  "hits_written": 4,
+  "verified": true,
+  "agent": 6
+ },
+ "join:income.link_to_member = member.member_id": {
+  "kind": "join",
+  "text": "join income.link_to_member = member.member_id",
+  "keys": [
+   "income",
+   "link",
+   "member"
+  ],
+  "source_qid": 1358,
+  "hits_written": 14,
+  "verified": true,
+  "agent": 6
+ },
+ "join:budget.budget_id = expense.link_to_budget": {
+  "kind": "join",
+  "text": "join budget.budget_id = expense.link_to_budget",
+  "keys": [
+   "budget",
+   "expense",
+   "link"
+  ],
+  "source_qid": 1397,
+  "hits_written": 6,
+  "verified": true,
+  "agent": 5
+ },
+ "join:expense.link_to_member = member.member_id": {
+  "kind": "join",
+  "text": "join expense.link_to_member = member.member_id",
+  "keys": [
+   "expense",
+   "link",
+   "member"
+  ],
+  "source_qid": 1412,
+  "hits_written": 11,
+  "verified": true,
+  "agent": 1
+ }
+}

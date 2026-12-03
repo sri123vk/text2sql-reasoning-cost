@@ -1,0 +1,85 @@
+{
+ "tables": {
+  "kind": "tables",
+  "text": "Tables: account, card, client, disp, district, loan, order, trans",
+  "keys": [],
+  "source_qid": 113,
+  "hits_written": 3,
+  "verified": true,
+  "agent": 6
+ },
+ "schema:client": {
+  "kind": "schema",
+  "text": "client(client_id BIGINT, gender VARCHAR, birth_date VARCHAR, district_id BIGINT)",
+  "keys": [
+   "birth",
+   "client",
+   "date",
+   "district",
+   "gender"
+  ],
+  "source_qid": 113,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 6
+ },
+ "schema:loan": {
+  "kind": "schema",
+  "text": "loan(loan_id BIGINT, account_id BIGINT, date VARCHAR, amount BIGINT, duration BIGINT, payments DOUBLE, status VARCHAR)",
+  "keys": [
+   "account",
+   "amount",
+   "date",
+   "duration",
+   "loan",
+   "payment",
+   "statu"
+  ],
+  "source_qid": 113,
+  "hits_written": 7,
+  "verified": true,
+  "agent": 6
+ },
+ "schema:account": {
+  "kind": "schema",
+  "text": "account(account_id BIGINT, district_id BIGINT, frequency VARCHAR, date VARCHAR)",
+  "keys": [
+   "account",
+   "date",
+   "district",
+   "frequency"
+  ],
+  "source_qid": 113,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 6
+ },
+ "schema:card": {
+  "kind": "schema",
+  "text": "card(card_id BIGINT, disp_id BIGINT, type VARCHAR, issued VARCHAR)",
+  "keys": [
+   "card",
+   "disp",
+   "issued",
+   "type"
+  ],
+  "source_qid": 146,
+  "hits_written": 2,
+  "verified": true,
+  "agent": 6
+ },
+ "schema:disp": {
+  "kind": "schema",
+  "text": "disp(disp_id BIGINT, client_id BIGINT, account_id BIGINT, type VARCHAR)",
+  "keys": [
+   "account",
+   "client",
+   "disp",
+   "type"
+  ],
+  "source_qid": 186,
+  "hits_written": 1,
+  "verified": true,
+  "agent": 6
+ }
+}
