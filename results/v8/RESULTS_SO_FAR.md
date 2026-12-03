@@ -57,13 +57,13 @@ The full report is in `scheduler/sched.md`.
 | `v8_txn_head_reverify` | 10 | 0 (89 re-verifies) | 43.4 | 792 | 34.9% |
 | `v8_txn_nochange` (no data changes: upper bound) | 0 | 0 | 25.1 | 468 | 38.5% |
 
-Each condition has one run. `v8_txn_head_reverify` and `v8_txn_nochange` are still running.
+Each condition has one run. All 6 trimmed conditions are done; the summary table is `txn/summary.md`.
 
 ## SQL pilots (fast paths)
 
 The first attempt crashed with `KeyError` in `reasoning_graph.task_context`: a typo, `k[2]` instead of `k[2:]`.
-- It is fixed on the VM, and a rerun is queued after the spec runs.
-- The design runs in `fast_sql/` are partial: `design_fast_4` has 38 of 98 questions and `design_fast_8` has 54 of 98.
+- It is fixed, and the rerun moved to VM 2 (started 02:40 UTC Dec 3).
+- The partial `design_fast_4` and `design_fast_8` runs were deleted and are being rerun.
 
 ## Run logs
 
