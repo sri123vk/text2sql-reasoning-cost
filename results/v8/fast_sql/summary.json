@@ -1,0 +1,79 @@
+{
+  "design_baseline": {
+    "questions": 98,
+    "correct": 46,
+    "accepted": 0,
+    "accepted_correct": 0,
+    "fallback": 0,
+    "llm_calls_per_question": 4.877551020408164,
+    "prompt_tokens_per_question": 6952.6122448979595,
+    "output_tokens_per_question": 127.57142857142857,
+    "wall_seconds_per_question": 6.962708163265306
+  },
+  "design_fast_4": {
+    "questions": 98,
+    "correct": 46,
+    "accepted": 7,
+    "accepted_correct": 3,
+    "fallback": 3,
+    "llm_calls_per_question": 4.724489795918367,
+    "prompt_tokens_per_question": 7391.142857142857,
+    "output_tokens_per_question": 131.8673469387755,
+    "wall_seconds_per_question": 7.099378571428572
+  },
+  "design_fast_8": {
+    "questions": 98,
+    "correct": 44,
+    "accepted": 2,
+    "accepted_correct": 2,
+    "fallback": 0,
+    "llm_calls_per_question": 4.979591836734694,
+    "prompt_tokens_per_question": 7863.989795918367,
+    "output_tokens_per_question": 133.0408163265306,
+    "wall_seconds_per_question": 7.180928571428572
+  },
+  "design_graph": {
+    "questions": 98,
+    "correct": 44,
+    "accepted": 0,
+    "accepted_correct": 0,
+    "fallback": 0,
+    "llm_calls_per_question": 4.969387755102041,
+    "prompt_tokens_per_question": 7907.663265306122,
+    "output_tokens_per_question": 137.35714285714286,
+    "wall_seconds_per_question": 7.277944897959184
+  },
+  "heldout_baseline": {
+    "questions": 300,
+    "correct": 145,
+    "accepted": 0,
+    "accepted_correct": 0,
+    "fallback": 0,
+    "llm_calls_per_question": 4.416666666666667,
+    "prompt_tokens_per_question": 6767.703333333333,
+    "output_tokens_per_question": 118.81,
+    "wall_seconds_per_question": 6.214978666666666
+  },
+  "heldout_fast_4": {
+    "questions": 300,
+    "correct": 135,
+    "accepted": 54,
+    "accepted_correct": 24,
+    "fallback": 22,
+    "llm_calls_per_question": 4.04,
+    "prompt_tokens_per_question": 6217.246666666667,
+    "output_tokens_per_question": 117.95333333333333,
+    "wall_seconds_per_question": 6.175028333333334
+  },
+  "heldout_graph": {
+    "questions": 300,
+    "correct": 143,
+    "accepted": 0,
+    "accepted_correct": 0,
+    "fallback": 0,
+    "llm_calls_per_question": 4.6066666666666665,
+    "prompt_tokens_per_question": 8005.316666666667,
+    "output_tokens_per_question": 128.59666666666666,
+    "wall_seconds_per_question": 6.694054666666666
+  }
+}

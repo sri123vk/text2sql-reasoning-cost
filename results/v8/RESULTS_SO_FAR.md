@@ -65,11 +65,21 @@ The full report is in `scheduler/sched.md`.
 
 Each condition has one run. All 6 trimmed conditions are done; the summary table is `txn/summary.md`.
 
-## SQL pilots (fast paths)
+## SQL pilots / fast paths (VM 2; the base agent is no thinking + memory)
 
-The first attempt crashed with `KeyError` in `reasoning_graph.task_context`: a typo, `k[2]` instead of `k[2:]`.
-- It is fixed, and the rerun moved to VM 2 (started 02:40 UTC Dec 3).
-- The partial `design_fast_4` and `design_fast_8` runs were deleted and are being rerun.
+The `k[2]` → `k[2:]` typo was fixed and the runs were redone on VM 2.
+
+| Run | Answered directly | LLM s/q | Steps | EX |
+|---|---|---|---|---|
+| `heldout_baseline` (base agent) | - | 6.18 | 4.42 | 48.3% |
+| `heldout_graph` | - | 6.65 | 4.61 | 47.7% |
+| `heldout_fast_4` (one-call SQL, threshold 4 chosen on design) | few | 6.14 | 4.04 | 45.0% |
+| `ranked_schema` | 86 of 300 (47 of those correct) | 6.23 | 3.96 | 47.7% |
+| `fragment_replay` (CPU replay) | - | 6.18 | 4.42 | 48.3% |
+
+The model cascade (1.5B → 7B) **FAILED**: the second vLLM server did not start ("FATAL: vLLM did not start"; see `run_vm2_pilots.log`).
+
+**Conclusion:** fast paths give no speed-up. The base agent already needs only about 4 LLM calls and 6 s per question, and the shortcut answers are less accurate.
 
 ## Run logs
 
