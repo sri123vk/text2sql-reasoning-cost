@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Reasoning Reuse as View Maintenance</title>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+@page { size: letter; margin: 0.72in 0.68in 0.8in 0.68in; @bottom-center { content: counter(page); font: 9pt 'STIX Two Text', serif; } }
+html { background: #fff; }
+body { font-family: 'STIX Two Text', 'Times New Roman', serif; font-size: 9.6pt; line-height: 1.24; color: #111; margin: 0; }
+.title { text-align: center; margin: 0 0 10pt; }
+.title h1 { font-size: 16.5pt; line-height: 1.18; margin: 0 0 8pt; font-weight: 700; }
+.title .authors { font-size: 10.5pt; margin: 0; }
+.title .aff { font-size: 9.5pt; font-style: italic; margin: 2pt 0 0; }
+.cols { column-count: 2; column-gap: 0.3in; text-align: justify; hyphens: auto; }
+.abstract { font-size: 9pt; margin: 0 0 6pt; }
+.abstract b:first-child { font-size: 9.6pt; }
+h2 { font-size: 11pt; margin: 9pt 0 3pt; break-after: avoid; text-align: left; }
+h3 { font-size: 9.8pt; margin: 6pt 0 2pt; break-after: avoid; font-style: italic; font-weight: 600; text-align: left; }
+p { margin: 0 0 4.5pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 4.5pt; padding-left: 13pt; }
+li { margin-bottom: 1.5pt; }
+table { border-collapse: collapse; width: 100%; font-size: 8.1pt; line-height: 1.16; margin: 2pt 0 2pt; }
+th, td { padding: 1.3pt 3pt; text-align: right; vertical-align: top; }
+th:first-child, td:first-child { text-align: left; }
+thead th { border-bottom: 0.6pt solid #111; font-weight: 600; }
+table { border-top: 0.9pt solid #111; border-bottom: 0.9pt solid #111; }
+tr.sep td { border-top: 0.4pt solid #888; }
+.tbl { break-inside: avoid; margin: 5pt 0 7pt; }
+.cap { font-size: 8.3pt; line-height: 1.2; margin: 0 0 2pt; text-align: justify; }
+.cap b { font-weight: 700; }
+.fig { break-inside: avoid; margin: 5pt 0 7pt; text-align: center; }
+.fig img { width: 100%; }
+.fig .cap { margin-top: 3pt; }
+.wide { column-span: all; }
+code, .mono { font-family: 'Consolas', 'DejaVu Sans Mono', monospace; font-size: 8.2pt; }
+.refs { font-size: 8.2pt; line-height: 1.18; }
+.refs p { margin: 0 0 2.4pt; padding-left: 15pt; text-indent: -15pt; text-align: left; }
+.eq { text-align: center; margin: 3pt 0 4pt; font-style: italic; }
+b.best { font-weight: 700; }
+</style></head><body>
+
+<div class="title">
+<h1>Reasoning Reuse as View Maintenance: Verified, Maintained,<br>and Shared Memory for Efficient Text-to-SQL Agents</h1>
+<p class="authors">Srimathi Ravisankar &nbsp;&nbsp;&nbsp; Soumyadeep Datta</p>
+<p class="aff">University of Wisconsin–Madison · CS 839, Fall 2026</p>
+</div>
+
+<div class="cols">
+
+<div class="abstract">
+<p><b>Abstract.</b> LLM-based text-to-SQL agents answer a question through a loop of tool calls, and nearly all of their cost is text generation: in our measurements on BIRD, query execution accounts for 0.13% of the combined LLM and database time. We study how much of this reasoning can be avoided or reused at three scopes: within a question, across questions on the same database, and across agents running concurrently. We treat reusable knowledge as a materialized view over the database. A fact is checked against the data before it is stored, records the tables and columns it depends on, is refreshed when they change, and can be read under snapshot isolation. With Qwen2.5-Coder-7B served by vLLM on one GPU, an agent that keeps verified per-database memory and writes no free-form thoughts, decoded with n-gram speculative decoding, uses 82.3% less LLM time than a plain ReAct agent (35.8 s vs. 6.3 s per question) and is 7.8 points more accurate (95% CI [3.8, 11.7]) in a pre-registered evaluation on 400 questions not used during development. Under a stream of 96 schema and data changes, incrementally refreshed memory saves 8.5 s per question for an agent that writes thoughts, relative to no memory. With agents that write thoughts, a shared fact board raises throughput by 79% at 64 concurrent agents, and snapshot reads remove stale reads by construction, at the cost of answering on a slightly older database version. We also report mechanisms that did not help, including uncertainty-gated thinking, a learned cost-aware controller and reuse of query results.</p>
+</div>
+
+<h2>1&nbsp;&nbsp;Introduction</h2>
+<p>A text-to-SQL agent built on a large language model (LLM) does not translate a question in one step. It lists tables, inspects schemas, probes column values, drafts a query, reads the result or the error, and repeats until it submits an answer [39]. Each step is an LLM call that re-reads a growing context and, in the standard ReAct format, begins with a free-form “thought.” Our project began from a database-centric hypothesis: that the queries the agent issues are redundant and could be cached or shared inside the engine. Measurement did not support it. On BIRD [18] converted to DuckDB [29], query execution is 0.13% of the agent's combined LLM and database time, and a perfect query-result cache would save at most 0.013 s per question. The cost lies in the model's generated text.</p>
+<p>Much of that text is repeated work. In the baseline agent, 64% of output tokens are thought text, and 91% of the facts derived during exploration had already been found by an earlier question on the same database. In an agent with memory and one-sentence thoughts, 81% of final submissions repeat the query the agent had just executed. The repetition occurs at three scopes: within a question (thoughts and copied text), across questions on the same database (schema, values and joins found again), and across concurrent agents (each agent finds the same facts).</p>
+<p>Reusing knowledge raises the questions a database system answers for derived data. A stored fact can be wrong when it is admitted, it can become wrong when the data changes, and it can be read in an inconsistent state while the data is being modified. We therefore treat agent memory as a materialized view: facts are checked against the base data before admission, carry their dependencies, are maintained incrementally, and can be read under a defined isolation level. Our contributions are:</p>
+<ul>
+<li>A cost characterization of a ReAct text-to-SQL agent showing that output decoding dominates and that much of it repeats earlier work (§3).</li>
+<li><b>Verified memory</b>, which admits per-database facts only after checks on the data, including a key-join test that removes a form of memory poisoning we observed in practice (§4.3).</li>
+<li>A pre-registered evaluation on unseen questions showing that an agent with this memory and no free-form thoughts uses 82.3% less LLM time than a plain agent and is more accurate, together with an ablation of the individual mechanisms (§6.1–6.2).</li>
+<li><b>Maintained memory</b> under schema and data changes (§4.4, §6.4) and <b>transactional memory</b> that pins each question to one version of both the database and the memory (§4.6, §6.7).</li>
+<li>A multi-agent evaluation of a <b>shared fact board</b> under false-fact injection and load, and of scheduling for agent workloads (§6.5–6.6).</li>
+<li>Negative results for mechanisms that did not improve on the simpler design (§6.8).</li>
+</ul>
+
+<h2>2&nbsp;&nbsp;Related Work</h2>
+<p><b>Text-to-SQL systems.</b> Spider [40] and BIRD [18] are the standard cross-database benchmarks; BIRD adds large, noisy databases and per-question evidence, and Spider 2.0 [16] targets enterprise workflows. DIN-SQL [27] decomposes the task into prompted sub-steps, DAIL-SQL [10] studies prompt representation and example selection, and CHESS [34], MAC-SQL [35] and CHASE-SQL [28] combine schema selection, multiple agents or candidate selection. Agentic systems such as ReFoRCE [9] explore the database with tools. Leading BIRD systems use much larger models and multiple candidates; we study a single 7B agent because our question is the cost structure of the agent loop, not the accuracy frontier. Lin et al. [19] analyze the accuracy–cost trade-off of in-context-learning pipeline modules, and Anavi et al. [1] predict when repeated sampling for execution consistency can stop. Liu et al. [21] argue that agentic workloads issue large volumes of redundant queries and call for agent-first data systems. Our measurements confirm the redundancy, but at BIRD scale it lies in LLM decoding rather than query execution.</p>
+<p><b>Memory and reuse for agents.</b> Agent Workflow Memory [38] induces reusable workflows from past trajectories, ReasoningBank [26] stores distilled strategies, Agentic Plan Caching [41] reuses plan templates, AgentSM [5] builds semantic memory for text-to-SQL agents, and Reflexion [32] stores verbal feedback between attempts. Semantic caches return stored answers for similar requests [2, 31]; vCache [31] bounds the error rate of cache hits. Workflow and strategy memories decide what to keep with LLM judgments rather than checks against the data. Memory poisoning is a known attack on agents [7]; we observe the same failure without an attacker, from the agent's own plausible but wrong conclusions. Closest to our maintenance and versioning are Tether [36], which records the versions each stored verdict depends on and withdraws it when support fails, and PACMI [37], which propagates invalidations along a provenance graph. Tether relies on an LLM writer to record dependencies, and PACMI assumes the dependency edges are given. In our setting, facts are derived from database probes, so dependencies follow mechanically from the probe query, a fact can be refreshed by re-running that query, and change notifications come from the database.</p>
+<p><b>Efficient reasoning and serving.</b> LLMs often generate more reasoning than a step needs [8, 33], and reasoning models can perform well when the thinking phase is skipped by prefilling the response [24], which is close to our thought-removal mechanism. Lindenbauer et al. [20] compare observation masking with summarization for agent context. Speculative decoding [17] speeds up generation without changing the output distribution; prompt-lookup (n-gram) drafting [30], available in vLLM [15], and SuffixDecoding [25] draft tokens from earlier text, which suits agents that repeat their own output. Prefix caching in vLLM, SGLang [42] and Prompt Cache [11] makes stable prompt prefixes cheap, and dynamic prompt content can defeat it [22]. Autellix [23] schedules agent programs by least attained service.</p>
+<p><b>Database foundations.</b> Our maintenance policies follow incremental view maintenance [12]. Transactional memory uses multiversion concurrency control [4] with snapshot isolation [3], and the validate-at-submit alternatives are optimistic concurrency control [14]. The scheduler uses work stealing [6].</p>
+
+<h2>3&nbsp;&nbsp;Where the Cost Goes</h2>
+<p>The agent is a ReAct loop [39] with four tools: <span class="mono">list_tables</span>, <span class="mono">describe_table</span>, <span class="mono">run_sql</span> and <span class="mono">submit</span>, at most 15 steps and read-only database access (prompt in Appendix A). Each turn the model writes a thought, an action and an argument, and the tool result is appended to the context. Table 1 summarizes the cost profile of the plain agent on the 398 development questions (§5).</p>
+<div class="tbl">
+<p class="cap"><b>Table 1.</b> Cost profile of the plain agent on the 398 development questions. Rows come from two runs of the same configuration in successive development rounds; the decoding share is derived from the latency model.</p>
+<table>
+<thead><tr><th>Measurement</th><th>Value</th></tr></thead>
+<tr><td>Database share of LLM + database time</td><td>0.13%</td></tr>
+<tr><td>Upper bound saved by a perfect query-result cache</td><td>0.013 s/question</td></tr>
+<tr><td>Marginal latency: output token vs. uncached prompt token</td><td>63 ms vs. 0.35 ms</td></tr>
+<tr><td>LLM time attributable to output decoding (derived)</td><td>≈97%</td></tr>
+<tr><td>Output tokens that are thought text</td><td>64%</td></tr>
+<tr><td>Prompt tokens that re-read earlier context</td><td>85%</td></tr>
+<tr><td>Exploration re-deriving a fact found by an earlier question</td><td>91%</td></tr>
+</table></div>
+<p>A linear model of call latency in prompt and output tokens fits with R² ≈ 0.98. Under our serving load the marginal latency of an output token is about 180 times that of an uncached prompt token (150–300× across runs), and prefix caching already serves most prompt tokens. The cost therefore depends on how many tokens are generated, how many steps are taken, and how fast predictable text is decoded; database work contributes almost nothing.</p>
+
+<h2>4&nbsp;&nbsp;Design</h2>
+<p>Figure 1 groups the mechanisms by the scope of reuse.</p>
+<div class="fig wide">
+<svg viewBox="0 0 1000 222" xmlns="http://www.w3.org/2000/svg" font-family="STIX Two Text, Times New Roman, serif" font-size="16" role="img" aria-label="System overview">
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#444"/></marker></defs>
+<g stroke="#2F5D8A" fill="#F2F6FA" stroke-width="1.2"><rect x="6" y="30" width="310" height="186" rx="6"/><rect x="345" y="30" width="310" height="186" rx="6"/><rect x="684" y="30" width="310" height="186" rx="6"/></g>
+<g font-weight="700" font-size="17" fill="#1B2333"><text x="161" y="20" text-anchor="middle">Within a question</text><text x="500" y="20" text-anchor="middle">Across questions (one database)</text><text x="839" y="20" text-anchor="middle">Across concurrent agents</text></g>
+<g fill="#1B2333">
+<text x="18" y="58">• No thoughts: prefill “Action:”</text>
+<text x="18" y="85">• Loop stop on repeats or errors</text>
+<text x="18" y="112">• n-gram speculative decoding</text>
+<text x="18" y="139">• Submit gate: reuse the last SQL</text>
+<text x="18" y="166">• Learned stopping: V·(p↑ − p↓) &lt; Ĉ</text>
+<text x="18" y="200" fill="#6B7280">(tested: uncertainty-gated thinking)</text>
+<text x="357" y="58">• Facts checked on the data</text>
+<text x="357" y="82">   (key join: unique + ≥ 90% contained)</text>
+<text x="357" y="112">• Facts record their dependencies</text>
+<text x="357" y="136">   (tables and columns)</text>
+<text x="357" y="166">• On change: invalidate or refresh</text>
+<text x="357" y="190">   with plain SQL (≈ 10 ms per change)</text>
+<text x="696" y="58">• Shared fact board, admission check</text>
+<text x="696" y="85">• Prompt block built per question</text>
+<text x="696" y="112">• Snapshot isolation: one version</text>
+<text x="696" y="136">   of database and memory (MVCC)</text>
+<text x="696" y="166">• Work stealing across databases</text>
+<text x="696" y="200" fill="#6B7280">(tested: request ordering)</text>
+</g>
+<g stroke="#444" stroke-width="1.3" marker-end="url(#ar)"><line x1="318" y1="123" x2="341" y2="123"/><line x1="657" y1="123" x2="680" y2="123"/></g>
+</svg>
+<p class="cap"><b>Figure 1.</b> Mechanisms by scope. Facts learned in single questions enter per-database memory and can be shared with other agents; each transfer is checked against the database. Grey items were evaluated and did not improve on the design; rebuilding the prompt block per call traded throughput for accuracy (§6.5).</p>
+</div>
+
+<h3>4.1&nbsp;&nbsp;Within a question</h3>
+<p><b>Thought removal.</b> Each assistant turn is prefilled with <span class="mono">Action:</span>, so the model emits the next action and its argument without a thought. No fine-tuning is involved. A <i>short-thought</i> variant instead asks for one sentence of at most about 25 words. <b>Loop stop</b> ends a trajectory after four consecutive tool errors or on the third issue of an identical action, and submits the last query that ran without error.</p>
+<p><b>N-gram speculative decoding.</b> vLLM's prompt-lookup drafter proposes up to 5 tokens by matching the last 2–5 tokens against the context; the model verifies the drafts in one forward pass and keeps the longest correct prefix. Under greedy decoding the output is unchanged apart from batching non-determinism. Agents copy table names, column names and their own queries, which makes drafts likely to be accepted.</p>
+<p><b>Submit gate.</b> After a <span class="mono">run_sql</span> step that returned rows, a one-token probe with the prefix <span class="mono">Action:</span> reads the top-10 log-probabilities. If P(<span class="mono">submit</span>) ≥ 0.9, the harness submits the query that just ran instead of letting the model regenerate it.</p>
+<p><b>Learned stopping.</b> After each step we compute 49 trajectory features (step counts by action, error counts and streaks, repetition, properties of the last successful query, cumulative output tokens and latency). Two logistic models estimate <i>p</i><sub>↑</sub>, the probability that continuing turns a wrong stop-now answer into a correct one, and <i>p</i><sub>↓</sub>, the probability that continuing breaks a correct one; a Poisson model estimates the remaining LLM seconds Ĉ. The agent stops and submits its last successful query when</p>
+<p class="eq">V · (p<sub>↑</sub> − p<sub>↓</sub>) &lt; Ĉ,</p>
+<p>where V, the value of a correct answer in LLM seconds, is 631 s. The models and V were fitted on the design-split steps of 51 development runs, most of them from agents that write thoughts, with question-grouped cross-validation, and are applied unchanged to the no-thought agent.</p>
+<p><b>Uncertainty-gated thinking (UGT).</b> Before each step, a one-token probe reads the model's confidence in its next action. Exploration actions and <span class="mono">run_sql</span> skip the thought if the probability is at least τ = 0.85 (set on the design split); <span class="mono">submit</span> is never gated, and the agent always thinks after a tool or format error. When it thinks, the thought is one sentence.</p>
+
+<h3>4.2&nbsp;&nbsp;Per-database memory</h3>
+<p>Memory is built only from the agent's own tool results, never from gold queries or BIRD evidence. It holds table lists, column schemas with example values, join paths, column locations learned from “column not found” errors, and value facts read from the agent's <span class="mono">DISTINCT</span> probes. The memory block is placed in the system prompt, where it forms a stable cached prefix, under a fixed character budget. A trust instruction tells the agent not to call <span class="mono">describe_table</span> for tables whose columns the memory already lists.</p>
+
+<h3>4.3&nbsp;&nbsp;Verified memory</h3>
+<p>Our first memory stored whatever the agent concluded, and one stored join was <span class="mono">badges.UserId = users.AccountId</span>. The query runs and returns rows, but it is the wrong relationship (the key is <span class="mono">users.Id</span>). The fact was shown to 35 of the 38 questions on that database, and every answer that used it was wrong. That a join returns rows is weak evidence that it is correct.</p>
+<p>Verified memory checks join facts with plain SQL before admitting them. A join <i>a</i>.<i>x</i> = <i>b</i>.<i>y</i> is admitted if one side is unique in its table (<span class="mono">COUNT(x) = COUNT(DISTINCT x)</span>) and at least 90% of the distinct non-null values on the other side occur on the unique side. If both sides are unique, joins between two surrogate <span class="mono">id</span> columns are rejected and containment in either direction suffices. A “does not exist” fact is stored only if no table or column in the database has that name. Across development runs, poisoned joins accounted for 7–19 wrong answers per run with unverified memory on a static database (up to 24 under data changes) and at most 1 with verification.</p>
+
+<h3>4.4&nbsp;&nbsp;Maintained memory</h3>
+<p>A stored fact is a derived result over the database and becomes stale when its inputs change: if memory records that a status column stores <span class="mono">'Active'</span> and the values are re-cased to <span class="mono">'ACTIVE'</span>, the agent will write a query that returns nothing. Each fact records the tables and columns it depends on, and row insertions or deletions are tracked per table. A change announces the keys it touches, and the memory applies one of four policies: <i>never update</i>, <i>flush</i> the database's memory, <i>invalidate</i> affected facts, or <i>refresh</i> them by re-running the probe that derived them. Refresh is incremental view maintenance [12] in which the view definition is the agent's own probe.</p>
+
+<h3>4.5&nbsp;&nbsp;Shared fact board</h3>
+<p>Concurrent agents on the same database share a fact board. A candidate fact is admitted as soon as the agent's step produces it, subject to one of three checks: <i>off</i>; <i>basic</i>, which checks “does not exist” claims against the catalog, checks listed values with equality queries, and accepts a join if it returns rows; or <i>strict</i>, which replaces the join test with the key-join test of §4.3. Each agent places the board's facts in its cached prompt prefix. By default the block is built once when a question starts; the alternative rebuilds it before every LLM call, which changes the prompt prefix mid-question and causes prefix-cache misses (§6.5).</p>
+
+<h3>4.6&nbsp;&nbsp;Transactional memory</h3>
+<p>Maintenance between questions does not protect a question in flight: an agent can read a fact, a change can commit while it reasons, and its final query then runs on data that no longer matches the fact. We version the memory together with the database. Version <i>v</i> is the state after the first <i>v</i> changes; a change commits as version <i>v</i>+1 under a commit lock, and in the same critical section the memory invalidates or refreshes affected facts. Each fact version carries a validity interval [<i>begin</i>, <i>end</i>). A question pins a snapshot <i>s</i> when it starts; all its SQL reads version <i>s</i>, its memory block shows the fact versions valid at <i>s</i>, and its answer is evaluated at <i>s</i>. Facts it learns are staged, verified against <i>s</i> and published after each step; a fact verified at <i>s</i> but published when the head is <i>h</i> &gt; <i>s</i> is checked against the change log in (<i>s</i>, <i>h</i>]. We compare snapshot reads with read-committed access (always the newest version) and with two optimistic alternatives [14] that run at the newest version and validate the facts a question used at submit time, then either restart the question or re-verify those facts. A <i>stale read</i> is a consumed fact that is not valid for the version against which the final query runs; under snapshot reads it cannot occur by construction.</p>
+
+<h3>4.7&nbsp;&nbsp;Scheduling</h3>
+<p>A simple multi-agent design assigns a group of agents to one database and moves to the next database at a barrier, so agents idle while the slowest question finishes. With work stealing [6], an idle agent takes the next question from any database. Because memory belongs to the database rather than the agent, a stolen question reads the same memory as on its original agent. We also test request ordering on top of stealing: database affinity, least attained service [23] and short replies first.</p>
+
+<h2>5&nbsp;&nbsp;Experimental Setup</h2>
+<p><b>Data.</b> We converted BIRD dev from SQLite to DuckDB and verified that all 798 columns (43.6 M values) are identical. Of 1,534 gold queries, 1,426 return the same result on both engines; the remaining 108 are excluded. The 1,426 questions are split into disjoint sets: a 398-question development subset stratified by BIRD difficulty (98 <i>design</i> questions for building mechanisms and 300 <i>held-out</i> questions for evaluation), 400 <i>fresh</i> questions reserved for the pre-registered confirmation (246 simple, 118 moderate, 36 challenging), and 628 questions reserved for the load test. Accuracy (EX) is execution match: the final query returns the same rows as the gold query.</p>
+<p><b>Model and serving.</b> Qwen2.5-Coder-7B-Instruct [13] on vLLM 0.31.0 with prefix caching, one NVIDIA L4 GPU (24 GB) on Google Cloud, greedy decoding. In single-agent runs, questions from 8 databases are processed in parallel against one server (6 in the no-thought data-change runs). <i>LLM time</i> per question (s/q) is the sum of the latencies of the question's LLM calls under this load; it includes batching effects and is comparable only within a setup. Multi-agent runs also report throughput (questions per minute; steady state is the middle 80% of completions) and makespan.</p>
+<p><b>Configurations.</b> Table 2 defines the configurations, and Table 3 lists the agent and conditions of every experiment. The <i>plain agent</i> is the ReAct baseline; the <i>no-thought agent</i> is our proposed configuration. Several multi-agent experiments were run with agents that write full thoughts and without n-gram decoding, before the no-thought agent existed; where we repeated them with the no-thought agent, we report both.</p>
+<div class="tbl">
+<p class="cap"><b>Table 2.</b> Single-agent configurations. “Memory” is unverified per-database memory; “verified” adds §4.3 and the trust instruction.</p>
+<table>
+<thead><tr><th>Name</th><th style="text-align:left">Mechanisms</th></tr></thead>
+<tr><td>Plain agent</td><td style="text-align:left">full thoughts, no memory</td></tr>
+<tr><td>Short-thought agent</td><td style="text-align:left">short thoughts + loop stop + memory</td></tr>
+<tr><td>Verified memory</td><td style="text-align:left">short thoughts + loop stop + verified + submit gate</td></tr>
+<tr><td>UGT</td><td style="text-align:left">UGT (short when thinking) + loop stop + verified</td></tr>
+<tr><td><b>No-thought agent</b></td><td style="text-align:left">no thoughts + loop stop + verified</td></tr>
+</table></div>
+<div class="tbl">
+<p class="cap"><b>Table 3.</b> Conditions per experiment. Agent: P = thinking agent (plain-agent prompt with full thoughts, plus the experiment's memory), NT = no-thought agent. Ev. = BIRD evidence given.</p>
+<table>
+<thead><tr><th>Experiment</th><th>Agent</th><th>n-gram</th><th>Ev.</th><th>Questions</th><th>Runs</th></tr></thead>
+<tr><td>§6.1 development</td><td>all</td><td>✓<sup>a</sup></td><td>✓</td><td>300</td><td>1–3</td></tr>
+<tr><td>§6.2 confirmation</td><td>all</td><td>✓<sup>a</sup></td><td>✓</td><td>400 × 3</td><td>3</td></tr>
+<tr><td>§6.3 add-ons</td><td>NT</td><td>✓</td><td>✓</td><td>300</td><td>1</td></tr>
+<tr><td>§6.4 data changes</td><td>P / NT</td><td>– / ✓</td><td>–</td><td>300</td><td>1</td></tr>
+<tr><td>§6.5 false facts</td><td>P</td><td>–</td><td>✓</td><td>109</td><td>1</td></tr>
+<tr><td>§6.5 load test</td><td>P</td><td>–</td><td>✓</td><td>628</td><td>1–3</td></tr>
+<tr><td>§6.5 sharing</td><td>NT</td><td>✓</td><td>✓</td><td>109</td><td>1</td></tr>
+<tr><td>§6.6 scheduling</td><td>P</td><td>–</td><td>✓</td><td>398</td><td>1</td></tr>
+<tr><td>§6.7 transactions</td><td>P / NT</td><td>– / ✓</td><td>–</td><td>109</td><td>1</td></tr>
+</table>
+<p class="cap"><sup>a</sup> Except one plain-agent configuration without n-gram decoding.</p></div>
+<p><b>Statistics.</b> Differences are paired by question, with 95% bootstrap confidence intervals; for the pre-registered tests we also report intervals from a bootstrap clustered by database. We use exact McNemar tests with Holm correction, and two one-sided tests (TOST) for equivalence claims. Identical greedy runs disagree on about 27 of 300 answers because batched GPU arithmetic is not deterministic, so single-run accuracy differences of a few points are within noise.</p>
+<p><b>Leakage and pre-registration.</b> Memory never uses gold queries or evidence, and thresholds and learned models were fitted on the design split. However, the held-out set guided development: some mechanisms were motivated by held-out traces, and the verified-memory checks were designed after inspecting held-out failures. For this reason we pre-registered hypotheses, configurations and an analysis script (frozen by checksum) and ran the 400 fresh questions once in three question orders (§6.2).</p>
+
+<h2>6&nbsp;&nbsp;Evaluation</h2>
+<h3>6.1&nbsp;&nbsp;Single agent, development set</h3>
+<p>Table 4 compares the main configurations on the held-out questions with two baselines built from related work on the same harness. <i>Workflow memory</i>, in the style of AWM [38], has the LLM write a one- or two-line reusable workflow after each question whose submitted query returned rows and adds all workflows of the database to the system prompt (with short thoughts and loop stop). The <i>semantic cache</i> adds an answer cache to the short-thought agent: if an earlier question on the same database has word Jaccard similarity ≥ 0.8 and its final query returned rows, that query is submitted without calling the LLM.</p>
+<div class="tbl">
+<p class="cap"><b>Table 4.</b> Held-out questions (n = 300). All configurations except the first use n-gram decoding.</p>
+<table>
+<thead><tr><th>Configuration</th><th>Runs</th><th>LLM s/q</th><th>EX</th></tr></thead>
+<tr><td>Plain agent</td><td>3</td><td>37.5</td><td>43.6%</td></tr>
+<tr><td>Plain agent + n-gram</td><td>1</td><td>26.5</td><td>44.0%</td></tr>
+<tr><td>Workflow memory (AWM-style)</td><td>1</td><td>19.4</td><td>42.3%</td></tr>
+<tr><td>Semantic cache (on short-thought agent)</td><td>1</td><td>13.1</td><td>49.3%</td></tr>
+<tr><td>UGT</td><td>3</td><td>11.6</td><td>52.6%</td></tr>
+<tr><td><b>No-thought agent</b></td><td>3</td><td><b>6.3</b></td><td><b>52.6%</b></td></tr>
+</table></div>
+<p>The no-thought agent needs one-sixth of the plain agent's LLM time and is 9.0 points more accurate (paired 95% CI [4.2, 13.9]). It is 3.1× faster than workflow memory and 10.2 points more accurate ([4.8, 16.0]). It is 2.1× faster than the semantic cache; the accuracy difference (+3.2, [−2.0, 8.7]) is not significant, and the cache's accuracy is close to that of the short-thought agent it extends. UGT and the no-thought agent have the same accuracy (difference 0.0, [−4.0, 4.1]), and UGT is 5.3 s slower. Thought removal was also cheap in configurations without memory: there, cutting up to 417 output tokens per question (372 of them thought tokens) changed accuracy by at most about one point, with 95% intervals of about ±5 points.</p>
+<p>Table 5 separates the three mechanisms of the short-thought agent, added one at a time and in pairs to the plain agent with n-gram decoding (one run each). Memory is the only single mechanism that raised accuracy (+3.3 points); short thoughts and loop stop saved time without raising it, and loop stop with memory reached the accuracy of the full configuration. Differences of a few points are within run-to-run noise.</p>
+<div class="tbl">
+<p class="cap"><b>Table 5.</b> Ablation of the short-thought agent (held-out, n-gram decoding, one run each unless noted).</p>
+<table>
+<thead><tr><th>Configuration</th><th>LLM s/q</th><th>EX</th></tr></thead>
+<tr><td>Plain agent + n-gram</td><td>26.5</td><td>44.0%</td></tr>
+<tr><td>+ short thoughts</td><td>18.9</td><td>44.0%</td></tr>
+<tr><td>+ loop stop</td><td>23.9</td><td>43.3%</td></tr>
+<tr><td>+ memory</td><td>19.5</td><td>47.3%</td></tr>
+<tr class="sep"><td>+ short thoughts + loop stop</td><td>17.6</td><td>40.7%</td></tr>
+<tr><td>+ short thoughts + memory</td><td>14.5</td><td>47.0%</td></tr>
+<tr><td>+ loop stop + memory</td><td>17.8</td><td>50.3%</td></tr>
+<tr class="sep"><td>+ all three (short-thought agent, 2 runs)</td><td>13.3</td><td>50.0%</td></tr>
+</table></div>
+
+<h3>6.2&nbsp;&nbsp;Pre-registered confirmation on fresh questions</h3>
+<p>We ran six configurations on the 400 fresh questions in three orders and applied the frozen analysis once. Figure 2 and Table 6 show order-pooled results; Table 7 lists the pre-registered hypotheses.</p>
+<div class="fig">
+<img src="fig/cost_accuracy.svg?v=4" alt="LLM seconds per question versus accuracy">
+<p class="cap"><b>Figure 2.</b> LLM time and accuracy on 400 fresh questions, pooled over three orders (configurations as in Table 2). The no-thought agent is the cheapest configuration; its accuracy is 7.8 points above the plain agent's.</p>
+</div>
+<div class="tbl">
+<p class="cap"><b>Table 6.</b> Fresh questions (n = 400, three orders pooled). Tokens are output tokens per question.</p>
+<table>
+<thead><tr><th>Configuration</th><th>LLM s/q</th><th>Tokens</th><th>Steps</th><th>EX</th></tr></thead>
+<tr><td>Plain agent</td><td>35.80</td><td>556</td><td>6.36</td><td>44.3%</td></tr>
+<tr><td>Plain agent + n-gram</td><td>25.03</td><td>560</td><td>6.36</td><td>43.3%</td></tr>
+<tr><td>Short-thought agent</td><td>12.91</td><td>285</td><td>3.65</td><td>50.7%</td></tr>
+<tr><td>Verified memory</td><td>10.01</td><td>195</td><td>3.22</td><td>51.2%</td></tr>
+<tr><td>UGT</td><td>11.81</td><td>251</td><td>3.42</td><td>52.9%</td></tr>
+<tr><td><b>No-thought agent</b></td><td><b>6.34</b></td><td><b>122</b></td><td>4.36</td><td>52.2%</td></tr>
+</table></div>
+<div class="tbl wide">
+<p class="cap"><b>Table 7.</b> Pre-registered hypotheses. Primary family Holm-corrected; cluster = database-clustered bootstrap.</p>
+<table>
+<thead><tr><th>Hypothesis</th><th>Estimate [95% CI]</th><th>Result</th></tr></thead>
+<tr><td>H1-cost: no-thought saves ≥ 70% vs. plain</td><td>time 82.3% [81.3, 83.2];<br>tokens 78.0% [76.5, 79.4]</td><td>confirmed</td></tr>
+<tr><td>H1-acc: no-thought not worse (margin −3)</td><td>+7.8 [3.8, 11.7]; cluster [4.7, 10.7]</td><td>confirmed</td></tr>
+<tr><td>H2: UGT more accurate than plain</td><td>+8.6 [4.6, 12.5]; cluster [6.1, 11.5]</td><td>confirmed</td></tr>
+<tr><td>H3: UGT adds accuracy over verified memory</td><td>+1.7 [−0.7, 4.1]</td><td>not confirmed</td></tr>
+<tr><td>H-equiv: no-thought ≡ short-thought (±5)</td><td>+1.5 [−1.9, 4.8]</td><td>confirmed</td></tr>
+<tr class="sep"><td>H5: no-thought saves ≥ 70% vs. plain + n-gram</td><td>time 74.7% [73.6, 75.6]</td><td>met</td></tr>
+<tr><td>H6: verified vs. unverified memory, EX</td><td>+0.6 [−2.2, 3.4]</td><td>no difference</td></tr>
+<tr><td>H7: H-equiv at ±3</td><td>90% CI [−1.3, 4.3]</td><td>not equivalent</td></tr>
+<tr><td>H9: n-gram does not change EX (±3)</td><td>−1.0, 90% CI [−2.3, 0.3]</td><td>equivalent</td></tr>
+</table></div>
+<p>The central result holds on unseen questions: 35.8 → 6.3 s per question (5.6×) and 44.3% → 52.2% accuracy, significant in each order separately (Holm-corrected McNemar). The accuracy gain is spread across databases: no database contributes more than 17% of the UGT gain, and with <span class="mono">card_games</span> removed, as pre-registered, it remains positive (+8.6, [4.4, 12.9]).</p>
+<p>The secondary hypotheses locate the accuracy gain. Verification does not change accuracy relative to unverified memory (H6), the no-thought agent is equivalent to the short-thought agent at ±5 points, and UGT adds nothing over verified memory (H3). The gain over the plain agent is already present in the short-thought configuration with memory and loop stop (50.7%). Verification removed the poisoned joins (Table 10) but did not measurably change accuracy, and removing thoughts reduced cost without reducing accuracy.</p>
+<div class="tbl">
+<p class="cap"><b>Table 8.</b> Cost contribution of each step (fresh set, ratio of order-pooled means).</p>
+<table>
+<thead><tr><th>Step</th><th>LLM time</th><th>Output tokens</th></tr></thead>
+<tr><td>Plain → + n-gram decoding</td><td>−30%</td><td>+1%</td></tr>
+<tr><td>→ short thoughts, loop stop, memory</td><td>−48%</td><td>−49%</td></tr>
+<tr><td>→ verified memory, submit gate</td><td>−23%</td><td>−32%</td></tr>
+<tr><td>→ no thoughts (gate removed)</td><td>−37%</td><td>−37%</td></tr>
+</table></div>
+<p>Table 8 decomposes the cost reduction. The largest step comes from shortening thoughts and adding memory; n-gram decoding saves 30% of time without changing the number of tokens. Table 9 breaks accuracy down by BIRD difficulty. The gains are on simple and moderate questions; on the 36 challenging questions the six configurations range from 24% to 33%, and the sample is too small to separate them.</p>
+<div class="tbl">
+<p class="cap"><b>Table 9.</b> EX by BIRD difficulty, fresh set, three orders pooled.</p>
+<table>
+<thead><tr><th>Configuration</th><th>Simple (246)</th><th>Moderate (118)</th><th>Challenging (36)</th></tr></thead>
+<tr><td>Plain agent</td><td>52.6%</td><td>31.6%</td><td>29.6%</td></tr>
+<tr><td>Short-thought agent</td><td>58.1%</td><td>43.2%</td><td>24.1%</td></tr>
+<tr><td>No-thought agent</td><td>60.2%</td><td>42.1%</td><td>30.6%</td></tr>
+</table></div>
+<p><b>Error analysis.</b> Table 10 classifies the wrong answers of four development runs by their primary cause. Wrong join paths are the largest category in every configuration. Verification removes the 18 answers caused by poisoned joins (a poisoned join is labelled by the same key-join test, so this count is partly true by construction; §4.3 gives a clear case), but the number of wrong joins rises (59 → 71–76), so the total number of errors barely changes, consistent with H6. Memory cuts unanswered questions and step-limit failures from 40 to 10–15.</p>
+<div class="tbl">
+<p class="cap"><b>Table 10.</b> Wrong answers by primary cause (held-out, one run each).</p>
+<table>
+<thead><tr><th>Cause</th><th>Plain</th><th>Short-th.</th><th>Verified</th><th>No-th.</th></tr></thead>
+<tr><td>Wrong join path</td><td>68</td><td>59</td><td>71</td><td>76</td></tr>
+<tr><td>Poisoned join from memory</td><td>0</td><td>18</td><td>0</td><td>0</td></tr>
+<tr><td>Extra columns selected</td><td>19</td><td>14</td><td>14</td><td>12</td></tr>
+<tr><td>Value mismatch</td><td>15</td><td>17</td><td>11</td><td>13</td></tr>
+<tr><td>No answer / step limit</td><td>40</td><td>10</td><td>13</td><td>15</td></tr>
+<tr><td>Other</td><td>31</td><td>32</td><td>38</td><td>34</td></tr>
+<tr class="sep"><td>Total wrong (of 300)</td><td>173</td><td>150</td><td>147</td><td>150</td></tr>
+</table></div>
+
+<h3>6.3&nbsp;&nbsp;Further reductions on the no-thought agent</h3>
+<p>After the confirmation we tested additional mechanisms on the no-thought agent in one question order, against a reference run of that agent on the same GPU (Table 11). These runs were not part of the pre-registration.</p>
+<div class="tbl">
+<p class="cap"><b>Table 11.</b> Add-ons to the no-thought agent (held-out, one order).</p>
+<table>
+<thead><tr><th>Configuration</th><th>LLM s/q</th><th>Tokens</th><th>EX</th></tr></thead>
+<tr><td>Reference (no-thought agent)</td><td>6.23</td><td>122</td><td>51.0%</td></tr>
+<tr><td>+ submit gate</td><td>5.63</td><td>91</td><td>51.0%</td></tr>
+<tr><td>+ learned stopping</td><td>6.03</td><td>119</td><td>51.0%</td></tr>
+<tr><td><b>+ submit gate + learned stopping</b></td><td><b>5.53</b></td><td><b>90</b></td><td>52.0%</td></tr>
+<tr class="sep"><td>+ controller, stop decision only</td><td>5.95</td><td>116</td><td>51.3%</td></tr>
+<tr><td>+ larger memory budget (8,000 chars)</td><td>6.18</td><td>120</td><td>51.3%</td></tr>
+<tr><td>+ duplicate-action removal</td><td>6.15</td><td>120</td><td>50.0%</td></tr>
+<tr><td>+ join graph</td><td>6.31</td><td>122</td><td>49.0%</td></tr>
+</table></div>
+<p>The submit gate saves 0.6 s (−9.6%) by not regenerating the final query, and output tokens fall from 122 to 91. With learned stopping added, LLM time is 5.53 s (−11%). All accuracy differences in Table 11 are within run-to-run noise, so we interpret them as cost reductions at unchanged accuracy, from one run each.</p>
+
+<h3>6.4&nbsp;&nbsp;Memory under data changes</h3>
+<p>We built a workload of 96 changes: 30 column renames, 21 value recodes (re-casing a text column's values) and 45 row deletions. Every affected gold query was rewritten so that it answers the same question on the changed data and was checked by execution, and each answer is scored against the database as it was when the question ran. Changes are applied between questions while the 300 held-out questions run without evidence. Table 12 reports a thinking agent with unverified maintained memory and the no-thought agent with verified maintained memory.</p>
+<div class="tbl">
+<p class="cap"><b>Table 12.</b> Memory policies under 96 changes (held-out, no evidence, one run each). Left: thinking agent, no n-gram, 8 parallel databases. Right: no-thought agent, n-gram, 6 parallel databases.</p>
+<table>
+<thead><tr><th>Policy</th><th>Thinking<br>s/q · EX</th><th>No-thought<br>s/q · EX</th></tr></thead>
+<tr><td>No memory</td><td>39.8 · 27.0%</td><td>6.77 · 28.7%</td></tr>
+<tr><td>Never updated</td><td>42.5 · 25.3%</td><td>6.39 · 31.7%</td></tr>
+<tr><td>Flush on change</td><td>37.0 · 30.0%</td><td>–</td></tr>
+<tr><td>Invalidate affected</td><td>35.9 · 31.7%</td><td>6.32 · 33.0%</td></tr>
+<tr><td><b>Refresh affected</b></td><td><b>31.3 · 31.3%</b></td><td><b>6.08 · 35.3%</b></td></tr>
+</table></div>
+<p>For the thinking agent, refresh reduces LLM time by 8.5 s relative to no memory (95% CI [5.0, 12.2]), the only significant difference in the left column. Never-updated memory showed a stale fact to 75% of questions; it was 2.8 s slower ([−2.0, 8.3]) and 1.7 points less accurate ([−6.7, 3.3]) than no memory, and its stale facts mostly led to unanswered questions. Refresh was 4.3 points more accurate than no memory ([−0.7, 9.7]). The no-thought agent shows the same ordering in single runs: refresh is fastest and most accurate, never-updated verified memory is still better than none, and maintenance adds a further 3.6 points. Refresh costs about 10 ms per change. Because the change generator announces the keys it touches, maintained memory shows no stale facts by construction; detecting unannounced changes is outside our scope.</p>
+
+<h3>6.5&nbsp;&nbsp;Sharing across agents</h3>
+<p><b>False facts.</b> Eight thinking agents share a board on 3 databases (109 held-out questions) while we plant 45 false facts, 15 per database: 18 “does not exist” claims, 17 value facts and 10 joins. With checks off, all 45 are admitted. Both the basic and the strict check reject all 35 non-join facts; of the 10 false joins, the basic check admits 8 and the strict check 1. Strict checking added under 1 s per question (24.5 vs. 23.6 s/q); the basic check run was slower (30.8 s/q), for reasons we did not isolate. Accuracy did not differ (52.3%, 52.3%, 53.2%), since randomly planted facts rarely concern the questions asked. Candidate facts produced during normal operation are often unsupported: in the load test, 66% failed the strict check, including 92% of “does not exist” candidates (which the harness derives from unknown-name errors) and 62% of joins.</p>
+<p><b>Load.</b> On the 628 load-test questions, thinking agents without n-gram decoding ran with 8 agents per database and 2, 4 or 8 databases active at once (16, 32 or 64 agents on one GPU; Figure 3). The 64-agent setups were run three times, the others once. Without memory, throughput grows more slowly with load (35.3 questions/min at 64 agents) and peak KV-cache usage reached about 99%. With the shared board, throughput is 63.1 questions/min, 79% higher (+74% to +82% per pair of runs), and accuracy is 9.1 points higher ([6.1, 12.2]). Against private per-agent memory with the same strict check, the shared board is 3.3 points more accurate ([0.6, 6.1]) and has 24% higher throughput (63.1 vs. 51.0). Peak KV-cache usage was 74–95% with the shared board, yet the mean number of running requests was similar (35.5 and 39.8 without memory, 34.9 and 34.8 with the board, in the two runs per setup we checked), and the waiting queue was nearly empty in both. The gain therefore comes from less work per question (4.3 vs. 6.4 steps, mean of three runs) rather than from more concurrent requests. Rebuilding the prompt block before every call instead of once per question gained 2.8 points ([0.3, 5.3]) but cost 9% throughput, as prefix-cache hits fell from 90% to 78%.</p>
+<div class="fig">
+<img src="fig/load_test.svg?v=4" alt="Throughput versus number of agents">
+<p class="cap"><b>Figure 3.</b> Steady-state throughput on 628 unused questions (thinking agents). Values at 64 agents are means of three runs; 16 and 32 agents are single runs.</p>
+</div>
+<p><b>No-thought agents.</b> With 8 no-thought agents on the same 109 questions, the shared board and private memory are nearly identical (44.0% vs. 43.1%; 65.0 vs. 64.6 questions/min). Each agent's own memory already removes most exploration, so little remains to share. These multi-agent no-thought runs used the board rather than the verified memory and trust instruction of the single-agent configuration, and they were 6–9 points less accurate than the thinking agents with a shared board on the same questions (50.5–53.2%). We have not established whether the difference comes from the memory configuration or from thought removal in the multi-agent setting.</p>
+
+<h3>6.6&nbsp;&nbsp;Scheduling</h3>
+<p>Table 13 compares schedulers with 64 thinking agents and a shared board (basic check) on all 398 development questions.</p>
+<div class="tbl">
+<p class="cap"><b>Table 13.</b> Scheduling, 64 agents, 398 questions, one GPU, one run each.</p>
+<table>
+<thead><tr><th>Scheduler</th><th>Makespan</th><th>Q/min</th><th>GPU util.</th></tr></thead>
+<tr><td>Per-database barrier</td><td>1,657 s</td><td>14.4</td><td>92.6%</td></tr>
+<tr><td><b>Work stealing</b></td><td><b>483 s</b></td><td><b>49.5</b></td><td>99.8%</td></tr>
+<tr><td>Stealing + request ordering</td><td>932 s</td><td>25.6</td><td>99.8%</td></tr>
+</table></div>
+<p>Work stealing eliminates 73,159 agent-seconds of idle time, raises throughput 3.4× and lowers 95th-percentile latency 4.3×. The barrier baseline processes one database at a time; since databases have 16–50 questions in this set, at most 50 of its 64 agents can be busy, and a barrier with several databases in parallel was not tested. The comparison therefore shows the cost of per-database barriers in this configuration rather than an upper bound on scheduling gains. Request ordering on top of stealing was 1.9× slower, with no accuracy difference (−0.5 points, McNemar p = 0.88); GPU utilization stayed near 100%, but mean KV-cache usage was lower with ordering (30.5% vs. 50.7%), consistent with fewer concurrent requests. The barrier run's accuracy (44.0% vs. 51.5%) differs more than scheduling alone should cause, and we have not ruled out timeouts in that run, so we make no accuracy claim for scheduling.</p>
+
+<h3>6.7&nbsp;&nbsp;Transactional memory</h3>
+<p>Eight agents answer 109 held-out questions on 3 databases while 26 changes commit, each triggered by agent progress with a 20 s delay (Table 14).</p>
+<div class="tbl">
+<p class="cap"><b>Table 14.</b> Concurrent changes, thinking agents (one run each). Lag = mean versions between the answer's snapshot and the newest version.</p>
+<table>
+<thead><tr><th>Memory access</th><th>Stale</th><th>Lag</th><th>s/q</th><th>EX</th></tr></thead>
+<tr><td>Shared board, read committed</td><td>186</td><td>0.25</td><td>40.2</td><td>32.1%</td></tr>
+<tr><td>Maintained memory, read committed</td><td>123</td><td>0.26</td><td>38.8</td><td>33.0%</td></tr>
+<tr><td><b>Snapshot (MVCC)</b></td><td><b>0</b></td><td>1.10</td><td><b>26.9</b></td><td><b>36.7%</b></td></tr>
+<tr><td>Validate at submit, restart</td><td>23</td><td>0.43</td><td>55.0</td><td>33.9%</td></tr>
+<tr><td>Validate at submit, re-verify</td><td>10</td><td>0.34</td><td>43.4</td><td>34.9%</td></tr>
+<tr class="sep"><td>No changes (reference)</td><td>0</td><td>0</td><td>25.1</td><td>38.5%</td></tr>
+</table></div>
+<p>Snapshot reads have no stale reads by construction; the cost is freshness, since answers are evaluated at a snapshot that is on average 1.10 versions behind the newest, compared with 0.25 under read committed. Snapshot reads were also the fastest and most accurate policy in this run, 1.8 points below the no-change reference. This comparison is confounded: the snapshot run applied 23 of the 26 changes, the others all 26. Restarting on conflict costs 2.0× the snapshot policy's LLM time and 1.4× that of read committed. A repeat with no-thought agents applied only 7 changes and is a weak test: the shared board served 10 stale reads (2 of them used in answers) and snapshots none, at 3% more LLM time (6.73 vs. 6.56 s/q) and 2.8 points lower accuracy (3 of 109 questions). The speed and accuracy advantages of snapshots therefore did not replicate; the stale-read result did.</p>
+
+<h3>6.8&nbsp;&nbsp;Negative results</h3>
+<p><b>Uncertainty-gated thinking</b> matched the no-thought agent's accuracy over three orders and was 5 s slower per question (§6.1); its pre-registered increment over verified memory was not confirmed (H3).</p>
+<p><b>A learned cost-aware controller</b> scored two ways of exploring, two ways of writing SQL and stopping by P(correct) − λ·cost − μ·staleness risk over 57 state features (the 49 of §4.1 plus 8 on data and query size). It improved on UGT by 2–4 points on the design split. On held-out questions it reduced LLM time (11.7 → 9.1 s/q) but lost 3.4 points of accuracy (51.3% vs. 54.7%). Restricted to the stop decision on the no-thought agent, it saved 0.3 s at unchanged accuracy (Table 11).</p>
+<p><b>Join graph and exploration-plan reuse.</b> Storing joins as graph edges for multi-hop composition did not help: under data changes, 34.4 s/q and 31.0% vs. 31.3 s/q and 31.3% for refresh, and on the no-thought agent see Table 11. Replaying verified exploration plans from similar earlier questions reduced the plain agent's time by about 31% over two orders (37.9 and 38.0 → 25.2 and 27.5 s/q) at similar accuracy, but added nothing to the no-thought agent (6.8 s/q, 52.3%), whose memory already holds the same knowledge.</p>
+<p><b>Fast paths.</b> Generating SQL in one call from a ranked schema, with fallback to the agent, answered 86 of 300 questions directly but gave no speed-up against a reference run of the same agent on the same machine (6.23 vs. 6.18 s/q) and lower accuracy (47.7% vs. 48.3%), since the agent already needs only about four LLM calls per question.</p>
+<p><b>Other mechanisms.</b> Echoing earlier turns into the prompt led the model to copy the echoed format and write two actions per reply, the main cause in 56 of the 72 questions it lost; accuracy ranged from 37.3% to 48.7% across orders. Typed “slot” thoughts added to that echo configuration changed accuracy by −3.0 points ([−9.3, 3.3]). Verifying a drafted submit query with prompt log-probabilities bypassed the prefix cache and slowed concurrent requests by about 16%. Reusing query results cannot save more than 0.013 s per question.</p>
+<p>The add-ons tested on the no-thought agent (Table 11, plan reuse, fast paths) added prompt text or LLM calls to an agent that, with memory and without thoughts, had few redundant tokens left to remove.</p>
+
+<h3>6.9&nbsp;&nbsp;Monetary cost</h3>
+<p>We estimated GPU cost at $0.71 per L4-hour from a makespan simulated by list-scheduling each run's measured per-question latencies over 8 workers, using single-order development runs. The plain agent costs $1.50 per 1,000 questions, UGT $0.39 (−74%) and the no-thought agent $0.22 (−85%). Priced instead at illustrative API rates of $1 and $4 per million input and output tokens (cached input at 10% of the input price), the saving is 50–56%, because n-gram decoding saves time but not tokens. We also priced every executed query at BigQuery on-demand rates using exact per-column bytes. At BIRD's size the warehouse is 1–42% of total cost; at 1,000× the data it is 61–99%, with a median crossover near 34×. At that scale the no-thought agent's scan savings relative to the plain agent (−$12.1 per 1,000 questions, [−27.2, 0.2]) are within the estimated noise of about $9.</p>
+
+<h2>7&nbsp;&nbsp;Discussion and Limitations</h2>
+<p>In our setting, the main lever was to keep database knowledge in a stable prompt prefix and stop generating text the task did not need: thoughts, regenerated queries and repeated exploration. Database mechanisms decided whether that knowledge could be trusted and kept current. The key-join check removed poisoned joins without changing overall accuracy, refresh kept memory useful under change, and snapshot isolation removed stale reads by construction. In the load test, sharing facts raised throughput by cutting steps per question (4.3 vs. 6.4 at 64 agents); separately, work stealing removed idle time (§6.6).</p>
+<p><b>Threats to validity.</b> (1) One 7B model, one benchmark and small databases. Absolute accuracy (about 52%) is far below leading BIRD systems, which use larger models and several candidates, and larger or reasoning-trained models may depend more on thinking. (2) LLM time is measured under our serving load and is comparable only within a setup. (3) Many results (Tables 11–14, the false-fact test, the no-thought multi-agent runs) come from single runs whose accuracy differences are within the noise floor of about 27 flipped answers per 300. (4) The held-out set guided development; only the six configurations of §6.2 were confirmed on fresh questions. (5) The learned stopping models were trained mostly on agents that write thoughts and applied to the no-thought agent. (6) Several multi-agent experiments used thinking agents without n-gram decoding (Table 3), and the no-thought agents were less accurate in the multi-agent setting for reasons we have not identified. (7) The change workloads are synthetic and announce the keys they touch; the transactional comparison applied different numbers of changes; and “false” facts in §6.5 are defined by the same check that rejects them, as are the poisoned-join labels in Table 10. (8) The barrier scheduler was tested with one database at a time. (9) BIRD gold queries contain known errors. Rescoring development runs on BIRD's corrected release changed accuracy by at most about 1.4 points on the 283 questions whose inputs are unchanged; the pre-registration also called for rescoring the fresh-set runs, which we did not do.</p>
+<p><b>Future work.</b> Repeating the study with other models and benchmarks, including Spider 2.0 [16]; repeated transactional and scheduling runs with controlled change rates and a multi-database barrier; finding why no-thought agents lose accuracy in the multi-agent setting; targeted memory-poisoning attacks; and warehouse-scale data, where query cost is no longer negligible and a cost-aware controller may pay off.</p>
+
+<h2>8&nbsp;&nbsp;Conclusion</h2>
+<p>For an LLM text-to-SQL agent on BIRD, the expensive work is generated text, not query execution, and much of it repeats work the agent has already done. Keeping per-database knowledge in a verified memory in the prompt and removing free-form thoughts reduced LLM time by 82% in a pre-registered test on unseen questions while accuracy rose by 7.8 points. The accuracy gain came from the configuration with memory and loop stop (the short-thought agent already shows it, and memory is the only single mechanism that raised accuracy in Table 5) rather than from verification or gating, and the cost reductions came from fewer and faster-decoded tokens. Treating the memory as a view over the database made it possible to admit only facts that pass a check, keep them current under change, and give concurrent questions a consistent snapshot.</p>
+
+<p><b>Code and data.</b> Harness, mechanisms, run lists, per-question results and analysis scripts: <span class="mono">github.com/sri123vk/text2sql-reasoning-cost</span> (branches <span class="mono">maintained-memory</span> and <span class="mono">final-results</span>). The README maps each section of this report to its run list and result files; <span class="mono">chtc/v11_chain.sh</span> launched the no-thought multi-agent runs with n-gram decoding.</p>
+
+<h2>References</h2>
+<div class="refs">
+<p>[1] Anavi et al. Knowing When to Stop: Predicting Execution-Consistency Convergence in Text-to-SQL. arXiv:2607.03991, 2026.</p>
+<p>[2] Bang. GPTCache: An Open-Source Semantic Cache for LLM Applications Enabling Faster Answers and Cost Savings. NLP-OSS Workshop, 2023.</p>
+<p>[3] Berenson et al. A Critique of ANSI SQL Isolation Levels. SIGMOD, 1995.</p>
+<p>[4] Bernstein and Goodman. Multiversion Concurrency Control: Theory and Algorithms. ACM TODS 8(4), 1983.</p>
+<p>[5] Biswal et al. AgentSM: Semantic Memory for Agentic Text-to-SQL. arXiv:2601.15709, 2026.</p>
+<p>[6] Blumofe and Leiserson. Scheduling Multithreaded Computations by Work Stealing. JACM 46(5), 1999.</p>
+<p>[7] Chen et al. AgentPoison: Red-teaming LLM Agents via Poisoning Memory or Knowledge Bases. NeurIPS, 2024.</p>
+<p>[8] Cuadron et al. The Danger of Overthinking: Examining the Reasoning-Action Dilemma in Agentic Tasks. arXiv:2502.08235, 2025.</p>
+<p>[9] Deng et al. ReFoRCE: A Text-to-SQL Agent with Self-Refinement, Consensus Enforcement, and Column Exploration. arXiv:2502.00675, 2025.</p>
+<p>[10] Gao et al. Text-to-SQL Empowered by Large Language Models: A Benchmark Evaluation. PVLDB 17(5), 2024.</p>
+<p>[11] Gim et al. Prompt Cache: Modular Attention Reuse for Low-Latency Inference. MLSys, 2024.</p>
+<p>[12] Gupta and Mumick. Maintenance of Materialized Views: Problems, Techniques, and Applications. IEEE Data Eng. Bull. 18(2), 1995.</p>
+<p>[13] Hui et al. Qwen2.5-Coder Technical Report. arXiv:2409.12186, 2024.</p>
+<p>[14] Kung and Robinson. On Optimistic Methods for Concurrency Control. ACM TODS 6(2), 1981.</p>
+<p>[15] Kwon et al. Efficient Memory Management for Large Language Model Serving with PagedAttention. SOSP, 2023.</p>
+<p>[16] Lei et al. Spider 2.0: Evaluating Language Models on Real-World Enterprise Text-to-SQL Workflows. ICLR, 2025.</p>
+<p>[17] Leviathan et al. Fast Inference from Transformers via Speculative Decoding. ICML, 2023.</p>
+<p>[18] Li et al. Can LLM Already Serve as a Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs. NeurIPS, 2023.</p>
+<p>[19] Lin et al. Are These Modules Worth Their Cost? A Paradigm-Level Accuracy-Cost Analysis of In-context Learning Text-to-SQL. arXiv:2608.28432, 2026.</p>
+<p>[20] Lindenbauer et al. The Complexity Trap: Simple Observation Masking Is as Efficient as LLM Summarization for Agent Context Management. arXiv:2508.21433, 2025.</p>
+<p>[21] Liu et al. Supporting Our AI Overlords: Redesigning Data Systems to be Agent-First. CIDR, 2026.</p>
+<p>[22] Lumer et al. Don't Break the Cache: An Evaluation of Prompt Caching for Long-Horizon Agentic Tasks. arXiv:2601.06007, 2026.</p>
+<p>[23] Luo et al. Autellix: An Efficient Serving Engine for LLM Agents as General Programs. arXiv:2502.13965, 2025.</p>
+<p>[24] Ma et al. Reasoning Models Can Be Effective Without Thinking. arXiv:2504.09858, 2025.</p>
+<p>[25] Oliaro et al. SuffixDecoding: Extreme Speculative Decoding for Emerging AI Applications. NeurIPS, 2025.</p>
+<p>[26] Ouyang et al. ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory. ICLR, 2026.</p>
+<p>[27] Pourreza and Rafiei. DIN-SQL: Decomposed In-Context Learning of Text-to-SQL with Self-Correction. NeurIPS, 2023.</p>
+<p>[28] Pourreza et al. CHASE-SQL: Multi-Path Reasoning and Preference Optimized Candidate Selection in Text-to-SQL. ICLR, 2025.</p>
+<p>[29] Raasveldt and Mühleisen. DuckDB: an Embeddable Analytical Database. SIGMOD, 2019.</p>
+<p>[30] Saxena. Prompt Lookup Decoding. GitHub repository, 2023.</p>
+<p>[31] Schroeder et al. vCache: Verified Semantic Prompt Caching. ICLR, 2026.</p>
+<p>[32] Shinn et al. Reflexion: Language Agents with Verbal Reinforcement Learning. NeurIPS, 2023.</p>
+<p>[33] Sui et al. Stop Overthinking: A Survey on Efficient Reasoning for Large Language Models. arXiv:2503.16419, 2025.</p>
+<p>[34] Talaei et al. CHESS: Contextual Harnessing for Efficient SQL Synthesis. arXiv:2405.16755, 2024.</p>
+<p>[35] Wang et al. MAC-SQL: A Multi-Agent Collaborative Framework for Text-to-SQL. COLING, 2025.</p>
+<p>[36] Wang et al. Memories That Outlive Their Reasons: Dependency-Tethered Memory for Tool-Using LLM Agents. arXiv:2610.25123, 2026.</p>
+<p>[37] Wang et al. PACMI: Provenance-Aware Cascading Memory Invalidation for Long-Term LLM Agents. arXiv:2610.05732, 2026.</p>
+<p>[38] Wang et al. Agent Workflow Memory. ICML, 2025.</p>
+<p>[39] Yao et al. ReAct: Synergizing Reasoning and Acting in Language Models. ICLR, 2023.</p>
+<p>[40] Yu et al. Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL Task. EMNLP, 2018.</p>
+<p>[41] Zhang et al. Agentic Plan Caching: Test-Time Memory for Fast and Cost-Efficient LLM Agents. NeurIPS, 2025.</p>
+<p>[42] Zheng et al. SGLang: Efficient Execution of Structured Language Model Programs. NeurIPS, 2024.</p>
+</div>
+
+<h2>Appendix A&nbsp;&nbsp;Prompts</h2>
+<p><b>System prompt</b> (plain agent; <span class="mono">{dialect}</span> is DuckDB):</p>
+<p class="mono" style="font-size:7.6pt;line-height:1.25;text-align:left">You are a careful data analyst. Answer the user's question by writing one SQL query for a {dialect} database. You start without seeing the schema, so use the tools to explore it.<br>Tools:<br>- list_tables: list all tables. Action Input: none<br>- describe_table: show a table's columns, types and {sample_rows} example rows. Action Input: the table name<br>- run_sql: run one read-only SQL query and see up to {max_rows} result rows. Action Input: the SQL query<br>- submit: submit the final SQL query that answers the question. This ends the task. Action Input: the SQL query<br>Respond in exactly this format, with one action per turn:<br>Thought: &lt;your reasoning&gt;<br>Action: &lt;one of list_tables, describe_table, run_sql, submit&gt;<br>Action Input: &lt;input&gt;<br>Wait for the Observation before the next action. Quote table or column names that contain spaces or special characters with double quotes. Return only the columns the question asks for.</p>
+<p><b>Additions by mechanism.</b> Short thoughts: “Keep each Thought to one short sentence (at most about 25 words). Do not restate the question, the schema or earlier results.” Trust: “If the notes already list a table's columns, do not call describe_table for that table; use the listed columns.” Memory block, appended to the system prompt: “Notes about this database from earlier questions (taken from previous query results; may be incomplete):” followed by one fact per line. No thoughts: each assistant turn is prefilled with <span class="mono">Action:</span>. The user message contains the question and, when enabled, BIRD's evidence.</p>
+
+</div>
+</body></html>

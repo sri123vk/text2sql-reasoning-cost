@@ -12,7 +12,7 @@ All runs use the best agent (no thinking + verified memory + n-gram decoding). R
 
 Together the two add-ons give the fastest single-agent setup: −11% LLM time vs the reference, at the same or slightly higher accuracy (+1.0 points, one run).
 
-## Shared memory across 8 concurrent agents (109 questions, no evidence)
+## Shared memory across 8 concurrent agents (109 questions, evidence on)
 
 | Run | EX | LLM s/q | Wall s | q/min | Prompt-cache hit | Facts admitted | Shadow false rate |
 |---|---|---|---|---|---|---|---|

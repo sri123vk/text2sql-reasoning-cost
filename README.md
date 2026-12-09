@@ -1,162 +1,148 @@
-# reasonreuse: where does a text-to-SQL agent's reasoning go, and how much can be reused?
+# Reasoning Reuse as View Maintenance: Verified, Maintained, and Shared Memory for Efficient Text-to-SQL Agents
 
-CS 839 project (Soumyadeep Datta, Srimathi Ravisankar). Harness, mechanisms and
-analysis for studying LLM-agent reasoning cost on BIRD, with DuckDB as the engine.
+Code, run lists, per-question results and analysis for our CS 839 (Fall 2026, UW–Madison) final project
+by Srimathi Ravisankar and Soumyadeep Datta.
 
-## Problem
+**Report:** [`docs/final_report/report.pdf`](docs/final_report/report.pdf) (source `docs/final_report/report.html`,
+figures from `docs/final_report/make_figs.py`).
 
-A data agent answers one question with many LLM calls: it lists tables,
-describes them, probes values, drafts queries, recovers from errors and
-validates. Each call re-reads a growing context and produces new reasoning.
-Much of that work repeats, both inside one question and across questions on
-the same database. This project measures that reasoning cost and tests
-mechanisms that reuse it, without changing the agent or the model.
+## What this repository studies
 
-## Research questions and hypotheses
+An LLM text-to-SQL agent answers a question through a loop of tool calls (list tables, describe a table, run SQL,
+submit). On BIRD, query execution is about 0.1% of the agent's time; the cost is the LLM generating text, and much of
+that text repeats work done earlier in the same question, by earlier questions on the same database, or by other
+agents running at the same time. The harness here measures that cost and tests mechanisms that avoid or reuse it.
+Reused knowledge is handled like a materialized view: verified against the data before it is stored, tracked by its
+dependencies, maintained when the data changes, and shared between agents under snapshot isolation.
 
-- **RQ1 (characterization).** Where do steps, tokens and LLM time go, by step
-  role? How much of the prompt is re-read context? How much exploration
-  re-derives facts that earlier questions on the same database already found?
-  - H1: exploration (schema lookups and value probes) plus error recovery is
-    a large share of steps, and the cross-question redundant share grows with
-    the number of questions already answered on that database.
-- **RQ2 (scope 1, within a question).** Prefix caching, observation masking
-  and error hints cut LLM cost per question without lowering accuracy.
-  - H2: prefix caching cuts uncached prefill the most; masking trades
-    prompt tokens against cache hits; error hints cut recovery steps.
-- **RQ3 (scope 2, across questions).** A per-database memory written from the
-  agent's own tool results cuts steps and tokens on later questions.
-  - H3: memory removes most redundant exploration, keeps accuracy within
-    noise of the baseline, and its benefit grows with question position.
-- **Scope 3 (across concurrent agents)** comes after the midpoint.
+## Main results
 
-## Layout
+Qwen2.5-Coder-7B-Instruct, vLLM 0.31.0, one NVIDIA L4, greedy decoding, BIRD dev converted to DuckDB.
+Details, confidence intervals and limitations are in the report.
+
+| Result | Number | Source |
+|---|---|---|
+| No thoughts + verified memory + n-gram decoding vs. plain agent, 400 fresh questions, 3 orders, pre-registered | LLM time −82.3% (35.8 → 6.3 s/question); accuracy +7.8 points [3.8, 11.7] | `results/v7/v7_report_all_orders.md` |
+| Same agent + submit gate + learned stopping (one order) | 5.53 s/question, 52.0% | `results/v11/RESULTS.md` |
+| Refresh vs. no memory under 96 schema/data changes (agent with thoughts) | −8.5 s/question [5.0, 12.2] | `results/v4/compare_evolving.md` |
+| Planted false facts admitted to the shared board (off / row check / strict key-join check) | 45 / 8 / 1 of 45 | `results/s6/` |
+| Shared verified board vs. no memory, 64 agents, 628 unused questions | +79% throughput, +9.1 points | `results/final_load_test/RESULTS.md` (branch `final-results`) |
+| Work stealing vs. per-database barrier, 64 agents | 3.4× throughput | `results/v8/scheduler/sched.md` |
+| Snapshot (MVCC) memory vs. shared board under concurrent changes | 0 vs. 186 stale reads | `results/v8/txn/summary.md` |
+
+## Repository layout
 
 ```
-rr/agent.py        ReAct loop with per-step logging (tokens, cached tokens, LLM time, DB time, errors)
-rr/tools.py        list_tables, describe_table, run_sql, submit
-rr/mechanisms.py   mask_obs, error_hints (scope 1); db_memory (scope 2); schema_upfront (reference)
-rr/db.py           DuckDB and SQLite backends with timeouts
-rr/llm.py          OpenAI-compatible client (vLLM), stdlib only
-rr/mock.py         scripted fake LLM, for pipeline tests only
-scripts/prepare_bird.py   BIRD SQLite -> DuckDB, task file
-scripts/check_parity.py   gold SQL on SQLite vs DuckDB; caches gold result keys
-scripts/make_subset.py    stratified subset with design / heldout split
-scripts/run_agent.py      run one condition
-scripts/score.py          execution accuracy (BIRD set equality)
-scripts/characterize.py   RQ1 analysis + plots
-scripts/compare_runs.py   conditions vs baseline, paired bootstrap CIs
-chtc/                     HTCondor submit file, job script, run list
-tests/make_toy_bird.py    tiny BIRD-format dataset for smoke tests
+rr/                      the agent harness and all mechanisms
+  agent.py               ReAct loop with per-step logging (tokens, cached tokens, LLM time, DB time, errors)
+  tools.py, db.py        list_tables / describe_table / run_sql / submit; DuckDB and SQLite backends with timeouts
+  llm.py                 OpenAI-compatible client for vLLM (stdlib only); mock.py: scripted fake LLM for tests
+  mechanisms.py          scope 1-2 mechanisms (loop_stop, short_thoughts, db_memory, dedup_actions, mask_obs, ...)
+  reasoning_mechs.py     thought mechanisms (no_thoughts, adaptive_thoughts, ...)
+  submit_mechs.py        submit_gate, ugt / ugt_probe, typed_thoughts, trust_memory, submit_draft
+  learned_stop.py        learned stopping rule (49 features, two logistic heads, Poisson cost head)
+  memory_v5.py           verified memory (key-join check, value checks)
+  maintained_memory*.py  dependency-tracked memory with flush / invalidate / refresh policies
+  shared_board.py        shared fact board for concurrent agents (admission check off / basic / strict, false-fact injection)
+  txn_memory.py          transactional memory: versioned database and memory, snapshot isolation, restart / re-verify
+  sched/                 scheduler benchmark (barrier, work stealing, request ordering)
+  controller.py          learned cost-aware controller; reasoning_graph.py, spec_reasoning.py: negative-result mechanisms
+  baselines.py           semantic answer cache and AWM-style workflow memory baselines
+scripts/                 data preparation, runners, scoring, analysis
+  prepare_bird.py, check_parity.py, make_subset.py     BIRD -> DuckDB, gold parity check, question splits
+  run_agent.py                                         run one single-agent condition
+  run_concurrent.py, run_concurrent_txn.py             concurrent agents with shared / transactional memory
+  run_sched_bench.py                                   scheduling benchmark
+  make_change_stream.py, make_concurrent_change_stream.py   schema and data change workloads
+  calibrate_ugt.py, train_stop_policy.py, train_controller.py   thresholds and policies (design split only)
+  score.py, compare_runs.py                            execution accuracy, paired bootstrap comparisons
+  analysis/                                            cost model, Pareto, statistics, warehouse model, failure taxonomy
+chtc/                    job scripts and one run list per experiment (runs_*.txt)
+bird_meta/               question splits, excluded questions, change streams (no BIRD data is redistributed)
+results/                 per-question results (scored.jsonl.gz), configs and summaries for every experiment
+docs/                    final report, design notes (docs/design/), pre-registration, literature survey
+tests/                   CPU-only tests and smoke tests (tests/run_ci.py)
 ```
 
 ## Setup
 
-Requirements: Python 3.10+, `duckdb`, `matplotlib`; optional `sqlglot` (used
-only to transpile gold SQL that fails on DuckDB). The agent client needs no
-extra packages.
+Python 3.10+ with `duckdb` and `matplotlib` (`sqlglot` is optional and only transpiles gold SQL that fails on
+DuckDB). Exact versions are in `requirements.lock`.
 
 ```bash
-pip install duckdb matplotlib sqlglot
+python -m venv .venv && .venv/bin/pip install -r requirements.lock      # Windows: .venv\Scripts\pip
 
-# 1. BIRD dev (original dev.zip from bird-bench.github.io) -> DuckDB. Default --method stored_type:
-#    per-column types from SQLite typeof(), dates kept as text (see bird_meta/MANIFEST.md)
+# 1. BIRD dev (dev.zip from bird-bench.github.io) -> DuckDB (types from SQLite typeof(); see bird_meta/MANIFEST.md)
 python scripts/prepare_bird.py --bird-dir BIRD/dev --out-dir data
-# 2. Gold SQL parity and cached gold results
+# 2. Gold SQL parity between SQLite and DuckDB, with cached gold results (1,426 of 1,534 questions pass)
 python scripts/check_parity.py --tasks data/tasks.json --sqlite-dir BIRD/dev/dev_databases \
     --target-dir data/duckdb --out data/parity.json
-# 3. Subset (all 11 databases, stratified by difficulty)
-python scripts/make_subset.py --tasks data/tasks.json --parity data/parity.json --n 400 --out data/subset.json
+# 3. Splits: bird_meta/subset.json (98 design + 300 held-out), bird_meta/fresh_v7.json (400, pre-registered),
+#    bird_meta/fresh_load.json (628, load test; branch final-results)
 ```
 
-Smoke test without a GPU or BIRD (uses SQLite and the mock LLM):
+Build the `.duckdb` files with the same DuckDB version that reads them; the storage format is version dependent.
+
+Smoke test without a GPU or BIRD (SQLite and the mock LLM):
 
 ```bash
 python tests/make_toy_bird.py /tmp/toy
 python scripts/run_agent.py --tasks /tmp/toy/dev.json --db-dir /tmp/toy/dev_databases \
     --engine sqlite --llm mock --mechanisms db_memory --out /tmp/runs/mem
-python scripts/characterize.py --run /tmp/runs/mem --plots
+python tests/run_ci.py            # CPU-only checks of mechanisms, memory, board and transactions
 ```
 
-On Windows (tested with Python 3.13, duckdb 2.0.0; versions in `requirements.lock`):
+## Running the agent
+
+Serve the model, then run a condition. The best configuration from the report:
 
 ```bash
-python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.lock
-# use a real folder instead of /tmp, e.g. C:/scratch/toy; forward slashes work
-.venv\Scripts\python tests/make_toy_bird.py C:/scratch/toy
-.venv\Scripts\python scripts/prepare_bird.py --bird-dir C:/scratch/toy --out-dir C:/scratch/toydata
+vllm serve Qwen/Qwen2.5-Coder-7B-Instruct --enable-prefix-caching --enable-prompt-tokens-details --seed 0 \
+    --speculative-config '{"method":"ngram","num_speculative_tokens":5,"prompt_lookup_max":5,"prompt_lookup_min":2}'
+
+python scripts/run_agent.py --tasks data/subset.json --db-dir data/duckdb --use-evidence --workers 8 \
+    --mechanisms no_thoughts+loop_stop+db_memory_v5+trust_memory --out runs/nothink_mem_ngram
+python scripts/score.py --run runs/nothink_mem_ngram --db-dir data/duckdb --parity data/parity.json
+python scripts/compare_runs.py runs/baseline runs/nothink_mem_ngram --split heldout
 ```
 
-Build the `.duckdb` files with the same DuckDB version that reads them on
-CHTC; the storage format is version dependent.
+Mechanisms combine with `+`. Names used in the report: `no_thoughts`, `short_thoughts`, `loop_stop`,
+`db_memory_prefix`, `db_memory_v5`, `trust_memory`, `submit_gate`, `learned_stop`
+(`--learned-stop-model results/analysis/learned_stop/model.json`), `ugt` (`--ugt-taus-file`), `controller`,
+`maintained_memory_v5` (`--change-stream`, `--maintain-policy {none,flush,invalidate,refresh}`; `none` is the never-updated policy),
+`semantic_cache`, `workflow_memory`, `reasoning_graph`.
 
-## Running a condition
+`chtc/run_job.sh` runs one line of a run list end to end (start vLLM, check that prefix caching reports cached
+tokens, run, score, characterize, pack). `chtc/run_v6.sh` and `scripts/run_all.sh` run a whole list on one GPU machine.
 
-Serve the model with vLLM, then run the harness:
+## Reproducing the report
 
-```bash
-vllm serve Qwen/Qwen2.5-Coder-7B-Instruct --enable-prefix-caching --enable-prompt-tokens-details --seed 0
-python scripts/run_agent.py --tasks data/subset.json --db-dir data/duckdb \
-    --mechanisms none --use-evidence --out runs/baseline
-python scripts/score.py --run runs/baseline --db-dir data/duckdb --parity data/parity.json
-python scripts/characterize.py --run runs/baseline --plots
-python scripts/compare_runs.py runs/baseline runs/db_memory runs/error_hints --split heldout
-```
-
-`bash chtc/pack.sh ../data_st` builds the two job inputs in `chtc/`:
-`reasonreuse.tar.gz` (committed code at HEAD) and `bird_duckdb.tar.gz`
-(`bird/duckdb`, `bird/subset.json`, `bird/parity.json`). `chtc/runs.txt` holds
-one condition per line. Each job (`chtc/run_job.sh`) starts vLLM (image pinned
-to v0.31.0), checks that `cached_tokens` is reported and is > 0 with prefix
-caching on and 0 with it off, then runs, scores, characterizes and packs, even
-when some questions hit harness errors.
-
-- CHTC: copy `bird_duckdb.tar.gz` to `/staging/NETID`, `mkdir -p chtc/logs`,
-  then `condor_submit run.sub` from `chtc/`.
-- Any single GPU machine with vLLM: unpack both tarballs side by side and run
-  `HF_HOME=/persistent/hf bash reasonreuse/scripts/run_all.sh` (all conditions
-  in order; on 2xT4 add `VLLM_EXTRA="--tensor-parallel-size 2 --dtype float16"`,
-  which changes the dtype, so do not mix those runs with bf16 runs).
-
-## Conditions
-
-| Run | What changes | Scope |
+| Report section | Run list(s) | Results |
 |---|---|---|
-| baseline | plain ReAct, vLLM prefix caching on | - |
-| baseline_nopc | prefix caching off | 1 (KV reuse) |
-| mask_obs | older observations masked past a context size | 1 (context) |
-| error_hints | DB errors come back with did-you-mean + columns | 1 (repair) |
-| db_memory | facts from earlier questions on the same DB injected | 2 |
-| db_memory_hints | db_memory + error_hints | 1 + 2 |
-| schema_upfront | full schema in the prompt (reference: no exploration) | reference |
-| *_noev | same without BIRD's evidence hints | - |
+| §6.1 single agent, baselines | `chtc/runs_v5a.txt`, `runs_v5b.txt`, `runs_v6.txt` | `results/v5`, `results/v6` |
+| §6.2 pre-registered confirmation | `chtc/runs_v7_fresh.txt`; analysis `scripts/analysis/final/v7_analysis.py` (frozen, branch `final-results`) | `results/v7` |
+| §6.3 add-ons on the best agent | `chtc/runs_v10_on6s.txt`, `runs_v11_best.txt` | `results/v10`, `results/v11` |
+| §6.4 memory under data changes | `chtc/runs_v4.txt` (`evo_*`), `runs_v9_evo_nothink.txt` | `results/v4`, `results/v9` |
+| §6.5 false facts; sharing under load | `chtc/runs_s6.txt`; `runs_load.txt`, `runs_load_controls.txt` (branch `final-results`); `runs_v11_concurrent_nothink.txt` | `results/s6`, `results/final_load_test`, `results/v11/concurrent` |
+| §6.6 scheduling | `chtc/runs_v8_sched.txt` (`scripts/run_sched_bench.py`) | `results/v8/scheduler` |
+| §6.7 transactional memory | `chtc/runs_v8_txn.txt`, `runs_v11_txn_nothink.txt` (`scripts/run_concurrent_txn.py`) | `results/v8/txn`, `results/v11/txn` |
+| §6.8 negative results | `chtc/runs_v8_controller.txt`, `runs_v8_graph.txt`, `runs_v8_specreason.txt` | `results/v8` |
+| §3, §6.9 cost profile, $ and warehouse model | none (CPU only): `python scripts/analysis/make_all.py`, `python scripts/analysis/warehouse/run.py` | `results/analysis` |
 
-## Protocol (keep these fixed)
+## Protocol
 
-- Temperature 0, seed 0 for all conditions; repeat the baseline once to
-  measure run-to-run variability, and report differences against it.
-- Primary cost metrics are load-independent: steps, LLM calls, prompt,
-  uncached prompt and completion tokens. Latency depends on how many requests
-  share the GPU, so it is reported at a fixed concurrency (`--workers`) and
-  treated as secondary.
-- Mechanisms are designed and tuned on the `design` split only; reported
-  numbers use `heldout`.
-- Memory is built only from the agent's own tool results, never from gold
-  SQL or BIRD evidence. Question order within a database is BIRD's order;
-  `--order-seed` reshuffles it to test order sensitivity.
-- Memory runs report their cost: tokens added by injected notes are counted
-  in prompt tokens.
-- Accuracy uses BIRD execution match on questions whose gold SQL passes the
-  SQLite/DuckDB parity check; excluded questions are listed in parity.json.
-- Role labels and knowledge keys are regex heuristics (`rr/sqlutil.py`); spot
-  check 30 labeled steps by hand before reporting role shares.
+- Temperature 0 and seed 0 for every condition. Identical runs still differ on about 27 of 300 answers because
+  batched GPU arithmetic is not deterministic, so important configurations were run in three question orders
+  (`--order-seed`).
+- Mechanisms, thresholds and learned policies are developed on the 98 design questions only. Reported numbers use
+  the 300 held-out questions, and the central claim was re-tested once on 400 fresh questions with a pre-registered
+  analysis (`docs/preregistration_v7.md`).
+- Memory is built only from the agent's own tool results, never from gold SQL or BIRD evidence.
+- LLM seconds per question depend on how many requests share the GPU; compare them only at the same `--workers`.
+- Accuracy is BIRD execution match on questions whose gold SQL passes the SQLite/DuckDB parity check.
 
 ## Known limitations
 
-- `db_memory` retrieves facts by word overlap with the question; it can miss
-  relevant tables (e.g. a question that never names the table). Retrieval
-  quality is a knob to study, not a solved part.
-- Masking changes the prompt prefix, so it can lower prefix-cache hits; this
-  interaction is measured, not assumed away.
-- The mock LLM reads gold SQL. Its numbers only show the pipeline works.
+One model, one benchmark and small databases; several multi-agent and add-on results come from single runs; the
+change workloads are synthetic and announce the keys they touch; BIRD's gold queries contain known errors and were
+not rescored with a corrected answer set. See §7 of the report.
