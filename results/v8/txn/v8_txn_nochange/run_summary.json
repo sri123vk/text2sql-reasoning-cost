@@ -1,0 +1,62 @@
+{
+  "records": 109,
+  "ex": 0.3853,
+  "llm_s_per_q": 25.1403,
+  "cache_hit_share": 0.9134,
+  "consumed_per_q": 9.817,
+  "stale_reads": 0,
+  "stale_reads_used": 0,
+  "q_with_stale_read": 0,
+  "invariant_violations": 0,
+  "invariant_violations_used": 0,
+  "restarts": 0,
+  "reverifies": 0,
+  "validations_stale": 0,
+  "snapshots_lost": 0,
+  "q_exec_off_snapshot": 0,
+  "freshness_lag_mean": 0.0,
+  "wall_s": 468.081,
+  "per_db": {
+    "codebase_community": {
+      "wall_s": 148.916,
+      "changes_in_stream": 0,
+      "changes_applied": 0,
+      "applied": [],
+      "head": 0,
+      "snapshots_vacuumed": 0,
+      "apply_s_mean": 0
+    },
+    "card_games": {
+      "wall_s": 130.422,
+      "changes_in_stream": 0,
+      "changes_applied": 0,
+      "applied": [],
+      "head": 0,
+      "snapshots_vacuumed": 0,
+      "apply_s_mean": 0
+    },
+    "formula_1": {
+      "wall_s": 188.695,
+      "changes_in_stream": 0,
+      "changes_applied": 0,
+      "applied": [],
+      "head": 0,
+      "snapshots_vacuumed": 0,
+      "apply_s_mean": 0
+    }
+  },
+  "harness_errors": 0,
+  "memory_stats": {
+    "staged": 314,
+    "published": 56,
+    "dup": 243,
+    "rejected": 15,
+    "late_ended": 0,
+    "catchup": 0,
+    "ended": 0,
+    "refreshed": 0,
+    "unchanged": 0,
+    "spared": 0
+  },
+  "metrics_available": true
+}

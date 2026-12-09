@@ -1,0 +1,114 @@
+{
+ "n_tasks": 98,
+ "accuracy": 0.4489795918367347,
+ "submitted_frac": 0.8775510204081632,
+ "mean_steps": 4.979591836734694,
+ "median_steps": 5.0,
+ "mean_prompt_tokens": 7863.989795918367,
+ "mean_completion_tokens": 133.0408163265306,
+ "reread_share_of_prompt": 0.7781271126070658,
+ "cached_share_of_prompt": 0.8622719681939505,
+ "mean_llm_s": 7.123626530612242,
+ "mean_db_s": 0.03118632653061224,
+ "llm_share_of_llm_plus_db_time": 0.9956412100283689,
+ "role_step_share": {
+  "schema_lookup": 0.3770491803278688,
+  "value_probe": 0.020491803278688523,
+  "partial_query": 0.16598360655737704,
+  "final_draft": 0.15778688524590165,
+  "error_recovery": 0.10245901639344263,
+  "submit": 0.1762295081967213,
+  "format_error": 0.0
+ },
+ "role_completion_token_share": {
+  "schema_lookup": 0.10392698266605307,
+  "value_probe": 0.023316459579690137,
+  "partial_query": 0.26560822211995705,
+  "final_draft": 0.24543641662831722,
+  "error_recovery": 0.09380273048013499,
+  "submit": 0.2679091885258475,
+  "format_error": 0.0
+ },
+ "role_llm_time_share": {
+  "schema_lookup": 0.1691943767463087,
+  "value_probe": 0.023558712499394806,
+  "partial_query": 0.2523267643143241,
+  "final_draft": 0.329993293372414,
+  "error_recovery": 0.0617727384326431,
+  "submit": 0.16315411463491572,
+  "format_error": 0.0
+ },
+ "exploration_step_share": 0.3975409836065574,
+ "cross_question_redundant_knowledge_steps": 135,
+ "knowledge_steps": 213,
+ "cross_question_redundant_share_of_knowledge_steps": 0.6338028169014085,
+ "cross_question_redundant_share_of_all_steps": 0.2766393442622951,
+ "within_question_repeated_actions": 38,
+ "redundancy_by_position": {
+  "0": [
+   36,
+   0
+  ],
+  "1": [
+   25,
+   13
+  ],
+  "2": [
+   21,
+   14
+  ],
+  "3": [
+   25,
+   22
+  ],
+  "4": [
+   20,
+   11
+  ],
+  "5": [
+   20,
+   16
+  ],
+  "6": [
+   13,
+   12
+  ],
+  "7": [
+   26,
+   22
+  ],
+  "8": [
+   17,
+   16
+  ],
+  "9": [
+   2,
+   2
+  ],
+  "10": [
+   5,
+   4
+  ],
+  "11": [
+   3,
+   3
+  ]
+ },
+ "by_difficulty": {
+  "simple": {
+   "n": 59,
+   "mean_steps": 4.389830508474576,
+   "accuracy": 0.5254237288135594
+  },
+  "moderate": {
+   "n": 27,
+   "mean_steps": 6.037037037037037,
+   "accuracy": 0.3333333333333333
+  },
+  "challenging": {
+   "n": 12,
+   "mean_steps": 5.5,
+   "accuracy": 0.3333333333333333
+  }
+ }
+}

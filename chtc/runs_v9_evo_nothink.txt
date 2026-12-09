@@ -1,0 +1,7 @@
+# v9: the best agent (no thinking + verified memory + n-gram) under the 96-change stream, same setup as the
+# v4/v5 evo runs (held-out, no evidence, changes_v1). Question: do the 6 s / +9 point gains survive data changes,
+# and does refresh still beat never-updated memory? 4 workers (evolving runs keep per-worker DB copies).
+evo9_nothink_nomem, no_thoughts+loop_stop, 1, no, ngram, --change-stream bird/changes_v1.json --workers 4
+evo9_nothink_stale, no_thoughts+loop_stop+maintained_memory_v5+trust_memory, 1, no, ngram, --change-stream bird/changes_v1.json --maintain-policy none --workers 4
+evo9_nothink_invalidate, no_thoughts+loop_stop+maintained_memory_v5+trust_memory, 1, no, ngram, --change-stream bird/changes_v1.json --maintain-policy invalidate --workers 4
+evo9_nothink_refresh, no_thoughts+loop_stop+maintained_memory_v5+trust_memory, 1, no, ngram, --change-stream bird/changes_v1.json --maintain-policy refresh --workers 4

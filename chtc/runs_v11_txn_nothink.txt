@@ -1,0 +1,3 @@
+# v11: transactional memory with the no-thinking agent (v8 txn setup: 8 agents, concurrent changes, no evidence).
+v11_board_rc_nothink | --no-evidence --agents 8 --memory board --verify strict --change-stream bird/changes_conc_p4.json --change-delay-s 20 --extra-mechanisms no_thoughts+loop_stop
+v11_txn_snap_nothink | --no-evidence --agents 8 --memory txn --change-stream bird/changes_conc_p4.json --change-delay-s 20 --extra-mechanisms no_thoughts+loop_stop

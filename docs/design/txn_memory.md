@@ -87,7 +87,7 @@ With `--submit-at head`, the session first moves the agent to h. It then checks 
 **Policies when stale facts are found:**
 - **`ignore`**: run anyway; measured only.
 - **`restart`**: raise `RestartQuestion`. The runner re-runs the question from scratch on a new snapshot. The aborted attempt's LLM time and tokens are kept in `aborted` and counted in `llm_s_total`. After `--max-restarts`, the stale answer is accepted and counted.
-- **`reverify`**: the submit returns an observation listing each stale fact ("was: … / now: …"), with the successor version or "no longer true". The agent stays on h and must submit again. The memory block in the system prompt is **not** rewritten; the correction is appended to the conversation as a delta. This keeps the cached prefix (Section 6), at the cost that the old text is still in context. The consumed set is updated: stale versions are retracted and successors added.
+- **`reverify`**: the submit returns an observation listing each stale fact ("was: … / now: …"), with the successor version or "no longer true". The agent stays on h and must submit again. The memory block in the system prompt is **not** rewritten; the correction is appended to the conversation as a delta. This keeps the cached prefix (Section 6), at the cost that the old text is still in context. The consumed set is updated: stale versions are retracted and successors added. The set read at s is kept in `txn.consumed_history`. If the question then ends without a successful submit, the fallback answer may be a `run_sql` that executed at s. The invariant is then checked with the set the agent held on s (`consumed_for`).
 
 ### Invariant: argument
 **Case `--submit-at snapshot`.** Let f be consumed by an agent pinned at s, so begin(f) ≤ s < end(f).

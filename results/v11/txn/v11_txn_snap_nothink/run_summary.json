@@ -1,0 +1,107 @@
+{
+  "records": 109,
+  "ex": 0.3303,
+  "llm_s_per_q": 6.7338,
+  "cache_hit_share": 0.8659,
+  "consumed_per_q": 7.899,
+  "stale_reads": 0,
+  "stale_reads_used": 0,
+  "q_with_stale_read": 0,
+  "invariant_violations": 0,
+  "invariant_violations_used": 0,
+  "restarts": 0,
+  "reverifies": 0,
+  "validations_stale": 0,
+  "snapshots_lost": 0,
+  "q_exec_off_snapshot": 0,
+  "freshness_lag_mean": 0.208,
+  "wall_s": 158.923,
+  "per_db": {
+    "codebase_community": {
+      "wall_s": 77.108,
+      "changes_in_stream": 9,
+      "changes_applied": 3,
+      "applied": [
+        {
+          "id": "codebase_community:3:rename:posts.id",
+          "version": 1,
+          "t": 26.551,
+          "started": 33
+        },
+        {
+          "id": "codebase_community:7:rename:comments.postid",
+          "version": 2,
+          "t": 53.14,
+          "started": 38
+        },
+        {
+          "id": "codebase_community:11:rename:comments.comments_postid",
+          "version": 3,
+          "t": 76.943,
+          "started": 38
+        }
+      ],
+      "head": 3,
+      "snapshots_vacuumed": 2,
+      "apply_s_mean": 4.5873
+    },
+    "card_games": {
+      "wall_s": 41.152,
+      "changes_in_stream": 9,
+      "changes_applied": 2,
+      "applied": [
+        {
+          "id": "card_games:3:recode:cards.availability",
+          "version": 1,
+          "t": 20.892,
+          "started": 26
+        },
+        {
+          "id": "card_games:7:recode:legalities.format",
+          "version": 2,
+          "t": 41.132,
+          "started": 37
+        }
+      ],
+      "head": 2,
+      "snapshots_vacuumed": 1,
+      "apply_s_mean": 0.3866
+    },
+    "formula_1": {
+      "wall_s": 40.439,
+      "changes_in_stream": 8,
+      "changes_applied": 2,
+      "applied": [
+        {
+          "id": "formula_1:3:delete:drivers.driverid",
+          "version": 1,
+          "t": 20.262,
+          "started": 27
+        },
+        {
+          "id": "formula_1:7:rename:drivers.forename",
+          "version": 2,
+          "t": 40.431,
+          "started": 34
+        }
+      ],
+      "head": 2,
+      "snapshots_vacuumed": 1,
+      "apply_s_mean": 0.1832
+    }
+  },
+  "harness_errors": 0,
+  "memory_stats": {
+    "staged": 324,
+    "published": 51,
+    "dup": 272,
+    "rejected": 1,
+    "late_ended": 1,
+    "catchup": 1,
+    "ended": 2,
+    "refreshed": 6,
+    "unchanged": 17,
+    "spared": 0
+  },
+  "metrics_available": true
+}

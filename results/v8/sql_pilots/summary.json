@@ -1,0 +1,13 @@
+{
+  "ranked_schema": {
+    "questions": 300,
+    "correct": 143,
+    "accepted": 86,
+    "accepted_correct": 47,
+    "fallback": 72,
+    "llm_calls_per_question": 3.9633333333333334,
+    "prompt_tokens_per_question": 5629.01,
+    "output_tokens_per_question": 120.11666666666666,
+    "wall_seconds_per_question": 6.262020333333333
+  }
+}

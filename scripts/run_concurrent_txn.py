@@ -51,7 +51,7 @@ from rr.db import db_path  # noqa: E402
 from rr.llm import OpenAICompatLLM  # noqa: E402
 from rr.mechanisms import build_mechanisms  # noqa: E402
 from rr.txn_memory import (Oracle, RecordingBoard, RecordingMaintained, RestartQuestion,  # noqa: E402
-                           SnapshotBackend, TxnMemory, TxnSession, VersionCoordinator, exec_version, lineage)
+                           SnapshotBackend, TxnMemory, TxnSession, VersionCoordinator, consumed_for, exec_version, lineage)
 from rr.tools import ToolEnv  # noqa: E402
 from run_agent import git_dirty, git_rev, lib_versions, score_now  # noqa: E402
 from run_concurrent import MetricsSampler  # noqa: E402
@@ -314,7 +314,7 @@ def main(argv=None):
                 coord.release(old)
             score_v = be.version  # (txn mode, or a vacuumed version: score where the agent is)
             gold_now = coord.gold_at(task["question_id"], score_v, task.get("gold_sql_target") or task["gold_sql"])
-            consumed = [c for c in tx.get("consumed", []) if c["kind"] != "echo"]
+            consumed = [c for c in consumed_for(rec, score_v) if c["kind"] != "echo"]
             with be.hold(advance=False):  # read_committed: stay on the execution version
                 rec["online_score"] = score_now(be, gold_now, rec["pred_sql"])
                 stale = [c["fid"] for c in consumed if not oracle.valid(c["fid"], c, be)]
