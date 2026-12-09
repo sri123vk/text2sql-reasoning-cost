@@ -24,11 +24,11 @@ Details, confidence intervals and limitations are in the report.
 |---|---|---|
 | No thoughts + verified memory + n-gram decoding vs. plain agent, 400 fresh questions, 3 orders, pre-registered | LLM time −82.3% (35.8 → 6.3 s/question); accuracy +7.8 points [3.8, 11.7] | `results/v7/v7_report_all_orders.md` |
 | Same agent + submit gate + learned stopping (one order) | 5.53 s/question, 52.0% | `results/v11/RESULTS.md` |
-| Refresh vs. no memory under 96 schema/data changes (agent with thoughts) | −8.5 s/question [5.0, 12.2] | `results/v4/compare_evolving.md` |
+| Refresh vs. no memory under 96 schema/data changes (agent with thoughts) | 8.5 s/question saved [5.0, 12.2] | `results/v4/compare_evolving.md` |
 | Planted false facts admitted to the shared board (off / row check / strict key-join check) | 45 / 8 / 1 of 45 | `results/s6/` |
-| Shared verified board vs. no memory, 64 agents, 628 unused questions | +79% throughput, +9.1 points | `results/final_load_test/RESULTS.md` (branch `final-results`) |
+| Shared verified board vs. no memory, 64 agents, 628 unused questions | +79% throughput, +9.1 points | `results/final_load_test/RESULTS.md` |
 | Work stealing vs. per-database barrier, 64 agents | 3.4× throughput | `results/v8/scheduler/sched.md` |
-| Snapshot (MVCC) memory vs. shared board under concurrent changes | 0 vs. 186 stale reads | `results/v8/txn/summary.md` |
+| Snapshot (MVCC) memory vs. shared board under concurrent changes | 0 vs. 186 stale reads | `results/v8/RESULTS_SO_FAR.md`, `results/v8/txn/*/run_summary.json` |
 
 ## Repository layout
 
@@ -78,7 +78,7 @@ python scripts/prepare_bird.py --bird-dir BIRD/dev --out-dir data
 python scripts/check_parity.py --tasks data/tasks.json --sqlite-dir BIRD/dev/dev_databases \
     --target-dir data/duckdb --out data/parity.json
 # 3. Splits: bird_meta/subset.json (98 design + 300 held-out), bird_meta/fresh_v7.json (400, pre-registered),
-#    bird_meta/fresh_load.json (628, load test; branch final-results)
+#    bird_meta/fresh_load.json (628, load test)
 ```
 
 Build the `.duckdb` files with the same DuckDB version that reads them; the storage format is version dependent.
@@ -97,10 +97,10 @@ python tests/run_ci.py            # CPU-only checks of mechanisms, memory, board
 Serve the model, then run a condition. The best configuration from the report:
 
 ```bash
-vllm serve Qwen/Qwen2.5-Coder-7B-Instruct --enable-prefix-caching --enable-prompt-tokens-details --seed 0 \
+vllm serve Qwen/Qwen2.5-Coder-7B-Instruct --enable-prefix-caching --enable-prompt-tokens-details --seed 0 \n    --generation-config vllm --max-model-len 32768 \
     --speculative-config '{"method":"ngram","num_speculative_tokens":5,"prompt_lookup_max":5,"prompt_lookup_min":2}'
 
-python scripts/run_agent.py --tasks data/subset.json --db-dir data/duckdb --use-evidence --workers 8 \
+python scripts/run_agent.py --tasks bird_meta/subset.json --db-dir data/duckdb --use-evidence --workers 8 \
     --mechanisms no_thoughts+loop_stop+db_memory_v5+trust_memory --out runs/nothink_mem_ngram
 python scripts/score.py --run runs/nothink_mem_ngram --db-dir data/duckdb --parity data/parity.json
 python scripts/compare_runs.py runs/baseline runs/nothink_mem_ngram --split heldout
@@ -120,13 +120,15 @@ tokens, run, score, characterize, pack). `chtc/run_v6.sh` and `scripts/run_all.s
 | Report section | Run list(s) | Results |
 |---|---|---|
 | §6.1 single agent, baselines | `chtc/runs_v5a.txt`, `runs_v5b.txt`, `runs_v6.txt` | `results/v5`, `results/v6` |
-| §6.2 pre-registered confirmation | `chtc/runs_v7_fresh.txt`; analysis `scripts/analysis/final/v7_analysis.py` (frozen, branch `final-results`) | `results/v7` |
+| §6.2 pre-registered confirmation | `chtc/runs_v7_fresh.txt`; analysis `scripts/analysis/final/v7_analysis.py` (frozen) | `results/v7` |
 | §6.3 add-ons on the best agent | `chtc/runs_v10_on6s.txt`, `runs_v11_best.txt` | `results/v10`, `results/v11` |
 | §6.4 memory under data changes | `chtc/runs_v4.txt` (`evo_*`), `runs_v9_evo_nothink.txt` | `results/v4`, `results/v9` |
-| §6.5 false facts; sharing under load | `chtc/runs_s6.txt`; `runs_load.txt`, `runs_load_controls.txt` (branch `final-results`); `runs_v11_concurrent_nothink.txt` | `results/s6`, `results/final_load_test`, `results/v11/concurrent` |
+| §6.5 false facts; sharing under load | `chtc/runs_s6.txt`; `runs_load.txt`, `runs_load_controls.txt`; `runs_v11_concurrent_nothink.txt` | `results/s6`, `results/final_load_test`, `results/v11/concurrent` |
 | §6.6 scheduling | `chtc/runs_v8_sched.txt` (`scripts/run_sched_bench.py`) | `results/v8/scheduler` |
-| §6.7 transactional memory | `chtc/runs_v8_txn.txt`, `runs_v11_txn_nothink.txt` (`scripts/run_concurrent_txn.py`) | `results/v8/txn`, `results/v11/txn` |
-| §6.8 negative results | `chtc/runs_v8_controller.txt`, `runs_v8_graph.txt`, `runs_v8_specreason.txt` | `results/v8` |
+| §6.7 transactional memory | `chtc/runs_v8_txn.txt` (6 of its 20 conditions were run), `runs_v11_txn_nothink.txt` (`scripts/run_concurrent_txn.py`; launched by `chtc/v11_chain.sh` with n-gram decoding) | `results/v8/txn`, `results/v11/txn` |
+| §6.8 negative results | `chtc/runs_v8_controller.txt`, `runs_v8_graph.txt`, `runs_v8_specreason.txt`; echo and typed thoughts `runs_v5b.txt` | `results/v8`, `results/v8/fast_sql`, `results/v8/sql_pilots`, `results/v5` |
+| §6.10 other development runs | `chtc/runs.txt` (v3), `runs_v4.txt`, `runs_v6.txt` | `results/v3`, `results/v4`, `results/v6`, `results/v8/graph` |
+| Appendix B, every GPU run | `python docs/final_report/make_run_table.py` | all of `results/` |
 | §3, §6.9 cost profile, $ and warehouse model | none (CPU only): `python scripts/analysis/make_all.py`, `python scripts/analysis/warehouse/run.py` | `results/analysis` |
 
 ## Protocol
@@ -144,5 +146,5 @@ tokens, run, score, characterize, pack). `chtc/run_v6.sh` and `scripts/run_all.s
 ## Known limitations
 
 One model, one benchmark and small databases; several multi-agent and add-on results come from single runs; the
-change workloads are synthetic and announce the keys they touch; BIRD's gold queries contain known errors and were
-not rescored with a corrected answer set. See §7 of the report.
+change workloads are synthetic and announce the keys they touch; BIRD's gold queries contain known errors: the
+development runs were rescored on BIRD's corrected release (`results/analysis/corrected_gold/`), the fresh-set runs were not. See §7 of the report.
