@@ -4,12 +4,12 @@ Code, run lists, per-question results and analysis for our CS 839 (Fall 2026, UW
 by Srimathi Ravisankar and Soumyadeep Datta.
 
 **Report:** [`docs/final_report/report.pdf`](docs/final_report/report.pdf) (source `docs/final_report/report.html`,
-figures from `docs/final_report/make_figs.py`).
+figures from `docs/final_report/make_figs.py`, run from inside `docs/final_report`).
 
 ## What this repository studies
 
 An LLM text-to-SQL agent answers a question through a loop of tool calls (list tables, describe a table, run SQL,
-submit). On BIRD, query execution is about 0.1% of the agent's time; the cost is the LLM generating text, and much of
+submit). On BIRD, query execution is 0.13% of the agent's combined LLM and database time; the cost is the LLM generating text, and much of
 that text repeats work done earlier in the same question, by earlier questions on the same database, or by other
 agents running at the same time. The harness here measures that cost and tests mechanisms that avoid or reuse it.
 Reused knowledge is handled like a materialized view: verified against the data before it is stored, tracked by its
@@ -25,7 +25,7 @@ Details, confidence intervals and limitations are in the report.
 | No thoughts + verified memory + n-gram decoding vs. plain agent, 400 fresh questions, 3 orders, pre-registered | LLM time −82.3% (35.8 → 6.3 s/question); accuracy +7.8 points [3.8, 11.7] | `results/v7/v7_report_all_orders.md` |
 | Same agent + submit gate + learned stopping (one order) | 5.53 s/question, 52.0% | `results/v11/RESULTS.md` |
 | Refresh vs. no memory under 96 schema/data changes (agent with thoughts) | 8.5 s/question saved [5.0, 12.2] | `results/v4/compare_evolving.md` |
-| Planted false facts admitted to the shared board (off / row check / strict key-join check) | 45 / 8 / 1 of 45 | `results/s6/` |
+| Planted false facts admitted to the shared board (off / basic check / strict key-join check) | 45 / 8 / 1 of 45 | `results/s6/` |
 | Shared verified board vs. no memory, 64 agents, 628 unused questions | +79% throughput, +9.1 points | `results/final_load_test/RESULTS.md` |
 | Work stealing vs. per-database barrier, 64 agents | 3.4× throughput | `results/v8/scheduler/sched.md` |
 | Snapshot (MVCC) memory vs. shared board under concurrent changes | 0 vs. 186 stale reads | `results/v8/RESULTS_SO_FAR.md`, `results/v8/txn/*/run_summary.json` |
@@ -66,8 +66,9 @@ tests/                   CPU-only tests and smoke tests (tests/run_ci.py)
 
 ## Setup
 
-Python 3.10+ with `duckdb` and `matplotlib` (`sqlglot` is optional and only transpiles gold SQL that fails on
-DuckDB). Exact versions are in `requirements.lock`.
+Python 3.12+ with `duckdb` and `matplotlib` (`sqlglot` is optional and only transpiles gold SQL that fails on
+DuckDB). Exact versions are in `requirements.lock`. Retraining the stopping and controller models
+(`scripts/train_stop_policy.py`, `scripts/train_controller.py`) also needs `pandas` and `scikit-learn`.
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.lock      # Windows: .venv\Scripts\pip
@@ -82,6 +83,7 @@ python scripts/check_parity.py --tasks data/tasks.json --sqlite-dir BIRD/dev/dev
 ```
 
 Build the `.duckdb` files with the same DuckDB version that reads them; the storage format is version dependent.
+The first run of `prepare_bird.py` downloads DuckDB's SQLite extension, so it needs internet access.
 
 Smoke test without a GPU or BIRD (SQLite and the mock LLM):
 
@@ -131,11 +133,11 @@ tokens, run, score, characterize, pack). `chtc/run_v6.sh` and `scripts/run_all.s
 | §6.4 memory under data changes | `chtc/runs_v4.txt` (`evo_*`), `runs_v9_evo_nothink.txt` | `results/v4`, `results/v9` |
 | §6.5 false facts; sharing under load | `chtc/runs_s6.txt`; `runs_load.txt`, `runs_load_controls.txt`; `runs_v11_concurrent_nothink.txt` | `results/s6`, `results/final_load_test`, `results/v11/concurrent` |
 | §6.6 scheduling | `chtc/runs_v8_sched.txt` (`scripts/run_sched_bench.py`) | `results/v8/scheduler` |
-| §6.7 transactional memory | `chtc/runs_v8_txn.txt` (6 of its 20 conditions were run), `runs_v11_txn_nothink.txt` (`scripts/run_concurrent_txn.py`; launched by `chtc/v11_chain.sh` with n-gram decoding) | `results/v8/txn`, `results/v11/txn` |
+| §6.7 transactional memory | `chtc/runs_v8_txn.txt` (6 of its 27 conditions were run), `runs_v11_txn_nothink.txt` (`scripts/run_concurrent_txn.py`; launched by `chtc/v11_chain.sh` with n-gram decoding) | `results/v8/txn`, `results/v11/txn` |
 | §6.8 negative results | `chtc/runs_v8_controller.txt`, `runs_v8_graph.txt`, `runs_v8_specreason.txt`; echo and typed thoughts `runs_v5b.txt` | `results/v8`, `results/v8/fast_sql`, `results/v8/sql_pilots`, `results/v5` |
 | §6.10 other development runs | `chtc/runs.txt` (v3), `runs_v4.txt`, `runs_v6.txt` | `results/v3`, `results/v4`, `results/v6`, `results/v8/graph` |
-| Appendix B, every GPU run | `python docs/final_report/make_run_table.py` | all of `results/` |
-| §3, §6.9 cost profile, $ and warehouse model | none (CPU only): `python scripts/analysis/make_all.py`, `python scripts/analysis/warehouse/run.py` | `results/analysis` |
+| Appendix B, every GPU run | `python docs/final_report/make_run_table.py MIDTERM/midterm_data/meta`, where `MIDTERM` is a checkout of the `midterm-data` branch (it holds the 13 early multi-agent runs) | all of `results/` |
+| §3, §6.9 cost profile, $ and warehouse model | none (CPU only): `python scripts/analysis/make_all.py --db-dir data/duckdb`, `python scripts/analysis/warehouse/run.py --db-dir data/duckdb` | `results/analysis` |
 
 ## Protocol
 
