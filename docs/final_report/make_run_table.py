@@ -15,7 +15,10 @@ def mech(d):
     if m is None:
         mem = c.get("memory", "")
         extra = c.get("extra_mechanisms", "none")
-        m = f"{c.get('agents','?')} agents, {mem} memory" + (f", {c['verify']} check" if c.get("verify") else "") + ("" if extra in (None, "none") else f", {extra}")
+        par = c.get("parallel_dbs") or 1
+        ag = f"{c.get('agents','?')} agents" + (f" × {par} databases" if par > 1 else "")
+        mem = "no" if mem == "none" else mem
+        m = f"{ag}, {mem} memory" + (f", check {c['verify']}" if c.get("verify") else "") + ("" if extra in (None, "none") else f", {extra}")
     ev = c.get("use_evidence")
     return (m or "none").replace("+", " + "), ("" if ev is None else ("ev" if ev else "no ev"))
 
@@ -58,13 +61,17 @@ for f in sorted(glob.glob(os.path.join(ROOT, "results", "**", "scored.jsonl.gz")
 if MT:
     for f in sorted(glob.glob(os.path.join(MT, "*summary.md"))):
         for name, c in md_rows(f).items():
-            rows.append(("midterm", name, f"{c['agents']} agents, {c['memory']} memory, check {c['verify']}, publish {c['publish']}", "ev",
+            rows.append(("midterm", name, f"{c['agents']} agents, {'no' if c['memory'] == 'none' else c['memory']} memory, check {c['verify']}, publish {c['publish']}", "ev",
                          int(c["n"]), f"{float(c['q_per_min']):.1f} q/min", 100 * float(c["EX"])))
 order = ["midterm", "v3", "v4", "v5", "v6", "v7", "s6", "v8", "final_load_test", "v9", "v10", "v11"]
 rows.sort(key=lambda r: (order.index(r[0]) if r[0] in order else 99, r[1]))
-out = ['<table class="runs"><thead><tr><th>Round</th><th>Run</th><th style="text-align:left">Configuration</th><th>Ev.</th><th>n</th><th>Cost</th><th>EX</th></tr></thead>']
+def cost_cells(c, name=""):
+    v, _, unit = c.partition(" ")
+    if name == "v6_workflow_ngram": v += "*"   # agent calls only; see the Appendix B caption
+    return f"<td>{v}</td><td></td>" if unit.startswith("s/q") else f"<td></td><td>{v}</td>"
+out = ['<table class="runs"><thead><tr><th>Round</th><th>Run</th><th style="text-align:left">Configuration</th><th>Ev.</th><th>n</th><th>LLM s/q</th><th>q/min</th><th>EX</th></tr></thead>']
 for r in rows:
-    out.append(f"<tr><td>{r[0].replace('final_load_test','load')}</td><td>{html.escape(r[1])}</td><td style=\"text-align:left\">{html.escape(r[2])}</td><td>{r[3]}</td><td>{r[4]}</td><td>{r[5]}</td><td>{r[6]:.1f}%</td></tr>")
+    out.append(f"<tr><td>{r[0].replace('final_load_test','load')}</td><td>{html.escape(r[1])}</td><td style=\"text-align:left\">{html.escape(r[2])}</td><td>{r[3]}</td><td>{r[4]}</td>{cost_cells(r[5], r[1])}<td>{r[6]:.1f}%</td></tr>")
 out.append("</table>")
 open(os.path.join(os.path.dirname(__file__), "run_table.html"), "w", encoding="utf-8").write("\n".join(out))
 print(len(rows), "rows")
