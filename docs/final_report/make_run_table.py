@@ -36,6 +36,8 @@ for f in sorted(glob.glob(os.path.join(ROOT, "results", "**", "scored.jsonl.gz")
     d = os.path.dirname(f); rel = os.path.relpath(d, os.path.join(ROOT, "results")).replace("\\", "/")
     rnd = rel.split("/")[0]; name = rel.split("/")[-1]
     m, ev = mech(d)
+    if name == "fragment_replay":   # CPU replay over heldout_baseline's answers; no config.json of its own
+        m, ev = "heldout_baseline replayed on CPU with exploration-plan reuse (0 plan hits)", "ev"
     R = [json.loads(l) for l in gzip.open(f, "rt", encoding="utf-8")]
     summ = os.path.join(d, "run_summary.json")
     if os.path.exists(summ):

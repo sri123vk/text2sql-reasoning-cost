@@ -97,7 +97,8 @@ python tests/run_ci.py            # CPU-only checks of mechanisms, memory, board
 Serve the model, then run a condition. The best configuration from the report:
 
 ```bash
-vllm serve Qwen/Qwen2.5-Coder-7B-Instruct --enable-prefix-caching --enable-prompt-tokens-details --seed 0 \n    --generation-config vllm --max-model-len 32768 \
+vllm serve Qwen/Qwen2.5-Coder-7B-Instruct --enable-prefix-caching --enable-prompt-tokens-details --seed 0 \
+    --generation-config vllm --max-model-len 32768 \
     --speculative-config '{"method":"ngram","num_speculative_tokens":5,"prompt_lookup_max":5,"prompt_lookup_min":2}'
 
 python scripts/run_agent.py --tasks bird_meta/subset.json --db-dir data/duckdb --use-evidence --workers 8 \

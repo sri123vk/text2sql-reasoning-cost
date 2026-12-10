@@ -90,7 +90,7 @@
 <tr><td>v6</td><td>v6_w1_combo_ngram</td><td style="text-align:left">short_thoughts + loop_stop + db_memory_prefix</td><td>ev</td><td>60</td><td>9.9 s/q</td><td>38.3%</td></tr>
 <tr><td>v6</td><td>v6_w1_nothink_mem_ngram</td><td style="text-align:left">no_thoughts + loop_stop + db_memory_v5 + trust_memory</td><td>ev</td><td>60</td><td>3.8 s/q</td><td>40.0%</td></tr>
 <tr><td>v6</td><td>v6_w1_ugt_ngram</td><td style="text-align:left">short_thoughts + loop_stop + db_memory_v5 + trust_memory + ugt</td><td>ev</td><td>60</td><td>8.3 s/q</td><td>51.7%</td></tr>
-<tr><td>v6</td><td>v6_workflow_ngram</td><td style="text-align:left">short_thoughts + loop_stop + workflow_memory</td><td>ev</td><td>300</td><td>19.4 s/q</td><td>42.3%</td></tr>
+<tr><td>v6</td><td>v6_workflow_ngram</td><td style="text-align:left">short_thoughts + loop_stop + workflow_memory</td><td>ev</td><td>300</td><td>19.4 s/q*</td><td>42.3%</td></tr>
 <tr><td>v7</td><td>v7_baseline_ngram_o0</td><td style="text-align:left">none</td><td>ev</td><td>400</td><td>25.4 s/q</td><td>42.8%</td></tr>
 <tr><td>v7</td><td>v7_baseline_ngram_o1</td><td style="text-align:left">none</td><td>ev</td><td>400</td><td>25.0 s/q</td><td>44.2%</td></tr>
 <tr><td>v7</td><td>v7_baseline_ngram_o2</td><td style="text-align:left">none</td><td>ev</td><td>400</td><td>24.7 s/q</td><td>43.0%</td></tr>
@@ -118,7 +118,7 @@
 <tr><td>v8</td><td>design_fast_8</td><td style="text-align:left">no_thoughts + loop_stop + db_memory_v5 + trust_memory + reasoning_graph</td><td>ev</td><td>98</td><td>7.1 s/q</td><td>44.9%</td></tr>
 <tr><td>v8</td><td>design_graph</td><td style="text-align:left">no_thoughts + loop_stop + db_memory_v5 + trust_memory + reasoning_graph</td><td>ev</td><td>98</td><td>7.2 s/q</td><td>44.9%</td></tr>
 <tr><td>v8</td><td>evo8_graph_refresh</td><td style="text-align:left">maintained_memory_v5 + reasoning_graph</td><td>no ev</td><td>300</td><td>34.4 s/q</td><td>31.0%</td></tr>
-<tr><td>v8</td><td>fragment_replay</td><td style="text-align:left">? agents,  memory</td><td></td><td>300</td><td>6.2 s/q</td><td>48.3%</td></tr>
+<tr><td>v8</td><td>fragment_replay</td><td style="text-align:left">heldout_baseline replayed on CPU with exploration-plan reuse (0 plan hits)</td><td>ev</td><td>300</td><td>6.2 s/q</td><td>48.3%</td></tr>
 <tr><td>v8</td><td>heldout_baseline</td><td style="text-align:left">no_thoughts + loop_stop + db_memory_v5 + trust_memory</td><td>ev</td><td>300</td><td>6.2 s/q</td><td>48.3%</td></tr>
 <tr><td>v8</td><td>heldout_fast_4</td><td style="text-align:left">no_thoughts + loop_stop + db_memory_v5 + trust_memory + reasoning_graph</td><td>ev</td><td>300</td><td>6.1 s/q</td><td>45.0%</td></tr>
 <tr><td>v8</td><td>heldout_graph</td><td style="text-align:left">no_thoughts + loop_stop + db_memory_v5 + trust_memory + reasoning_graph</td><td>ev</td><td>300</td><td>6.7 s/q</td><td>47.7%</td></tr>
