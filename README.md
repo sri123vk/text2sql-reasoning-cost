@@ -1,4 +1,4 @@
-# Reasoning Reuse as View Maintenance: Verified, Maintained, and Shared Memory for Efficient Text-to-SQL Agents
+# Agent Memory as a Materialized View for Text-to-SQL Agents
 
 Code, run lists, per-question results and analysis for our CS 839 (Fall 2026, UW–Madison) final project
 by Srimathi Ravisankar and Soumyadeep Datta.
