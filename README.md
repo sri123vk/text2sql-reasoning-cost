@@ -58,7 +58,7 @@ scripts/                 data preparation, runners, scoring, analysis
   score.py, compare_runs.py                            execution accuracy, paired bootstrap comparisons
   analysis/                                            cost model, Pareto, statistics, warehouse model, failure taxonomy
 chtc/                    job scripts and one run list per experiment (runs_*.txt)
-bird_meta/               question splits, excluded questions, change streams (no BIRD data is redistributed)
+bird_meta/               question splits, excluded questions, change streams (subset.json includes BIRD questions, evidence and gold SQL, CC BY-SA 4.0; the databases are not included)
 results/                 per-question results (scored.jsonl.gz), configs and summaries for every experiment
 docs/                    final report, design notes (docs/design/), pre-registration, literature survey
 tests/                   CPU-only tests and smoke tests (tests/run_ci.py)
@@ -104,6 +104,11 @@ vllm serve Qwen/Qwen2.5-Coder-7B-Instruct --enable-prefix-caching --enable-promp
 python scripts/run_agent.py --tasks bird_meta/subset.json --db-dir data/duckdb --use-evidence --workers 8 \
     --mechanisms no_thoughts+loop_stop+db_memory_v5+trust_memory --out runs/nothink_mem_ngram
 python scripts/score.py --run runs/nothink_mem_ngram --db-dir data/duckdb --parity data/parity.json
+
+# Plain-agent baseline: restart vllm serve without --speculative-config, then run with no --mechanisms
+python scripts/run_agent.py --tasks bird_meta/subset.json --db-dir data/duckdb --use-evidence --workers 8 --out runs/baseline
+python scripts/score.py --run runs/baseline --db-dir data/duckdb --parity data/parity.json
+
 python scripts/compare_runs.py runs/baseline runs/nothink_mem_ngram --split heldout
 ```
 
