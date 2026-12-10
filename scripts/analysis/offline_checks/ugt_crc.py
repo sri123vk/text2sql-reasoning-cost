@@ -24,8 +24,6 @@ alpha in {0.02, 0.05, 0.10}; delta = 0.05 (and 0.10 for reference). The deployed
 0.85 for run_sql and describe/list, 1.01 (never) for submit (runs_v5/v5_ugt_probe/taus.json).
 
   python scripts/analysis/offline_checks/ugt_crc.py [--run results/v5/v5_ugt_probe] [--split design]
-  On the BIRD-train corpus (chtc/runs_v7_train.txt):  --run runs_v7_train/v7t_ugt_probe_calib
-      --split train_calib --tag v7t   (writes ugt_crc_v7t.json / .md)
 Outputs: results/analysis/offline_checks/ugt_crc.json, ugt_crc.md
 """
 import math

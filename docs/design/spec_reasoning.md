@@ -10,7 +10,7 @@ estimate below comes from saved GPU trajectories. Nothing has been run on a GPU 
 
 - Decode dominates LLM time: about 63 ms per output token. An uncached prompt token costs
   about 0.35 ms, so one output token costs as much as roughly 180 prefill tokens
-  (`results/analysis/REPORT.md` §1; `docs/research/serving.md` §0).
+  (`results/analysis/REPORT.md` §1).
 - In the v5 baseline, exploration steps take 37% of all output tokens:
   - list_tables, describe_table and value probes;
   - 3.25 steps per question and 218 tokens per question.
@@ -221,7 +221,7 @@ Place `spec_reasoning*` after any memory mechanism in `--mechanisms`.
 **Keep the mechanism if** both hold on heldout 300:
 1. LLM s/q drops by at least 15% versus the same-session reference.
 2. Accuracy is not detectably lower: paired bootstrap 95% CI lower bound ≥ −3 points. Across
-   orders, the noise is about 3 points (results.md v5).
+   orders, the noise is about 3 points (results/ v5).
 
 **Diagnostics to report:**
 - the share of injected steps the agent re-executes;

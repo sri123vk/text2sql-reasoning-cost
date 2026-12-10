@@ -35,7 +35,7 @@ Makespan is estimated three ways. **sim**: the run's databases are list-schedule
 
 - In the token-priced view the saving is smaller ($4.40 -> $1.92 and $2.20), because n-gram speculative decoding cuts time but not tokens, and an API bills tokens. Speculation is a self-hosting saving only.
 
-- Outliers: `v4_no_thoughts` and `v4_no_thoughts_ngram` have wall-time makespans of 1.03 h and 5.96 h although their LLM time is small (0.43 h GPU-bound): a database query that ignored the timeout and was re-run (fixed in v5; see results.md). Use the 'llm' column for these two.
+- Outliers: `v4_no_thoughts` and `v4_no_thoughts_ngram` have wall-time makespans of 1.03 h and 5.96 h although their LLM time is small (0.43 h GPU-bound): a database query that ignored the timeout and was re-run (fixed in v5). Use the 'llm' column for these two.
 
 - Prefix caching (v3 baseline vs baseline_nopc) is the largest single token-priced effect: uncached prompt tokens 9696 -> 1268 per question, API view $12.09 -> $4.42.
 
@@ -291,7 +291,7 @@ Two definitions of a stale fact shown to the agent: **dependency-stale** (affect
 
 - **Batch-dependent latency.** LLM seconds and every $ figure come from 8 databases sharing one L4; per-call latency depends on what else is in the batch, and the n-gram speedup is larger at batch 1 (1.74x) than at batch 8 (1.41x). Output tokens are the batch-independent cost measure and are reported next to time. Makespan is reconstructed (sim/llm) or bounded (log), not metered.
 
-- **Post-hoc conditions.** combo (v3), v4_best*, v4_no_thoughts_ngram were defined after seeing results; some v4 thresholds were motivated by held-out v3 traces (results.md). Elasticity pairs and break-even pairs were chosen after the runs. Holm correction covers the comparison family listed in `stats/comparisons.csv`, not every comparison one could make.
+- **Post-hoc conditions.** combo (v3), v4_best*, v4_no_thoughts_ngram were defined after seeing results; some v4 thresholds were motivated by held-out v3 traces. Elasticity pairs and break-even pairs were chosen after the runs. Holm correction covers the comparison family listed in `stats/comparisons.csv`, not every comparison one could make.
 
 - **Heuristic labels.** Step roles, near-identical repeats (difflib ≥ 0.9), fact keys and join-condition parsing are regex/heuristic; the cross-agent numbers are a simulation over single-agent trajectories (sharing would change the trajectories themselves).
 

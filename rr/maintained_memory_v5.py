@@ -27,7 +27,7 @@ Fact kinds and defining queries (extends the table in rr/maintained_memory.py):
   change with any column or row of the table. Echo text cannot be recomputed and may quote
   old names or values, so any change on the database drops it (invalidate and refresh).
 
-Determinism (docs/research/theory.md, R1 "What breaks it" 1): every defining query above is
+Determinism: every defining query above is
 deterministic, also under multi-threaded DuckDB (ORDER BY on the values query, ORDER BY rowid
 on the example sampling; catalog queries are ordered in rr/db.py; checks are boolean), and
 admission uses the same deterministic sampling for rich schema facts. In addition, a values

@@ -16,7 +16,7 @@ vLLM applies them: thinking_token_budget cuts the reasoning (forced end of think
 follows), max_tokens counts reasoning + content (a turn that runs out while thinking has no
 content, finish_reason "length"), and stop strings are matched on the whole output,
 reasoning included. reasoning_leak_stop=True writes "Observation:" inside the reasoning, so a
-server-side stop fires there (the risk in docs/qwen3_notes.md). reasoning_field: "parser"
+server-side stop fires there. reasoning_field: "parser"
 returns it in a separate field (server with --reasoning-parser), "inline" as a
 '<think>...</think>' block in the content (server without one).
 """

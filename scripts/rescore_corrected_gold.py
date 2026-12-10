@@ -41,7 +41,7 @@ from rr.db import db_path, open_backend  # noqa: E402
 from rr.normalize import result_key  # noqa: E402
 from check_parity import transpile  # noqa: E402
 
-# Headline comparisons from results.md / audit_and_roadmap.md (A vs B; a list is averaged per question).
+# Headline comparisons of the final report (A vs B; a list is averaged per question).
 COMPARISONS = [
     ("UGT vs baseline (o0)", ["v5_ugt_ngram"], ["v5_baseline"]),
     ("UGT vs baseline (3-order mean)", ["v5_ugt_ngram"], ["v5_baseline", "v5_baseline_o1", "v5_baseline_o2"]),

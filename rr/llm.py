@@ -4,7 +4,7 @@ Uses only the standard library so the harness has no client dependency.
 Records the token usage the server reports, including prefix-cache hits when
 vLLM runs with --enable-prompt-tokens-details.
 
-Reasoning models (Qwen3; see docs/qwen3_notes.md). Everything below is inactive unless a
+Reasoning models (Qwen3). Everything below is inactive unless a
 request uses one of the new options or the server returns a reasoning field, so a
 non-reasoning model (Qwen2.5-Coder) sends and receives exactly what it did before.
   - chat_template_kwargs (per request, or a client default): e.g. {"enable_thinking": False}.

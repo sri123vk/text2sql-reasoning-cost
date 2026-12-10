@@ -105,7 +105,7 @@ def main():
     w(f"- Outliers: `v4_no_thoughts` and `v4_no_thoughts_ngram` have wall-time makespans of "
       f"{f(cost['v4/v4_no_thoughts']['makespan_sim_h'], 2)} h and {f(nt['makespan_sim_h'], 2)} h although their LLM "
       f"time is small ({f(nt['makespan_llm_h'], 2)} h GPU-bound): a database query that ignored the timeout and was "
-      "re-run (fixed in v5; see results.md). Use the 'llm' column for these two.\n")
+      "re-run (fixed in v5). Use the 'llm' column for these two.\n")
     w("- Prefix caching (v3 baseline vs baseline_nopc) is the largest single token-priced effect: uncached prompt "
       f"tokens {f(cost['v3/baseline_nopc']['uncached_tok'], 0)} -> {f(cost['v3/baseline']['uncached_tok'], 0)} per "
       f"question, API view ${f(cost['v3/baseline_nopc']['usd_per_1k_api'], 2)} -> "
@@ -394,7 +394,7 @@ def main():
       "batch 8 (1.41x). Output tokens are the batch-independent cost measure and are reported next to time. "
       "Makespan is reconstructed (sim/llm) or bounded (log), not metered.\n")
     w("- **Post-hoc conditions.** combo (v3), v4_best*, v4_no_thoughts_ngram were defined after seeing results; "
-      "some v4 thresholds were motivated by held-out v3 traces (results.md). Elasticity pairs and break-even "
+      "some v4 thresholds were motivated by held-out v3 traces. Elasticity pairs and break-even "
       "pairs were chosen after the runs. Holm correction covers the comparison family listed in "
       "`stats/comparisons.csv`, not every comparison one could make.\n")
     w("- **Heuristic labels.** Step roles, near-identical repeats (difflib ≥ 0.9), fact keys and join-condition "

@@ -3,8 +3,7 @@
 Code: `rr/controller.py` (mechanism `controller`). Training and offline evaluation:
 `scripts/train_controller.py` → `results/analysis/controller/`. Tests: `tests/test_controller.py`.
 Run list: `chtc/runs_v8_controller.txt`. Related: `rr/learned_stop.py`, `rr/submit_mechs.py` (UGT),
-`scripts/analysis/warehouse/` (cost model), `docs/research/theory.md` (R3, R5),
-`docs/research/master_agenda.md` (T2, OP1).
+`scripts/analysis/warehouse/` (cost model).
 
 Status: trained offline on the design split; evaluated offline on held-out once. Nothing has run on
 a GPU yet.
@@ -160,7 +159,7 @@ So an online run can be re-analysed offline with the same decision quantities.
   reaches 67.3% vs 55.3% for the best single plan (UGT), at about nothink cost. That is far above the
   OP1a kill criterion of 2 points.
 
-## 6. Relation to theory (`docs/research/theory.md`)
+## 6. Relation to theory
 
 - **R5 (optimal stopping).** Stage 1 is τ_L with a two-sided cost. Theorem 5a (never later than
   optimal, given exact probabilities) applies unchanged, because the continuation is still "run to the

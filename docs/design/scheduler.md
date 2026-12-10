@@ -1,9 +1,8 @@
 # Reasoning-Aware Client-Side Scheduling of Agent LLM Requests (Idea 4)
 
-Status: design and implementation. Nothing here has run on a GPU. Every gain below is an
-estimate ("est."), derived from numbers in `docs/research/serving.md`, `results.md` and
-`docs/FULL_REPORT.md`. The tests check that the ordering logic is correct on a latency model.
-They do not measure speed.
+Status: implemented and run in v8 (`results/v8/`; Section 6.6 of the final report). Gains marked
+"est." below were estimated before those runs from a latency model; the tests check that the
+ordering logic is correct on that model and do not measure speed.
 
 Code: `rr/sched/` (package), `scripts/run_sched_bench.py` (benchmark),
 `scripts/analysis/sched_report.py` (report), `tests/test_sched.py` (tests),
@@ -15,7 +14,7 @@ Code: `rr/sched/` (package), `scripts/run_sched_bench.py` (benchmark),
 
 **The midterm scope-3 finding.** With 8 concurrent agents, LLM time per question dropped
 (shared board 32.0 s vs 38.7 s with no memory), but total wall time did not improve.
-`docs/FULL_REPORT.md` §5.2 gives two causes: the GPU was not saturated, and agents waited at a
+The midpoint runs suggested two causes: the GPU was not saturated, and agents waited at a
 barrier at the end of each database.
 
 **Cause 1: the barrier caps concurrency.**
@@ -419,4 +418,3 @@ benchmark run). It checks:
   DISPATCHER.program_end(task["question_id"])
   ```
 
-- `docs/research/serving.md` §8 item 4 can point here.

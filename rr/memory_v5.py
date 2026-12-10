@@ -1,5 +1,5 @@
 """db_memory_v5: the prefix-placed per-database memory (db_memory_prefix) with three changes
-motivated by the v4 review (heldout v4 trajectories; see results.md):
+motivated by the v4 review (heldout v4 trajectories):
 
 1. verify_joins: a join fact is stored only if it is a key join on the data: one side's
    column is unique in its table and >= 90% of the other side's distinct non-null values

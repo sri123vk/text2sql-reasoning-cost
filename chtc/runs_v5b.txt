@@ -1,5 +1,5 @@
 # name, mechanisms, prefix_cache(1|0), evidence(yes|no)[, spec(none|ngram|suffix)[, extra agent args]]
-# v5 step 2 (2026-11-30), designed after the v4 results and the v4 review (results.md).
+# v5 step 2 (2026-11-30), designed after the v4 results.
 # Harness differences from v4: a query that already timed out is not re-run; facts_injected logged.
 # UGT thresholds come from runs_v5/v5_ugt_probe/taus.json (design split, chtc/run_v5.sh).
 # Ordered by priority.

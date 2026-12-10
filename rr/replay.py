@@ -37,7 +37,7 @@ they store each step's raw reply and token counts, but not the exact prompt of e
 (the system prompt, the memory/notes block as it stood at that call, and the transformed
 message list that mechanisms such as mask_obs, ugt or loop_stop produce). Without the
 prompts there is no request hash, so those runs can only be re-scored and re-analysed, not
-re-executed. Record from now on (see docs/ARTIFACT_README.md):
+re-executed. Record from now on (see README.md):
 
     run_agent.py ... --record-llm      # writes <out>/llm_calls.jsonl next to trajectories.jsonl
     run_agent.py ... --replay-llm <path/to/llm_calls.jsonl> --out <new dir>

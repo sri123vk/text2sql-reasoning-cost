@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Group the questions excluded by the parity check by cause (regex on the
-DuckDB error text), so the counts in results.md and the slides are reproducible.
+DuckDB error text), so the counts in results/ and the slides are reproducible.
   python scripts/exclusion_causes.py bird_meta/excluded.json
 """
 import collections

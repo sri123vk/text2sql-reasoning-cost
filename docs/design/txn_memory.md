@@ -1,7 +1,6 @@
 # Transactional Reasoning Memory: Consistency Semantics for Shared Agent Memory under Concurrent Database Change
 
 Code: `rr/txn_memory.py`. Runner: `scripts/run_concurrent_txn.py`. Change streams: `scripts/make_concurrent_change_stream.py`. Tests: `tests/test_txn_memory.py`. Runs: `chtc/runs_v8_txn.txt`.
-Theory: `docs/research/theory.md` R1 (no stale fact under announced changes) and R4 (consistency of the shared board, commit-time validation). Agenda: T1 (maintained views) and T3 (concurrency control) in `docs/research/master_agenda.md`.
 
 ## 1. Problem
 

@@ -5,7 +5,7 @@ Run: python tests/test_replay.py   (needs duckdb; no LLM, no GPU; ~5 s)
 
 The runs go through scripts/run_agent.py itself. run_agent.py has no --record-llm /
 --replay-llm flags yet, so the test swaps rr.mock.MockLLM for a factory that returns the
-wrapped client (the same objects the flags would build; see docs/ARTIFACT_README.md).
+wrapped client (the same objects the flags would build; see README.md).
 Both runs use --db-threads 1: multi-threaded DuckDB returns unordered rows in a varying
 order, which changes the next prompt and makes the replay miss (rr/replay.py docstring)."""
 import copy

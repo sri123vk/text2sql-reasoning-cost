@@ -48,7 +48,7 @@ from . import sqlutil
 from .mechanisms import Mechanism, _sql_name, _words
 from .tools import ToolEnv
 
-# measured latency model (results/analysis/REPORT.md section 1; docs/research/serving.md)
+# measured latency model (results/analysis/REPORT.md section 1)
 DECODE_S_PER_TOKEN = 0.063
 PREFILL_S_PER_TOKEN = 0.00035
 CHARS_PER_TOKEN = 3.5  # overridden by the offline calibration if given

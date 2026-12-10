@@ -1,6 +1,6 @@
 # name, mechanisms, prefix_cache(1|0), evidence(yes|no)[, spec(none|ngram|suffix)[, extra agent args]]
 # v6 (2026-12-01): repeats, ablations, baselines and sweeps
-# (docs/research_plan.md). Same harness as v5 plus rr/baselines.py and
+# Same harness as v5 plus rr/baselines.py and
 # --maintain-granularity. UGT thresholds: the v5 design-split calibration (runs_v5/.../taus.json).
 # Ordered by priority.
 #

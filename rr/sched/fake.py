@@ -1,6 +1,6 @@
 """FakeEngine: a small continuous-batching latency model of a vLLM server, for tests and
 laptop dry runs of the scheduler. Not a performance model of the L4; the defaults are only
-shaped like it (docs/research/serving.md section 0: decode-bound steps, cheap prefill).
+shaped like it (decode-bound steps, cheap prefill; results/analysis/REPORT.md section 1).
 
 Model
   - One engine step every t_step + t_step_per_seq * running + t_prefill_tok * new uncached

@@ -6,3 +6,4 @@ runs/
 .venv/
 chtc/*.tar.gz
 chtc/logs/
+*.log

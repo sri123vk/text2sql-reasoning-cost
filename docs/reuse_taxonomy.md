@@ -4,7 +4,7 @@ This note organises every reuse mechanism in the repository by **scope** (within
 question, across questions on one database, across concurrent agents) and by **what is
 reused** (KV prefix, step budget and thoughts, facts, interpretations, workflows and
 answers). For each cell it names the mechanism, the measured effect and the open question.
-It then maps reuse onto materialized views. All numbers come from `results.md` (v3/v4/v5)
+It then maps reuse onto materialized views. All numbers come from results/ (v3/v4/v5)
 and `results/analysis/REPORT.md`. They are held-out (300 questions), Qwen2.5-Coder-7B on
 one L4, with 95% paired-bootstrap CIs unless noted. "LLM s" is per question at 8 databases
 in flight. Accuracy changes that do not survive Holm correction are marked n.s.
@@ -13,7 +13,7 @@ in flight. Accuracy changes that do not survive Holm correction are marked n.s.
 
 | Repetition | Measured (v5 baseline) | Source |
 |---|---|---|
-| Re-read context per call | 85% of prompt tokens were in the previous call's prompt; prefix caching serves 86% of prompt tokens | results.md v3, REPORT §1 |
+| Re-read context per call | 85% of prompt tokens were in the previous call's prompt; prefix caching serves 86% of prompt tokens | results/ v3, REPORT §1 |
 | Within a question | 19% of steps repeat an earlier action exactly, 5% are near-identical SQL; together 28% of output tokens | REPORT §4 |
 | Across questions (same DB) | 91% of exploration facts re-derive what an earlier question already found; that is 27% of output tokens | REPORT §4 |
 | Across agents (simulated, 8 agents) | 73% of fact derivations were made earlier by another agent, but 58% by the same agent, so sharing adds 15% beyond private memory. Another 18% happen at the same time and need single-flight | REPORT §4 |
@@ -64,7 +64,7 @@ Reading the table:
 
 ## 3. Reasoning reuse as materialized views
 
-The thesis (`docs/research_plan.md`) treats a reused piece of reasoning as a materialized
+Our approach treats a reused piece of reasoning as a materialized
 view over the database. It has a defining query, recorded dependencies, a check before use,
 maintenance when base data changes, and safe sharing. The table maps each database concept
 to its counterpart here.

@@ -1,5 +1,5 @@
 """Mechanisms that switch a reasoning model's native thinking per step (Qwen3 behind vLLM with
---reasoning-parser qwen3; see docs/qwen3_notes.md and docs/research/generality.md section 2.4).
+--reasoning-parser qwen3).
 
 The ReAct protocol is unchanged: the visible turn is still 'Thought: / Action: / Action Input:'.
 What changes is the hidden reasoning block before it, set per request through

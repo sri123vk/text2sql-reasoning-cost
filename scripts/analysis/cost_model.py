@@ -17,7 +17,7 @@ Makespan estimates (both reported):
         sequential, database time = sum of its questions' wall_s. Deterministic, excludes
         vLLM start-up and scoring.
   llm   the same scheduling with database time = sum of LLM seconds only (GPU-bound view; removes
-        DB-side stalls such as the v4_no_thoughts* runaway query, see results.md)
+        DB-side stalls such as the v4_no_thoughts* runaway query)
   log   interval between this run's start and the next start in the queue log (v4/v5 only);
         includes vLLM start-up (~3 min), scoring and characterization: an upper bound.
 $ per 1k questions = makespan_hours / n_questions_in_run * 1000 * GPU $/hour.
